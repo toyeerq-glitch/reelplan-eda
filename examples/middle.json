@@ -1,0 +1,32 @@
+{
+  "schema": "reelplan.problem.v1",
+  "machine": {
+    "slots": 3,
+    "feeders": {
+      "X": {
+        "width": 1,
+        "code": "TR-X"
+      },
+      "W": {
+        "width": 2,
+        "code": "TR-W"
+      }
+    },
+    "initial": [
+      {
+        "slot": 2,
+        "part": "X",
+        "locked": true
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "id": "Z",
+      "needs": {
+        "X": 1,
+        "W": 1
+      }
+    }
+  ]
+}
