@@ -4,6 +4,8 @@
 *.webp binary
 *.mp4 binary
 *.zip binary
+*.gz binary
+*.whl binary
 *.eprj3 -text
 *.esch2 -text
 *.epcb2 -text

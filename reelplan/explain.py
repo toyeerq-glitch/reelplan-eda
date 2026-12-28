@@ -171,12 +171,13 @@ def _lexical(texts, n):
     return [_unit([row[k] * w for k, w in zip(keys, weights)]) for row in rows]
 
 
-def _scores(matrix, query):
-    scores = {}
+def _scores(matrix, query, *, neighbours):
+    scores = {key: [] for key in GUIDES}
     for j, (key, _) in enumerate(LIBRARY):
         cosine = sum(x * y for x, y in zip(matrix[j], matrix[query]))
-        scores[key] = max(scores.get(key, -1.0), cosine)
-    return scores
+        scores[key].append(cosine)
+    return {key: sum(sorted(values, reverse=True)[:neighbours]) / neighbours
+            for key, values in scores.items()}
 
 
 def rank(questions, vectors):
@@ -189,8 +190,10 @@ def rank(questions, vectors):
     sparse = _lexical(texts, n)
     results = []
     for i in range(n, len(texts)):
-        d, s = _scores(dense, i), _scores(sparse, i)
-        h = {k: 0.4 * d[k] + 0.6 * s[k] for k in GUIDES}
+        # Two supporting examples damp single accidental neighbours in a pooled LM.
+        d = _scores(dense, i, neighbours=2)
+        s = _scores(sparse, i, neighbours=1)
+        h = {k: 0.25 * d[k] + 0.75 * s[k] for k in GUIDES}
         first, second, *_ = sorted(h, key=h.get, reverse=True)
         margin = h[first] - h[second]
         results.append({"choice": first, "score": round(h[first], 6), "margin": round(margin, 6),
