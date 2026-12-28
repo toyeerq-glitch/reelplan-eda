@@ -1,0 +1,23 @@
+{
+  "schema": "reelplan.scans.v1",
+  "checks": [
+    {
+      "job": "Q",
+      "id": "Q-01",
+      "readings": [
+        {
+          "slot": 1,
+          "code": "TR-L"
+        },
+        {
+          "slot": 2,
+          "code": "TR-C"
+        },
+        {
+          "slot": 3,
+          "code": "TR-B"
+        }
+      ]
+    }
+  ]
+}

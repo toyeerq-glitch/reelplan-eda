@@ -1,0 +1,73 @@
+{
+  "schema": "reelplan.scans.v1",
+  "checks": [
+    {
+      "job": "Q",
+      "id": "Q-01",
+      "readings": [
+        {
+          "slot": 1,
+          "code": "TR-L"
+        },
+        {
+          "slot": 2,
+          "code": "TR-C"
+        },
+        {
+          "slot": 3,
+          "code": "TR-B"
+        }
+      ]
+    },
+    {
+      "job": "Q",
+      "id": "Q-02",
+      "readings": [
+        {
+          "slot": 1,
+          "code": "TR-L"
+        },
+        {
+          "slot": 2,
+          "code": "TR-A"
+        },
+        {
+          "slot": 3,
+          "code": "TR-C"
+        }
+      ]
+    },
+    {
+      "job": "Q",
+      "id": "Q-03",
+      "readings": [
+        {
+          "slot": 1,
+          "code": "TR-L"
+        },
+        {
+          "slot": 3,
+          "code": "TR-A"
+        }
+      ]
+    },
+    {
+      "job": "Q",
+      "id": "Q-04",
+      "readings": [
+        {
+          "slot": 1,
+          "code": "TR-L"
+        },
+        {
+          "slot": 2,
+          "code": "TR-C"
+        },
+        {
+          "slot": 3,
+          "code": "TR-A"
+        }
+      ]
+    }
+  ]
+}
