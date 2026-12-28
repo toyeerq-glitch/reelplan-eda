@@ -1,0 +1,67 @@
+{
+  "schema": "reelplan.scans.v1",
+  "checks": [
+    {
+      "id": "S-01",
+      "job": "S",
+      "readings": [
+        {
+          "slot": 1,
+          "code": "C-100N"
+        },
+        {
+          "slot": 2,
+          "code": "R-10K"
+        },
+        {
+          "slot": 3,
+          "code": "R-1K"
+        }
+      ]
+    },
+    {
+      "id": "I-01",
+      "job": "I",
+      "readings": [
+        {
+          "slot": 1,
+          "code": "C-100N"
+        },
+        {
+          "slot": 2,
+          "code": "LED-AMB"
+        },
+        {
+          "slot": 3,
+          "code": "R-10K"
+        },
+        {
+          "slot": 4,
+          "code": "LED-RED"
+        }
+      ]
+    },
+    {
+      "id": "I-02",
+      "job": "I",
+      "readings": [
+        {
+          "slot": 1,
+          "code": "C-100N"
+        },
+        {
+          "slot": 2,
+          "code": "LED-AMB"
+        },
+        {
+          "slot": 3,
+          "code": "R-1K"
+        },
+        {
+          "slot": 4,
+          "code": "LED-RED"
+        }
+      ]
+    }
+  ]
+}

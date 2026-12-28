@@ -1,0 +1,34 @@
+{
+  "before": {
+    "C1": "RP-C0603-100N",
+    "D1": "RP-LED0603-RED",
+    "D2": "RP-LED0603-AMB",
+    "R1": "RP-R0603-1K",
+    "R2": "RP-R0603-1K"
+  },
+  "after": {
+    "C1": "RP-C0603-100N",
+    "D1": "RP-LED0603-RED",
+    "D2": "RP-LED0603-AMB",
+    "R1": "RP-R0603-1K-ALT",
+    "R2": "RP-R0603-1K"
+  },
+  "changed_refs": [
+    "R1"
+  ],
+  "same_pnp_bytes": true,
+  "demand_before": {
+    "RP-C0603-100N": 10,
+    "RP-LED0603-AMB": 10,
+    "RP-LED0603-RED": 10,
+    "RP-R0603-1K": 20
+  },
+  "demand_after": {
+    "RP-C0603-100N": 10,
+    "RP-LED0603-AMB": 10,
+    "RP-LED0603-RED": 10,
+    "RP-R0603-1K": 10,
+    "RP-R0603-1K-ALT": 10
+  },
+  "original_unchanged": true
+}

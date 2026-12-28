@@ -1,0 +1,72 @@
+{
+  "schema": "reelplan.batch.v1",
+  "title": "双板试制 · 指示灯与传感器",
+  "machine": {
+    "slots": 4,
+    "feeders": {
+      "RP-C0603-100N": {
+        "width": 1,
+        "code": "C-100N"
+      },
+      "RP-R0603-10K": {
+        "width": 1,
+        "code": "R-10K"
+      },
+      "RP-R0603-1K": {
+        "width": 1,
+        "code": "R-1K"
+      },
+      "RP-LED0603-RED": {
+        "width": 1,
+        "code": "LED-RED"
+      },
+      "RP-LED0603-AMB": {
+        "width": 1,
+        "code": "LED-AMB"
+      }
+    },
+    "initial": [
+      {
+        "slot": 1,
+        "part": "RP-C0603-100N",
+        "locked": true
+      },
+      {
+        "slot": 2,
+        "part": "RP-R0603-10K",
+        "locked": false
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "id": "I",
+      "board": "RP-I",
+      "revision": "A1",
+      "variant": "STD",
+      "side": "Top",
+      "quantity": 10,
+      "bom": "indicator/BOM.csv",
+      "pnp": "indicator/PickAndPlace.tsv",
+      "source": "indicator/source.json",
+      "exclude": {
+        "J1": "4 孔手焊接线区，不使用贴片供料器"
+      }
+    },
+    {
+      "id": "S",
+      "board": "RP-S",
+      "revision": "A1",
+      "variant": "STD",
+      "side": "Top",
+      "quantity": 10,
+      "bom": "sensor/BOM.csv",
+      "pnp": "sensor/PickAndPlace.tsv",
+      "source": "sensor/source.json",
+      "exclude": {
+        "J1": "主机手焊接线区",
+        "J2": "探头手焊接线区"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": "reelplan.export.v1",
+  "board": "RP-S",
+  "revision": "A1",
+  "variant": "STD",
+  "client": "4.1.140.8cc86230",
+  "mode": "HALF_OFFLINE",
+  "pcb_title": "RP-S-A1",
+  "ready": true,
+  "session_closed": true,
+  "original_unchanged": true,
+  "project_sha256": "a8be87cd15e835d24592807717bf9f747c2292edb0eb32840dff186f30e833e6",
+  "exported_utc": "2026-12-28T02:41:48+00:00",
+  "bom_sha256": "6954bcbf6ad8c5f915a5aa4a0443bbb7b960587295ec5eac8b1935017ca279d4",
+  "bom_rows": 3,
+  "pnp_sha256": "2dc0cac97ffb0f1538ec649002f9c1137fff3eddd0fbe9e12fd8b122b089488f",
+  "pnp_rows": 6
+}
