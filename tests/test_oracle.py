@@ -1,6 +1,7 @@
 """穷举器的外部真值来自可手算的小实例。"""
 
 from copy import deepcopy
+from itertools import product
 import unittest
 
 from reelplan.oracle import oracle
@@ -22,7 +23,53 @@ def hand_case():
     return problem(3, "LABCDE", dict(P="LAB", Q="LAC", R="LBD", S="LCE"), fixed=[(1, "L")])
 
 
+def two_slot_reference():
+    """手列两个槽的全部物理状态，直接遍历两工单的完整路径。"""
+    states = ("..", "A.", ".A", "B.", ".B", "AB", "BA", "WW")
+    demands = ("A", "B", "W", "AB", "AW", "BW", "ABW")
+
+    def loads(old, new):
+        # 双槽 W 的右半边不另计装入。
+        left = new[0] != "." and new[0] != old[0]
+        right = new[1] not in ".W" and new[1] != old[1]
+        return int(left) + int(right)
+
+    for seam, a, b in product((False, True), (0, 1, 2), (0, 1, 2)):
+        starts = {p: s for p, s in [("A", a), ("B", b)] if s}
+        legal = [q for q in states if not (seam and q == "WW")
+                 and all(p not in q or q[s - 1] == p for p, s in starts.items())]
+        for initial in legal:
+            parts = [p for p in "ABW" if p in initial]
+            for flags in product((False, True), repeat=len(parts)):
+                fixed = [p for p, lock in zip(parts, flags) if lock]
+                active = [q for q in legal if all(q[initial.index(p)] == p for p in fixed)]
+                options = {d: [q for q in active if all(p in q for p in d)] for d in demands}
+                base = problem(2, "ABW", {})
+                machine = base["machine"]
+                machine["initial"] = [dict(part=p, slot=initial.index(p) + 1, locked=p in fixed)
+                                      for p in parts]
+                machine["breaks"] = [1] if seam else []
+                machine["feeders"]["W"]["width"] = 2
+                for p, slot in starts.items():
+                    machine["feeders"][p]["starts"] = [slot]
+                for x, y in product(demands, repeat=2):
+                    costs = (loads(initial, u) + loads(u, v)
+                             for j, k in ((x, y), (y, x)) for u in options[j] for v in options[k])
+                    jobs = [dict(id="x", needs=dict.fromkeys(x, 1)),
+                            dict(id="y", needs=dict.fromkeys(y, 1))]
+                    yield dict(base, jobs=jobs), min(costs, default=None)
+
+
 class OracleTests(unittest.TestCase):
+    def test_against_all_two_slot_paths(self):
+        counts = {"optimal": 0, "infeasible": 0}
+        for p, cost in two_slot_reference():
+            result = oracle(p)
+            expected = "infeasible" if cost is None else "optimal"
+            self.assertEqual((result["status"], result["loads"]), (expected, cost), p)
+            counts[expected] += 1
+        self.assertEqual(counts, {"optimal": 1828, "infeasible": 7776})
+
     def test_a_four_job_hand_case(self):
         p = hand_case()
         result = oracle(p)
