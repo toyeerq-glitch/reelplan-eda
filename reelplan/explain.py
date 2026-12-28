@@ -17,23 +17,30 @@ GUIDES = {
     "match": ("盘码一致", "本轮只核对了盘码与槽号。保留复查编号，核对剩余工单。盘内实物、极性与余量需另查。", [
         "扫码通过能确认盘内的实物吗？", "所有盘码都和工单一致", "盘码一致能否保证元件正确？",
         "标识都正确，下一步如何记录这次结果？", "上料核验通过能证明标签下的东西没问题吗？",
-        "全数核对成功后还需要检查什么？"]),
+        "全数核对成功后还需要检查什么？", "复扫各站都对上了，能直接开机吗？",
+        "每卷盘签都没有差异，能确认物料本身合格吗？", "上料单核完全部吻合，能放行生产吗？"]),
     "material": ("料号不符", "先停用不符的料盘，按工单、版次和坐标复核下列位号。即使封装相同也要核实原始料号，换对后整轮重扫。", [
         "同封装物料能换成别的料号吗？", "如果错把另一种电阻贴上了要追查哪些位号？",
         "实际料号不符，怎么查受影响的位号？", "同是 0603 的 1k 和 10k 贴片电阻能通用吗？",
-        "封装相同但物料编码不同可以替代吗？", "扫出错料，怎么确定受影响的板子和元件？"]),
+        "封装相同但物料编码不同可以替代吗？", "扫出错料，怎么确定受影响的板子和元件？",
+        "盘签上的规格与需求对不上，能不能代用？", "封装一样但阻值不对，板上哪些位置要返查？",
+        "电容的容量不一致，怎么查到具体零件？"]),
     "position": ("槽位不符", "料盘出现在其他起始槽。逐一比对盘码和计划位置，纠正所有错槽后重扫整单。料号齐全也不能跳过位置核对。", [
         "两盘料互相调换了位置，怎样复查？", "物料齐全却放错槽位", "已经上齐但槽位对调",
         "槽号和供料器位置不一致，需要挪回原位吗？", "两卷料带的站位颠倒，装反了怎样恢复？",
-        "两只料盘互换槽号了，会影响上料吗？"]),
+        "两只料盘互换槽号了，会影响上料吗？", "两个槽位的料盘位置互换，要纠正吗？",
+        "左右两个供料器装反了，需要重新扫码吗？", "两卷都在，位置跟站位表相反，怎么办？"]),
     "missing": ("扫码缺失", "检查未读到的起始槽，保留本轮待核记录，另起一轮完整重扫。重复读取其他槽的盘码无法补齐缺项。", [
         "漏扫了一个槽位怎么补？", "扫码读数缺失时能否用重复记录代替？", "一个盘码还没读到",
         "扫描时一槽没扫，另一槽扫了两次，能通过吗？", "漏读一卷料带，能接着扫吗？",
-        "读数缺了一项，该如何重新扫描？"]),
+        "读数缺了一项，该如何重新扫描？", "供料器跳过扫码，还有一站没过枪，能继续吗？",
+        "上料记录有空白项，盘码未读取，能交班吗？", "扫码枪只读到了部分槽位，这单算完成了吗？"]),
     "layout": ("槽位布局不可行", "逐盘核对占宽、锁定、允许起始槽及分区。宽盘需在同一区内连续占位，调整经确认的机台配置后重新排程。", [
         "为什么两个空槽不能放双槽料盘？", "中间被锁定，占宽需要连续槽位",
         "供料器太宽放不下，应该怎么改计划？", "分区边界两侧都有空位，可以跨区安装吗？",
-        "锁了中间的槽，宽盘需要相邻的位置", "剩余空位不挨着，宽供料器怎么装？"]),
+        "锁了中间的槽，宽盘需要相邻的位置", "剩余空位不挨着，宽供料器怎么装？",
+        "两边空着，中间固定，双槽供料器架不进去怎么办？", "常驻料不能挪，剩下的站位被隔开了",
+        "一把供料器占两格，可用机位分散怎么排？"]),
 }
 HINTS = {"wrong_part": "material", "wrong_slot": "position", "missing": "missing"}
 LIBRARY = [(key, text) for key, (_, _, prompts) in GUIDES.items() for text in prompts]
@@ -78,18 +85,27 @@ def extract(problem, plan, scans=None, round_id=None):
 
 
 def _search_text(text):
-    # Ordinal slot numbers vary from job to job. Preserve quantities, widths and part numbers.
-    return re.sub(r"(?:第\s*[0-9]+\s*号?|[0-9]+\s*号)\s*槽位?", "槽位", text)
+    """Normalize workshop vocabulary for retrieval only, never changing the raw evidence."""
+    word = r"[0-9一二三四五六七八九十]+"
+    ordinal = rf"(?:第\s*{word}\s*号?|{word}\s*号)\s*(?:槽位?|站位?|位)"
+    text = re.sub(ordinal, "槽位", text)
+    text = re.sub(r"槽位\s*(?:和|跟|与|、)\s*槽位", "两个槽位", text)
+    text = re.sub(r"飞达|飞打|feeder", "供料器", text, flags=re.I)
+    for source, dest in [("过了枪", "扫码"), ("过枪", "扫码"), ("盘签", "标签"), ("卷标", "标签"),
+                         ("盘号", "盘码"), ("料站", "槽位"), ("站位", "槽位"), ("双位", "双槽"),
+                         ("两格", "两槽"), ("两头", "两边"), ("常驻料", "锁定料")]:
+        text = text.replace(source, dest)
+    return text
 
 
 def request_body(questions, model):
-    if not 1 <= len(questions) <= 32:
-        raise ValueError("需提供 1 至 32 个问题")
+    if not 1 <= len(questions) <= 64:
+        raise ValueError("需提供 1 至 64 个问题")
     for q in questions:
         if len(name(q, "操作问题")) > 240:
             raise ValueError("请将问题缩短到 240 个字符")
     return {"model": name(model, "本地模型别名"), "encoding_format": "float",
-            "input": [s for _, s in LIBRARY] + [_search_text(q) for q in questions]}
+            "input": [_search_text(s) for _, s in LIBRARY] + [_search_text(q) for q in questions]}
 
 
 def local_query(port, body):
@@ -166,7 +182,7 @@ def _scores(matrix, query):
 def rank(questions, vectors):
     """Predict without seeing the expected category, round, plan or other evidence."""
     n = len(LIBRARY)
-    texts = [s for _, s in LIBRARY] + [_search_text(q) for q in questions]
+    texts = [_search_text(s) for _, s in LIBRARY] + [_search_text(q) for q in questions]
     if len(texts) != len(vectors):
         raise ValueError("模型返回的向量数量不符")
     dense = _center(vectors, n)

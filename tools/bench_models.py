@@ -20,7 +20,7 @@ from reelplan.files import fingerprint, load_json, write_json, sha
 from reelplan.workflow import calculate
 
 SERVER = ["--host", "127.0.0.1", "--offline", "--no-ui", "--no-mmproj", "--no-slots",
-          "--ctx-size", "2048", "--parallel", "1", "--reasoning", "off", "--jinja",
+          "--ctx-size", "4096", "--parallel", "1", "--reasoning", "off", "--jinja",
           "--embedding", "--pooling", "mean"]
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
@@ -62,13 +62,17 @@ def test_cases():
                 for suite, group in [("regression", regression), ("field", field), ("paraphrase", paraphrases)]
                 for e, q in zip(cases, group)]
     by_id = {e["case"]: e for e in cases}
-    held = load_json(ROOT / "tools/field_questions.json")
-    return standard + [dict(by_id[r["case"]], suite="holdout", question=r["question"]) for r in held]
+    for source, suite in [("field_questions", "workshop"), ("blind_questions", "holdout")]:
+        rows = load_json(ROOT / f"tools/{source}.json")
+        standard.extend(dict(by_id[r["case"]], suite=suite, question=r["question"]) for r in rows)
+    return standard
 
 
 def version_digest():
     paths = [ROOT / "tools/bench_models.py", ROOT / "tools/models.json", ROOT / "tools/field_questions.json",
-             *(ROOT / "reelplan").glob("*.py"), *(ROOT / "examples/four").glob("*"),
+             ROOT / "tools/blind_questions.json", *(ROOT / "reelplan").glob("*.py"),
+             *(ROOT / "reelplan/web").glob("*"), ROOT / "reelplan/eda_export.js",
+             *(ROOT / "examples/four").glob("*"),
              ROOT / "examples/middle.json"]
     return fingerprint({p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in paths if p.is_file()})
 
@@ -100,12 +104,14 @@ def evaluate(cases, vectors):
     rows = [{"suite": e["suite"], "case": e["case"], "question": e["question"],
              "expected": e["category"], "rank": r, **assess(e, r)}
             for e, r in zip(cases, rankings)]
-    standard = [r for r in rows if r["suite"] != "holdout"]
+    standard = [r for r in rows if r["suite"] in {"regression", "field", "paraphrase"}]
+    workshop = [r for r in rows if r["suite"] == "workshop"]
     held = [r for r in rows if r["suite"] == "holdout"]
-    if len(standard) != 15 or len(held) != 10:
+    if len(standard) != 15 or len(held) != 10 or len(workshop) != 10:
         raise RuntimeError("共同测试集或独立压力题数量有误")
     return {"cases": rows, "passed": all(r["accepted"] for r in standard),
             "standard": sum(r["accepted"] for r in standard),
+            "workshop": sum(r["accepted"] for r in workshop),
             "holdout": sum(r["accepted"] for r in held),
             "holdout_dense": sum(r["rank"]["dense_only"] == r["expected"] for r in held),
             "holdout_lexical": sum(r["rank"]["lexical_only"] == r["expected"] for r in held)}
@@ -159,9 +165,11 @@ def run(args, cases, snapshot, row):
             result["response_sha256"] = sha(data)
             result["dimensions"] = len(answer[0])
             result.update(evaluate(cases, answer))
-        print(model, "standard", result["standard"], "/ 15", "holdout", result["holdout"], "/ 10",
+        print(model, "standard", result["standard"], "/ 15", "workshop", result["workshop"],
+              "/ 10", "holdout", result["holdout"], "/ 10",
               [(r["suite"], r["case"], r["rank"]["choice"], r["rank"]["margin"])
-               for r in result["cases"] if not r["accepted"] and r["suite"] != "holdout"], flush=True)
+               for r in result["cases"] if not r["accepted"] and r["suite"] not in {"holdout", "workshop"}],
+              flush=True)
     except (ValueError, OSError, RuntimeError) as exc:
         result["error"] = type(exc).__name__
         print(model, str(exc)[:100], flush=True)
