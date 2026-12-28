@@ -1,6 +1,6 @@
 # 换线尺 ReelPlan｜目标验收表
 
-工具生态赛道 · #嘉立创EDA AI生态热身赛 · 2026 年 12 月 28 日 · v1.0.0 · [核心提交 9a9db63](https://github.com/toyeerq-glitch/reelplan-eda/commit/9a9db631c4c816c179e46e53a2bdf1eb3c098024)
+工具生态赛道 · #嘉立创EDA AI生态热身赛 · 2026 年 12 月 28 日 · v1.0.0 · [核心提交 ff7c0a7](https://github.com/toyeerq-glitch/reelplan-eda/commit/ff7c0a7903760cbd9696b0e95d645cdac8e618a2)
 
 [立项目标](goals.md) · [开发前验收基线](baseline.md) · [演示与复验](https://toyeerq-glitch.github.io/reelplan-eda/) · [模型记录](models.md)
 
@@ -34,6 +34,7 @@ python -X utf8 tools/walkthrough.py --out out/demo
 | [指示灯 RP-I、传感器转接板 RP-S](../hardware/README.md)，均为 A1 / STD / Top，各 10 板 | 原工程不变。逐位号对照[人工清单](../examples/boards/expected.json)中的料号、坐标、角度和手焊排除项 | [两套 BOM 和坐标表](../evidence/live-export.json#L4-L53)与仓库快照逐字节一致。I 应贴 5 个，排除 J1。S 应贴 4 个，排除 J1、J2。[合计应贴 9、排除 3、待核 0](../evidence/terminal.json#L68-L75) |
 | RP-I 副本仅将 R1 从 `RP-R0603-1K` 改为 `RP-R0603-1K-ALT` | 仅 R1 需求变化，R2 和坐标不变，不合并同阻值料号 | [原料号的 20 件拆为两种各 10 件](../evidence/live-export.json#L233-L288)，BOM 从 4 行增至 5 行。5 种料放不进 4 槽，[退出码 3](../evidence/terminal.json#L198-L258) |
 | 删料号列、留空料号、缺 R2 坐标、重复或冲突记录 | 给出原因，阻止排程 | [输入断言](../tests/test_ingest.py)均通过，重复位号的[命令行测试](../tests/test_workflow.py#L114-L123)退出码为 2，未生成计划 |
+| 同板号、版次与配置，模拟拆单后改动 R1 坐标和角度 | 指向两单的同一位号和原始行号，阻止排程。相差整圈的角度可通过 | [两项拆单测试](../tests/test_ingest.py)通过，[冲突用例实测](../evidence/quality.json#L56) |
 
 ```console
 python -X utf8 -m reelplan run examples/boards/batch.json --scans examples/boards/scans.json --require-all --oracle --out out/boards
@@ -55,7 +56,7 @@ python -X utf8 -m reelplan run examples/boards/alt/batch.json --oracle --out out
 | [相同顺序下预留双槽](../examples/gap.json)供 W 使用 | 6 | 6 | 6 | 5 | [多起点与联合均为 P → S → R → Q](../tests/test_solver.py#L179-L197)，首批 D 放槽 3 可保留，较放槽 2 少装一次 |
 | [中槽锁定](../examples/middle.json)应无解，[边槽锁定](../examples/edge.json)应可行 | 无解 / 1 | 无解 / 1 | 无解 / 1 | 无解 / 1 | [前者退出码 3，后者为 0](../evidence/live-export.json#L149-L204)，W 占槽 2、3 只装一次 |
 
-再查[隔单复用](../examples/idle.json)。AB → BC → AB 时，中间保留 A，预期原序与联合打平。[两者均装入 3 次、卸下 0 次](../tests/test_solver.py#L151-L163)，[测试通过](../evidence/quality.json#L99)。
+再查[隔单复用](../examples/idle.json)。AB → BC → AB 时，中间保留 A，预期原序与联合打平。[两者均装入 3 次、卸下 0 次](../tests/test_solver.py#L151-L163)，[测试通过](../evidence/quality.json#L101)。
 
 ```console
 python -X utf8 -m reelplan run examples/idle.json --oracle --out out/idle
@@ -74,6 +75,7 @@ python -X utf8 -m reelplan run examples/gap.json --oracle --out out/gap
 | Q-02 对调槽 2、3 | 即使物料集合正确也应拦截 | `blocked`，两槽均报错，涉及 C1、R1、R2 |
 | Q-03 漏扫槽 2 | 保持待核 | `pending`，C1 缺少扫码依据 |
 | Q-04 纠正 | 保留前三轮，仅 Q 通过 | `passed`，R、P、S 未扫。要求全单覆盖时[退出码 1](../evidence/terminal.json#L477-L487) |
+| 同一轮先写 `--read 3=TR-B`，另写 `--read 1=TR-L 2=TR-C 3=TR-A` | 保留全部读数，不能用末段覆盖错料 | [重复选项测试](../tests/test_workflow.py#L151-L169)拦截首轮，完整新一轮可通过。[实测](../evidence/quality.json#L137) |
 
 ```console
 python -X utf8 -m reelplan run examples/four/batch.json --scans examples/four/scans.json --require-all --out out/cover
@@ -96,7 +98,7 @@ python -X utf8 -B -m unittest discover -s tests -p test_replay.py -v
 |---|---|---|
 | 四工单原单 | 核对工单完整性、物料覆盖、锁槽及占位，独立重算 | [退出码 0](../evidence/terminal.json#L763-L774)，首批 2 次，后续 3 次，共装入 5 次，卸下 3 次 |
 | 副本删去 Q 槽 2 的装入动作 | 拒绝并指出首个出错步骤、工单和缺料 | [退出码 1](../evidence/terminal.json#L775-L788)，第 3 步 Q，`missing_part`，缺 C |
-| 伪改汇总、重复工单、移动锁定盘、占位冲突 | 均应拒绝，汇总错误须返回重算值 | [12 项回放测试](../tests/test_replay.py)[全部通过](../evidence/quality.json#L70-L81)，汇总错误报 `totals_mismatch` |
+| 伪改汇总、重复工单、移动锁定盘、占位冲突 | 均应拒绝，汇总错误须返回重算值 | [12 项回放测试](../tests/test_replay.py)[全部通过](../evidence/quality.json#L72-L83)，汇总错误报 `totals_mismatch` |
 
 ## 回归测试与两套独立核验
 
@@ -107,7 +109,7 @@ python -X utf8 -B tools/crosscheck.py --seed 20261228 --cases 100
 python -X utf8 -B tools/bank_check.py --seed 92213 --cases 8000
 ```
 
-- **回归测试**　在 [Python 3.14.4](../evidence/quality.json#L141) 和 [3.11.9](../evidence/quality.json#L282) 上分别运行第一条命令，同一套 127 项测试各通过 127 项。后三条实测使用 3.14.4。
-- **3,100 例**　[枚举工单排列与相邻布局](../reelplan/oracle.py)，[两批实测](../evidence/quality.json#L287-L382)中联合方案与穷举一致，2,314 例最优、786 例无解。四种策略共 9,256 份可行计划通过回放。
-- **8,000 例**　[另一套检查](../tools/bank_check.py)以完成工单集合和整机布局做动态规划。[实测](../evidence/quality.json#L383-L414)中 6,040 例最优且回放通过，1,960 例无解，与联合方案全部一致。
+- **回归测试**　在 [Python 3.14.4](../evidence/quality.json#L144) 和 [3.11.9](../evidence/quality.json#L288) 上分别运行第一条命令，同一套 130 项测试各通过 130 项。后三条实测使用 3.14.4。
+- **3,100 例**　[枚举工单排列与相邻布局](../reelplan/oracle.py)，[两批实测](../evidence/quality.json#L293-L386)中联合方案与穷举一致，2,314 例最优、786 例无解。四种策略共 9,256 份可行计划通过回放。
+- **8,000 例**　[另一套检查](../tools/bank_check.py)以完成工单集合和整机布局做动态规划。[实测](../evidence/quality.json#L387-L419)中 6,040 例最优且回放通过，1,960 例无解，与联合方案全部一致。
 - **19,184 次删项**　对第二组可行计划的每个非空类别，分别从原单副本随机删除一项。装入 4,545 次、卸下 2,630 次、保留 5,969 次、步骤末布局 6,040 次。全部被拒绝且定位到正确步骤和工单。此数为删项试验次数，均来自生成的小例，不能推算真实产线的检出率。

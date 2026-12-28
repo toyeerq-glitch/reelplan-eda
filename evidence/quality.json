@@ -1,12 +1,12 @@
 {
-  "source_commit": "9a9db631c4c816c179e46e53a2bdf1eb3c098024",
+  "source_commit": "ff7c0a7903760cbd9696b0e95d645cdac8e618a2",
   "platform": "Windows AMD64",
   "runs": [
     {
       "python": "Python 3.14.4",
       "command": "python -X utf8 -B -m unittest discover -s tests -v",
-      "started_utc": "2026-12-28T03:21:14+00:00",
-      "seconds": 8.962,
+      "started_utc": "2026-12-28T03:42:06+00:00",
+      "seconds": 7.371,
       "exit": 0,
       "result": [
         "test_one_owned_session_and_new_outputs_only (test_eda.ClientBoundary.test_one_owned_session_and_new_outputs_only) ... ok",
@@ -49,9 +49,11 @@
         "test_repeated_ref (test_ingest.ReadBatch.test_repeated_ref) ... ok",
         "test_same_package_is_not_identity (test_ingest.ReadBatch.test_same_package_is_not_identity) ... ok",
         "test_source_binds_both_files (test_ingest.ReadBatch.test_source_binds_both_files) ... ok",
+        "test_split_lots_compare_equivalent_units_and_rotations (test_ingest.ReadBatch.test_split_lots_compare_equivalent_units_and_rotations) ... ok",
         "test_split_lots_keep_quantities_and_ignore_unfitted_part (test_ingest.ReadBatch.test_split_lots_keep_quantities_and_ignore_unfitted_part) ... ok",
         "test_split_lots_must_agree_on_assembly_and_physical_face (test_ingest.ReadBatch.test_split_lots_must_agree_on_assembly_and_physical_face) ... ok",
         "test_split_lots_must_agree_on_fitted_part (test_ingest.ReadBatch.test_split_lots_must_agree_on_fitted_part) ... ok",
+        "test_split_lots_surface_conflicting_coordinates_and_rotation (test_ingest.ReadBatch.test_split_lots_surface_conflicting_coordinates_and_rotation) ... ok",
         "test_unknown_board_fields_are_not_ignored (test_ingest.ReadBatch.test_unknown_board_fields_are_not_ignored) ... ok",
         "test_control_characters_in_names_cannot_reach_scanning (test_machine_schema.MachineSchema.test_control_characters_in_names_cannot_reach_scanning) ... ok",
         "test_extra_fields_rejected_even_alongside_valid_fields (test_machine_schema.MachineSchema.test_extra_fields_rejected_even_alongside_valid_fields) ... ok",
@@ -132,13 +134,14 @@
         "test_failed_audit_never_publishes_an_old_plan (test_workflow.Workflow.test_failed_audit_never_publishes_an_old_plan) ... ok",
         "test_multiple_jobs_and_no_stale_results (test_workflow.Workflow.test_multiple_jobs_and_no_stale_results) ... ok",
         "test_order_and_costs (test_workflow.Workflow.test_order_and_costs) ... ok",
+        "test_repeated_read_option_never_discards_earlier_observations (test_workflow.Workflow.test_repeated_read_option_never_discards_earlier_observations) ... ok",
         "test_rounds_append_and_preserve_failures (test_workflow.Workflow.test_rounds_append_and_preserve_failures) ... ok",
         "test_small_budget_selects_best_replayed_plan (test_workflow.Workflow.test_small_budget_selects_best_replayed_plan) ... ok",
         "test_unbound_and_partially_bound_events (test_workflow.Workflow.test_unbound_and_partially_bound_events) ... ok",
         "test_unknown_outputs_are_protected (test_workflow.Workflow.test_unknown_outputs_are_protected) ... ok",
         "",
         "----------------------------------------------------------------------",
-        "Ran 127 tests in 8.610s",
+        "Ran 130 tests in 7.093s",
         "",
         "OK"
       ]
@@ -146,8 +149,8 @@
     {
       "python": "Python 3.11.9",
       "command": "python -X utf8 -B -m unittest discover -s tests -v",
-      "started_utc": "2026-12-28T03:21:23+00:00",
-      "seconds": 8.169,
+      "started_utc": "2026-12-28T03:42:14+00:00",
+      "seconds": 7.333,
       "exit": 0,
       "result": [
         "test_one_owned_session_and_new_outputs_only (test_eda.ClientBoundary.test_one_owned_session_and_new_outputs_only) ... ok",
@@ -190,9 +193,11 @@
         "test_repeated_ref (test_ingest.ReadBatch.test_repeated_ref) ... ok",
         "test_same_package_is_not_identity (test_ingest.ReadBatch.test_same_package_is_not_identity) ... ok",
         "test_source_binds_both_files (test_ingest.ReadBatch.test_source_binds_both_files) ... ok",
+        "test_split_lots_compare_equivalent_units_and_rotations (test_ingest.ReadBatch.test_split_lots_compare_equivalent_units_and_rotations) ... ok",
         "test_split_lots_keep_quantities_and_ignore_unfitted_part (test_ingest.ReadBatch.test_split_lots_keep_quantities_and_ignore_unfitted_part) ... ok",
         "test_split_lots_must_agree_on_assembly_and_physical_face (test_ingest.ReadBatch.test_split_lots_must_agree_on_assembly_and_physical_face) ... ok",
         "test_split_lots_must_agree_on_fitted_part (test_ingest.ReadBatch.test_split_lots_must_agree_on_fitted_part) ... ok",
+        "test_split_lots_surface_conflicting_coordinates_and_rotation (test_ingest.ReadBatch.test_split_lots_surface_conflicting_coordinates_and_rotation) ... ok",
         "test_unknown_board_fields_are_not_ignored (test_ingest.ReadBatch.test_unknown_board_fields_are_not_ignored) ... ok",
         "test_control_characters_in_names_cannot_reach_scanning (test_machine_schema.MachineSchema.test_control_characters_in_names_cannot_reach_scanning) ... ok",
         "test_extra_fields_rejected_even_alongside_valid_fields (test_machine_schema.MachineSchema.test_extra_fields_rejected_even_alongside_valid_fields) ... ok",
@@ -273,13 +278,14 @@
         "test_failed_audit_never_publishes_an_old_plan (test_workflow.Workflow.test_failed_audit_never_publishes_an_old_plan) ... ok",
         "test_multiple_jobs_and_no_stale_results (test_workflow.Workflow.test_multiple_jobs_and_no_stale_results) ... ok",
         "test_order_and_costs (test_workflow.Workflow.test_order_and_costs) ... ok",
+        "test_repeated_read_option_never_discards_earlier_observations (test_workflow.Workflow.test_repeated_read_option_never_discards_earlier_observations) ... ok",
         "test_rounds_append_and_preserve_failures (test_workflow.Workflow.test_rounds_append_and_preserve_failures) ... ok",
         "test_small_budget_selects_best_replayed_plan (test_workflow.Workflow.test_small_budget_selects_best_replayed_plan) ... ok",
         "test_unbound_and_partially_bound_events (test_workflow.Workflow.test_unbound_and_partially_bound_events) ... ok",
         "test_unknown_outputs_are_protected (test_workflow.Workflow.test_unknown_outputs_are_protected) ... ok",
         "",
         "----------------------------------------------------------------------",
-        "Ran 127 tests in 7.860s",
+        "Ran 130 tests in 6.866s",
         "",
         "OK"
       ]
@@ -287,8 +293,8 @@
     {
       "python": "Python 3.14.4",
       "command": "python -X utf8 -B tools/crosscheck.py --seed 0 --cases 3000",
-      "started_utc": "2026-12-28T03:21:31+00:00",
-      "seconds": 22.468,
+      "started_utc": "2026-12-28T03:42:21+00:00",
+      "seconds": 15.649,
       "exit": 0,
       "result": {
         "seed": 0,
@@ -334,8 +340,8 @@
     {
       "python": "Python 3.14.4",
       "command": "python -X utf8 -B tools/crosscheck.py --seed 20261228 --cases 100",
-      "started_utc": "2026-12-28T03:21:53+00:00",
-      "seconds": 0.506,
+      "started_utc": "2026-12-28T03:42:37+00:00",
+      "seconds": 0.466,
       "exit": 0,
       "result": {
         "seed": 20261228,
@@ -381,8 +387,8 @@
     {
       "python": "Python 3.14.4",
       "command": "python -X utf8 -B tools/bank_check.py --seed 92213 --cases 8000",
-      "started_utc": "2026-12-28T03:21:54+00:00",
-      "seconds": 5.707,
+      "started_utc": "2026-12-28T03:42:37+00:00",
+      "seconds": 4.674,
       "exit": 0,
       "result": {
         "seed": 92213,

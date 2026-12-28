@@ -90,15 +90,15 @@ python -B -X utf8 tools/check_models.py out/bench-one
 在第一个 PowerShell 窗口启动已校验的 DeepSeek，保持运行。第二个窗口也从仓库根目录执行。
 
 ```powershell
-& .\out\llama\llama-server.exe --model .\out\weights\DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf --alias deepseek --host 127.0.0.1 --port 63976 --offline --no-ui --no-mmproj --no-slots --ctx-size 4096 --parallel 1 --reasoning off --jinja --embedding --pooling mean -ngl auto
+& .\out\llama\llama-server.exe --model .\out\weights\DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf --alias deepseek --host 127.0.0.1 --port 50413 --offline --no-ui --no-mmproj --no-slots --ctx-size 4096 --parallel 1 --reasoning off --jinja --embedding --pooling mean -ngl auto
 ```
 
 ```powershell
 python -B -X utf8 -m reelplan run examples/four/batch.json --out out/four --scans examples/four/scans.json
 $q = '同为0603封装，料号不符，哪些位号会受影响？'
-python -B -X utf8 -m reelplan.explain out/four --model deepseek --port 63976 --round Q-01 --question $q
-python -B -X utf8 -m reelplan.explain out/four --model deepseek --port 63976 --round Q-04 --question $q
-python -B -X utf8 -m reelplan.explain out/four --model deepseek --port 63976 --round Q-04 --question '本轮所有盘码匹配，检查通过以后还要核对实物吗？'
+python -B -X utf8 -m reelplan.explain out/four --model deepseek --port 50413 --round Q-01 --question $q
+python -B -X utf8 -m reelplan.explain out/four --model deepseek --port 50413 --round Q-04 --question $q
+python -B -X utf8 -m reelplan.explain out/four --model deepseek --port 50413 --round Q-04 --question '本轮所有盘码匹配，检查通过以后还要核对实物吗？'
 ```
 
 [三条实测记录](../evidence/guide.json)的退出码依次为 **0、1、0**。前两次检索都以 0.490662 选中“料号不符”。Q-01 的槽 3 应为 TR-A，实际为 TR-B，列出 R1、R2。Q-04 已纠正，拒绝同一错料说法。第三次改问盘码一致的含义，提示仍须核实盘内实物。加 `--show-request` 可只看发往本机的文本。退出码 2 表示模型说明不可用。结束后在服务窗口按 Ctrl+C。

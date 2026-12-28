@@ -1,789 +1,789 @@
 {
-  "source_commit": "9a9db631c4c816c179e46e53a2bdf1eb3c098024",
+  "source_commit": "ff7c0a7903760cbd9696b0e95d645cdac8e618a2",
   "commands": [
     {
       "command": "python -m reelplan --version",
       "id": "version",
-      "start_utc": "2026-12-28T03:18:49+00:00",
+      "start_utc": "2026-12-28T03:40:18+00:00",
       "events": [
         {
-          "sec": 0.168,
+          "sec": 0.143,
           "line": "ReelPlan 1.0.0"
         }
       ],
       "exit": 0,
-      "elapsed": 0.178
+      "elapsed": 0.15
     },
     {
       "command": "python -m reelplan export hardware/indicator/Indicator.eprj3 --board RP-I --revision A1 --variant STD --out out/live/indicator",
       "id": "export-indicator",
-      "start_utc": "2026-12-28T03:18:50+00:00",
+      "start_utc": "2026-12-28T03:40:19+00:00",
       "events": [
         {
-          "sec": 0.145,
+          "sec": 0.125,
           "line": "工程副本  Indicator.eprj3  ·  RP-I / A1 / STD"
         },
         {
-          "sec": 21.05,
+          "sec": 35.822,
           "line": "专业版 4.1.140.8cc86230  HALF_OFFLINE  PCB RP-I-A1"
         },
         {
-          "sec": 21.05,
+          "sec": 35.822,
           "line": "BOM 4 行  坐标 6 行  会话已关闭  源工程未改动"
         },
         {
-          "sec": 21.05,
+          "sec": 35.822,
           "line": "输出  out\\live\\indicator\\source.json"
         }
       ],
       "exit": 0,
-      "elapsed": 21.07
+      "elapsed": 35.835
     },
     {
       "command": "python -m reelplan export hardware/sensor/Sensor.eprj3 --board RP-S --revision A1 --variant STD --out out/live/sensor",
       "id": "export-sensor",
-      "start_utc": "2026-12-28T03:19:11+00:00",
+      "start_utc": "2026-12-28T03:40:54+00:00",
       "events": [
         {
-          "sec": 0.195,
+          "sec": 0.131,
           "line": "工程副本  Sensor.eprj3  ·  RP-S / A1 / STD"
         },
         {
-          "sec": 22.949,
+          "sec": 19.392,
           "line": "专业版 4.1.140.8cc86230  HALF_OFFLINE  PCB RP-S-A1"
         },
         {
-          "sec": 22.949,
+          "sec": 19.392,
           "line": "BOM 3 行  坐标 6 行  会话已关闭  源工程未改动"
         },
         {
-          "sec": 22.949,
+          "sec": 19.392,
           "line": "输出  out\\live\\sensor\\source.json"
         }
       ],
       "exit": 0,
-      "elapsed": 22.968
+      "elapsed": 19.406
     },
     {
       "command": "python -m reelplan run out/live/batch.json --scans out/live/scans.json --require-all --oracle --out out/boards",
       "id": "dual",
-      "start_utc": "2026-12-28T03:19:34+00:00",
+      "start_utc": "2026-12-28T03:41:14+00:00",
       "events": [
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "位号核对  应贴 9  排除 3  待核 0"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "原始顺序  4 次  可行  I → S"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "单起点贪心  4 次  可行  I → S"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "多起点贪心  3 次  已证最优  S → I"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "联合排程  3 次  已证最优  S → I"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "采用方案  联合排程"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "初态缺少 3 种必需料盘，装入 3 次达到下界。"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "独立回放  通过  装入 3 次"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "微型穷举  已证最优  最少 3 次  已穷举全部工单排列、物理布局及相邻布局对"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "扫码来源  未绑定的演示输入，不能证明本次实扫"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "  S-01  工单 S  本工单通过"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "  I-01  工单 I  拦截"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "    槽 3  应为 R-1K  读到 R-10K  料号不符"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "      RP-I / A1 / STD / Top  R1 (13.843, 8.636) mm"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "      RP-I / A1 / STD / Top  R2 (13.843, 4.064) mm"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "  I-02  工单 I  本工单通过"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "输出  out\\boards\\run.json"
         },
         {
-          "sec": 0.278,
+          "sec": 0.157,
           "line": "报告  out\\boards\\report.html"
         }
       ],
       "exit": 0,
-      "elapsed": 0.291
+      "elapsed": 0.166
     },
     {
       "command": "python -m reelplan verify out/boards",
       "id": "verify-dual",
-      "start_utc": "2026-12-28T03:19:34+00:00",
+      "start_utc": "2026-12-28T03:41:14+00:00",
       "events": [
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "{"
         },
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "  \"ok\": true,"
         },
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "  \"files\": 10,"
         },
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "  \"exit\": 0,"
         },
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "  \"selected\": \"joint\","
         },
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "  \"all_jobs_scanned_ok\": true,"
         },
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "  \"scan_binding\": \"unbound\","
         },
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "  \"loads\": 3,"
         },
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "  \"problem_sha256\": \"61684f15b956e90aa4f19a19c1e327e0b65d2e3f05d526d4e1381abb9869e34d\""
         },
         {
-          "sec": 0.257,
+          "sec": 0.182,
           "line": "}"
         }
       ],
       "exit": 0,
-      "elapsed": 0.266
+      "elapsed": 0.189
     },
     {
       "command": "python tools/change_test.py --out out/alt",
       "id": "variant",
-      "start_utc": "2026-12-28T03:19:34+00:00",
+      "start_utc": "2026-12-28T03:41:14+00:00",
       "events": [
         {
-          "sec": 35.342,
+          "sec": 31.719,
           "line": "副本原理图 R1 已改并同步到 PCB，关闭后重新打开导出"
         },
         {
-          "sec": 60.778,
+          "sec": 49.248,
           "line": "仅 R1 料号变化，R2 不变，贴片文件逐字节相同，源工程未改动"
         }
       ],
       "exit": 0,
-      "elapsed": 60.796
+      "elapsed": 49.258
     },
     {
       "command": "python -m reelplan run out/alt/batch.json --oracle --out out/changed",
       "id": "blocked",
-      "start_utc": "2026-12-28T03:20:35+00:00",
+      "start_utc": "2026-12-28T03:42:03+00:00",
       "events": [
         {
-          "sec": 0.255,
+          "sec": 0.133,
           "line": "位号核对  应贴 5  排除 1  待核 0"
         },
         {
-          "sec": 0.255,
+          "sec": 0.133,
           "line": "原始顺序  —  不可行  "
         },
         {
-          "sec": 0.255,
+          "sec": 0.133,
           "line": "单起点贪心  —  不可行  "
         },
         {
-          "sec": 0.255,
+          "sec": 0.133,
           "line": "多起点贪心  —  不可行  "
         },
         {
-          "sec": 0.255,
+          "sec": 0.133,
           "line": "联合排程  —  不可行  "
         },
         {
-          "sec": 0.255,
+          "sec": 0.133,
           "line": "工单 I 需要 4 个可用槽，机台仅有 3 个，锁定 RP-C0603-100N@槽1。"
         },
         {
-          "sec": 0.255,
+          "sec": 0.133,
           "line": "微型穷举  不可行  已穷举全部位置组合，工单 I 没有可用布局"
         },
         {
-          "sec": 0.255,
+          "sec": 0.133,
           "line": "输出  out\\changed\\run.json"
         },
         {
-          "sec": 0.255,
+          "sec": 0.133,
           "line": "报告  out\\changed\\report.html"
         }
       ],
       "exit": 3,
-      "elapsed": 0.273
+      "elapsed": 0.142
     },
     {
       "command": "python -m reelplan run examples/four/batch.json --scans examples/four/scans.json --oracle --out out/four",
       "id": "four",
-      "start_utc": "2026-12-28T03:20:35+00:00",
+      "start_utc": "2026-12-28T03:42:04+00:00",
       "events": [
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "位号核对  应贴 13  排除 1  待核 0"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "原始顺序  7 次  可行  P → Q → R → S"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "单起点贪心  6 次  可行  P → Q → S → R"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "多起点贪心  5 次  已证最优  R → P → Q → S"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "联合排程  5 次  已证最优  R → P → Q → S"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "采用方案  联合排程"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "初态缺少 5 种必需料盘，装入 5 次达到下界。"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "独立回放  通过  装入 5 次"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "微型穷举  已证最优  最少 5 次  已穷举全部工单排列、物理布局及相邻布局对"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "扫码来源  未绑定的演示输入，不能证明本次实扫"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "  Q-01  工单 Q  拦截"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "    槽 3  应为 TR-A  读到 TR-B  料号不符"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "      LAB-Q / A1 / STD / Top  R1 (5.5, 6) mm"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "      LAB-Q / A1 / STD / Top  R2 (5.5, 12) mm"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "  Q-02  工单 Q  拦截"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "    槽 2  应为 TR-C  读到 TR-A  料盘在其他槽位"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "      LAB-Q / A1 / STD / Top  C1 (19.75, 7.125) mm"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "    槽 3  应为 TR-A  读到 TR-C  料盘在其他槽位"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "      LAB-Q / A1 / STD / Top  R1 (5.5, 6) mm"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "      LAB-Q / A1 / STD / Top  R2 (5.5, 12) mm"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "  Q-03  工单 Q  待核"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "    槽 2  应为 TR-C  读到 未扫  漏扫，待核"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "      LAB-Q / A1 / STD / Top  C1 (19.75, 7.125) mm"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "  Q-04  工单 Q  本工单通过"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "其余工单未扫码  R、P、S"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "输出  out\\four\\run.json"
         },
         {
-          "sec": 0.244,
+          "sec": 0.153,
           "line": "报告  out\\four\\report.html"
         }
       ],
       "exit": 0,
-      "elapsed": 0.256
+      "elapsed": 0.161
     },
     {
       "command": "python -m reelplan run examples/four/batch.json --scans examples/four/scans.json --require-all --out out/cover",
       "id": "cover",
-      "start_utc": "2026-12-28T03:20:36+00:00",
+      "start_utc": "2026-12-28T03:42:04+00:00",
       "events": [
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "位号核对  应贴 13  排除 1  待核 0"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "原始顺序  7 次  可行  P → Q → R → S"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "单起点贪心  6 次  可行  P → Q → S → R"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "多起点贪心  5 次  已证最优  R → P → Q → S"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "联合排程  5 次  已证最优  R → P → Q → S"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "采用方案  联合排程"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "初态缺少 5 种必需料盘，装入 5 次达到下界。"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "独立回放  通过  装入 5 次"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "扫码来源  未绑定的演示输入，不能证明本次实扫"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "  Q-01  工单 Q  拦截"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "    槽 3  应为 TR-A  读到 TR-B  料号不符"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "      LAB-Q / A1 / STD / Top  R1 (5.5, 6) mm"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "      LAB-Q / A1 / STD / Top  R2 (5.5, 12) mm"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "  Q-02  工单 Q  拦截"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "    槽 2  应为 TR-C  读到 TR-A  料盘在其他槽位"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "      LAB-Q / A1 / STD / Top  C1 (19.75, 7.125) mm"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "    槽 3  应为 TR-A  读到 TR-C  料盘在其他槽位"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "      LAB-Q / A1 / STD / Top  R1 (5.5, 6) mm"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "      LAB-Q / A1 / STD / Top  R2 (5.5, 12) mm"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "  Q-03  工单 Q  待核"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "    槽 2  应为 TR-C  读到 未扫  漏扫，待核"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "      LAB-Q / A1 / STD / Top  C1 (19.75, 7.125) mm"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "  Q-04  工单 Q  本工单通过"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "其余工单未扫码  R、P、S"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "输出  out\\cover\\run.json"
         },
         {
-          "sec": 0.186,
+          "sec": 0.13,
           "line": "报告  out\\cover\\report.html"
         }
       ],
       "exit": 1,
-      "elapsed": 0.2
+      "elapsed": 0.139
     },
     {
       "command": "python -m reelplan verify out/cover",
       "id": "verify-cover",
-      "start_utc": "2026-12-28T03:20:36+00:00",
+      "start_utc": "2026-12-28T03:42:04+00:00",
       "events": [
         {
-          "sec": 0.26,
+          "sec": 0.185,
           "line": "{"
         },
         {
-          "sec": 0.26,
+          "sec": 0.186,
           "line": "  \"ok\": true,"
         },
         {
-          "sec": 0.26,
+          "sec": 0.186,
           "line": "  \"files\": 9,"
         },
         {
-          "sec": 0.26,
+          "sec": 0.186,
           "line": "  \"exit\": 1,"
         },
         {
-          "sec": 0.26,
+          "sec": 0.186,
           "line": "  \"selected\": \"joint\","
         },
         {
-          "sec": 0.26,
+          "sec": 0.186,
           "line": "  \"all_jobs_scanned_ok\": false,"
         },
         {
-          "sec": 0.26,
+          "sec": 0.186,
           "line": "  \"scan_binding\": \"unbound\","
         },
         {
-          "sec": 0.26,
+          "sec": 0.186,
           "line": "  \"loads\": 5,"
         },
         {
-          "sec": 0.26,
+          "sec": 0.186,
           "line": "  \"problem_sha256\": \"254c279d49cc74f33a07eb8c6e100041b1fb23c72b1e27ed32029a30a5166175\""
         },
         {
-          "sec": 0.26,
+          "sec": 0.186,
           "line": "}"
         }
       ],
       "exit": 0,
-      "elapsed": 0.274
+      "elapsed": 0.194
     },
     {
       "command": "python -m reelplan run examples/gap.json --oracle --out out/gap",
       "id": "gap",
-      "start_utc": "2026-12-28T03:20:36+00:00",
+      "start_utc": "2026-12-28T03:42:04+00:00",
       "events": [
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "原始顺序  6 次  可行  P → Q → R → S"
         },
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "单起点贪心  6 次  可行  P → S → R → Q"
         },
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "多起点贪心  6 次  可行  P → S → R → Q"
         },
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "联合排程  5 次  已证最优  P → S → R → Q"
         },
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "采用方案  联合排程"
         },
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "初态缺少 5 种必需料盘，装入 5 次达到下界。"
         },
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "独立回放  通过  装入 5 次"
         },
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "微型穷举  已证最优  最少 5 次  已穷举全部工单排列、物理布局及相邻布局对"
         },
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "输出  out\\gap\\run.json"
         },
         {
-          "sec": 0.222,
+          "sec": 0.117,
           "line": "报告  out\\gap\\report.html"
         }
       ],
       "exit": 0,
-      "elapsed": 0.241
+      "elapsed": 0.124
     },
     {
       "command": "python -m reelplan run examples/middle.json --oracle --out out/middle",
       "id": "middle",
-      "start_utc": "2026-12-28T03:20:36+00:00",
+      "start_utc": "2026-12-28T03:42:04+00:00",
       "events": [
         {
-          "sec": 0.219,
+          "sec": 0.104,
           "line": "原始顺序  —  不可行  "
         },
         {
-          "sec": 0.219,
+          "sec": 0.104,
           "line": "单起点贪心  —  不可行  "
         },
         {
-          "sec": 0.219,
+          "sec": 0.104,
           "line": "多起点贪心  —  不可行  "
         },
         {
-          "sec": 0.219,
+          "sec": 0.104,
           "line": "联合排程  —  不可行  "
         },
         {
-          "sec": 0.219,
+          "sec": 0.104,
           "line": "工单 Z 的料盘 W 需连续 2 槽，按允许起点和分区找不到合法位置，锁定 X@槽2。"
         },
         {
-          "sec": 0.219,
+          "sec": 0.104,
           "line": "微型穷举  不可行  已穷举全部位置组合，工单 Z 没有可用布局"
         },
         {
-          "sec": 0.219,
+          "sec": 0.104,
           "line": "输出  out\\middle\\run.json"
         },
         {
-          "sec": 0.219,
+          "sec": 0.104,
           "line": "报告  out\\middle\\report.html"
         }
       ],
       "exit": 3,
-      "elapsed": 0.243
+      "elapsed": 0.111
     },
     {
       "command": "python -m reelplan run examples/edge.json --oracle --out out/edge",
       "id": "edge",
-      "start_utc": "2026-12-28T03:20:36+00:00",
+      "start_utc": "2026-12-28T03:42:04+00:00",
       "events": [
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "原始顺序  1 次  已证最优  Z"
         },
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "单起点贪心  1 次  已证最优  Z"
         },
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "多起点贪心  1 次  已证最优  Z"
         },
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "联合排程  1 次  已证最优  Z"
         },
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "采用方案  联合排程"
         },
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "初态缺少 1 种必需料盘，装入 1 次达到下界。"
         },
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "独立回放  通过  装入 1 次"
         },
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "微型穷举  已证最优  最少 1 次  已穷举全部工单排列、物理布局及相邻布局对"
         },
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "输出  out\\edge\\run.json"
         },
         {
-          "sec": 0.206,
+          "sec": 0.103,
           "line": "报告  out\\edge\\report.html"
         }
       ],
       "exit": 0,
-      "elapsed": 0.221
+      "elapsed": 0.11
     },
     {
       "command": "python tools/walkthrough.py --out out/demo",
       "id": "walk",
-      "start_utc": "2026-12-28T03:20:37+00:00",
+      "start_utc": "2026-12-28T03:42:04+00:00",
       "events": [
         {
-          "sec": 0.146,
+          "sec": 0.079,
           "line": "G1  嘉立创 EDA 原始导出 · 离线核对，扫码为模拟记录"
         },
         {
-          "sec": 0.626,
+          "sec": 0.379,
           "line": "  指示灯板 RP-I  BOM 4 行，坐标 6 行，应贴 5，手焊 J1"
         },
         {
-          "sec": 0.626,
+          "sec": 0.379,
           "line": "  传感器转接板 RP-S  BOM 3 行，坐标 6 行，应贴 4，手焊 J1、J2"
         },
         {
-          "sec": 0.626,
+          "sec": 0.379,
           "line": "  原序 I → S 装入 4 次，联合 S → I 装入 3 次，穷举最少 3 次"
         },
         {
-          "sec": 0.626,
+          "sec": 0.379,
           "line": "G2  工单顺序与槽位 · 含首批装入"
         },
         {
-          "sec": 0.976,
+          "sec": 0.652,
           "line": "  四工单  原序 7 → 联合 5 次，单起点贪心 6，多起点贪心 5"
         },
         {
-          "sec": 0.976,
+          "sec": 0.652,
           "line": "  联合顺序 R → P → Q → S，穷举最少 5 次"
         },
         {
-          "sec": 1.277,
+          "sec": 0.916,
           "line": "  gap  同序 P → S → R → Q，多起点贪心 6 次，联合 5 次"
         },
         {
-          "sec": 1.277,
+          "sec": 0.916,
           "line": "  首批 D 贪心选槽 2，联合选槽 3，下一单可保留 D 并给 W 留出连续 2 槽"
         },
         {
-          "sec": 1.728,
+          "sec": 1.293,
           "line": "  锁中槽  无解（退出码 3）  工单 Z 的料盘 W 需连续 2 槽，按允许起点和分区找不到合法位置，锁定 X@槽2。"
         },
         {
-          "sec": 1.728,
+          "sec": 1.293,
           "line": "  锁边槽  W 占槽 2、3，装入 1 次"
         },
         {
-          "sec": 1.728,
+          "sec": 1.293,
           "line": "G3  Q 工单错料与更正"
         },
         {
-          "sec": 1.728,
+          "sec": 1.294,
           "line": "  Q-01  槽 3 应为 TR-A，扫到 TR-B，拦截并追到 LAB-Q / A1 / Top R1、R2"
         },
         {
-          "sec": 1.728,
+          "sec": 1.294,
           "line": "  Q-02 对调拦截 → Q-03 漏扫待核 → Q-04 改为 TR-A，仅 Q 通过"
         },
         {
-          "sec": 1.728,
+          "sec": 1.294,
           "line": "  未扫码工单  R、P、S"
         },
         {
-          "sec": 1.728,
+          "sec": 1.294,
           "line": "G4  独立脚本回放 · 保留原单，仅改副本"
         },
         {
-          "sec": 1.897,
+          "sec": 1.429,
           "line": "  原单重算 5 次。删除槽 2 的装入动作后，第 3 步 Q 被拒绝，工单缺料，未装入 C（退出码 1）"
         },
         {
-          "sec": 1.897,
+          "sec": 1.429,
           "line": "结果索引  walkthrough.json"
         },
         {
-          "sec": 1.897,
+          "sec": 1.429,
           "line": "分例记录  boards/report.html  four/report.html  gap/report.html  middle/report.html  edge/report.html"
         }
       ],
       "exit": 0,
-      "elapsed": 1.904
+      "elapsed": 1.435
     },
     {
       "command": "python reelplan/replay.py out/demo/four/problem.json out/demo/four/plan.json",
       "id": "normal",
-      "start_utc": "2026-12-28T03:20:39+00:00",
+      "start_utc": "2026-12-28T03:42:06+00:00",
       "events": [
         {
-          "sec": 0.097,
+          "sec": 0.07,
           "line": "{\"ok\": true, \"code\": \"ok\", \"message\": \"动作和计数核对通过，未验证最优性\", \"step\": null, \"job\": null, \"totals\": {\"loads\": 5, \"unloads\": 3, \"first_loads\": 2, \"changeover_loads\": 3, \"changeovers\": 3}}"
         }
       ],
       "exit": 0,
-      "elapsed": 0.104
+      "elapsed": 0.075
     },
     {
       "command": "python reelplan/replay.py out/demo/four/problem.json out/demo/tampered/plan.json",
       "id": "reject",
-      "start_utc": "2026-12-28T03:20:39+00:00",
+      "start_utc": "2026-12-28T03:42:06+00:00",
       "events": [
         {
-          "sec": 0.091,
+          "sec": 0.067,
           "line": "{\"ok\": false, \"code\": \"missing_part\", \"message\": \"工单缺料，未装入 C\", \"step\": 3, \"job\": \"Q\", \"totals\": null}"
         }
       ],
       "exit": 1,
-      "elapsed": 0.098
+      "elapsed": 0.072
     }
   ]
 }

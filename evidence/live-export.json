@@ -1,6 +1,6 @@
 {
-  "source_commit": "9a9db631c4c816c179e46e53a2bdf1eb3c098024",
-  "recorded_utc": "2026-12-28T03:18:49+00:00",
+  "source_commit": "ff7c0a7903760cbd9696b0e95d645cdac8e618a2",
+  "recorded_utc": "2026-12-28T03:40:18+00:00",
   "exports": {
     "indicator": {
       "source": {
@@ -15,7 +15,7 @@
         "session_closed": true,
         "original_unchanged": true,
         "project_sha256": "33d2bef6c68daae3acb9e909aa7182b8c29158cf4d2ab13e4b064e6f832ae177",
-        "exported_utc": "2026-12-28T03:19:11+00:00",
+        "exported_utc": "2026-12-28T03:40:54+00:00",
         "bom_sha256": "c6836bdd1c1f82e5b4c2c54b0926c4524892d83aaaf7940941f7754b925cdb79",
         "bom_rows": 4,
         "pnp_sha256": "ff58a1928aefcf400f8da002f1856840f47801f77e04475d9f1ca358bbb9c924",
@@ -39,7 +39,7 @@
         "session_closed": true,
         "original_unchanged": true,
         "project_sha256": "a8be87cd15e835d24592807717bf9f747c2292edb0eb32840dff186f30e833e6",
-        "exported_utc": "2026-12-28T03:19:34+00:00",
+        "exported_utc": "2026-12-28T03:41:14+00:00",
         "bom_sha256": "6954bcbf6ad8c5f915a5aa4a0443bbb7b960587295ec5eac8b1935017ca279d4",
         "bom_rows": 3,
         "pnp_sha256": "2dc0cac97ffb0f1538ec649002f9c1137fff3eddd0fbe9e12fd8b122b089488f",
@@ -242,8 +242,8 @@
       "ready": true,
       "session_closed": true,
       "original_unchanged": true,
-      "project_sha256": "db26e1ac8819e8cc279c1e9079f98d00e4a748bffa18b66e471920da973872ee",
-      "exported_utc": "2026-12-28T03:20:35+00:00",
+      "project_sha256": "015e4146532c345c6db9404a29f330213da25ade81ca7aec8cbc6e4dcfec01df",
+      "exported_utc": "2026-12-28T03:42:03+00:00",
       "bom_sha256": "a8d6374f594c34ed1f65d10801c9ece4a043c9af074615298075d0a7a424b4f3",
       "bom_rows": 5,
       "pnp_sha256": "ff58a1928aefcf400f8da002f1856840f47801f77e04475d9f1ca358bbb9c924",
