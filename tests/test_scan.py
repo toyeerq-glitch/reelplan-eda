@@ -54,6 +54,41 @@ class CheckReels(unittest.TestCase):
         self.assertEqual({"duplicate_slot", "duplicate_code"}, set(slots[2]["issues"]))
         self.assertFalse(result["checked_jobs_ok"])
 
+    def test_letter_o_is_never_the_digit_zero(self):
+        self.problem["machine"]["feeders"]["A"]["code"] = "1003"
+        self.problem["machine"]["feeders"]["B"]["code"] = "10O3"
+        self.plan = solve(self.problem)
+        for code, flags in (("10O3", ["wrong_part"]), ("1OO3", ["unknown_code"]), ("1003", [])):
+            with self.subTest(code=code):
+                check = self.inspect(events((1, "TR-L"), (2, "TR-C"), (3, code)))["history"][0]
+                self.assertEqual(flags, check["rows"][2]["issues"])
+                self.assertEqual("blocked" if flags else "passed", check["status"])
+
+    def test_same_footprint_cannot_authorize_a_substitute(self):
+        parts = {p["part"]: p for p in self.problem["jobs"][0]["placements"]}
+        self.assertEqual("R0603", parts["A"]["footprint"])
+        self.assertEqual("R0603", parts["B"]["footprint"])
+        self.assertNotEqual(parts["A"]["value"], parts["B"]["value"])
+        check = self.inspect(events((1, "TR-L"), (2, "TR-C"), (3, "TR-B")))["history"][0]
+        self.assertEqual(["wrong_part"], check["rows"][2]["issues"])
+        self.assertEqual("blocked", check["status"])
+
+    def test_r1_scope_is_this_board_only(self):
+        # Distinct coordinates make a cross-board overwrite observable.
+        for job in self.problem["jobs"]:
+            if job["id"] == "P":
+                next(p for p in job["placements"] if p["ref"] == "R1")["x_mm"] = 32.25
+        self.plan = solve(self.problem)
+        for job, expected in (("P", [("R1", 32.25)]), ("Q", [("R1", 5.5), ("R2", 5.5)])):
+            step = next(s for s in self.plan["steps"] if s["job"] == job)
+            readings = [(s["slot"], "TR-E" if s["part"] == "A" else "TR-" + s["part"])
+                        for s in step["after"]]
+            check = self.inspect(events(*readings, job=job))["history"][0]
+            self.assertEqual("LAB-" + job, check["board"])
+            bad = [r for r in check["rows"] if r["issues"]]
+            self.assertEqual(1, len(bad))
+            self.assertEqual(expected, [(p["ref"], p["x_mm"]) for p in bad[0]["placements"]])
+
     def test_every_job_scanned(self):
         logs = events()
         logs["checks"].clear()
