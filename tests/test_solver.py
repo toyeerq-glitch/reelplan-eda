@@ -3,6 +3,7 @@
 import unittest
 from copy import deepcopy
 from itertools import permutations
+from random import Random
 
 from reelplan.machine import validate_problem
 from reelplan.solver import solve
@@ -103,6 +104,15 @@ STRATEGIES = ("input", "greedy", "multistart", "joint")
 
 def gap_case():
     return problem(3, list(zip("PQRS", ("BD", "AC", "CW", "DW"))), widths={"W": 2})
+
+
+def benchmark_case(n, catalog, demand, wide):
+    """Reproducible synthetic workload used in docs/solver.md."""
+    rng = Random(230)
+    parts = [f"P{i:03}" for i in range(catalog)]
+    jobs = [(f"JOB{i + 1}", rng.sample(parts, demand)) for i in range(n)]
+    widths = {part: 2 for part in parts[::5]} if wide else {}
+    return problem(demand + demand // 2, jobs, widths=widths)
 
 
 class Acceptance(unittest.TestCase):
@@ -209,6 +219,28 @@ class Acceptance(unittest.TestCase):
         # Three first loads + at least one at each of the four transitions.
         self.assertEqual(plans[-1]["stats"]["tree_bound"], 7)
 
+    def test_nearest_future_use_can_improve_an_incumbent(self):
+        case = problem(3, list(zip("PQRST", ("BDF", "CE", "DE", "BCE", "ACF"))))
+        plan = solve(case)
+        self.assertEqual(plan["stats"]["seed_loads"], 8)
+        self.assertEqual(plan["stats"]["lookahead_loads"], 7)
+        self.assertEqual(plan["totals"]["loads"], 7)
+        self.assertEqual([s["job"] for s in plan["steps"]], list("PRQST"))
+        # B and F are each needed one more time. Keep B, the one needed sooner.
+        self.assertEqual(plan["steps"][1]["unload"], [{"slot": 3, "part": "F"}])
+
+    def test_dictionary_and_slot_list_order_do_not_break_ties(self):
+        case = gap_case()
+        case["machine"]["feeders"]["W"]["starts"] = [1, 2, 3]
+        other = deepcopy(case)
+        machine = other["machine"]
+        machine["feeders"] = dict(reversed(list(machine["feeders"].items())))
+        machine["feeders"]["W"]["starts"].reverse()
+        for job in other["jobs"]:
+            job["needs"] = dict(reversed(list(job["needs"].items())))
+        for method in STRATEGIES:
+            self.assertEqual(solve(case, method), solve(other, method))
+
 
 class PhysicalConstraints(unittest.TestCase):
     def test_breaks_and_explicit_starts_apply_together(self):
@@ -260,6 +292,42 @@ class PhysicalConstraints(unittest.TestCase):
             self.assertEqual(sum(plan["totals"].values()), 0)
             self.assertEqual(len(plan["steps"][-1]["after"]), 3)
 
+    def test_repair_single_slot_matching_without_factorial_backtracking(self):
+        parts = "ABCDEFGHIJKL"
+        starts = {p: range(1, 12) for p in parts}
+        case = problem(12, [("J", parts)], starts=starts)
+        self.assertEqual(solve(case, budget=30)["status"], "unknown")
+        self.assertEqual(solve(case, budget=200)["status"], "infeasible")
+        # The first greedy choice takes slot 1. Only A can free it by moving to 12.
+        case["machine"]["feeders"]["A"]["starts"][-1] = 12
+        for method in STRATEGIES:
+            plan = solve(case, method, budget=50)
+            self.assertEqual(plan["status"], "optimal")
+            self.assertEqual(plan["steps"][0]["load"][-1], {"slot": 12, "part": "A"})
+
+    def test_mixed_layout_backtracks_when_first_wide_position_blocks_the_rest(self):
+        case = problem(
+            4, [("J", "WAB")], widths={"W": 2},
+            starts={"W": [1, 3], "A": [1, 2], "B": [1, 2]},
+        )
+        for method in STRATEGIES:
+            plan = solve(case, method)
+            self.assertEqual(plan["status"], "optimal")
+            self.assertEqual(plan["steps"][0]["load"], [
+                {"slot": 1, "part": "A"}, {"slot": 2, "part": "B"}, {"slot": 3, "part": "W"},
+            ])
+
+    def test_large_slot_numbers_use_intervals(self):
+        # No allocation proportional to a possibly mistyped machine size.
+        n = 10**12
+        case = problem(
+            n, [("J", "XW")], initial=[(1, "L", True)], breaks=[n - 2],
+            widths={"L": n - 3, "W": 2},
+        )
+        self.assertEqual(solve(case)["steps"][0]["load"], [
+            {"slot": n - 2, "part": "X"}, {"slot": n - 1, "part": "W"},
+        ])
+
 
 class Budget(unittest.TestCase):
     def test_unknown_then_feasible_then_certified(self):
@@ -281,3 +349,33 @@ class Budget(unittest.TestCase):
         self.assertEqual(complete["status"], "optimal")
         self.assertFalse(complete["stats"]["budget_exhausted"])
         self.assertEqual(complete["stats"]["gap"], 0)
+
+    def test_increasing_the_budget_preserves_complete_incumbents(self):
+        case = gap_case()
+        full = solve(case)
+        best = None
+        for budget in range(full["stats"]["nodes"] + 1):
+            plan = solve(case, budget=budget)
+            self.assertLessEqual(plan["stats"]["nodes"], budget)
+            if best is None and not plan["steps"]:
+                self.assertEqual(plan["status"], "unknown")
+                continue
+            self.assertEqual(len(plan["steps"]), 4)
+            cost = plan["totals"]["loads"]
+            if best is not None:
+                self.assertLessEqual(cost, best)
+            best = cost
+        self.assertEqual(best, 5)
+
+    def test_larger_synthetic_cases_preserve_an_executable_fallback(self):
+        for wide in (False, True):
+            with self.subTest(wide=wide):
+                case = benchmark_case(25, 50, 10, wide)
+                plan = solve(case, budget=3000)
+                self.assertIn(plan["status"], ("optimal", "feasible"))
+                self.assertLessEqual(plan["stats"]["nodes"], 3000)
+                self.assertCountEqual(
+                    [step["job"] for step in plan["steps"]], [job["id"] for job in case["jobs"]],
+                )
+                self.assertLessEqual(plan["totals"]["loads"], solve(case, "input")["totals"]["loads"])
+                self.assertLessEqual(plan["lower_bound"], plan["totals"]["loads"])
