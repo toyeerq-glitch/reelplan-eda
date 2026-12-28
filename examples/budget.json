@@ -1,0 +1,50 @@
+{
+  "schema": "reelplan.problem.v1",
+  "machine": {
+    "slots": 3,
+    "feeders": {
+      "A": {
+        "code": "A",
+        "width": 1,
+        "starts": [
+          2,
+          3
+        ]
+      },
+      "B": {
+        "code": "B",
+        "width": 1
+      },
+      "C": {
+        "code": "C",
+        "width": 1
+      },
+      "W": {
+        "code": "W",
+        "width": 2
+      }
+    }
+  },
+  "jobs": [
+    {
+      "id": "P",
+      "needs": {
+        "C": 1,
+        "B": 1
+      }
+    },
+    {
+      "id": "Q",
+      "needs": {
+        "W": 1,
+        "A": 1
+      }
+    },
+    {
+      "id": "R",
+      "needs": {
+        "A": 1
+      }
+    }
+  ]
+}

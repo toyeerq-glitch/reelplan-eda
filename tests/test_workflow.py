@@ -39,6 +39,20 @@ class Workflow(unittest.TestCase):
         self.assertIn("TR-A", (self.out / "actions.csv").read_text(encoding="utf-8-sig"))
         self.call("verify", self.out)
 
+    def test_small_budget_selects_best_replayed_plan(self):
+        for filename, budget, loads, status in [
+            ("budget.json", 8, 4, "unknown"), ("four/batch.json", 4, 6, "feasible"),
+        ]:
+            with self.subTest(case=filename):
+                self.run_case(filename, "--budget", budget, "--oracle")
+                result = verify(self.out)
+                table = load_json(self.out / "comparison.json")
+                self.assertEqual(status, table["plans"]["joint"]["status"])
+                self.assertEqual("multistart", table["selected"])
+                self.assertEqual("multistart", result["selected"])
+                self.assertEqual(loads, result["loads"])
+                self.assertEqual(table["plans"]["multistart"], load_json(self.out / "plan.json"))
+
     def test_multiple_jobs_and_no_stale_results(self):
         self.run_case("four/batch.json", "--scans", EX / "four/wrong.json", code=1)
         self.assertEqual(1, verify(self.out)["exit"])

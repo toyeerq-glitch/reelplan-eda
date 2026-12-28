@@ -50,7 +50,7 @@ python -m reelplan run examples/four/batch.json --scans out/line.json --out out/
 ## 输出和退出码
 
 - `actions.csv` 是人读换料单，起止槽覆盖整只供料器。盘码与料号请按文本导入，原始值以 JSON 为准。会给看起来像电子表格公式的标识加单引号。
-- `comparison.json` 保留四套策略和各自复验结果。`plan.json` 为联合方案。`replay.json` 为独立回放，`oracle.json` 为可选微型穷举。没有可执行计划时不会生成动作 CSV。
+- `comparison.json` 保留四套策略和各自复验结果。`plan.json` 为 [按装入数选中的方案](solver.md)，策略见 `selected`。`replay.json` 为独立回放，`oracle.json` 为可选微型穷举。没有可执行计划时不会生成动作 CSV。
 - `run.json` 是本次文件清单与内容摘要。`verify` 检查文件是否改变并复算已记录的动作、扫码和穷举。它不验证签名，不会把已检测出的错料变成通过。重新从源表运行以复核取数。
 - `run` 的退出码 0 表示可执行方案及所请求的检查通过，1 表示扫码有待处理项，2 表示输入或运行错误，3 表示已证不可行，4 表示预算不足尚无可行解。若预算耗尽前已得可行解，保留该解并写明未证最优。
 - 可选真值穷举与求解状态分别记录。若只有小例穷举超出预算，`oracle.json` 给出 `unknown`，不改变排程和扫码的退出码。验收最优值时要看穷举状态、下界或完整搜索证明。

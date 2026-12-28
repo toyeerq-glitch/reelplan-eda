@@ -39,6 +39,8 @@ def _summarize(a):
         order = " → ".join(s["job"] for s in p["steps"])
         cost = f"{p['totals']['loads']} 次" if p["totals"] else "—"
         print(f"{LABELS[strategy]}  {cost}  {STATUS[p['status']]}  {order}")
+    if "replay" in a:
+        print("采用方案  " + LABELS[a["plan"]["strategy"]])
     print(a["plan"]["reason"])
     if "replay" in a:
         print(f"独立回放  通过  装入 {a['replay']['totals']['loads']} 次")

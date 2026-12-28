@@ -27,6 +27,25 @@ def _read(path):
     return None, data
 
 
+def _selected(plans):
+    """Choose among replayed candidates, even if another search exhausted its budget."""
+    if set(plans) != set(STRATEGIES) or any(
+            p["strategy"] != key or p["status"] not in ("optimal", "feasible", "infeasible", "unknown")
+            for key, p in plans.items()):
+        raise ValueError("策略名称或状态不符")
+    feasible = [k for k in reversed(STRATEGIES) if plans[k]["status"] in ("optimal", "feasible")]
+    impossible = [k for k in reversed(STRATEGIES) if plans[k]["status"] == "infeasible"]
+    if not feasible:
+        return impossible[0] if impossible else "joint"
+    if impossible:
+        raise ValueError("策略之间的可行性结论冲突")
+    winner = min(feasible, key=lambda k: (plans[k]["totals"]["loads"], plans[k]["status"] != "optimal"))
+    if any(plans[k]["status"] == "optimal"
+           and plans[k]["totals"]["loads"] != plans[winner]["totals"]["loads"] for k in feasible):
+        raise ValueError("策略之间的最优性结论冲突")
+    return winner
+
+
 def _compare(problem, budget):
     plans, checked = {}, {}
     for strategy in STRATEGIES:
@@ -37,7 +56,8 @@ def _compare(problem, budget):
             if not check["ok"]:
                 raise RuntimeError(f"{strategy} 动作单回放失败，{check['message']}")
             checked[strategy] = check
-    return {"schema": "reelplan.comparison.v1", "plans": plans, "replayed": checked}
+    return {"schema": "reelplan.comparison.v1", "plans": plans, "replayed": checked,
+            "selected": _selected(plans)}
 
 
 def _proof(problem, plan, oracle_budget):
@@ -65,7 +85,8 @@ def calculate(path, *, scans=None, budget=200_000, oracle_budget=None, require_a
         return artifacts, 2
     artifacts["problem"] = problem
     comparison = _compare(problem, budget)
-    plan = comparison["plans"]["joint"]
+    winner = comparison["selected"]
+    plan = comparison["plans"][winner]
     artifacts.update(plan=plan, comparison=comparison)
     if oracle_budget is not None:
         artifacts["oracle"] = _proof(problem, plan, oracle_budget)
@@ -73,7 +94,7 @@ def calculate(path, *, scans=None, budget=200_000, oracle_budget=None, require_a
         return artifacts, 3
     if plan["status"] == "unknown":
         return artifacts, 4
-    artifacts["replay"] = comparison["replayed"]["joint"]
+    artifacts["replay"] = comparison["replayed"][winner]
     if scans is not None:
         events = load_json(scans)
         check = inspect_scans(problem, plan, events)
@@ -142,14 +163,18 @@ def verify(folder):
     if not replay(problem, plan)["ok"]:
         raise ValueError("独立回放失败")
     compare = payload["comparison"]
-    if set(compare["plans"]) != set(STRATEGIES) or compare["plans"]["joint"] != plan:
+    winner = _selected(compare["plans"])
+    if compare.get("selected", winner) != winner or compare["plans"][winner] != plan:
         raise ValueError("动作单和策略比较不符")
+    if set(compare["replayed"]) != {k for k, p in compare["plans"].items()
+                                     if p["status"] in ("optimal", "feasible")}:
+        raise ValueError("已回放策略与可执行方案不一致")
     for key, candidate in compare["plans"].items():
         if candidate["status"] in ("optimal", "feasible"):
             result = replay(problem, candidate)
             if not result["ok"] or result != compare["replayed"].get(key):
                 raise ValueError(f"策略 {key} 回放结果不一致")
-    if payload["replay"] != compare["replayed"]["joint"]:
+    if payload["replay"] != compare["replayed"][winner]:
         raise ValueError("回放记录与动作不一致")
     require_all = meta.get("require_all", False)
     if type(require_all) is not bool:
@@ -166,7 +191,7 @@ def verify(folder):
         bound = payload["oracle"]["stats"]["budget"]
         if _proof(problem, plan, bound) != payload["oracle"]:
             raise ValueError("独立穷举结果与记录不符")
-    return {"ok": True, "files": len(meta["files"]), "exit": meta["exit"],
+    return {"ok": True, "files": len(meta["files"]), "exit": meta["exit"], "selected": winner,
             "all_jobs_scanned_ok": payload.get("checks", {}).get("all_jobs_ok"),
             "loads": plan["totals"]["loads"], "problem_sha256": fingerprint(problem)}
 
