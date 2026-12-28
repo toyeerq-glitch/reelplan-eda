@@ -77,10 +77,30 @@ def _verify(args):
     return 0
 
 
+def _export(args):
+    from .eda import export
+    print(f"工程副本  {args.project.name}  ·  {args.board} / {args.revision} / {args.variant}", flush=True)
+    info = export(args.project, args.out, board=args.board, revision=args.revision,
+                  variant=args.variant, pcb=args.pcb, eda=args.eda)
+    print(f"专业版 {info['client']}  {info['mode']}  PCB {info['pcb_title']}")
+    print(f"BOM {info['bom_rows']} 行  坐标 {info['pnp_rows']} 行  会话已关闭  源工程未改动")
+    print(f"输出  {args.out / 'source.json'}")
+    return 0
+
+
 def parser():
     root = argparse.ArgumentParser(prog="reelplan", description="换线尺 · 单机混产排程和上料复查")
     root.add_argument("--version", action="version", version="ReelPlan " + __version__)
     subs = root.add_subparsers(dest="command", required=True)
+    export_cmd = subs.add_parser("export", help="通过嘉立创 EDA 专业版导出工程副本的 BOM 和坐标")
+    export_cmd.add_argument("project", type=Path, help="本地 .eprj3 工程文件")
+    export_cmd.add_argument("--out", type=Path, required=True, help="全新的输出目录")
+    export_cmd.add_argument("--board", required=True, help="板号")
+    export_cmd.add_argument("--revision", required=True, help="版次")
+    export_cmd.add_argument("--variant", required=True, help="装配配置")
+    export_cmd.add_argument("--pcb", help="多 PCB 工程须提供唯一的 PCB 标题或 UUID")
+    export_cmd.add_argument("--eda", help="专业版可执行文件的完整路径")
+    export_cmd.set_defaults(func=_export)
     run = subs.add_parser("run", help="读两表或简化需求，排程、回放并生成证据")
     run.add_argument("input", type=Path, help="batch.json 或 problem.json")
     run.add_argument("--out", type=Path, required=True, help="专用结果目录")
