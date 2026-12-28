@@ -1,0 +1,82 @@
+{
+  "schema": "reelplan.batch.v1",
+  "title": "四板混产 · 3 槽试制单",
+  "machine": {
+    "slots": 3,
+    "feeders": {
+      "L": {
+        "width": 1,
+        "code": "TR-L"
+      },
+      "A": {
+        "width": 1,
+        "code": "TR-A"
+      },
+      "B": {
+        "width": 1,
+        "code": "TR-B"
+      },
+      "C": {
+        "width": 1,
+        "code": "TR-C"
+      },
+      "D": {
+        "width": 1,
+        "code": "TR-D"
+      },
+      "E": {
+        "width": 1,
+        "code": "TR-E"
+      }
+    },
+    "initial": [
+      {
+        "slot": 1,
+        "part": "L",
+        "locked": true
+      }
+    ]
+  },
+  "jobs": [
+    {
+      "id": "P",
+      "board": "LAB-P",
+      "revision": "A1",
+      "variant": "STD",
+      "side": "Top",
+      "quantity": 10,
+      "bom": "P-bom.csv",
+      "pnp": "P-pnp.csv"
+    },
+    {
+      "id": "Q",
+      "board": "LAB-Q",
+      "revision": "A1",
+      "variant": "STD",
+      "side": "Top",
+      "quantity": 10,
+      "bom": "Q-bom.csv",
+      "pnp": "Q-pnp.csv"
+    },
+    {
+      "id": "R",
+      "board": "LAB-R",
+      "revision": "A1",
+      "variant": "STD",
+      "side": "Top",
+      "quantity": 10,
+      "bom": "R-bom.csv",
+      "pnp": "R-pnp.csv"
+    },
+    {
+      "id": "S",
+      "board": "LAB-S",
+      "revision": "A1",
+      "variant": "STD",
+      "side": "Top",
+      "quantity": 10,
+      "bom": "S-bom.csv",
+      "pnp": "S-pnp.csv"
+    }
+  ]
+}

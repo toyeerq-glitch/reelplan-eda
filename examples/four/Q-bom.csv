@@ -1,0 +1,5 @@
+Quantity,Designator,Footprint,Value,Supplier Part,DNP,Board,Revision,Variant
+1,U1,SOIC8,REG,L,No,LAB-Q,A1,STD
+2,"R1, R2",R0603,1k,A,No,LAB-Q,A1,STD
+1,C1,C0603,100nF,C,No,LAB-Q,A1,STD
+1,R3,R0603,10k,B,Yes,LAB-Q,A1,STD

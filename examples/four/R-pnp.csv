@@ -1,0 +1,4 @@
+Designator,Footprint,Mid X,Mid Y,Pins,Layer,Rotation,SMD,Value,Board,Revision,Variant
+U1,SOIC8,12.5mm,9mm,8,T,90,Yes,REG,LAB-R,A1,STD
+R1,R0603,5.5mm,6mm,2,T,0,Yes,10k,LAB-R,A1,STD
+D1,D0603,19.5mm,9mm,2,T,0,Yes,RED,LAB-R,A1,STD
