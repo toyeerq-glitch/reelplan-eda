@@ -1,0 +1,288 @@
+{
+  "source_commit": "9a9db631c4c816c179e46e53a2bdf1eb3c098024",
+  "recorded_utc": "2026-12-28T03:18:49+00:00",
+  "exports": {
+    "indicator": {
+      "source": {
+        "schema": "reelplan.export.v1",
+        "board": "RP-I",
+        "revision": "A1",
+        "variant": "STD",
+        "client": "4.1.140.8cc86230",
+        "mode": "HALF_OFFLINE",
+        "pcb_title": "RP-I-A1",
+        "ready": true,
+        "session_closed": true,
+        "original_unchanged": true,
+        "project_sha256": "33d2bef6c68daae3acb9e909aa7182b8c29158cf4d2ab13e4b064e6f832ae177",
+        "exported_utc": "2026-12-28T03:19:11+00:00",
+        "bom_sha256": "c6836bdd1c1f82e5b4c2c54b0926c4524892d83aaaf7940941f7754b925cdb79",
+        "bom_rows": 4,
+        "pnp_sha256": "ff58a1928aefcf400f8da002f1856840f47801f77e04475d9f1ca358bbb9c924",
+        "pnp_rows": 6
+      },
+      "exact_match": {
+        "BOM.csv": true,
+        "PickAndPlace.tsv": true
+      }
+    },
+    "sensor": {
+      "source": {
+        "schema": "reelplan.export.v1",
+        "board": "RP-S",
+        "revision": "A1",
+        "variant": "STD",
+        "client": "4.1.140.8cc86230",
+        "mode": "HALF_OFFLINE",
+        "pcb_title": "RP-S-A1",
+        "ready": true,
+        "session_closed": true,
+        "original_unchanged": true,
+        "project_sha256": "a8be87cd15e835d24592807717bf9f747c2292edb0eb32840dff186f30e833e6",
+        "exported_utc": "2026-12-28T03:19:34+00:00",
+        "bom_sha256": "6954bcbf6ad8c5f915a5aa4a0443bbb7b960587295ec5eac8b1935017ca279d4",
+        "bom_rows": 3,
+        "pnp_sha256": "2dc0cac97ffb0f1538ec649002f9c1137fff3eddd0fbe9e12fd8b122b089488f",
+        "pnp_rows": 6
+      },
+      "exact_match": {
+        "BOM.csv": true,
+        "PickAndPlace.tsv": true
+      }
+    }
+  },
+  "checks": {
+    "boards": {
+      "exit": 0,
+      "selected": "joint",
+      "status": "optimal",
+      "loads": {
+        "input": 4,
+        "greedy": 4,
+        "multistart": 3,
+        "joint": 3
+      },
+      "slots": 4,
+      "proof": {
+        "status": "optimal",
+        "reason": "已穷举全部工单排列、物理布局及相邻布局对",
+        "loads": 3,
+        "order": [
+          "S",
+          "I"
+        ],
+        "stats": {
+          "budget": 2000000,
+          "assignments": 625,
+          "layouts": 73,
+          "transitions": 240,
+          "orders": 2
+        }
+      },
+      "actions_digest": "bf6c0013aae3a09ead453c771c449103a75a057372b2baf8749e07e8c293bcc8",
+      "plan_digest": "8545a17f63fa81a86497c8cedd4050ea9e1c66ceeff9e509d83767239b4d5f01"
+    },
+    "four": {
+      "exit": 0,
+      "selected": "joint",
+      "status": "optimal",
+      "loads": {
+        "input": 7,
+        "greedy": 6,
+        "multistart": 5,
+        "joint": 5
+      },
+      "slots": 3,
+      "proof": {
+        "status": "optimal",
+        "reason": "已穷举全部工单排列、物理布局及相邻布局对",
+        "loads": 5,
+        "order": [
+          "R",
+          "P",
+          "Q",
+          "S"
+        ],
+        "stats": {
+          "budget": 2000000,
+          "assignments": 1024,
+          "layouts": 31,
+          "transitions": 336,
+          "orders": 24
+        }
+      },
+      "actions_digest": "6b97464b0e51f2a5aab3e9ae122b0b77d6a795cfac74fe3d02e2b5310f1e91ad",
+      "plan_digest": "f9c0300708694ed3f88849677a9de935a9740693683c45e35aa397753e90f04f"
+    },
+    "gap": {
+      "exit": 0,
+      "selected": "joint",
+      "status": "optimal",
+      "loads": {
+        "input": 6,
+        "greedy": 6,
+        "multistart": 6,
+        "joint": 5
+      },
+      "slots": 3,
+      "proof": {
+        "status": "optimal",
+        "reason": "已穷举全部工单排列、物理布局及相邻布局对",
+        "loads": 5,
+        "order": [
+          "P",
+          "S",
+          "R",
+          "Q"
+        ],
+        "stats": {
+          "budget": 2000000,
+          "assignments": 768,
+          "layouts": 83,
+          "transitions": 5904,
+          "orders": 24
+        }
+      },
+      "actions_digest": "f2cb43af69fb992af0a3b464aedd663c8c0c3bbac7a28f86e9bbf58d04195a71",
+      "plan_digest": "030ee8bee21413f5b1ed563b4a2b58019d205901314f45624e1635a5bee63815"
+    },
+    "edge": {
+      "exit": 0,
+      "selected": "joint",
+      "status": "optimal",
+      "loads": {
+        "input": 1,
+        "greedy": 1,
+        "multistart": 1,
+        "joint": 1
+      },
+      "slots": 3,
+      "proof": {
+        "status": "optimal",
+        "reason": "已穷举全部工单排列、物理布局及相邻布局对",
+        "loads": 1,
+        "order": [
+          "Z"
+        ],
+        "stats": {
+          "budget": 2000000,
+          "assignments": 3,
+          "layouts": 2,
+          "transitions": 1,
+          "orders": 1
+        }
+      },
+      "actions_digest": "c829babd15e1b27b8941ef3ba4b8d38969edda1a77a2f36a3478d6b79a720af0",
+      "plan_digest": "1bd7f166e2543ee5dbdb2b9c9bd802c425107a57a85aea078625f857c67fa334"
+    },
+    "middle": {
+      "exit": 3,
+      "selected": "joint",
+      "status": "infeasible",
+      "loads": {
+        "input": null,
+        "greedy": null,
+        "multistart": null,
+        "joint": null
+      },
+      "slots": 3,
+      "proof": {
+        "status": "infeasible",
+        "reason": "已穷举全部位置组合，工单 Z 没有可用布局",
+        "loads": null,
+        "order": [],
+        "stats": {
+          "budget": 2000000,
+          "assignments": 3,
+          "layouts": 1,
+          "transitions": 0,
+          "orders": 0
+        }
+      },
+      "actions_digest": null,
+      "plan_digest": "19d75769842fdeb25070e0b50149b296baeef038e924afe4bcdb7107719c35e2"
+    },
+    "changed": {
+      "exit": 3,
+      "selected": "joint",
+      "status": "infeasible",
+      "loads": {
+        "input": null,
+        "greedy": null,
+        "multistart": null,
+        "joint": null
+      },
+      "slots": 4,
+      "proof": {
+        "status": "infeasible",
+        "reason": "已穷举全部位置组合，工单 I 没有可用布局",
+        "loads": null,
+        "order": [],
+        "stats": {
+          "budget": 2000000,
+          "assignments": 3125,
+          "layouts": 136,
+          "transitions": 0,
+          "orders": 0
+        }
+      },
+      "actions_digest": null,
+      "plan_digest": "cfafed59f94fb80e693f4c590ca1e719d2641885564363c64c0a23d312c6f4ea"
+    }
+  },
+  "changes": {
+    "source": {
+      "schema": "reelplan.export.v1",
+      "board": "RP-I",
+      "revision": "A1",
+      "variant": "ALT",
+      "client": "4.1.140.8cc86230",
+      "mode": "HALF_OFFLINE",
+      "pcb_title": "RP-I-A1",
+      "ready": true,
+      "session_closed": true,
+      "original_unchanged": true,
+      "project_sha256": "db26e1ac8819e8cc279c1e9079f98d00e4a748bffa18b66e471920da973872ee",
+      "exported_utc": "2026-12-28T03:20:35+00:00",
+      "bom_sha256": "a8d6374f594c34ed1f65d10801c9ece4a043c9af074615298075d0a7a424b4f3",
+      "bom_rows": 5,
+      "pnp_sha256": "ff58a1928aefcf400f8da002f1856840f47801f77e04475d9f1ca358bbb9c924",
+      "pnp_rows": 6
+    },
+    "difference": {
+      "before": {
+        "C1": "RP-C0603-100N",
+        "D1": "RP-LED0603-RED",
+        "D2": "RP-LED0603-AMB",
+        "R1": "RP-R0603-1K",
+        "R2": "RP-R0603-1K"
+      },
+      "after": {
+        "C1": "RP-C0603-100N",
+        "D1": "RP-LED0603-RED",
+        "D2": "RP-LED0603-AMB",
+        "R1": "RP-R0603-1K-ALT",
+        "R2": "RP-R0603-1K"
+      },
+      "changed_refs": [
+        "R1"
+      ],
+      "same_pnp_bytes": true,
+      "demand_before": {
+        "RP-C0603-100N": 10,
+        "RP-LED0603-AMB": 10,
+        "RP-LED0603-RED": 10,
+        "RP-R0603-1K": 20
+      },
+      "demand_after": {
+        "RP-C0603-100N": 10,
+        "RP-LED0603-AMB": 10,
+        "RP-LED0603-RED": 10,
+        "RP-R0603-1K": 10,
+        "RP-R0603-1K-ALT": 10
+      },
+      "original_unchanged": true
+    },
+    "exit": 3
+  }
+}

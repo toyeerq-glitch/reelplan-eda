@@ -1,0 +1,150 @@
+{
+  "model": "DeepSeek-R1-0528-Qwen3-8B",
+  "sha256": "a86349a4180c4e6bb43f874c29c404fa2be3f90b15509bd6d86f697dba724ec1",
+  "examples": [
+    {
+      "command": "python -m reelplan.explain out/four --round Q-01 --model deepseek --port 63976 --question 同为0603封装，料号不符，哪些位号会受影响？",
+      "elapsed": 2.207,
+      "exit": 0,
+      "response": {
+        "model": "deepseek",
+        "retrieval": {
+          "choice": "material",
+          "score": 0.490662,
+          "margin": 0.333525,
+          "confident": true,
+          "dense_only": "material",
+          "lexical_only": "material",
+          "scores": {
+            "match": [
+              0.186348,
+              0.00395,
+              0.049549
+            ],
+            "material": [
+              0.52903,
+              0.477872,
+              0.490662
+            ],
+            "position": [
+              0.199789,
+              0.14292,
+              0.157137
+            ],
+            "missing": [
+              0.191204,
+              0.007077,
+              0.053109
+            ],
+            "layout": [
+              -0.061866,
+              0.039442,
+              0.014115
+            ]
+          }
+        },
+        "accepted": true,
+        "context": "Q · LAB-Q · A1 · STD · Top · Q-01 · 槽 3 需 TR-A，实扫 TR-B，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+        "chapter": "料号不符",
+        "note": "先停用不符的料盘，按工单、版次和坐标复核下列位号。即使封装相同也要核实原始料号，换对后整轮重扫。",
+        "status": "章节与核验记录相符"
+      }
+    },
+    {
+      "command": "python -m reelplan.explain out/four --round Q-04 --model deepseek --port 63976 --question 同为0603封装，料号不符，哪些位号会受影响？",
+      "elapsed": 2.032,
+      "exit": 1,
+      "response": {
+        "model": "deepseek",
+        "retrieval": {
+          "choice": "material",
+          "score": 0.490662,
+          "margin": 0.333525,
+          "confident": true,
+          "dense_only": "material",
+          "lexical_only": "material",
+          "scores": {
+            "match": [
+              0.186348,
+              0.00395,
+              0.049549
+            ],
+            "material": [
+              0.52903,
+              0.477872,
+              0.490662
+            ],
+            "position": [
+              0.199789,
+              0.14292,
+              0.157137
+            ],
+            "missing": [
+              0.191204,
+              0.007077,
+              0.053109
+            ],
+            "layout": [
+              -0.061866,
+              0.039442,
+              0.014115
+            ]
+          }
+        },
+        "accepted": false,
+        "context": "Q · LAB-Q · A1 · STD · Top · Q-04 · 各槽标识一致",
+        "chapter": null,
+        "note": null,
+        "status": "检索结果未采纳，请按原始记录复查"
+      }
+    },
+    {
+      "command": "python -m reelplan.explain out/four --round Q-04 --model deepseek --port 63976 --question 本轮所有盘码匹配，检查通过以后还要核对实物吗？",
+      "elapsed": 2.014,
+      "exit": 0,
+      "response": {
+        "model": "deepseek",
+        "retrieval": {
+          "choice": "match",
+          "score": 0.300689,
+          "margin": 0.173112,
+          "confident": true,
+          "dense_only": "match",
+          "lexical_only": "match",
+          "scores": {
+            "match": [
+              0.504459,
+              0.232766,
+              0.300689
+            ],
+            "material": [
+              0.25678,
+              0.034861,
+              0.090341
+            ],
+            "position": [
+              -0.085198,
+              0.020557,
+              -0.005882
+            ],
+            "missing": [
+              0.27231,
+              0.079333,
+              0.127578
+            ],
+            "layout": [
+              0.020836,
+              0.027405,
+              0.025763
+            ]
+          }
+        },
+        "accepted": true,
+        "context": "Q · LAB-Q · A1 · STD · Top · Q-04 · 各槽标识一致",
+        "chapter": "盘码一致",
+        "note": "本轮只核对了盘码与槽号。保留复查编号，核对剩余工单。盘内实物、极性与余量需另查。",
+        "status": "章节与核验记录相符"
+      }
+    }
+  ]
+}
