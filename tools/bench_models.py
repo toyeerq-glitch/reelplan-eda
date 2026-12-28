@@ -58,13 +58,16 @@ def test_cases():
         "上料通过能保证标签下面装的东西没错吗？",
         "锁了中间的位置，需要挨着放的宽盘该怎么办？",
     ]
-    return [dict(e, suite=suite, question=q)
-            for suite, group in [("regression", regression), ("field", field), ("paraphrase", paraphrases)]
-            for e, q in zip(cases, group)]
+    standard = [dict(e, suite=suite, question=q)
+                for suite, group in [("regression", regression), ("field", field), ("paraphrase", paraphrases)]
+                for e, q in zip(cases, group)]
+    by_id = {e["case"]: e for e in cases}
+    held = load_json(ROOT / "tools/field_questions.json")
+    return standard + [dict(by_id[r["case"]], suite="holdout", question=r["question"]) for r in held]
 
 
 def version_digest():
-    paths = [ROOT / "tools/bench_models.py", ROOT / "tools/models.json",
+    paths = [ROOT / "tools/bench_models.py", ROOT / "tools/models.json", ROOT / "tools/field_questions.json",
              *(ROOT / "reelplan").glob("*.py"), *(ROOT / "examples/four").glob("*"),
              ROOT / "examples/middle.json"]
     return fingerprint({p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in paths if p.is_file()})
@@ -90,6 +93,22 @@ def ready(port):
         return False
     finally:
         conn.close()
+
+
+def evaluate(cases, vectors):
+    rankings = rank([e["question"] for e in cases], vectors)
+    rows = [{"suite": e["suite"], "case": e["case"], "question": e["question"],
+             "expected": e["category"], "rank": r, **assess(e, r)}
+            for e, r in zip(cases, rankings)]
+    standard = [r for r in rows if r["suite"] != "holdout"]
+    held = [r for r in rows if r["suite"] == "holdout"]
+    if len(standard) != 15 or len(held) != 10:
+        raise RuntimeError("共同测试集或独立压力题数量有误")
+    return {"cases": rows, "passed": all(r["accepted"] for r in standard),
+            "standard": sum(r["accepted"] for r in standard),
+            "holdout": sum(r["accepted"] for r in held),
+            "holdout_dense": sum(r["rank"]["dense_only"] == r["expected"] for r in held),
+            "holdout_lexical": sum(r["rank"]["lexical_only"] == r["expected"] for r in held)}
 
 
 @contextlib.contextmanager
@@ -135,19 +154,14 @@ def run(args, cases, snapshot, row):
             t = time.perf_counter()
             answer = local_query(port, query)
             result["inference_ms"] = round((time.perf_counter() - t) * 1000, 2)
-            rankings = rank(questions, answer)
             data = gzip.compress(json.dumps(answer, separators=(",", ":")).encode(), mtime=0)
             (args.out / (model + ".json.gz")).write_bytes(data)
             result["response_sha256"] = sha(data)
             result["dimensions"] = len(answer[0])
-            for e, r in zip(cases, rankings):
-                result["cases"].append({"suite": e["suite"], "case": e["case"], "question": e["question"],
-                                        "expected": e["category"], "rank": r, **assess(e, r)})
-        result["passed"] = (len(result["cases"]) == len(cases)
-                            and all(r["accepted"] for r in result["cases"]))
-        print(model, "accepted", sum(r["accepted"] for r in result["cases"]), "/", len(cases),
+            result.update(evaluate(cases, answer))
+        print(model, "standard", result["standard"], "/ 15", "holdout", result["holdout"], "/ 10",
               [(r["suite"], r["case"], r["rank"]["choice"], r["rank"]["margin"])
-               for r in result["cases"] if not r["accepted"]], flush=True)
+               for r in result["cases"] if not r["accepted"] and r["suite"] != "holdout"], flush=True)
     except (ValueError, OSError, RuntimeError) as exc:
         result["error"] = type(exc).__name__
         print(model, str(exc)[:100], flush=True)
@@ -187,7 +201,7 @@ def main():
             passed.append(m["id"])
     if version_digest() != snapshot:
         raise RuntimeError("测试期间工作树代码发生变化，请在同一版本上重新验证")
-    print(f"全部案例通过 {len(passed)}/{len(models)}", ", ".join(passed))
+    print(f"15 项共同测试全部通过 {len(passed)}/{len(models)}", ", ".join(passed))
     return 0 if len(passed) == len(models) else 1
 
 

@@ -77,6 +77,11 @@ def extract(problem, plan, scans=None, round_id=None):
     return {"case": round_id, "category": category, "context": summary}
 
 
+def _search_text(text):
+    # Ordinal slot numbers vary from job to job. Preserve quantities, widths and part numbers.
+    return re.sub(r"(?:第\s*[0-9]+\s*号?|[0-9]+\s*号)\s*槽位?", "槽位", text)
+
+
 def request_body(questions, model):
     if not 1 <= len(questions) <= 32:
         raise ValueError("需提供 1 至 32 个问题")
@@ -84,7 +89,7 @@ def request_body(questions, model):
         if len(name(q, "操作问题")) > 240:
             raise ValueError("请将问题缩短到 240 个字符")
     return {"model": name(model, "本地模型别名"), "encoding_format": "float",
-            "input": [s for _, s in LIBRARY] + list(questions)}
+            "input": [s for _, s in LIBRARY] + [_search_text(q) for q in questions]}
 
 
 def local_query(port, body):
@@ -161,7 +166,7 @@ def _scores(matrix, query):
 def rank(questions, vectors):
     """Predict without seeing the expected category, round, plan or other evidence."""
     n = len(LIBRARY)
-    texts = [s for _, s in LIBRARY] + list(questions)
+    texts = [s for _, s in LIBRARY] + [_search_text(q) for q in questions]
     if len(texts) != len(vectors):
         raise ValueError("模型返回的向量数量不符")
     dense = _center(vectors, n)
