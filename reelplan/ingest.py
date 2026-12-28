@@ -1,6 +1,7 @@
 """Full outer join of BOM and pick-and-place, scoped to one board revision/variant."""
 
 from collections import Counter, defaultdict
+from fractions import Fraction
 from pathlib import Path
 
 from .files import load_json, local_file, name
@@ -186,9 +187,16 @@ def _evidence(job_id, item, key):
 
 def _check_values(group, key, message):
     """Give each conflicting row one specific counterexample, even in a large batch."""
+    def comparable(record):
+        value = record[key]
+        if key == "rotation" and value is not None:
+            # Compare equivalent turns without changing the source angle in the report.
+            return Fraction(str(value)) % 360
+        return value
+
     witnesses = {}
     for job_id, item in group:
-        value = item[key]
+        value = comparable(item)
         if value not in (None, ""):
             witnesses.setdefault(value, (job_id, item))
             if len(witnesses) == 2:
@@ -197,7 +205,7 @@ def _check_values(group, key, message):
         return
     first, second = witnesses
     for job_id, item in group:
-        value = item[key]
+        value = comparable(item)
         if value in (None, ""):
             continue
         other = witnesses[second if value == first else first]
@@ -225,6 +233,9 @@ def _check_consistency(reports):
         _check_values(group, "side", f"{label} 板面冲突")
         fitted = [entry for entry in group if entry[1]["_assembly"] == "实装"]
         _check_values(fitted, "part", f"{label} 实装料号冲突")
+        _check_values(fitted, "x_mm", f"{label} X 坐标冲突")
+        _check_values(fitted, "y_mm", f"{label} Y 坐标冲突")
+        _check_values(fitted, "rotation", f"{label} 旋转角冲突")
     for part, group in by_part.items():
         for key in ("footprint", "value", "mpn", "supplier", "_pins"):
             field = "Pins 引脚数" if key == "_pins" else key

@@ -160,6 +160,28 @@ class ReadBatch(unittest.TestCase):
         self.assertEqual([["C1", "R1", "U1"], ["R2"]],
                          [[r["ref"] for r in job["placements"]] for job in problem["jobs"]])
 
+    def test_split_lots_surface_conflicting_coordinates_and_rotation(self):
+        self.split_q()
+        self.change("pnp", "5.5mm,6mm,2,T,0", "15.5mm,-6mm,2,T,90", "Q2")
+        audit, problem = self.run_batch()
+        self.assertIsNone(problem)
+        self.assertEqual(2, audit["counts"]["review"])
+        for job in audit["jobs"]:
+            item = next(r for r in job["records"] if r["ref"] == "R1")
+            for fragment in ("X 坐标冲突", "Y 坐标冲突", "旋转角冲突",
+                             "Q / R1", "Q2 / R1", "坐标第 3 行", "15.5", "90.0"):
+                self.assertIn(fragment, item["reason"])
+
+    def test_split_lots_compare_equivalent_units_and_rotations(self):
+        self.split_q()
+        self.change("pnp", "5.5mm,6mm,2,T,0", "5.500,6.0,2,T,-360", "Q2")
+        self.change("pnp", "T,180,Yes", "T,540,Yes", "Q2")
+        self.change("pnp", "T,270,Yes", "T,-90,Yes", "Q2")
+        audit, problem = self.run_batch()
+        self.assertTrue(audit["ok"])
+        r1 = next(item for item in problem["jobs"][1]["placements"] if item["ref"] == "R1")
+        self.assertEqual(-360, r1["rotation"])
+
     def test_design_scope_distinguishes_board_revision_and_variant(self):
         for key in ("board", "revision", "variant"):
             with self.subTest(key=key):
