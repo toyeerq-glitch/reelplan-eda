@@ -12,7 +12,12 @@ from .files import sha
 BOM = {"Quantity", "Designator", "Footprint", "Supplier Part"}
 PNP = {"Designator", "Footprint", "Mid X", "Mid Y", "Pins", "Layer", "Rotation", "SMD"}
 ALIASES = {"RefDes": "Designator", "LCSC Part #": "Supplier Part", "LCSC Part": "Supplier Part",
-           "Qty": "Quantity", "Center X": "Mid X", "Center Y": "Mid Y"}
+           "Qty": "Quantity", "Center X": "Mid X", "Center Y": "Mid Y",
+           "DNI": "DNP", "DNF": "DNP", "Do Not Fit": "DNP", "Do Not Populate": "DNP"}
+CANONICAL = BOM | PNP | {"Board", "Revision", "Variant", "Manufacturer Part", "Supplier",
+                         "Value", "DNP", "Populate", "Mount", "Fitted"}
+HEADERS = {key.casefold(): key for key in CANONICAL}
+HEADERS.update({k.casefold(): v for k, v in ALIASES.items()})
 LAYERS = {"t": "Top", "top": "Top", "b": "Bottom", "bottom": "Bottom"}
 _NUMBER = r"([+-]?(?:\d+(?:\.\d*)?|\.\d+))"
 
@@ -52,7 +57,7 @@ def read_table(raw: bytes, kind: str):
     reader = csv.reader(StringIO(normalized, newline=""), delimiter=sep, strict=True)
     rows = []
     try:
-        header = [ALIASES.get(key.strip(), key.strip()) for key in next(reader)]
+        header = [HEADERS.get(key.strip().casefold(), key.strip()) for key in next(reader)]
         if not all(header) or len(header) != len(set(header)):
             raise ValueError(f"{kind} 表头为空、重复或别名冲突")
         missing = (BOM if kind == "bom" else PNP) - set(header)
@@ -95,8 +100,7 @@ def population(rows):
     """Return True / False / None. Unknown explicit flags cannot silently become exclusions."""
     signals = set()
     for row in rows:
-        for key, invert in (("DNP", True), ("Populate", False), ("Mount", False),
-                            ("Fitted", False), ("Do Not Populate", True)):
+        for key, invert in (("DNP", True), ("Populate", False), ("Mount", False), ("Fitted", False)):
             if key in row.fields:
                 value = flag(row.get(key))
                 if value is None:

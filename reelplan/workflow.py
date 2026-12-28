@@ -9,7 +9,7 @@ from .ingest import audit_batch
 from .machine import validate_problem
 from .oracle import oracle
 from .replay import replay
-from .scan import inspect_scans
+from .scan import inspect_scans, trace_by_part
 from .solver import solve
 
 STRATEGIES = ("input", "greedy", "multistart", "joint")
@@ -22,6 +22,8 @@ def _read(path):
     if isinstance(data, dict) and data.get("schema") == "reelplan.batch.v1":
         return audit_batch(path)
     validate_problem(data)
+    for job in data["jobs"]:
+        trace_by_part(job)
     return None, data
 
 
@@ -97,7 +99,7 @@ def _check_manifest(folder: Path):
     return manifest
 
 
-def publish(folder, artifacts, code, *, html=None, csv=None, protect=()):
+def publish(folder, artifacts, code, *, html=None, csv=None, protect=(), require_all=False):
     """Only replace unchanged, previously generated assets. Keep unrelated files."""
     out = Path(folder).resolve()
     files = {key + ".json": dump_json(value).encode("utf-8") for key, value in artifacts.items()}
@@ -117,6 +119,7 @@ def publish(folder, artifacts, code, *, html=None, csv=None, protect=()):
         if (out / f).exists() or (out / f).is_symlink():
             raise ValueError(f"输出目录已有非本次生成的 {f}，请另选目录")
     manifest = {"schema": "reelplan.run.v1", "version": __version__, "exit": code,
+                "require_all": require_all,
                 "files": {key: sha(data) for key, data in sorted(files.items())}}
     for f in owned - set(files):
         (out / f).unlink()
@@ -133,6 +136,9 @@ def verify(folder):
     if not {"problem", "plan", "replay", "comparison"} <= set(payload):
         raise ValueError("此批没有可独立回放的完整动作单")
     problem, plan = payload["problem"], payload["plan"]
+    validate_problem(problem)
+    for job in problem["jobs"]:
+        trace_by_part(job)
     if not replay(problem, plan)["ok"]:
         raise ValueError("独立回放失败")
     compare = payload["comparison"]
@@ -145,14 +151,23 @@ def verify(folder):
                 raise ValueError(f"策略 {key} 回放结果不一致")
     if payload["replay"] != compare["replayed"]["joint"]:
         raise ValueError("回放记录与动作不一致")
-    if "scans" in payload or "checks" in payload:
-        if inspect_scans(problem, plan, payload.get("scans")) != payload.get("checks"):
+    require_all = meta.get("require_all", False)
+    if type(require_all) is not bool:
+        raise ValueError("扫码覆盖范围标志无效")
+    expected_exit = 0
+    if "scans" in payload or "checks" in payload or require_all:
+        checks = inspect_scans(problem, plan, payload.get("scans"))
+        if checks != payload.get("checks"):
             raise ValueError("复查历史与扫描输入不符")
+        expected_exit = int(not checks["all_jobs_ok" if require_all else "checked_jobs_ok"])
+    if type(meta.get("exit")) is not int or meta["exit"] != expected_exit:
+        raise ValueError("运行清单退出码与复查判定不符")
     if "oracle" in payload:
         bound = payload["oracle"]["stats"]["budget"]
         if _proof(problem, plan, bound) != payload["oracle"]:
             raise ValueError("独立穷举结果与记录不符")
     return {"ok": True, "files": len(meta["files"]), "exit": meta["exit"],
+            "all_jobs_scanned_ok": payload.get("checks", {}).get("all_jobs_ok"),
             "loads": plan["totals"]["loads"], "problem_sha256": fingerprint(problem)}
 
 

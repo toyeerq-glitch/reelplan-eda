@@ -76,9 +76,15 @@ def _reference(ref, bm, pp, spec, problems):
     item = {"ref": ref, "bom_lines": [r.line for r in bm], "pnp_lines": [r.line for r in pp],
             "part": b.get("Supplier Part") if b else "",
             "footprint": (b or p).get("Footprint") if b or p else "",
-            "value": b.get("Value") if b else "", "mpn": b.get("Manufacturer Part") if b else "",
-            "supplier": b.get("Supplier") if b else "", "side": None,
+            "side": None, "metadata_source": {},
             "x_mm": None, "y_mm": None, "rotation": None, "issues": problems}
+    # PnP metadata can expose a conflict even when that BOM cell is blank.
+    # This fallback never applies to the Supplier Part identifier.
+    for key, column in (("value", "Value"), ("mpn", "Manufacturer Part"), ("supplier", "Supplier")):
+        values = {kind: row.get(column) for kind, row in (("bom", b), ("pnp", p))
+                  if row and row.get(column).strip()}
+        item[key] = next(iter(values.values()), "")
+        item["metadata_source"][key] = list(values)
     if len(bm) > 1:
         problems.append(f"BOM 位号重复，涉及料号 {[r.get('Supplier Part') for r in bm]}")
     if len(pp) > 1:

@@ -98,6 +98,23 @@ class ReadBatch(unittest.TestCase):
         self.change("bom", "1k,A,No", "1k,B,No")
         self.blocked("多种 value")
 
+    def test_metadata_in_pnp_prevents_false_merge(self):
+        self.change("bom", "1k,A,No", ",B,No")
+        self.blocked("多种 value")
+        record = next(r for r in self.run_batch()[0]["jobs"][1]["records"] if r["ref"] == "R1")
+        self.assertEqual("1k", record["value"])
+        self.assertEqual(["pnp"], record["metadata_source"]["value"])
+
+    def test_lowercase_dnp_not_silently_ignored(self):
+        self.change("bom", "DNP", "dnp")
+        self.change("bom", "1k,A,No", "1k,A,Yes")
+        audit, problem = self.run_batch()
+        self.assertTrue(audit["ok"])
+        self.assertNotIn("A", problem["jobs"][1]["needs"])
+        self.assertEqual(3, audit["counts"]["exclude"])
+        self.change("bom", "dnp", "dnp,DNF")
+        self.blocked("别名冲突")
+
     def test_non_material_marker(self):
         self.change("pnp", "8,T,90", "0,T,90")
         self.blocked("引脚数为零")

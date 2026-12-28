@@ -75,6 +75,26 @@ class Workflow(unittest.TestCase):
         self.run_case("idle.json", code=2)
         self.assertEqual("{}", target.read_text())
 
+    def test_exit_code_is_recalculated(self):
+        for case, options in (("wrong", []), ("fixed", ["--require-all"])):
+            self.run_case("four/batch.json", "--scans", EX / ("four/" + case + ".json"), *options, code=1)
+            self.assertFalse(verify(self.out)["all_jobs_scanned_ok"])
+            manifest = load_json(self.out / "run.json")
+            write_json(self.out / "run.json", {**manifest, "exit": 0})
+            with self.assertRaisesRegex(ValueError, "退出码"):
+                verify(self.out)
+
+    def test_all_placement_lists_are_checked_before_scheduling(self):
+        self.run_case("boards/batch.json")
+        problem = load_json(self.out / "problem.json")
+        candidate = self.out.parent / "altered.json"
+        job = problem["jobs"][0]
+        for value in (job["placements"][:-1], None, []):
+            job["placements"] = value
+            write_json(candidate, problem)
+            self.call("run", candidate, "--out", self.out.parent / "bad", code=2)
+        self.assertFalse((self.out.parent / "bad" / "actions.csv").exists())
+
     def test_failed_audit_never_publishes_an_old_plan(self):
         self.run_case("edge.json")
         data = self.out.parent / "batch"

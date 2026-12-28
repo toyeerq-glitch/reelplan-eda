@@ -18,11 +18,13 @@ LABELS = {
 }
 
 
-def _trace(job):
+def trace_by_part(job):
     """Do not display a partial set of affected references as a complete one."""
     traces = defaultdict(list)
     if "placements" not in job:
         return traces
+    for key in ("board", "revision", "variant"):
+        name(job.get(key), key)
     quantity = job.get("quantity")
     if type(quantity) is not int or quantity < 1 or not isinstance(job["placements"], list):
         raise ValueError("位号追溯需有效的批量和装配点数组")
@@ -68,7 +70,7 @@ def _check(machine, job, step, number, check, previous):
     by_slot, codes = _readings(check.get("readings"), machine["slots"])
     expected = {e["slot"]: e["part"] for e in step["after"]}
     at = {part: slot for slot, part in expected.items()}
-    trace = _trace(job)
+    trace = trace_by_part(job)
     rows, failures = [], []
     for slot in sorted(set(expected) | set(by_slot)):
         target = expected.get(slot)
@@ -124,6 +126,8 @@ def inspect_scans(problem, plan, events):
     if not isinstance(checks, list) or not checks:
         raise ValueError("请提供至少一轮扫码记录")
     jobs = {j["id"]: j for j in problem["jobs"]}
+    for job in jobs.values():
+        trace_by_part(job)
     steps = {s["job"]: (s, i) for i, s in enumerate(plan["steps"], 1)}
     history, latest, seen = [], {}, set()
     for check in checks:

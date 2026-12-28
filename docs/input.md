@@ -30,7 +30,7 @@ python -m reelplan verify out/four
 |---|---|
 | BOM | Quantity、Designator、Footprint、Supplier Part。多位号用逗号或分号隔开，数量须一致。身份以原始供应商料号为准。 |
 | 贴片坐标 | Designator、Footprint、Mid X、Mid Y、Pins、Layer、Rotation、SMD。每行一个位号。坐标为 mm 或缺省毫米，允许负值，角度单位为度，板面支持 T / B / Top / Bottom。 |
-| 可选装配信号 | DNP、Do Not Populate、Mount、Populate、Fitted 使用 Yes / No、True / False、1 / 0 或 是 / 否，逻辑需一致。 |
+| 可选装配信号 | DNP、DNF、DNI、Do Not Fit、Do Not Populate、Mount、Populate、Fitted 使用 Yes / No、True / False、1 / 0 或 是 / 否，逻辑需一致。表头忽略大小写，指向同一列的别名不能重复。 |
 | 可选交叉检查 | 若表内有 Board、Revision、Variant 列，需与工单严格一致。当两表有值时核对封装、料号、标称值、制造商型号、供应商。PnP 的 Device 名称并非供应商料号。 |
 
 保留大小写和原料号。单批内同一原料号若出现多种非空封装、标称值、制造商型号或供应商，要求人工核实。数据不完整、位号重复、未知装配状态、引脚数为零、非贴片或装配工序不明的项目均不得静默排入。引脚为零的贴片标记可能是定位标志或图案，须由工程师逐一决定。明确不装、已说明手工工序、属于另一个板面的记录会列出排除依据。导出后若有器件两表均未列出，离线关联无法凭空发现，需要对照工程原始清单检查。
@@ -53,4 +53,5 @@ python -m reelplan run examples/four/batch.json --scans out/line.json --out out/
 - `comparison.json` 保留四套策略和各自复验结果。`plan.json` 为联合方案。`replay.json` 为独立回放，`oracle.json` 为可选微型穷举。没有可执行计划时不会生成动作 CSV。
 - `run.json` 是本次文件清单与内容摘要。`verify` 检查文件是否改变并复算已记录的动作、扫码和穷举。它不验证签名，不会把已检测出的错料变成通过。重新从源表运行以复核取数。
 - `run` 的退出码 0 表示可执行方案及所请求的检查通过，1 表示扫码有待处理项，2 表示输入或运行错误，3 表示已证不可行，4 表示预算不足尚无可行解。若预算耗尽前已得可行解，保留该解并写明未证最优。
+- 可选真值穷举与求解状态分别记录。若只有小例穷举超出预算，`oracle.json` 给出 `unknown`，不改变排程和扫码的退出码。验收最优值时要看穷举状态、下界或完整搜索证明。
 - 使用专门的输出目录。重新运行只更新未被手动改写的生成文件。读取失败时请查看本次退出码，不能把之前的报告当作最新结果。

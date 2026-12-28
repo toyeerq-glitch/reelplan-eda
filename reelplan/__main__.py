@@ -58,7 +58,7 @@ def _run(args):
                             oracle_budget=args.oracle_budget if args.oracle else None,
                             require_all=args.require_all)
     csv = action_csv(items["problem"], items["plan"]) if "replay" in items else None
-    publish(args.out, items, code, csv=csv, protect=[args.input, args.scans])
+    publish(args.out, items, code, csv=csv, protect=[args.input, args.scans], require_all=args.require_all)
     _summarize(items)
     print(f"输出  {args.out / 'run.json'}")
     return code
