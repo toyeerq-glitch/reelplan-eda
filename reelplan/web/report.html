@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-{{JS_HASH}}'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>换线尺 ReelPlan · 混产换线单</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header class="mast">
+  <div class="wrap head">
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true" fill="none">
+        <rect width="40" height="40" rx="11" fill="#5ce2c1"/>
+        <path d="M8 13h15l-4-4m4 4-4 4M32 27H17l4-4m-4 4 4 4" stroke="#092b32" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="30" cy="13" r="2.5" fill="#092b32"/><circle cx="10" cy="27" r="2.5" fill="#092b32"/>
+      </svg>
+      <div>换线尺<span>ReelPlan</span></div>
+    </div>
+    <div id="project"></div>
+    <div class="right no-print"><span class="offline">离线报告</span>
+      <button id="print" type="button"><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M5 7V2h10v5M5 15H2V7h16v8h-3M5 11h10v7H5z"/></svg>打印当前视图</button>
+    </div>
+  </div>
+</header>
+<div class="subbar">
+  <div class="wrap nav"><nav id="tabs" aria-label="报告页面"></nav><div id="flags"></div></div>
+</div>
+<main id="view" class="wrap" aria-label="复核报告">
+  <noscript>本地交互需要启用 JavaScript。也可直接查看同目录的 JSON 文件与动作 CSV。</noscript>
+</main>
+<footer class="wrap"><span>换线尺 ReelPlan · v{{VERSION}}</span><span>单机 · 料量充足 · 盘码仅核对标识 · 不控制设备</span></footer>
+<script id="payload" type="application/json">{{DATA}}</script>
+<script>{{SCRIPT}}</script>
+</body></html>

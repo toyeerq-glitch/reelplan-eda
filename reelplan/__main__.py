@@ -6,6 +6,7 @@ import sys
 
 from . import __version__
 from .files import dump_json, load_json
+from .report import render
 from .sheet import action_csv
 from .workflow import STRATEGIES, append_round, calculate, publish, verify
 
@@ -62,10 +63,12 @@ def _run(args):
                             oracle_budget=args.oracle_budget if args.oracle else None,
                             require_all=args.require_all, require_bound=args.require_bound)
     csv = action_csv(items["problem"], items["plan"]) if "replay" in items else None
-    publish(args.out, items, code, csv=csv, protect=[args.input, args.scans],
+    html = render(items, code, require_all=args.require_all, require_bound=args.require_bound)
+    publish(args.out, items, code, csv=csv, html=html, protect=[args.input, args.scans],
             require_all=args.require_all, require_bound=args.require_bound)
     _summarize(items)
     print(f"输出  {args.out / 'run.json'}")
+    print(f"报告  {args.out / 'report.html'}")
     return code
 
 

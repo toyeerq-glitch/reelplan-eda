@@ -7,7 +7,7 @@ import io
 def _safe(value):
     # Prevent interpretation as a spreadsheet expression. Raw IDs remain in JSON.
     s = str(value)
-    return "'" + s if s.lstrip().startswith(("=", "+", "-", "@", "＝", "＋", "－", "＠")) else s
+    return "'" + s if s.lstrip().startswith(("'", "=", "+", "-", "@", "＝", "＋", "－", "＠")) else s
 
 
 def action_csv(problem, plan):

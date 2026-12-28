@@ -158,6 +158,14 @@ def publish(folder, artifacts, code, *, html=None, csv=None, protect=(), require
 
 
 def verify(folder):
+    """Malformed evidence is a validation error, never a partial success."""
+    try:
+        return _verify(folder)
+    except (KeyError, AttributeError, TypeError, IndexError, OverflowError) as exc:
+        raise ValueError("复验记录字段缺失或类型无效") from exc
+
+
+def _verify(folder):
     root = Path(folder)
     meta = _check_manifest(root)
     payload = {Path(f).stem: load_json(root / f) for f in meta["files"] if f.endswith(".json")}
@@ -201,6 +209,15 @@ def verify(folder):
         bound = payload["oracle"]["stats"]["budget"]
         if _proof(problem, plan, bound) != payload["oracle"]:
             raise ValueError("独立穷举结果与记录不符")
+    if "actions.csv" in meta["files"]:
+        from .sheet import action_csv
+        if action_csv(problem, plan).encode("utf-8-sig") != (root / "actions.csv").read_bytes():
+            raise ValueError("动作 CSV 与回放通过的方案不符")
+    if "report.html" in meta["files"] and meta.get("version") == __version__:
+        from .report import render
+        html = render(payload, expected_exit, require_all=require_all, require_bound=require_bound)
+        if html.encode("utf-8") != (root / "report.html").read_bytes():
+            raise ValueError("报告与当前版本重建结果不符，请用生成时的源码版本复验")
     return {"ok": True, "files": len(meta["files"]), "exit": meta["exit"], "selected": winner,
             "all_jobs_scanned_ok": payload.get("checks", {}).get("all_jobs_ok"),
             "scan_binding": payload.get("checks", {}).get("binding"),
