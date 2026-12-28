@@ -1,0 +1,4 @@
+interface:
+  display_name: "换线尺 ReelPlan"
+  short_description: "核对嘉立创 EDA 工程，安排多板换线并回放扫码错料与受影响位号"
+  default_prompt: "请用 $reelplan 复核本批工单，列出各策略装入次数及待处理的扫码记录。"
