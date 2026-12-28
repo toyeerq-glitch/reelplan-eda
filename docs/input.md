@@ -45,7 +45,9 @@ python -m reelplan record out/four/problem.json out/four/plan.json --log out/lin
 python -m reelplan run examples/four/batch.json --scans out/line.json --out out/checked --oracle
 ```
 
-`record` 新建并追加已绑定需求与计划摘要的记录。每轮独立判定，先前记录保留在 `checks.json` 的 history 中。演示用事件文件允许不绑定摘要。漏扫待核，重扫同一槽不能替代另一槽。当前工单通过仅指盘码吻合。若要所有工单的最后一轮都通过，运行 `run` 时加 `--require-all`。盘码不能证明料盘实物正确，工具不会驱动机器或发出开机许可。
+`record` 新建并追加已绑定需求与计划摘要的记录。每轮独立判定，先前记录保留在 `checks.json` 的 history 中。同一日志的并发写入依次进行，等候超过三秒会报错且不确认写入。意外停机可能留下 `.日志名.lock`，确认无人写入且已备份后才可清理。
+
+运行 `run` 时加 `--require-bound` 可以只接受双摘要吻合的记录（`paired`）。摘要缺一项会拒绝。两项都省略时只作演示（`unbound`），可在 CLI、`checks.json` 和 `verify` 结果中区分。绑定能发现拿错版本或计划，不能证明由谁、何时或通过何种设备录入。漏扫待核，重扫同一槽不能替代另一槽。若要所有工单的最后一轮都通过，再加 `--require-all`。盘码不能证明料盘实物正确，工具不会驱动机器或发出开机许可。
 
 ## 输出和退出码
 

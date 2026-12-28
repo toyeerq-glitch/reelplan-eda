@@ -2,6 +2,7 @@
 
 from pathlib import Path
 import re
+import time
 
 from . import __version__
 from .files import atomic_write, dump_json, fingerprint, load_json, sha, write_json
@@ -75,10 +76,13 @@ def _proof(problem, plan, oracle_budget):
     return answer
 
 
-def calculate(path, *, scans=None, budget=200_000, oracle_budget=None, require_all=False):
+def calculate(path, *, scans=None, budget=200_000, oracle_budget=None, require_all=False,
+              require_bound=False):
     """Collect immutable inputs, decisions and independent checks before writing."""
     if require_all and scans is None:
         raise ValueError("--require-all 需配合 --scans")
+    if require_bound and scans is None:
+        raise ValueError("--require-bound 需配合 --scans")
     audit, problem = _read(path)
     artifacts = {"audit": audit} if audit is not None else {}
     if problem is None:
@@ -98,6 +102,8 @@ def calculate(path, *, scans=None, budget=200_000, oracle_budget=None, require_a
     if scans is not None:
         events = load_json(scans)
         check = inspect_scans(problem, plan, events)
+        if require_bound and check["binding"] != "paired":
+            raise ValueError("扫码输入未绑定当前需求和动作单，请使用 record 记录的日志")
         artifacts.update(scans=events, checks=check)
         if not check["checked_jobs_ok"] or (require_all and not check["all_jobs_ok"]):
             return artifacts, 1
@@ -120,7 +126,8 @@ def _check_manifest(folder: Path):
     return manifest
 
 
-def publish(folder, artifacts, code, *, html=None, csv=None, protect=(), require_all=False):
+def publish(folder, artifacts, code, *, html=None, csv=None, protect=(), require_all=False,
+            require_bound=False):
     """Only replace unchanged, previously generated assets. Keep unrelated files."""
     out = Path(folder).resolve()
     files = {key + ".json": dump_json(value).encode("utf-8") for key, value in artifacts.items()}
@@ -140,7 +147,7 @@ def publish(folder, artifacts, code, *, html=None, csv=None, protect=(), require
         if (out / f).exists() or (out / f).is_symlink():
             raise ValueError(f"输出目录已有非本次生成的 {f}，请另选目录")
     manifest = {"schema": "reelplan.run.v1", "version": __version__, "exit": code,
-                "require_all": require_all,
+                "require_all": require_all, "require_bound": require_bound,
                 "files": {key: sha(data) for key, data in sorted(files.items())}}
     for f in owned - set(files):
         (out / f).unlink()
@@ -177,11 +184,14 @@ def verify(folder):
     if payload["replay"] != compare["replayed"][winner]:
         raise ValueError("回放记录与动作不一致")
     require_all = meta.get("require_all", False)
-    if type(require_all) is not bool:
+    require_bound = meta.get("require_bound", False)
+    if type(require_all) is not bool or type(require_bound) is not bool:
         raise ValueError("扫码覆盖范围标志无效")
     expected_exit = 0
-    if "scans" in payload or "checks" in payload or require_all:
+    if "scans" in payload or "checks" in payload or require_all or require_bound:
         checks = inspect_scans(problem, plan, payload.get("scans"))
+        if require_bound and checks["binding"] != "paired":
+            raise ValueError("扫码记录未同时绑定需求与动作单")
         if checks != payload.get("checks"):
             raise ValueError("复查历史与扫描输入不符")
         expected_exit = int(not checks["all_jobs_ok" if require_all else "checked_jobs_ok"])
@@ -193,12 +203,32 @@ def verify(folder):
             raise ValueError("独立穷举结果与记录不符")
     return {"ok": True, "files": len(meta["files"]), "exit": meta["exit"], "selected": winner,
             "all_jobs_scanned_ok": payload.get("checks", {}).get("all_jobs_ok"),
+            "scan_binding": payload.get("checks", {}).get("binding"),
             "loads": plan["totals"]["loads"], "problem_sha256": fingerprint(problem)}
 
 
 def append_round(path, problem, plan, job, identity, raw):
-    """Persist full observations only after validating the accumulated history."""
+    """Serialize the entire read/validate/append/replace operation across processes."""
     dest = Path(path)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    lock = dest.with_name("." + dest.name + ".lock")
+    until = time.monotonic() + 3
+    while True:
+        try:
+            lock.touch(mode=0o600, exist_ok=False)
+            break
+        except FileExistsError as exc:
+            if time.monotonic() >= until:
+                raise ValueError(f"扫码日志忙，未写入。请稍后重试或检查 {lock.name}") from exc
+            time.sleep(0.025)
+    try:
+        return _append_locked(dest, problem, plan, job, identity, raw)
+    finally:
+        lock.unlink(missing_ok=True)
+
+
+def _append_locked(dest, problem, plan, job, identity, raw):
+    """Persist full observations only after validating the accumulated history."""
     if dest.is_symlink():
         raise ValueError("扫码记录不可为链接")
     events = {"schema": "reelplan.scans.v1",

@@ -49,6 +49,8 @@ def _summarize(a):
         value = f"  最少 {truth['loads']} 次" if truth["status"] == "optimal" else ""
         print(f"微型穷举  {STATUS[truth['status']]}{value}  {truth['reason']}")
     if "checks" in a:
+        print("扫码来源  " + ("已绑定需求与动作单" if a["checks"]["binding"] == "paired"
+                              else "未绑定的演示输入，不能证明本次实扫"))
         for check in a["checks"]["history"]:
             _show_check(check)
         if a["checks"]["unscanned"]:
@@ -58,9 +60,10 @@ def _summarize(a):
 def _run(args):
     items, code = calculate(args.input, scans=args.scans, budget=args.budget,
                             oracle_budget=args.oracle_budget if args.oracle else None,
-                            require_all=args.require_all)
+                            require_all=args.require_all, require_bound=args.require_bound)
     csv = action_csv(items["problem"], items["plan"]) if "replay" in items else None
-    publish(args.out, items, code, csv=csv, protect=[args.input, args.scans], require_all=args.require_all)
+    publish(args.out, items, code, csv=csv, protect=[args.input, args.scans],
+            require_all=args.require_all, require_bound=args.require_bound)
     _summarize(items)
     print(f"输出  {args.out / 'run.json'}")
     return code
@@ -111,6 +114,7 @@ def parser():
     run.add_argument("--budget", type=int, default=200_000, help="每种策略的搜索预算")
     run.add_argument("--scans", type=Path, help="槽号和盘码记录 JSON")
     run.add_argument("--require-all", action="store_true", help="要求所有工单都有通过记录")
+    run.add_argument("--require-bound", action="store_true", help="只允许同时绑定需求和动作单的复查日志")
     run.set_defaults(func=_run)
     record = subs.add_parser("record", help="追加一轮槽号和盘码并即时复核")
     record.add_argument("problem", type=Path)

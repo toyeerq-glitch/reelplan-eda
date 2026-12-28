@@ -1,4 +1,6 @@
 from contextlib import redirect_stdout, redirect_stderr
+from concurrent.futures import ThreadPoolExecutor
+from threading import Barrier
 from io import StringIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -7,7 +9,7 @@ import unittest
 
 from reelplan.__main__ import main
 from reelplan.files import load_json, write_json
-from reelplan.workflow import verify
+from reelplan.workflow import append_round, verify
 
 EX = Path(__file__).resolve().parents[1] / "examples"
 
@@ -134,3 +136,38 @@ class Workflow(unittest.TestCase):
         self.run_case("edge.json")
         self.call(*command, "3", "--read", code=2)
         self.assertEqual(2, len(load_json(log)["checks"]))
+
+    def test_unbound_and_partially_bound_events(self):
+        scans = EX / "four/scans.json"
+        self.run_case("four/batch.json", "--scans", scans)
+        self.assertEqual("unbound", verify(self.out)["scan_binding"])
+        self.run_case("four/batch.json", "--require-bound", "--scans", scans, code=2)
+        log = self.out.parent / "log.json"
+        checks = load_json(self.out / "checks.json")
+        for field in ("problem_sha256", "plan_sha256"):
+            write_json(log, {**load_json(scans), field: checks[field]})
+            self.run_case("four/batch.json", "--scans", log, code=2)
+
+    def test_concurrent_rounds_survive_and_reject_new_revision(self):
+        self.run_case("four/batch.json")
+        log = self.out.parent / "line/log.json"
+        problem, plan = [load_json(self.out / f) for f in ("problem.json", "plan.json")]
+        gate = Barrier(6)
+
+        def record(i):
+            gate.wait(timeout=10)
+            return append_round(log, problem, plan, "Q", f"R-{i}", [
+                "1=TR-L", "2=TR-C", "3=TR-B" if i % 2 else "3=TR-A"])["status"]
+
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            self.assertEqual(["passed", "blocked"] * 3, list(pool.map(record, range(6))))
+        saved = load_json(log)["checks"]
+        self.assertEqual({f"R-{i}" for i in range(6)}, {r["id"] for r in saved})
+        self.assertFalse((log.parent / ".log.json.lock").exists())
+        append_round(log, problem, plan, "Q", "final", ["1=TR-L", "2=TR-C", "3=TR-A"])
+        self.run_case("four/batch.json", "--scans", log, "--require-bound")
+        self.assertEqual("paired", verify(self.out)["scan_binding"])
+        problem["jobs"][1]["revision"] = "B2"
+        changed = self.out.parent / "changed.json"
+        write_json(changed, problem)
+        self.call("run", changed, "--scans", log, "--out", self.out, code=2)

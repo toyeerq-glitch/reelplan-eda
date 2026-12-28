@@ -119,6 +119,9 @@ def inspect_scans(problem, plan, events):
     if set(events) - {"schema", "checks", "problem_sha256", "plan_sha256"}:
         raise ValueError("扫码记录含未识别字段")
     bound = {"problem_sha256": fingerprint(problem), "plan_sha256": fingerprint(plan)}
+    provided = set(events).intersection(bound)
+    if provided and provided != set(bound):
+        raise ValueError("需同时绑定需求与动作单摘要，未绑定的演示输入应省略两项")
     for key, digest in bound.items():
         if key in events and events[key] != digest:
             raise ValueError(f"扫码记录与本次输入不同，{key} 校验失败")
@@ -144,7 +147,8 @@ def inspect_scans(problem, plan, events):
         latest[ident] = result
     unscanned = [key for key in steps if key not in latest]
     current_ok = all(check["status"] == "passed" for check in latest.values())
-    return {"schema": "reelplan.checks.v1", **bound, "history": history,
+    return {"schema": "reelplan.checks.v1", **bound, "binding": "paired" if provided else "unbound",
+            "history": history,
             "latest": {k: {"id": v["id"], "status": v["status"]} for k, v in latest.items()},
             "unscanned": unscanned, "checked_jobs_ok": current_ok,
             "all_jobs_ok": current_ok and not unscanned}
