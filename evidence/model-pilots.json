@@ -1,5 +1,5 @@
 {
-  "about": "开发试验快照。仅 release1 为提交版本。各阶段语料和方法发生变化，不能把差异理解成同条件下的模型能力提升。未采纳包括选错、分数或差值不足。",
+  "about": "开发试验快照。release2 为提交时的程序版本。各阶段语料和方法发生变化，不能把差异理解成同条件下的模型能力提升。未采纳包括选错、分数或差值不足。",
   "runs": [
     {
       "run": "trial02",
@@ -2326,7 +2326,7 @@
       "run": "release1",
       "source_commit": "9a9db631c4c816c179e46e53a2bdf1eb3c098024",
       "code_sha256": "12eff19d0d83e6e03587aabfffc1378cf15410961dba7a37ce8e0ebea6e47393",
-      "scope": "双近邻向量均值占 25%，词项占 75%。按标准题、已见车间题调参。固定版本完整向量另附。",
+      "scope": "双近邻向量均值占 25%，词项占 75%。按标准题、已见车间题调参。",
       "passed": 11,
       "models": 11,
       "records": [
@@ -2895,6 +2895,643 @@
           "id": "spark",
           "model": "Spark-X2.6-1.7B",
           "started_utc": "2026-12-28T03:19:18+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 9,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 7,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.003153,
+              "confidence_gate": false
+            },
+            {
+              "index": 26,
+              "suite": "holdout",
+              "case": "Q-01",
+              "expected": "material",
+              "retrieved": "material",
+              "margin": 0.001923,
+              "confidence_gate": false
+            },
+            {
+              "index": 31,
+              "suite": "holdout",
+              "case": "Q-03",
+              "expected": "missing",
+              "retrieved": "missing",
+              "margin": 0.005868,
+              "confidence_gate": false
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "position",
+              "margin": 0.007405,
+              "confidence_gate": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "run": "release2",
+      "source_commit": "ff7c0a7903760cbd9696b0e95d645cdac8e618a2",
+      "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
+      "scope": "补充同版坐标核对及重复 --read 处理后，使用相同权重、相同题集重新推理。完整向量另附。",
+      "passed": 11,
+      "models": 11,
+      "records": [
+        {
+          "id": "arcee",
+          "model": "AFM-4.5B",
+          "started_utc": "2026-12-28T03:40:08+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 9,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 8,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.022301,
+              "confidence_gate": true
+            },
+            {
+              "index": 31,
+              "suite": "holdout",
+              "case": "Q-03",
+              "expected": "missing",
+              "retrieved": "match",
+              "margin": 0.002945,
+              "confidence_gate": false
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "layout",
+              "margin": 0.001746,
+              "confidence_gate": false
+            }
+          ]
+        },
+        {
+          "id": "baidu",
+          "model": "ERNIE-4.5-0.3B-PT",
+          "started_utc": "2026-12-28T03:40:16+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 9,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 9,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "position",
+              "margin": 0.013533,
+              "confidence_gate": false
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "layout",
+              "margin": 0.041556,
+              "confidence_gate": true
+            }
+          ]
+        },
+        {
+          "id": "deepseek",
+          "model": "DeepSeek-R1-0528-Qwen3-8B",
+          "started_utc": "2026-12-28T03:40:18+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 9,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 9,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.019618,
+              "confidence_gate": true
+            },
+            {
+              "index": 30,
+              "suite": "holdout",
+              "case": "Q-04",
+              "expected": "match",
+              "retrieved": "missing",
+              "margin": 0.011642,
+              "confidence_gate": false
+            }
+          ]
+        },
+        {
+          "id": "google",
+          "model": "Gemma 4 E2B IT QAT",
+          "started_utc": "2026-12-28T03:40:29+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 9,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 9,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.035977,
+              "confidence_gate": true
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "position",
+              "margin": 0.004987,
+              "confidence_gate": false
+            }
+          ]
+        },
+        {
+          "id": "ibm",
+          "model": "Granite 4.0 1B",
+          "started_utc": "2026-12-28T03:40:36+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 9,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 8,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.042239,
+              "confidence_gate": true
+            },
+            {
+              "index": 31,
+              "suite": "holdout",
+              "case": "Q-03",
+              "expected": "missing",
+              "retrieved": "missing",
+              "margin": 0.005627,
+              "confidence_gate": false
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "material",
+              "margin": 0.000914,
+              "confidence_gate": false
+            }
+          ]
+        },
+        {
+          "id": "ifm",
+          "model": "K2-Horizon-0.9B",
+          "started_utc": "2026-12-28T03:40:42+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 8,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 6,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 17,
+              "suite": "workshop",
+              "case": "Q-03",
+              "expected": "missing",
+              "retrieved": "layout",
+              "margin": 0.020676,
+              "confidence_gate": true
+            },
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.093088,
+              "confidence_gate": true
+            },
+            {
+              "index": 29,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "layout",
+              "margin": 0.020719,
+              "confidence_gate": true
+            },
+            {
+              "index": 30,
+              "suite": "holdout",
+              "case": "Q-04",
+              "expected": "match",
+              "retrieved": "material",
+              "margin": 0.031199,
+              "confidence_gate": true
+            },
+            {
+              "index": 31,
+              "suite": "holdout",
+              "case": "Q-03",
+              "expected": "missing",
+              "retrieved": "missing",
+              "margin": 0.013451,
+              "confidence_gate": false
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "layout",
+              "margin": 0.035852,
+              "confidence_gate": true
+            }
+          ]
+        },
+        {
+          "id": "microsoft",
+          "model": "Phi-4-mini-instruct",
+          "started_utc": "2026-12-28T03:40:45+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 9,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 9,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.02863,
+              "confidence_gate": true
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "position",
+              "margin": 0.009442,
+              "confidence_gate": false
+            }
+          ]
+        },
+        {
+          "id": "minicpm",
+          "model": "MiniCPM5-2B",
+          "started_utc": "2026-12-28T03:40:52+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 8,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 9,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 23,
+              "suite": "workshop",
+              "case": "Q-04",
+              "expected": "match",
+              "retrieved": "match",
+              "margin": 0.000532,
+              "confidence_gate": false
+            },
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.065345,
+              "confidence_gate": true
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "position",
+              "margin": 0.011798,
+              "confidence_gate": false
+            }
+          ]
+        },
+        {
+          "id": "mistral",
+          "model": "Ministral 3 3B Instruct 2512",
+          "started_utc": "2026-12-28T03:40:59+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 9,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 8,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.066116,
+              "confidence_gate": true
+            },
+            {
+              "index": 29,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "position",
+              "margin": 0.000568,
+              "confidence_gate": false
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "layout",
+              "margin": 0.009396,
+              "confidence_gate": false
+            }
+          ]
+        },
+        {
+          "id": "qwen",
+          "model": "Qwen3-1.7B",
+          "started_utc": "2026-12-28T03:41:06+00:00",
+          "passed": true,
+          "groups": {
+            "regression": {
+              "accepted": 5,
+              "total": 5
+            },
+            "field": {
+              "accepted": 5,
+              "total": 5
+            },
+            "paraphrase": {
+              "accepted": 5,
+              "total": 5
+            },
+            "workshop": {
+              "accepted": 9,
+              "total": 10
+            },
+            "holdout": {
+              "accepted": 8,
+              "total": 10
+            }
+          },
+          "misses": [
+            {
+              "index": 25,
+              "suite": "workshop",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "missing",
+              "margin": 0.036981,
+              "confidence_gate": true
+            },
+            {
+              "index": 31,
+              "suite": "holdout",
+              "case": "Q-03",
+              "expected": "missing",
+              "retrieved": "missing",
+              "margin": 0.0147,
+              "confidence_gate": false
+            },
+            {
+              "index": 34,
+              "suite": "holdout",
+              "case": "Q-02",
+              "expected": "position",
+              "retrieved": "layout",
+              "margin": 0.005466,
+              "confidence_gate": false
+            }
+          ]
+        },
+        {
+          "id": "spark",
+          "model": "Spark-X2.6-1.7B",
+          "started_utc": "2026-12-28T03:41:10+00:00",
           "passed": true,
           "groups": {
             "regression": {

@@ -4,8 +4,8 @@
   "vendor": "IBM",
   "sha256": "0660c20c3d3d3672b90f0468f62dc128a82a6e3ee2ec05d310d242969be06140",
   "version": "1.0.0",
-  "code_sha256": "12eff19d0d83e6e03587aabfffc1378cf15410961dba7a37ce8e0ebea6e47393",
-  "started_utc": "2026-12-28T03:18:38+00:00",
+  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
+  "started_utc": "2026-12-28T03:40:36+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 1.545,
+  "startup_seconds": 1.572,
   "request_sha256": "8629986f49582d91ecfc70a6a5ac4fa7bc4f76efa742cb81870034b50f32a5b1",
-  "inference_ms": 1564.88,
+  "inference_ms": 1581.4,
   "response_sha256": "7a9d9dbfc37bd6038a143cef49f964c69757a2b73c14260019c2f1d0be2ebc2b",
   "dimensions": 2048,
   "standard": 15,

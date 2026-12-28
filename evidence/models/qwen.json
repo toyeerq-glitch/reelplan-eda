@@ -4,8 +4,8 @@
   "vendor": "Alibaba / Qwen",
   "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
   "version": "1.0.0",
-  "code_sha256": "12eff19d0d83e6e03587aabfffc1378cf15410961dba7a37ce8e0ebea6e47393",
-  "started_utc": "2026-12-28T03:19:11+00:00",
+  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
+  "started_utc": "2026-12-28T03:41:06+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 2.386,
+  "startup_seconds": 1.556,
   "request_sha256": "e286623767a5c27357ea9a7ce0c05dfb5d426b8ddda18cdf96897f2c3c014174",
-  "inference_ms": 1497.73,
+  "inference_ms": 1106.45,
   "response_sha256": "47a83b007a682d58f0263288b51444b5bf9836dfc9aa1489449176f87b798f0a",
   "dimensions": 2048,
   "standard": 15,
