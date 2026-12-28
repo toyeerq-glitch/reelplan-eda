@@ -1,0 +1,170 @@
+{
+  "indicator": {
+    "format": {
+      ".esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      ".epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      ".ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "local": {
+      "netcheck": {
+        "schematic": {
+          "pins": 14,
+          "nets": 6,
+          "parts": 6
+        },
+        "pcb": [
+          {
+            "pcb": "RP-I-A1",
+            "pads": 14
+          }
+        ],
+        "unconnected": 0
+      },
+      "counts": {
+        "pads": 14,
+        "tracks": 18,
+        "vias": 0,
+        "pours": 1
+      },
+      "passed": [
+        "validate",
+        "erc",
+        "lint",
+        "pads",
+        "drc"
+      ]
+    },
+    "desktop": {
+      "version": "4.1.140.8cc86230",
+      "mode": "HALF_OFFLINE",
+      "schematicDRC": [],
+      "pcbDRC": [],
+      "ratlines": 0,
+      "bottomGndFills": 1,
+      "pins": 14,
+      "skuByRef": {
+        "C1": "RP-C0603-100N",
+        "D1": "RP-LED0603-RED",
+        "D2": "RP-LED0603-AMB",
+        "R1": "RP-R0603-1K",
+        "R2": "RP-R0603-1K"
+      },
+      "wireLands": [
+        "J1"
+      ],
+      "coordinatesChecked": 6
+    },
+    "sourceSha256": {
+      "Indicator.eprj3": "01038683ada61fab7936a2f1c967ca16b4374e0ba66689cb5b44cf2a9702125d",
+      "pcb/RP-I-A1.epcb2": "d5dc83e7d4f85026c8b24de41b0051e16ec55f4073508ad88386204821ff022d",
+      "sch/Schematic1/Indicator.esch2": "d0482db3020ce242493451569c10e9d693d8d3c516b2809afbae3aa2137a5ef4",
+      "sch/Schematic1/Schematic1.ecfg": "99bc4c883a3bcf4312fc69056d4e2fb2132e5f8b9af77682103ed1cf77559561",
+      "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "sensor": {
+    "format": {
+      ".esch2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      ".epcb2": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      },
+      ".ecfg": {
+        "error": 0,
+        "warning": 0,
+        "info": 1,
+        "byCode": {
+          "REF_UNVERIFIABLE": 1
+        }
+      }
+    },
+    "local": {
+      "netcheck": {
+        "schematic": {
+          "pins": 13,
+          "nets": 4,
+          "parts": 6
+        },
+        "pcb": [
+          {
+            "pcb": "RP-S-A1",
+            "pads": 13
+          }
+        ],
+        "unconnected": 0
+      },
+      "counts": {
+        "pads": 13,
+        "tracks": 16,
+        "vias": 0,
+        "pours": 1
+      },
+      "passed": [
+        "validate",
+        "erc",
+        "lint",
+        "pads",
+        "drc"
+      ]
+    },
+    "desktop": {
+      "version": "4.1.140.8cc86230",
+      "mode": "HALF_OFFLINE",
+      "schematicDRC": [],
+      "pcbDRC": [],
+      "ratlines": 0,
+      "bottomGndFills": 1,
+      "pins": 13,
+      "skuByRef": {
+        "C1": "RP-C0603-100N",
+        "C2": "RP-C0603-100N",
+        "R1": "RP-R0603-10K",
+        "R2": "RP-R0603-1K"
+      },
+      "wireLands": [
+        "J1",
+        "J2"
+      ],
+      "coordinatesChecked": 6
+    },
+    "sourceSha256": {
+      "pcb/RP-S-A1.epcb2": "aef56c960ccd7183559ac588b40bf10f00cadebc160f722b7d66fd44bedafce2",
+      "sch/Schematic1/Schematic1.ecfg": "d3b51c1d06ed19370ac172c7a1c5627253f290b9736f6d93f11744a3a2714fe6",
+      "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "sch/Schematic1/Sensor.esch2": "a7421b5e39ef830b1fb2d5ead3d357310cfbfa8e92a8ebf8b829953f758f9fc4",
+      "Sensor.eprj3": "d6c9649ce7b87f9535d7d16a49f7c9c7506647a9769e3f980ac349c05b9952e8"
+    }
+  }
+}

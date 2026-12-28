@@ -1,0 +1,72 @@
+{
+  "name": "Sensor",
+  "owner_uuid": "340cd008196d568ec93d1acb6d63da99",
+  "creator_uuid": "340cd008196d568ec93d1acb6d63da99",
+  "created_at": "2026-12-28 10:35:55",
+  "updated_at": "2026-12-28 10:35:55",
+  "modifier_uuid": "340cd008196d568ec93d1acb6d63da99",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "517572e6ca77947a": {
+        "uuid": "517572e6ca77947a",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "406d6889d9a79b1e": {
+        "uuid": "406d6889d9a79b1e",
+        "name": "Schematic1",
+        "board": "517572e6ca77947a",
+        "source": "",
+        "version": "1798425355411",
+        "updateTime": 1798425355411
+      }
+    },
+    "sheets": {
+      "9bd57f9da18a6769": {
+        "uuid": "9bd57f9da18a6769",
+        "title": "Sensor",
+        "schematic_uuid": "406d6889d9a79b1e",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798425355411",
+        "updateTime": 1798425355411
+      }
+    },
+    "pcbs": {
+      "c1d10c1794cb3d2c": {
+        "uuid": "c1d10c1794cb3d2c",
+        "title": "RP-S-A1",
+        "board": "517572e6ca77947a",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798425355406",
+        "updateTime": 1798425355406
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "340cd008196d568ec93d1acb6d63da99"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}
