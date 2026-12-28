@@ -43,7 +43,7 @@ python -m reelplan verify out/four
 
 ## 上料复查
 
-可用扫码枪的键盘输出或直接录入。每次都输入一个工单的全套在机盘码，包括锁定和暂时闲置的保留盘。宽盘只扫起始槽。每一轮使用新的编号。以下第一条有意报错，第二条修正。
+可用扫码枪的键盘输出或直接录入。每次都输入一个工单的全套在机盘码，包括锁定和暂时闲置的保留盘。宽盘只扫起始槽。同一条命令中的多组 `--read` 会按顺序合并。同轮重复扫码同一槽位，即使后一次改对也会拦截。请另起一轮完整复查，每一轮使用新的编号。以下第一条有意报错，第二条修正。
 
 ```console
 python -m reelplan record out/four/problem.json out/four/plan.json --log out/line.json --job Q --id T1 --read 1=TR-L 2=TR-C 3=TR-B

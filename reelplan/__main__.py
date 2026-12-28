@@ -125,7 +125,8 @@ def parser():
     record.add_argument("--log", type=Path, required=True, help="独立保存的新记录文件，后续追加")
     record.add_argument("--job", required=True, help="工单编号")
     record.add_argument("--id", required=True, help="不重复的复查编号")
-    record.add_argument("--read", nargs="*", default=[], help="本轮完整记录，例如 1=TR-L 2=TR-C 3=TR-A")
+    record.add_argument("--read", action="extend", nargs="*", default=[],
+                        help="本轮完整记录，例如 1=TR-L 2=TR-C 3=TR-A。多组 --read 按输入顺序合并")
     record.set_defaults(func=_record)
     check = subs.add_parser("verify", help="核对结果文件摘要并重新执行独立检查")
     check.add_argument("folder", type=Path)

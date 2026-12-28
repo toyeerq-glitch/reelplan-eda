@@ -148,6 +148,26 @@ class Workflow(unittest.TestCase):
             write_json(log, {**load_json(scans), field: checks[field]})
             self.run_case("four/batch.json", "--scans", log, code=2)
 
+    def test_repeated_read_option_never_discards_earlier_observations(self):
+        self.run_case("four/batch.json")
+        log = self.out.parent / "repeat.json"
+        cmd = ["record", self.out / "problem.json", self.out / "plan.json",
+               "--log", log, "--job", "Q", "--id"]
+        self.call(*cmd, "one", "--read", "3=TR-B", "--read",
+                  "1=TR-L", "2=TR-C", "3=TR-A", code=1)
+        self.call(*cmd, "two", "--read", "1=TR-L", "--read",
+                  "2=TR-C", "--read", "3=TR-A")
+        saved = load_json(log)["checks"]
+        self.assertEqual(["TR-B", "TR-L", "TR-C", "TR-A"],
+                         [r["code"] for r in saved[0]["readings"]])
+        self.assertEqual([1, 2, 3], [r["slot"] for r in saved[1]["readings"]])
+        self.run_case("four/batch.json", "--scans", log, "--require-bound")
+        first, last = load_json(self.out / "checks.json")["history"]
+        self.assertEqual(("blocked", "passed"), (first["status"], last["status"]))
+        row = next(r for r in first["rows"] if r["slot"] == 3)
+        self.assertEqual(["TR-B", "TR-A"], [r["code"] for r in row["observed"]])
+        self.assertEqual(["R1", "R2"], [r["ref"] for r in row["placements"]])
+
     def test_concurrent_rounds_survive_and_reject_new_revision(self):
         self.run_case("four/batch.json")
         log = self.out.parent / "line/log.json"
