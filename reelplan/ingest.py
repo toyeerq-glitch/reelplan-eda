@@ -70,6 +70,21 @@ def _index(table, grouped, spec, issues):
     return by_ref
 
 
+def _pins(b, p, problems):
+    """An absent count supplies no evidence. Compare supplied counts as integers."""
+    count = None
+    for label, row in (("BOM", b), ("坐标", p)):
+        if not row or not (raw := row.get("Pins").strip()):
+            continue
+        if not positive(raw):
+            problems.append(f"{label} 第 {row.line} 行 Pins 引脚数为零或无效 {raw!r}，需核实是否为标记")
+        elif count is not None and count != int(raw):
+            problems.append(f"Pins 引脚数冲突，BOM 第 {b.line} 行为 {count}，坐标第 {p.line} 行为 {raw}")
+        else:
+            count = int(raw)
+    return count
+
+
 def _reference(ref, bm, pp, spec, problems):
     b = bm[0] if bm else None
     p = pp[0] if pp else None
@@ -107,6 +122,18 @@ def _reference(ref, bm, pp, spec, problems):
         problems.append(str(exc))
     if p:
         item["side"] = LAYERS.get(p.get("Layer").strip().lower())
+    if b and (raw := b.get("Layer").strip()):
+        side = LAYERS.get(raw.lower())
+        if not side and not exclusion:
+            problems.append(f"BOM 第 {b.line} 行 Layer 板面未知 {raw!r}")
+        elif side and item["side"] and side != item["side"]:
+            problems.append(f"Layer 板面冲突，BOM 第 {b.line} 行标注 {side}，"
+                            f"坐标第 {p.line} 行标注 {item['side']}")
+        elif not p:
+            item["side"] = side
+    # Capture the assembly decision before filtering by the scheduled face.
+    item["_assembly"] = "不装或另行处理" if exclusion else "实装"
+    item["_pins"] = None if exclusion else _pins(b, p, problems)
     if not exclusion:
         if not b:
             problems.append("坐标有位号，BOM 缺行")
@@ -127,8 +154,6 @@ def _reference(ref, bm, pp, spec, problems):
                 exclusion = f"位于 {item['side']}，本工单只做 {spec['side']}"
             if flag(p.get("SMD")) is not True:
                 problems.append("非贴片或 SMD 标志未知，需明确装配工序")
-            if not positive(p.get("Pins")):
-                problems.append("引脚数为零或无效，需核实是否为标记")
             for column, key in (("Mid X", "x_mm"), ("Mid Y", "y_mm"), ("Rotation", "rotation")):
                 try:
                     item[key] = number(p.get(column), mm=(key != "rotation"))
@@ -150,21 +175,60 @@ def _match(job, root):
     return report
 
 
-def _check_shared_parts(reports):
-    """A shared identifier cannot silently merge incompatible footprints or values."""
-    appearances = defaultdict(list)
+def _evidence(job_id, item, key):
+    lines = []
+    if item["bom_lines"]:
+        lines.append(f"BOM 第 {item['bom_lines'][0]} 行")
+    if item["pnp_lines"]:
+        lines.append(f"坐标第 {item['pnp_lines'][0]} 行")
+    return f"{job_id} / {item['ref']}（{'，'.join(lines)}）为 {item[key]!r}"
+
+
+def _check_values(group, key, message):
+    """Give each conflicting row one specific counterexample, even in a large batch."""
+    witnesses = {}
+    for job_id, item in group:
+        value = item[key]
+        if value not in (None, ""):
+            witnesses.setdefault(value, (job_id, item))
+            if len(witnesses) == 2:
+                break
+    if len(witnesses) < 2:
+        return
+    first, second = witnesses
+    for job_id, item in group:
+        value = item[key]
+        if value in (None, ""):
+            continue
+        other = witnesses[second if value == first else first]
+        item["issues"].append(f"{message}，{_evidence(job_id, item, key)}，{_evidence(*other, key)}")
+        item["disposition"] = "review"
+        item["reason"] = "、".join(item["issues"])
+
+
+def _check_consistency(reports):
+    by_design, by_part = defaultdict(list), defaultdict(list)
     for job in reports:
+        design = tuple(job[key] for key in LABELS)
         for item in job["records"]:
+            if item["disposition"] == "review":
+                continue
+            entry = (job["id"], item)
+            by_design[design, item["ref"]].append(entry)
             if item["disposition"] == "include":
-                appearances[item["part"]].append(item)
-    for part, group in appearances.items():
-        for key in ("footprint", "value", "mpn", "supplier"):
-            values = {r[key] for r in group if r[key]}
-            if len(values) > 1:
-                for item in group:
-                    item["issues"].append(f"同料号 {part!r} 出现多种 {key}，请核实 {sorted(values)}")
-                    item["disposition"] = "review"
-                    item["reason"] = "、".join(item["issues"])
+                by_part[item["part"]].append(entry)
+    for (design, ref), group in by_design.items():
+        if len(group) < 2:
+            continue
+        label = f"同板号、版次和配置 {' / '.join(design)} 的 {ref}"
+        _check_values(group, "_assembly", f"{label} 装配状态冲突")
+        _check_values(group, "side", f"{label} 板面冲突")
+        fitted = [entry for entry in group if entry[1]["_assembly"] == "实装"]
+        _check_values(fitted, "part", f"{label} 实装料号冲突")
+    for part, group in by_part.items():
+        for key in ("footprint", "value", "mpn", "supplier", "_pins"):
+            field = "Pins 引脚数" if key == "_pins" else key
+            _check_values(group, key, f"同料号 {part!r} 出现多种 {field}")
 
 
 def audit_batch(path) -> tuple[dict, dict | None]:
@@ -184,12 +248,13 @@ def audit_batch(path) -> tuple[dict, dict | None]:
             reports.append(_match(job, path.parent))
         except (ValueError, OSError) as exc:
             errors.append(f"工单 {i + 1} 读取失败，{exc}")
-    _check_shared_parts(reports)
+    _check_consistency(reports)
     demand = []
     totals = Counter(include=0, review=0, exclude=0)
     for report in reports:
         needs, placements = Counter(), []
         for r in report["records"]:
+            del r["_assembly"], r["_pins"]
             totals[r["disposition"]] += 1
             if r["disposition"] == "review":
                 errors.append(f"{report['id']} / {r['ref']} · {r['reason']}")

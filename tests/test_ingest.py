@@ -1,3 +1,4 @@
+import csv
 import json
 from pathlib import Path
 import shutil
@@ -29,6 +30,25 @@ class ReadBatch(unittest.TestCase):
         data = f.read_text(encoding="utf-8")
         self.assertIn(old, data)
         f.write_bytes(data.replace(old, new, 1).encode("utf-8"))
+
+    def split_q(self):
+        other = {**self.spec, "id": "Q2", "quantity": 3}
+        for key in ("bom", "pnp"):
+            other[key] = f"Q2-{key}.csv"
+            shutil.copyfile(self.root / self.spec[key], self.root / other[key])
+        self.data["jobs"] = [self.spec, other]
+        return other
+
+    def change_q2_part(self):
+        self.change("bom", "1k,A,No", "10k,B,No", "Q2")
+        for angle in (0, 180):
+            self.change("pnp", f"T,{angle},Yes,1k", f"T,{angle},Yes,10k", "Q2")
+
+    def q_bom_column(self, values):
+        path = self.root / self.spec["bom"]
+        lines = (EXAMPLES / "four" / "Q-bom.csv").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(len(lines), len(values))
+        path.write_text("\n".join(f"{line},{v}" for line, v in zip(lines, values)), encoding="utf-8")
 
     def blocked(self, contains):
         audit, problem = self.run_batch()
@@ -97,6 +117,129 @@ class ReadBatch(unittest.TestCase):
     def test_conflicting_part_across_jobs(self):
         self.change("bom", "1k,A,No", "1k,B,No")
         self.blocked("多种 value")
+
+    def test_split_lots_keep_quantities_and_ignore_unfitted_part(self):
+        self.split_q()
+        self.change("bom", "R3,R0603,10k,B,Yes", "R3,R0603,1k,A,Yes", "Q2")
+        audit, problem = self.run_batch()
+        self.assertTrue(audit["ok"])
+        self.assertEqual([20, 6], [job["needs"]["A"] for job in problem["jobs"]])
+        for job in audit["jobs"] + problem["jobs"]:
+            for item in job.get("records", job.get("placements")):
+                self.assertEqual({"value", "mpn", "supplier"}, set(item["metadata_source"]))
+                self.assertFalse(any(key.startswith("_") for key in item))
+
+    def test_split_lots_must_agree_on_fitted_part(self):
+        self.split_q()
+        self.change_q2_part()
+        audit, problem = self.run_batch()
+        self.assertIsNone(problem)
+        for job in audit["jobs"]:
+            rows = [row for row in job["records"] if row["disposition"] == "review"]
+            self.assertEqual(["R1", "R2"], [row["ref"] for row in rows])
+            for row, line in zip(rows, [3, 4]):
+                for detail in ("实装料号冲突", "LAB-Q", "A1", "STD", "'A'", "'B'",
+                               "Q / " + row["ref"], "Q2 / " + row["ref"],
+                               "BOM 第 3 行", f"坐标第 {line} 行"):
+                    self.assertIn(detail, row["reason"])
+
+    def test_split_lots_must_agree_on_assembly_and_physical_face(self):
+        self.split_q()
+        self.change("bom", "1k,A,No", "1k,A,Yes", "Q2")
+        self.blocked("装配状态冲突")
+        self.change("bom", "1k,A,Yes", "1k,A,No", "Q2")
+        self.change("pnp", "2,T,180,Yes", "2,B,180,Yes", "Q2")
+        self.blocked("板面冲突")
+
+    def test_job_face_filter_is_not_a_population_change(self):
+        self.change("pnp", "2,T,180,Yes", "2,B,180,Yes")
+        other = self.split_q()
+        other["side"] = "Bottom"
+        audit, problem = self.run_batch()
+        self.assertTrue(audit["ok"])
+        self.assertEqual([["C1", "R1", "U1"], ["R2"]],
+                         [[r["ref"] for r in job["placements"]] for job in problem["jobs"]])
+
+    def test_design_scope_distinguishes_board_revision_and_variant(self):
+        for key in ("board", "revision", "variant"):
+            with self.subTest(key=key):
+                other = self.split_q()
+                self.change_q2_part()
+                old = other[key]
+                other[key] = "OTHER"
+                for name in ("bom", "pnp"):
+                    path = self.root / other[name]
+                    path.write_text(path.read_text(encoding="utf-8").replace(old, other[key]), encoding="utf-8")
+                self.assertTrue(self.run_batch()[0]["ok"])
+
+    def test_inconsistent_pins_with_unknown_witness(self):
+        self.change("pnp", "2,T,0,Yes", ",T,0,Yes", "P")
+        self.change("pnp", "2,T,180,Yes", "8,T,180,Yes")
+        audit, problem = self.run_batch()
+        self.assertIsNone(problem)
+        rows = [(job["id"], row) for job in audit["jobs"]
+                for row in job["records"] if row["disposition"] == "review"]
+        self.assertEqual([("Q", "R1"), ("Q", "R2")], [(job, row["ref"]) for job, row in rows])
+        for _, row in rows:
+            for detail in ("Pins", "Q / R1", "Q / R2", "坐标第 3 行", "坐标第 4 行", "为 2", "为 8"):
+                self.assertIn(detail, row["reason"])
+
+    def test_pins_across_different_boards_use_material_identity(self):
+        self.change("pnp", "2,T,0,Yes", "8,T,0,Yes", "P")
+        audit, problem = self.run_batch()
+        self.assertIsNone(problem)
+        self.assertEqual(3, audit["counts"]["review"])
+        self.assertIn("同料号 'A'", audit["errors"][0])
+        self.assertIn("P / R1", audit["errors"][0])
+        self.assertIn("Q / R1", audit["errors"][0])
+
+    def test_pins_optional_and_positive_when_present(self):
+        old = "2"
+        for new in ("-2", "2.0", "?", "0"):
+            self.change("pnp", f"{old},T,180,Yes", f"{new},T,180,Yes")
+            self.blocked("Pins")
+            old = new
+        self.change("pnp", "0,T,180,Yes", "02,T,180,Yes")
+        self.assertTrue(self.run_batch()[0]["ok"])
+        self.change("pnp", "02,T,180,Yes", ",T,180,Yes")
+        self.assertTrue(self.run_batch()[0]["ok"])
+        path = self.root / self.spec["pnp"]
+        with path.open(encoding="utf-8", newline="") as stream:
+            rows = list(csv.reader(stream))
+        col = rows[0].index("Pins")
+        with path.open("w", encoding="utf-8", newline="") as stream:
+            csv.writer(stream).writerows(row[:col] + row[col + 1:] for row in rows)
+        self.assertTrue(self.run_batch()[0]["ok"])
+
+    def test_optional_bom_pins_check_both_sources(self):
+        for count, expected in (("8", "Pins 引脚数冲突"), ("-2", "BOM 第 3 行 Pins"), ("2", None)):
+            with self.subTest(count=count):
+                self.q_bom_column(["pins", "", count, "", ""])
+                if expected:
+                    self.blocked(expected)
+                else:
+                    self.assertTrue(self.run_batch()[0]["ok"])
+
+    def test_optional_bom_layer_checked_before_job_face_filter(self):
+        self.q_bom_column(["layer", " Top ", "t", "", "T"])
+        self.assertTrue(self.run_batch()[0]["ok"])
+        self.change("pnp", "2,T,180,Yes", "2,B,180,Yes")
+        audit, problem = self.run_batch()
+        self.assertIsNone(problem)
+        self.assertEqual(1, audit["counts"]["review"])
+        for detail in ("Q / R2", "Layer 板面冲突", "BOM 第 3 行标注 Top", "坐标第 4 行标注 Bottom"):
+            self.assertIn(detail, audit["errors"][0])
+        self.q_bom_column(["Layer", "T", "", "T", ""])
+        self.assertTrue(self.run_batch()[0]["ok"])
+        self.q_bom_column(["Layer", "T", "?", "T", ""])
+        self.blocked("BOM 第 3 行 Layer 板面未知")
+
+    def test_bom_layer_cannot_mask_missing_pnp_face(self):
+        self.q_bom_column(["Layer", "T", "Top", "Bottom", ""])
+        self.change("pnp", "2,T,270,Yes", "2,B,270,Yes")
+        self.assertTrue(self.run_batch()[0]["ok"])
+        self.change("pnp", "2,B,270,Yes", "2,,270,Yes")
+        self.blocked("板面未知")
 
     def test_metadata_in_pnp_prevents_false_merge(self):
         self.change("bom", "1k,A,No", ",B,No")

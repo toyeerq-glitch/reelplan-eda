@@ -10,12 +10,12 @@ import re
 from .files import sha
 
 BOM = {"Quantity", "Designator", "Footprint", "Supplier Part"}
-PNP = {"Designator", "Footprint", "Mid X", "Mid Y", "Pins", "Layer", "Rotation", "SMD"}
+PNP = {"Designator", "Footprint", "Mid X", "Mid Y", "Layer", "Rotation", "SMD"}
 ALIASES = {"RefDes": "Designator", "LCSC Part #": "Supplier Part", "LCSC Part": "Supplier Part",
            "Qty": "Quantity", "Center X": "Mid X", "Center Y": "Mid Y",
            "DNI": "DNP", "DNF": "DNP", "Do Not Fit": "DNP", "Do Not Populate": "DNP"}
 CANONICAL = BOM | PNP | {"Board", "Revision", "Variant", "Manufacturer Part", "Supplier",
-                         "Value", "DNP", "Populate", "Mount", "Fitted"}
+                         "Value", "Pins", "DNP", "Populate", "Mount", "Fitted"}
 HEADERS = {key.casefold(): key for key in CANONICAL}
 HEADERS.update({k.casefold(): v for k, v in ALIASES.items()})
 LAYERS = {"t": "Top", "top": "Top", "b": "Bottom", "bottom": "Bottom"}
