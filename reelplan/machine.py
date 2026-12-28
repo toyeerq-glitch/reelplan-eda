@@ -1,12 +1,21 @@
 """Validation for reelplan.problem.v1. Never infer part identity or alter input."""
 
 from bisect import bisect_left
+from unicodedata import category
 
 
 def _name(value: object, field: str) -> str:
-    if not isinstance(value, str) or not value or value != value.strip():
-        raise ValueError(f"{field} 必须是非空字符串，首尾不能有空白")
+    if (not isinstance(value, str) or not value or value != value.strip()
+            or any(category(c) == "Cc" for c in value)):
+        raise ValueError(f"{field} 必须是非空字符串，不能有首尾空白或控制字符")
     return value
+
+
+def _fields(record: dict, path: str, *allowed: str) -> None:
+    # In particular, treating 'lock' like an omitted 'locked' would move a reel.
+    for key in record:
+        if key not in allowed:
+            raise ValueError(f"{path} 含未识别字段 {key!r}，仅允许 {'、'.join(allowed)}")
 
 
 def _positive(value: object, field: str) -> int:
@@ -40,6 +49,7 @@ def _check_initial(machine: dict, breaks: list[int]) -> None:
         path = f"machine.initial[{i}]"
         if not isinstance(item, dict):
             raise ValueError(f"{path} 必须是对象")
+        _fields(item, path, "slot", "part", "locked")
         part = _name(item.get("part"), f"{path}.part")
         if part not in machine["feeders"]:
             raise ValueError(f"{path}.part 的料号 {part!r} 没有供料器配置")
@@ -78,6 +88,7 @@ def validate_problem(problem: dict) -> None:
     machine = problem.get("machine")
     if not isinstance(machine, dict):
         raise ValueError("machine 必须是对象")
+    _fields(machine, "machine", "slots", "breaks", "feeders", "initial")
     size = _positive(machine.get("slots"), "machine.slots")
     breaks = _slots(machine.get("breaks", []), size - 1, "machine.breaks")
     feeders = machine.get("feeders")
@@ -89,6 +100,7 @@ def validate_problem(problem: dict) -> None:
         path = f"machine.feeders[{part!r}]"
         if not isinstance(feeder, dict):
             raise ValueError(f"{path} 必须是对象")
+        _fields(feeder, path, "width", "code", "starts")
         code = _name(feeder.get("code"), f"{path}.code")
         if code in codes:
             raise ValueError(f"{path}.code 的盘码 {code!r} 重复")

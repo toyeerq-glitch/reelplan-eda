@@ -71,7 +71,7 @@ def fingerprint(value) -> str:
 
 def name(value, field):
     if (not isinstance(value, str) or not value or value != value.strip()
-            or any(ord(c) < 32 or ord(c) == 127 for c in value)):
+            or any(ord(c) < 32 or 127 <= ord(c) <= 159 for c in value)):
         raise ValueError(f"{field} 应为非空字符串，不能有首尾空白或控制字符")
     return value
 

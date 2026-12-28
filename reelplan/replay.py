@@ -4,6 +4,7 @@ import argparse
 import json
 import math
 from pathlib import Path
+import re
 import sys
 
 
@@ -19,7 +20,17 @@ def _require(valid, message, code="invalid_problem"):
 
 
 def _name(value):
-    return type(value) is str and bool(value) and value == value.strip()
+    return (type(value) is str and bool(value) and value == value.strip()
+            and not re.search(r"[\x00-\x1f\x7f-\x9f]", value))
+
+
+def _configuration(record, field, allowed):
+    """独立识别机台字段，拒绝可能被默认值掩盖的拼写错误。"""
+    _require(type(record) is dict, f"{field} 必须是对象")
+    unknown = record.keys() - allowed
+    if unknown:
+        keys = "、".join(sorted(map(repr, unknown)))
+        raise _Failure("invalid_problem", f"{field} 包含未知字段 {keys}，应使用 {'、'.join(sorted(allowed))}")
 
 
 def _positive(value):
@@ -40,7 +51,7 @@ class _Machine:
     """用料号到起始槽的映射表示实际状态，按闭区间逐一检查占位。"""
 
     def __init__(self, config):
-        _require(type(config) is dict, "machine 必须是对象")
+        _configuration(config, "machine", {"slots", "breaks", "feeders", "initial"})
         self.slots = config.get("slots")
         _require(_positive(self.slots), "slots 必须是正整数")
         self.breaks = _positions(config.get("breaks", []), self.slots - 1, "breaks")
@@ -51,7 +62,8 @@ class _Machine:
         self.starts = {}
         codes = set()
         for part, spec in feeders.items():
-            _require(_name(part) and type(spec) is dict, "料号或供料器记录无效")
+            _require(_name(part), "供料器料号无效")
+            _configuration(spec, f"供料器 {part}", {"width", "code", "starts"})
             _require(_positive(spec.get("width")), f"{part} 的 width 必须是正整数")
             self.width[part] = spec["width"]
             code = spec.get("code")
@@ -67,6 +79,7 @@ class _Machine:
         initial = config.get("initial", [])
         _require(type(initial) is list, "initial 必须是数组")
         for index, row in enumerate(initial, 1):
+            _configuration(row, f"预装第 {index} 项", {"slot", "part", "locked"})
             part, slot = self._entry(row, f"预装第 {index} 项", "invalid_problem")
             locked = row.get("locked", False)
             _require(type(locked) is bool, f"预装料 {part} 的 locked 必须是布尔值")
@@ -154,6 +167,7 @@ def _problem(problem):
         _require(_name(job) and job not in demands, f"工单第 {index} 项 id 无效或重复")
         _require(type(needs) is dict and needs, f"工单 {job} 的 needs 必须是非空对象")
         for part, count in needs.items():
+            _require(_name(part), f"工单 {job} 的需求料号无效")
             _require(part in machine.width, f"工单 {job} 包含未配置供料器的料号 {part}")
             _require(_positive(count), f"工单 {job} 的 {part} 需求量必须是正整数")
         demands[job] = needs

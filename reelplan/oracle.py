@@ -15,7 +15,15 @@ def _check(condition, message):
 
 
 def _id(value):
-    return type(value) is str and value != "" and value.strip() == value
+    return (type(value) is str and value != "" and value.strip() == value
+            and all(32 <= ord(c) < 127 or ord(c) >= 160 for c in value))
+
+
+def _record(obj, label, keys):
+    _check(type(obj) is dict, f"{label} 应为对象")
+    unexpected = [repr(key) for key in obj if key not in keys]
+    if unexpected:
+        raise ValueError(f"{label} 有额外字段 {'、'.join(unexpected)}，支持 {'、'.join(keys)}")
 
 
 def _integer(value):
@@ -34,7 +42,8 @@ class _Instance:
         _check(type(problem) is dict and problem.get("schema") == "reelplan.problem.v1",
                "需要 reelplan.problem.v1 需求文件")
         config = problem.get("machine")
-        _check(type(config) is dict and _integer(config.get("slots")), "机台或槽数无效")
+        _record(config, "机台", ("slots", "feeders", "initial", "breaks"))
+        _check(_integer(config.get("slots")), "机台槽数无效")
         self.slots = config["slots"]
         self.borders = _indices(config.get("breaks", []), self.slots - 1)
         specs = config.get("feeders")
@@ -43,8 +52,9 @@ class _Instance:
         self.allowed = {}
         codes = set()
         for part, spec in specs.items():
-            _check(_id(part) and type(spec) is dict and _integer(spec.get("width")),
-                   "料号或供料器宽度无效")
+            _check(_id(part), "料号无效")
+            _record(spec, f"供料器 {part}", ("code", "width", "starts"))
+            _check(_integer(spec.get("width")), "供料器宽度无效")
             code = spec.get("code")
             _check(_id(code) and code not in codes, "盘码无效或重复")
             codes.add(code)
@@ -57,8 +67,8 @@ class _Instance:
         self.fixed = {}
         initial = config.get("initial", [])
         _check(type(initial) is list, "预装清单必须是数组")
-        for item in initial:
-            _check(type(item) is dict, "预装项必须是对象")
+        for i, item in enumerate(initial, 1):
+            _record(item, f"预装项 {i}", ("part", "slot", "locked"))
             part, slot, lock = item.get("part"), item.get("slot"), item.get("locked", False)
             _check(_id(part) and part in self.widths and part not in self.initial,
                    "预装料号无效或重复")
@@ -80,7 +90,7 @@ class _Instance:
             key, counts = job.get("id"), job.get("needs")
             _check(_id(key) and key not in self.needs, "工单号无效或重复")
             _check(type(counts) is dict and counts, "单个工单的需求不能为空")
-            _check(all(p in self.widths and _integer(n) for p, n in counts.items()),
+            _check(all(_id(p) and p in self.widths and _integer(n) for p, n in counts.items()),
                    "需求料号未配置或用量无效")
             self.needs[key] = set(counts)
 
