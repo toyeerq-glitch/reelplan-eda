@@ -1,38 +1,109 @@
 # 换线尺 ReelPlan
 
-单台贴片机连续试制多款板，哪张工单先做能少换盘？一盘同封装电阻上错位置，哪些板上的哪些位号需要复查？
+**一台贴片机接连做几款板，先做哪一单？如果第三槽扫错一盘，哪些板、哪些位号要复查？**
 
-换线尺面向小批量混产。从嘉立创 EDA 专业版的 BOM 和贴片坐标出发，联合安排工单顺序和供料器槽位，把每次装卸与受影响位号放在同一份可复验的记录中。
+换线尺从嘉立创 EDA 专业版的 BOM 与贴片坐标出发，保留原始料号，联合安排工单顺序和供料器槽位。交付给现场的是逐槽动作单、能点回原表的中文报告，以及能脱离排程器运行的回放脚本。
 
-## 三分钟复验
+[项目演示视频](https://toyeerq-glitch.github.io/reelplan-eda/)　·　[目标验收表](docs/acceptance.md)　·　[两份 EDA 工程](hardware/README.md)　·　[模型实测](docs/models.md)　·　[复核 Skill](skills/reelplan/SKILL.md)
 
-安装 Python 3.10 或更新版本。从仓库根目录运行以下命令，无需安装第三方依赖、客户端或模型。Windows 也可将 `python` 换成 `py -3`。
+工具生态赛道　#嘉立创EDA AI生态热身赛
+
+[![观看演示视频。两块示例板、错料追溯、同序宽盘对照及删项回放](docs/media/poster.jpg)](https://toyeerq-glitch.github.io/reelplan-eda/)
+
+[00:11 从工程导出](https://toyeerq-glitch.github.io/reelplan-eda/?t=11) · [01:01 同封装错料](https://toyeerq-glitch.github.io/reelplan-eda/?t=61) · [01:21 只改 R1](https://toyeerq-glitch.github.io/reelplan-eda/?t=81) · [01:47 同序少装一盘](https://toyeerq-glitch.github.io/reelplan-eda/?t=107) · [02:35 独立回放](https://toyeerq-glitch.github.io/reelplan-eda/?t=155) · [视频文件](docs/media/demo.mp4) · [中文字幕](docs/media/demo.vtt)
+
+## 先看同一顺序为什么能少装一盘
+
+[在线切换两步](https://toyeerq-glitch.github.io/reelplan-eda/#experiment) 或 [查看四步完整报告](https://toyeerq-glitch.github.io/reelplan-eda/demo/gap.html)。三槽机初态全空。两种策略都选 P → S → R → Q。P 用 B、D，下一单 S 要保留 D，再装一只占两个相邻槽的宽盘 W。
+
+| 策略 | P 完成后的槽 1、2、3 | S 完成后的槽 1、2、3 | 换到 S 时 | 四单总装入 |
+|---|---|---|---|---:|
+| 多起点贪心 | B　D　空 | D　W　W | 卸 B，把 D 挪到槽 1，装 W | 6 |
+| 联合排程 | B　空　D | W　W　D | 卸 B，D 原位保留，装 W | **5** |
+
+两个 W 表示同一只宽盘。首批计入，保留计零次，移位计一次装入，卸下另计。即便把 24 种工单顺序逐一交给原序排槽器，最少仍要 6 次。[独立穷举](reelplan/oracle.py)允许改变槽位后得到 5 次。[逐槽推演与策略边界](docs/solver.md)
+
+## 安装与快速复验
+
+1. [下载源码 ZIP](https://github.com/toyeerq-glitch/reelplan-eda/archive/refs/heads/main.zip) 并解压，或运行 `git clone https://github.com/toyeerq-glitch/reelplan-eda.git`。进入含 `reelplan/`、`tools/` 和 `examples/` 的根目录。
+2. 安装 Python 3.10 或更新版本。离线演示只用标准库，无须账号、密钥、模型、EDA 客户端或实体设备。Windows 可将下方 `python` 换成 `py -3`。
+3. 运行两条命令。请选择尚不存在的输出目录，重复演示时把 `out/demo` 换成新路径。
 
 ```console
-python -m reelplan run examples/four/batch.json --out out/four --oracle --scans examples/four/scans.json
-python -m reelplan verify out/four
-python -m reelplan run examples/gap.json --out out/gap --oracle
-python -m reelplan run examples/idle.json --out out/idle --oracle
-python -m reelplan run examples/middle.json --out out/middle --oracle
-python -m reelplan run examples/edge.json --out out/edge --oracle
-python -m unittest discover -s tests
+python -X utf8 -m reelplan --version
+python -X utf8 tools/walkthrough.py --out out/demo
 ```
 
-| 案例 | 预期与判断依据 |
-| --- | --- |
-| four | 13 个应贴位号，排除 1 个。按原序、单起点贪心、多起点贪心、联合排程分别装入 7、6、5、5 次。Q 的错料指向 R1、R2，两盘对调被拦截，漏扫待核，修正后仅 Q 通过。 |
-| gap | 工单同为 P → S → R → Q。D 首次装在第 3 槽，把中间槽留给下一步宽盘，总计 5 次。三种基线均为 6 次。 |
-| idle | 隔单留盘，按原序和联合排程都是 3 次。 |
-| middle / edge | 第 2 槽锁定时不能装双槽盘，预期退出码 3。换成第 1 槽锁定的初态后，装入 1 次。 |
+预期显示 `ReelPlan 1.0.0`。第二条命令退出 0，生成 `out/demo/walkthrough.json` 和五份可双击打开、可打印的离线报告。脚本也会检查应失败的案例，若负例意外通过，演示会报错。
 
-上述手算示例使用人工小样。查看 `out/four/actions.csv` 的逐槽操作，以及 `checks.json` 的复核历史。参见 [输入和盘码复查](docs/input.md) 与 [独立回放、反例及交叉测试](docs/verification.md)。
+**试着查一盘错料。** 打开 [双板报告](https://toyeerq-glitch.github.io/reelplan-eda/demo/boards.html) 或本地 `out/demo/boards/report.html`，点“上料复核” → “I-01” → “R1”。同为 0603，槽 3 应为 `R-1K` 却读到 `R-10K`。可以查到 RP-I / A1 / STD 顶面 R1、R2 的毫米坐标和 BOM、贴片表原始行。切到 I-02 可见更正结果，历史记录保留。RP-S 上同名的 R1 独立核对。
 
-- [立项目标原文](docs/goals.md) · [立项验收基线](docs/baseline.md) · [数据接口](docs/contract.md)
-- 验收同时保留打平、无解、错料和篡改动作的反例。扫码仅检查录入标识，工具不控制设备。
-- 核心目标环境为 Python 3.10+ 标准库。实时导出另需嘉立创 EDA 专业版桌面客户端，离线复验不依赖模型。
+如果希望在其他目录运行命令，可选用虚拟环境执行 `python -m pip install .`，安装后运行 `reelplan --help`。示例、工程与复验脚本随源码分发。
 
-## 来源与许可
+## 单独运行案例
 
-原创代码与示例按 [MIT](LICENSE) 授权。开发使用 Codex 辅助编写代码、测试与说明，采用嘉立创 EDA 官方 [CLI Skill](https://github.com/easyeda/easyeda-cli-skill) 和 [EPRJ3 Skill](https://github.com/easyeda/easyeda-eprj3-skill) 作为工程工具。嘉立创 EDA 客户端另行获取。
+下列各行都能从仓库根目录独立运行。第 4、6、7 行故意提供反例，分别应返回 **3、3、1**。
 
-#嘉立创EDA AI生态热身赛
+```console
+python -X utf8 -m reelplan run examples/boards/batch.json --oracle --scans examples/boards/scans.json --require-all --out out/boards
+python -X utf8 -m reelplan run examples/four/batch.json --oracle --scans examples/four/scans.json --out out/four
+python -X utf8 -m reelplan run examples/gap.json --oracle --out out/gap
+python -X utf8 -m reelplan run examples/middle.json --oracle --out out/middle
+python -X utf8 -m reelplan run examples/edge.json --oracle --out out/edge
+python -X utf8 -m reelplan run examples/boards/alt/batch.json --oracle --out out/changed
+python -X utf8 -m reelplan run examples/four/batch.json --scans examples/four/scans.json --require-all --out out/cover
+```
+
+| 输入与报告 | 预期结果 | 退出码 |
+|---|---|---:|
+| 1 · [双板](https://toyeerq-glitch.github.io/reelplan-eda/demo/boards.html) | 应贴 9 个位号，手焊排除 3 个。两单各 10 板。先做 S 再做 I，装入由 4 次降到 3 次，两单末轮标识都通过 | 0 |
+| 2 · [四工单](https://toyeerq-glitch.github.io/reelplan-eda/demo/four.html) | 应贴 13 个，排除 R3。原序、单起点、多起点、联合分别装入 7、6、5、5 次。R → P → Q → S 达到下界。Q 四轮依次为错料、对调、漏扫、纠正 | 0 |
+| 3 · [双槽宽盘](https://toyeerq-glitch.github.io/reelplan-eda/demo/gap.html) | 同序对照，三种基线均为 6，联合为 5 | 0 |
+| 4 · [锁中槽](https://toyeerq-glitch.github.io/reelplan-eda/demo/middle.html) | 两头空位不相邻，已证不可行，无可执行动作单 | 3 |
+| 5 · [锁边槽](https://toyeerq-glitch.github.io/reelplan-eda/demo/edge.html) | W 占槽 2、3，装入一次 | 0 |
+| 6 · [仅改 R1](https://toyeerq-glitch.github.io/reelplan-eda/demo/changed.html) | 改用另一内部料号，阻值和坐标相同。原四槽机容不下五种料 | 3 |
+| 7 · 全批交接 | 和第 2 行使用相同的扫码记录，仅 Q 末轮通过，R、P、S 未扫 | 1 |
+
+`actions.csv` 给出逐槽动作，`comparison.json` 保留四种方案。`checks.json` 中的 `latest`、`unscanned` 与 `all_jobs_ok` 区分已扫工单与全批。现场录入应通过 `record` 绑定需求和计划摘要，复核时加 `--require-all --require-bound`。随附模拟数据未绑定，强制绑定应返回 2。[输入格式、复查命令和退出码](docs/input.md)
+
+## 动作单能否独立复验
+
+先运行快速复验，再执行以下命令。
+
+```console
+python -X utf8 -m reelplan verify out/demo/four
+python -X utf8 reelplan/replay.py out/demo/four/problem.json out/demo/four/plan.json
+python -X utf8 reelplan/replay.py out/demo/four/problem.json out/demo/tampered/plan.json
+```
+
+- `verify` 复核记录、摘要、动作、扫码和报告。它退出 0 说明记录可复核。原始判定在返回的 `exit` 字段，未扫工单不会因此通过。
+- [独立脚本](reelplan/replay.py)只读取需求与动作单。原单装入 5 次、卸下 3 次。副本删除必要装料后应退出 1，在第 3 步工单 Q 报 `missing_part`，缺 C。回放核对可行性和计数，最优性另查下界和穷举。
+
+## 复跑工程、测试和模型
+
+| 想核实的内容 | 入口与实测证据 |
+|---|---|
+| G1　从专业版提取制造表 | [CLI 实操和 R1 改料实验](docs/eda.md) · [原始导出](examples/boards/) · [导出与差异记录](evidence/live-export.json) |
+| G2　策略、预算与反例 | [接口约定](docs/contract.md) · [求解原理](docs/solver.md) · [手算基线](docs/baseline.md) |
+| G3　错料、错槽与漏扫 | [扫码复查](docs/input.md) · [命令行记录](evidence/terminal.json) · [反例测试](tests/test_scan.py) |
+| G4　回放与穷举 | [独立核验说明](docs/verification.md) · [测试与交叉检查](evidence/quality.json) |
+| 代码助手与本地模型 | [提示词与判定标准](docs/prompts.md) · [可复用技能](skills/reelplan/SKILL.md) · [逐模型样例、版本与命令](docs/models.md) · [采纳和拒绝记录](evidence/guide.json) |
+
+```console
+python -X utf8 -B -m unittest discover -s tests
+python -X utf8 -B tools/check_demo.py
+python -X utf8 -B tools/check_models.py
+```
+
+预期通过 130 项回归测试，六份网页报告与重新生成的结果逐字节一致，11 份模型记录能从随附向量离线重算。两套独立核验还覆盖 3,100 和 8,000 个生成小例，后者的 19,184 次删项均被拒绝并定位。比较范围、种子和复跑命令见[目标验收表](docs/acceptance.md)。
+
+模型仅帮助检索操作手册。程序先重做核验，再结合本机模型向量和词项选择章节。建议与已核实事实不符时拒绝采纳。11 份权重均通过 15 道标准题，额外的 10 道独立问题各通过 6–9 道。[失败记录](evidence/model-pilots.json)也已保留。模型不参与排程、扫码判定或设备操作。
+
+## 使用边界与来源
+
+- 单机、每种料号一盘且余量充足，工单可重排。机台预装、锁槽、盘码、占宽与批量需自行核实。预算不足时可以只得到可行解或未决结果。
+- 两块板是为本项目自绘的示例工程，制造数据由专业版 4.1.140 实际导出。未制板或上产线。内部料号、机台和扫码为示例。盘码相符仍须核实实物、极性和余量。装入数不能换算为实测工时、费用或良率。
+- 视频由真实终端日志和离线报告的操作画面剪辑，压缩了等待时间，使用 [Kokoro v1.1 zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) 合成普通话配音。
+- 开发使用 Codex，Claude Code 接入 DeepSeek 参与反例审查。工程工作参考嘉立创 EDA 官方 [CLI Skill](https://github.com/easyeda/easyeda-cli-skill) 和 [EPRJ3 Skill](https://github.com/easyeda/easyeda-eprj3-skill)。[立项目标原文](docs/goals.md) · [相关开源项目和差异](docs/references.md) · [开发记录](https://github.com/toyeerq-glitch/reelplan-eda/commits/main/)
+
+原创代码与示例按 [MIT](LICENSE) 授权。客户端和可选模型独立获取，分别遵循其许可。
