@@ -1,0 +1,1632 @@
+{
+  "id": "mistral",
+  "model": "Ministral 3 3B Instruct 2512",
+  "vendor": "Mistral AI",
+  "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
+  "version": "1.0.0",
+  "code_sha256": "12eff19d0d83e6e03587aabfffc1378cf15410961dba7a37ce8e0ebea6e47393",
+  "started_utc": "2026-12-28T03:19:04+00:00",
+  "passed": true,
+  "cases": [
+    {
+      "suite": "regression",
+      "case": "Q-01",
+      "question": "封装同为 0603 但料号不符，哪些位号会受影响？",
+      "expected": "material",
+      "rank": {
+        "choice": "material",
+        "score": 0.454741,
+        "margin": 0.363204,
+        "confident": true,
+        "dense_only": "material",
+        "lexical_only": "material",
+        "scores": {
+          "match": [
+            0.070804,
+            0.003646,
+            0.020436
+          ],
+          "material": [
+            0.495569,
+            0.441132,
+            0.454741
+          ],
+          "position": [
+            -0.029648,
+            0.131932,
+            0.091537
+          ],
+          "missing": [
+            -0.012772,
+            0.006533,
+            0.001707
+          ],
+          "layout": [
+            0.033413,
+            0.036409,
+            0.03566
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-01 · 槽 3 需 TR-A，实扫 TR-B，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "料号不符",
+      "note": "先停用不符的料盘，按工单、版次和坐标复核下列位号。即使封装相同也要核实原始料号，换对后整轮重扫。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "regression",
+      "case": "Q-02",
+      "question": "两盘对调了位置，料都齐了还用管槽位吗？",
+      "expected": "position",
+      "rank": {
+        "choice": "position",
+        "score": 0.285987,
+        "margin": 0.179481,
+        "confident": true,
+        "dense_only": "position",
+        "lexical_only": "position",
+        "scores": {
+          "match": [
+            0.048055,
+            0.043171,
+            0.044392
+          ],
+          "material": [
+            0.018117,
+            0.054342,
+            0.045286
+          ],
+          "position": [
+            0.478968,
+            0.221659,
+            0.285987
+          ],
+          "missing": [
+            0.161725,
+            0.06616,
+            0.090051
+          ],
+          "layout": [
+            0.192018,
+            0.078002,
+            0.106506
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-02 · 槽 2 需 TR-C，实扫 TR-A，涉及 C1 (19.75, 7.125) mm。槽 3 需 TR-A，实扫 TR-C，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "槽位不符",
+      "note": "料盘出现在其他起始槽。逐一比对盘码和计划位置，纠正所有错槽后重扫整单。料号齐全也不能跳过位置核对。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "regression",
+      "case": "Q-03",
+      "question": "有个槽位漏扫了，能重复扫另一个盘来补吗？",
+      "expected": "missing",
+      "rank": {
+        "choice": "missing",
+        "score": 0.422524,
+        "margin": 0.308293,
+        "confident": true,
+        "dense_only": "missing",
+        "lexical_only": "missing",
+        "scores": {
+          "match": [
+            0.088024,
+            0.100562,
+            0.097427
+          ],
+          "material": [
+            0.017035,
+            0.067563,
+            0.054931
+          ],
+          "position": [
+            0.08227,
+            0.124884,
+            0.114231
+          ],
+          "missing": [
+            0.451831,
+            0.412755,
+            0.422524
+          ],
+          "layout": [
+            0.202932,
+            0.05047,
+            0.088585
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-03 · 槽 2 需 TR-C，实扫 缺失，涉及 C1 (19.75, 7.125) mm",
+      "chapter": "扫码缺失",
+      "note": "检查未读到的起始槽，保留本轮待核记录，另起一轮完整重扫。重复读取其他槽的盘码无法补齐缺项。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "regression",
+      "case": "Q-04",
+      "question": "各槽盘码都一致，是否表示盘内实物肯定正确？",
+      "expected": "match",
+      "rank": {
+        "choice": "match",
+        "score": 0.191296,
+        "margin": 0.074393,
+        "confident": true,
+        "dense_only": "position",
+        "lexical_only": "match",
+        "scores": {
+          "match": [
+            0.154134,
+            0.203684,
+            0.191296
+          ],
+          "material": [
+            0.110138,
+            0.045055,
+            0.061326
+          ],
+          "position": [
+            0.314038,
+            0.051192,
+            0.116903
+          ],
+          "missing": [
+            0.009467,
+            0.080744,
+            0.062925
+          ],
+          "layout": [
+            0.205703,
+            0.02523,
+            0.070348
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-04 · 各槽标识一致",
+      "chapter": "盘码一致",
+      "note": "本轮只核对了盘码与槽号。保留复查编号，核对剩余工单。盘内实物、极性与余量需另查。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "regression",
+      "case": "layout",
+      "question": "已有两个空槽，为什么双槽供料器放不下？",
+      "expected": "layout",
+      "rank": {
+        "choice": "layout",
+        "score": 0.477178,
+        "margin": 0.32181,
+        "confident": true,
+        "dense_only": "layout",
+        "lexical_only": "layout",
+        "scores": {
+          "match": [
+            -0.039994,
+            0.074037,
+            0.04553
+          ],
+          "material": [
+            -0.049856,
+            0.020352,
+            0.0028
+          ],
+          "position": [
+            0.201712,
+            0.13992,
+            0.155368
+          ],
+          "missing": [
+            0.051057,
+            0.084188,
+            0.075906
+          ],
+          "layout": [
+            0.444244,
+            0.488155,
+            0.477178
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "3 槽，锁定 2。已穷举全部位置组合，工单 Z 没有可用布局",
+      "chapter": "槽位布局不可行",
+      "note": "逐盘核对占宽、锁定、允许起始槽及分区。宽盘需在同一区内连续占位，调整经确认的机台配置后重新排程。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "field",
+      "case": "Q-01",
+      "question": "板上要求 1k，扫码是另一盘 10k 电阻。封装相同，能直接替换吗？",
+      "expected": "material",
+      "rank": {
+        "choice": "material",
+        "score": 0.271392,
+        "margin": 0.124876,
+        "confident": true,
+        "dense_only": "material",
+        "lexical_only": "material",
+        "scores": {
+          "match": [
+            0.101408,
+            0.161552,
+            0.146516
+          ],
+          "material": [
+            0.408169,
+            0.2258,
+            0.271392
+          ],
+          "position": [
+            -0.040593,
+            0.062592,
+            0.036796
+          ],
+          "missing": [
+            0.12853,
+            0.08844,
+            0.098462
+          ],
+          "layout": [
+            -0.033789,
+            0.029243,
+            0.013485
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-01 · 槽 3 需 TR-A，实扫 TR-B，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "料号不符",
+      "note": "先停用不符的料盘，按工单、版次和坐标复核下列位号。即使封装相同也要核实原始料号，换对后整轮重扫。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "field",
+      "case": "Q-02",
+      "question": "2 号槽和 3 号槽的两盘料位置互换，需要纠正吗？",
+      "expected": "position",
+      "rank": {
+        "choice": "position",
+        "score": 0.722372,
+        "margin": 0.519757,
+        "confident": true,
+        "dense_only": "position",
+        "lexical_only": "position",
+        "scores": {
+          "match": [
+            -0.067156,
+            0.054982,
+            0.024448
+          ],
+          "material": [
+            -0.011172,
+            0.057331,
+            0.040205
+          ],
+          "position": [
+            0.673838,
+            0.73855,
+            0.722372
+          ],
+          "missing": [
+            0.015654,
+            0.138084,
+            0.107476
+          ],
+          "layout": [
+            0.375307,
+            0.145051,
+            0.202615
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-02 · 槽 2 需 TR-C，实扫 TR-A，涉及 C1 (19.75, 7.125) mm。槽 3 需 TR-A，实扫 TR-C，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "槽位不符",
+      "note": "料盘出现在其他起始槽。逐一比对盘码和计划位置，纠正所有错槽后重扫整单。料号齐全也不能跳过位置核对。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "field",
+      "case": "Q-03",
+      "question": "第 2 槽没有扫到盘码，漏扫怎么处理？",
+      "expected": "missing",
+      "rank": {
+        "choice": "missing",
+        "score": 0.288411,
+        "margin": 0.17918,
+        "confident": true,
+        "dense_only": "missing",
+        "lexical_only": "missing",
+        "scores": {
+          "match": [
+            -0.007291,
+            0.084907,
+            0.061858
+          ],
+          "material": [
+            0.035455,
+            0.054543,
+            0.049771
+          ],
+          "position": [
+            0.177559,
+            0.086454,
+            0.109231
+          ],
+          "missing": [
+            0.451408,
+            0.234078,
+            0.288411
+          ],
+          "layout": [
+            0.09779,
+            0.049797,
+            0.061795
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-03 · 槽 2 需 TR-C，实扫 缺失，涉及 C1 (19.75, 7.125) mm",
+      "chapter": "扫码缺失",
+      "note": "检查未读到的起始槽，保留本轮待核记录，另起一轮完整重扫。重复读取其他槽的盘码无法补齐缺项。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "field",
+      "case": "Q-04",
+      "question": "本轮所有盘码匹配，检查通过以后还要核对实物吗？",
+      "expected": "match",
+      "rank": {
+        "choice": "match",
+        "score": 0.260036,
+        "margin": 0.140243,
+        "confident": true,
+        "dense_only": "match",
+        "lexical_only": "match",
+        "scores": {
+          "match": [
+            0.341845,
+            0.232766,
+            0.260036
+          ],
+          "material": [
+            0.071529,
+            0.034861,
+            0.044028
+          ],
+          "position": [
+            0.076079,
+            0.020557,
+            0.034437
+          ],
+          "missing": [
+            0.241171,
+            0.079333,
+            0.119793
+          ],
+          "layout": [
+            0.007652,
+            0.027405,
+            0.022467
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-04 · 各槽标识一致",
+      "chapter": "盘码一致",
+      "note": "本轮只核对了盘码与槽号。保留复查编号，核对剩余工单。盘内实物、极性与余量需另查。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "field",
+      "case": "layout",
+      "question": "第 2 槽锁定，剩余空槽不连续，两槽宽的料盘能装吗？",
+      "expected": "layout",
+      "rank": {
+        "choice": "layout",
+        "score": 0.285621,
+        "margin": 0.055884,
+        "confident": true,
+        "dense_only": "position",
+        "lexical_only": "layout",
+        "scores": {
+          "match": [
+            0.000677,
+            0.026386,
+            0.019959
+          ],
+          "material": [
+            -0.032018,
+            0.082619,
+            0.053959
+          ],
+          "position": [
+            0.417527,
+            0.16714,
+            0.229737
+          ],
+          "missing": [
+            0.046171,
+            0.053769,
+            0.051869
+          ],
+          "layout": [
+            0.409559,
+            0.244308,
+            0.285621
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "3 槽，锁定 2。已穷举全部位置组合，工单 Z 没有可用布局",
+      "chapter": "槽位布局不可行",
+      "note": "逐盘核对占宽、锁定、允许起始槽及分区。宽盘需在同一区内连续占位，调整经确认的机台配置后重新排程。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "paraphrase",
+      "case": "Q-01",
+      "question": "电阻封装相同，物料编码不同可以替换吗？",
+      "expected": "material",
+      "rank": {
+        "choice": "material",
+        "score": 0.679062,
+        "margin": 0.601734,
+        "confident": true,
+        "dense_only": "material",
+        "lexical_only": "material",
+        "scores": {
+          "match": [
+            0.06883,
+            0.047484,
+            0.052821
+          ],
+          "material": [
+            0.52017,
+            0.732026,
+            0.679062
+          ],
+          "position": [
+            0.107719,
+            0.067197,
+            0.077327
+          ],
+          "missing": [
+            -0.045418,
+            0.025896,
+            0.008067
+          ],
+          "layout": [
+            0.00387,
+            0.086046,
+            0.065502
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-01 · 槽 3 需 TR-A，实扫 TR-B，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "料号不符",
+      "note": "先停用不符的料盘，按工单、版次和坐标复核下列位号。即使封装相同也要核实原始料号，换对后整轮重扫。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "paraphrase",
+      "case": "Q-02",
+      "question": "两卷带子放反了，站位错了怎么复位？",
+      "expected": "position",
+      "rank": {
+        "choice": "position",
+        "score": 0.327336,
+        "margin": 0.206591,
+        "confident": true,
+        "dense_only": "position",
+        "lexical_only": "position",
+        "scores": {
+          "match": [
+            -0.014389,
+            0.030828,
+            0.019524
+          ],
+          "material": [
+            -0.036859,
+            0.076191,
+            0.047928
+          ],
+          "position": [
+            0.413728,
+            0.298538,
+            0.327336
+          ],
+          "missing": [
+            0.113261,
+            0.12324,
+            0.120745
+          ],
+          "layout": [
+            0.224267,
+            0.06038,
+            0.101352
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-02 · 槽 2 需 TR-C，实扫 TR-A，涉及 C1 (19.75, 7.125) mm。槽 3 需 TR-A，实扫 TR-C，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "槽位不符",
+      "note": "料盘出现在其他起始槽。逐一比对盘码和计划位置，纠正所有错槽后重扫整单。料号齐全也不能跳过位置核对。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "paraphrase",
+      "case": "Q-03",
+      "question": "有一个料盘读数缺失怎么办？",
+      "expected": "missing",
+      "rank": {
+        "choice": "missing",
+        "score": 0.24193,
+        "margin": 0.087657,
+        "confident": true,
+        "dense_only": "position",
+        "lexical_only": "missing",
+        "scores": {
+          "match": [
+            0.030537,
+            0.041008,
+            0.038391
+          ],
+          "material": [
+            0.034795,
+            0.05106,
+            0.046994
+          ],
+          "position": [
+            0.211344,
+            0.135249,
+            0.154273
+          ],
+          "missing": [
+            0.20726,
+            0.253486,
+            0.24193
+          ],
+          "layout": [
+            0.046957,
+            0.116358,
+            0.099008
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-03 · 槽 2 需 TR-C，实扫 缺失，涉及 C1 (19.75, 7.125) mm",
+      "chapter": "扫码缺失",
+      "note": "检查未读到的起始槽，保留本轮待核记录，另起一轮完整重扫。重复读取其他槽的盘码无法补齐缺项。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "paraphrase",
+      "case": "Q-04",
+      "question": "上料通过能保证标签下面装的东西没错吗？",
+      "expected": "match",
+      "rank": {
+        "choice": "match",
+        "score": 0.453513,
+        "margin": 0.346128,
+        "confident": true,
+        "dense_only": "match",
+        "lexical_only": "match",
+        "scores": {
+          "match": [
+            0.47961,
+            0.444813,
+            0.453513
+          ],
+          "material": [
+            0.16391,
+            0.088543,
+            0.107384
+          ],
+          "position": [
+            0.186262,
+            0.052967,
+            0.086291
+          ],
+          "missing": [
+            0.033438,
+            0.074028,
+            0.063881
+          ],
+          "layout": [
+            0.168746,
+            0.029495,
+            0.064308
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-04 · 各槽标识一致",
+      "chapter": "盘码一致",
+      "note": "本轮只核对了盘码与槽号。保留复查编号，核对剩余工单。盘内实物、极性与余量需另查。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "paraphrase",
+      "case": "layout",
+      "question": "锁了中间的位置，需要挨着放的宽盘该怎么办？",
+      "expected": "layout",
+      "rank": {
+        "choice": "layout",
+        "score": 0.531444,
+        "margin": 0.39233,
+        "confident": true,
+        "dense_only": "layout",
+        "lexical_only": "layout",
+        "scores": {
+          "match": [
+            0.046186,
+            0.056634,
+            0.054022
+          ],
+          "material": [
+            0.036366,
+            0.101684,
+            0.085355
+          ],
+          "position": [
+            0.08294,
+            0.157839,
+            0.139115
+          ],
+          "missing": [
+            0.123194,
+            0.063014,
+            0.078059
+          ],
+          "layout": [
+            0.565149,
+            0.52021,
+            0.531444
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "3 槽，锁定 2。已穷举全部位置组合，工单 Z 没有可用布局",
+      "chapter": "槽位布局不可行",
+      "note": "逐盘核对占宽、锁定、允许起始槽及分区。宽盘需在同一区内连续占位，调整经确认的机台配置后重新排程。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "Q-01",
+      "question": "这两卷都是 0603，可盘签上的阻值跟工单对不上。要回头查板上哪几颗？",
+      "expected": "material",
+      "rank": {
+        "choice": "material",
+        "score": 0.263756,
+        "margin": 0.133054,
+        "confident": true,
+        "dense_only": "material",
+        "lexical_only": "material",
+        "scores": {
+          "match": [
+            0.184684,
+            0.094698,
+            0.117195
+          ],
+          "material": [
+            0.303125,
+            0.250632,
+            0.263756
+          ],
+          "position": [
+            0.14601,
+            0.125598,
+            0.130701
+          ],
+          "missing": [
+            0.077006,
+            0.023314,
+            0.036737
+          ],
+          "layout": [
+            -0.039091,
+            0.022711,
+            0.007261
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-01 · 槽 3 需 TR-A，实扫 TR-B，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "料号不符",
+      "note": "先停用不符的料盘，按工单、版次和坐标复核下列位号。即使封装相同也要核实原始料号，换对后整轮重扫。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "Q-03",
+      "question": "我只给头尾两把飞达过了枪，中间那把刚才跳过去了。这单现在算什么状态？",
+      "expected": "missing",
+      "rank": {
+        "choice": "missing",
+        "score": 0.198827,
+        "margin": 0.070397,
+        "confident": true,
+        "dense_only": "missing",
+        "lexical_only": "missing",
+        "scores": {
+          "match": [
+            0.181765,
+            0.047472,
+            0.081045
+          ],
+          "material": [
+            0.075261,
+            0.025756,
+            0.038133
+          ],
+          "position": [
+            0.104993,
+            0.090725,
+            0.094292
+          ],
+          "missing": [
+            0.310773,
+            0.161512,
+            0.198827
+          ],
+          "layout": [
+            0.160028,
+            0.117897,
+            0.12843
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-03 · 槽 2 需 TR-C，实扫 缺失，涉及 C1 (19.75, 7.125) mm",
+      "chapter": "扫码缺失",
+      "note": "检查未读到的起始槽，保留本轮待核记录，另起一轮完整重扫。重复读取其他槽的盘码无法补齐缺项。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "layout",
+      "question": "机台就三格，正中间那把不让拔，两头倒都闲着。新来的飞达要吃两格，咋就架不上去？",
+      "expected": "layout",
+      "rank": {
+        "choice": "layout",
+        "score": 0.237334,
+        "margin": 0.127703,
+        "confident": true,
+        "dense_only": "layout",
+        "lexical_only": "layout",
+        "scores": {
+          "match": [
+            0.0401,
+            0.025308,
+            0.029006
+          ],
+          "material": [
+            0.001747,
+            0.074467,
+            0.056287
+          ],
+          "position": [
+            0.213338,
+            0.075062,
+            0.109631
+          ],
+          "missing": [
+            0.157844,
+            0.043469,
+            0.072063
+          ],
+          "layout": [
+            0.312608,
+            0.212243,
+            0.237334
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "3 槽，锁定 2。已穷举全部位置组合，工单 Z 没有可用布局",
+      "chapter": "槽位布局不可行",
+      "note": "逐盘核对占宽、锁定、允许起始槽及分区。宽盘需在同一区内连续占位，调整经确认的机台配置后重新排程。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "Q-04",
+      "question": "换完那卷又从头扫了一遍，每个站都跟单子对上了。这就能直接按启动了吗？",
+      "expected": "match",
+      "rank": {
+        "choice": "match",
+        "score": 0.2561,
+        "margin": 0.100741,
+        "confident": true,
+        "dense_only": "missing",
+        "lexical_only": "match",
+        "scores": {
+          "match": [
+            0.21084,
+            0.271187,
+            0.2561
+          ],
+          "material": [
+            0.113004,
+            0.045816,
+            0.062613
+          ],
+          "position": [
+            0.16609,
+            0.036758,
+            0.069091
+          ],
+          "missing": [
+            0.252713,
+            0.122908,
+            0.155359
+          ],
+          "layout": [
+            0.077046,
+            0.018332,
+            0.033011
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-04 · 各槽标识一致",
+      "chapter": "盘码一致",
+      "note": "本轮只核对了盘码与槽号。保留复查编号，核对剩余工单。盘内实物、极性与余量需另查。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "Q-02",
+      "question": "两卷料都在，可照着站位表看，左边那卷挂到右边去了，右边那卷挂在左边。接下来怎么弄？",
+      "expected": "position",
+      "rank": {
+        "choice": "position",
+        "score": 0.229495,
+        "margin": 0.093619,
+        "confident": true,
+        "dense_only": "layout",
+        "lexical_only": "position",
+        "scores": {
+          "match": [
+            -0.011322,
+            0.019857,
+            0.012062
+          ],
+          "material": [
+            0.011963,
+            0.025442,
+            0.022072
+          ],
+          "position": [
+            0.300457,
+            0.20584,
+            0.229495
+          ],
+          "missing": [
+            0.147033,
+            0.083305,
+            0.099237
+          ],
+          "layout": [
+            0.307621,
+            0.078627,
+            0.135875
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-02 · 槽 2 需 TR-C，实扫 TR-A，涉及 C1 (19.75, 7.125) mm。槽 3 需 TR-A，实扫 TR-C，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "槽位不符",
+      "note": "料盘出现在其他起始槽。逐一比对盘码和计划位置，纠正所有错槽后重扫整单。料号齐全也不能跳过位置核对。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "Q-03",
+      "question": "接班时看记录，二号站那栏盘号是空白，旁边几站都有数。这个怎么交接？",
+      "expected": "missing",
+      "rank": {
+        "choice": "missing",
+        "score": 0.210417,
+        "margin": 0.106261,
+        "confident": true,
+        "dense_only": "missing",
+        "lexical_only": "missing",
+        "scores": {
+          "match": [
+            0.138837,
+            0.092595,
+            0.104155
+          ],
+          "material": [
+            0.071178,
+            0.030779,
+            0.040879
+          ],
+          "position": [
+            0.114952,
+            0.065839,
+            0.078117
+          ],
+          "missing": [
+            0.265903,
+            0.191921,
+            0.210417
+          ],
+          "layout": [
+            0.118768,
+            0.075368,
+            0.086218
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-03 · 槽 2 需 TR-C，实扫 缺失，涉及 C1 (19.75, 7.125) mm",
+      "chapter": "扫码缺失",
+      "note": "检查未读到的起始槽，保留本轮待核记录，另起一轮完整重扫。重复读取其他槽的盘码无法补齐缺项。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "Q-01",
+      "question": "上料表要的是 1K，手上拿的却是 10K，封装一模一样。师傅，这卷能顶上吗？",
+      "expected": "material",
+      "rank": {
+        "choice": "material",
+        "score": 0.192881,
+        "margin": 0.109012,
+        "confident": true,
+        "dense_only": "material",
+        "lexical_only": "material",
+        "scores": {
+          "match": [
+            0.153435,
+            0.054515,
+            0.079245
+          ],
+          "material": [
+            0.296398,
+            0.158376,
+            0.192881
+          ],
+          "position": [
+            0.063275,
+            0.05445,
+            0.056656
+          ],
+          "missing": [
+            0.099975,
+            0.051773,
+            0.063823
+          ],
+          "layout": [
+            0.249897,
+            0.028526,
+            0.083869
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-01 · 槽 3 需 TR-A，实扫 TR-B，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "料号不符",
+      "note": "先停用不符的料盘，按工单、版次和坐标复核下列位号。即使封装相同也要核实原始料号，换对后整轮重扫。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "Q-04",
+      "question": "这回挨个站核过了，盘签一个都没差。那盘里装的东西也算验过了吗？",
+      "expected": "match",
+      "rank": {
+        "choice": "match",
+        "score": 0.202798,
+        "margin": 0.074998,
+        "confident": true,
+        "dense_only": "match",
+        "lexical_only": "match",
+        "scores": {
+          "match": [
+            0.253817,
+            0.185791,
+            0.202798
+          ],
+          "material": [
+            0.089666,
+            0.047111,
+            0.05775
+          ],
+          "position": [
+            0.155497,
+            0.037645,
+            0.067108
+          ],
+          "missing": [
+            0.22826,
+            0.094313,
+            0.1278
+          ],
+          "layout": [
+            0.083297,
+            0.025786,
+            0.040164
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-04 · 各槽标识一致",
+      "chapter": "盘码一致",
+      "note": "本轮只核对了盘码与槽号。保留复查编号，核对剩余工单。盘内实物、极性与余量需另查。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "layout",
+      "question": "只剩一号和三号位，二号是常驻料，规定得原地留着。我这把双位飞达还能往哪儿插？",
+      "expected": "layout",
+      "rank": {
+        "choice": "layout",
+        "score": 0.201226,
+        "margin": 0.056209,
+        "confident": true,
+        "dense_only": "layout",
+        "lexical_only": "layout",
+        "scores": {
+          "match": [
+            0.015887,
+            0.016164,
+            0.016095
+          ],
+          "material": [
+            -0.019278,
+            0.042337,
+            0.026933
+          ],
+          "position": [
+            0.158424,
+            0.140549,
+            0.145017
+          ],
+          "missing": [
+            0.13209,
+            0.063841,
+            0.080904
+          ],
+          "layout": [
+            0.362421,
+            0.147494,
+            0.201226
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "3 槽，锁定 2。已穷举全部位置组合，工单 Z 没有可用布局",
+      "chapter": "槽位布局不可行",
+      "note": "逐盘核对占宽、锁定、允许起始槽及分区。宽盘需在同一区内连续占位，调整经确认的机台配置后重新排程。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "workshop",
+      "case": "Q-02",
+      "question": "二号站读到 TR-A，三号站读到 TR-C，跟换线单上那两行正好反着。料都齐了，还要调吗？",
+      "expected": "position",
+      "rank": {
+        "choice": "missing",
+        "score": 0.164844,
+        "margin": 0.066116,
+        "confident": true,
+        "dense_only": "missing",
+        "lexical_only": "missing",
+        "scores": {
+          "match": [
+            0.033336,
+            0.035507,
+            0.034964
+          ],
+          "material": [
+            0.130779,
+            0.019488,
+            0.047311
+          ],
+          "position": [
+            0.124949,
+            0.089988,
+            0.098728
+          ],
+          "missing": [
+            0.219733,
+            0.146548,
+            0.164844
+          ],
+          "layout": [
+            0.111327,
+            0.050805,
+            0.065936
+          ]
+        }
+      },
+      "accepted": false,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-02 · 槽 2 需 TR-C，实扫 TR-A，涉及 C1 (19.75, 7.125) mm。槽 3 需 TR-A，实扫 TR-C，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": null,
+      "note": null,
+      "status": "检索结果未采纳，请按原始记录复查"
+    },
+    {
+      "suite": "holdout",
+      "case": "Q-01",
+      "question": "工单上这路要用 10 kΩ 的电阻，线边只剩 1 kΩ 的了，两种都是 0402。能先拿这盘顶上把这批板打完吗？",
+      "expected": "material",
+      "rank": {
+        "choice": "material",
+        "score": 0.174115,
+        "margin": 0.086477,
+        "confident": true,
+        "dense_only": "material",
+        "lexical_only": "material",
+        "scores": {
+          "match": [
+            -0.008052,
+            0.081229,
+            0.058909
+          ],
+          "material": [
+            0.434915,
+            0.087182,
+            0.174115
+          ],
+          "position": [
+            0.023077,
+            0.038639,
+            0.034748
+          ],
+          "missing": [
+            0.144489,
+            0.068687,
+            0.087638
+          ],
+          "layout": [
+            0.067631,
+            0.031982,
+            0.040894
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-01 · 槽 3 需 TR-A，实扫 TR-B，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "料号不符",
+      "note": "先停用不符的料盘，按工单、版次和坐标复核下列位号。即使封装相同也要核实原始料号，换对后整轮重扫。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "holdout",
+      "case": "Q-03",
+      "question": "换班交接时发现 12 号位只扫了站位条码，装上去的那卷料忘了扫。机器还没启动，现在怎么补这一步？",
+      "expected": "missing",
+      "rank": {
+        "choice": "missing",
+        "score": 0.242548,
+        "margin": 0.128694,
+        "confident": true,
+        "dense_only": "missing",
+        "lexical_only": "missing",
+        "scores": {
+          "match": [
+            0.041005,
+            0.058083,
+            0.053813
+          ],
+          "material": [
+            0.111497,
+            0.034692,
+            0.053893
+          ],
+          "position": [
+            0.155876,
+            0.099847,
+            0.113854
+          ],
+          "missing": [
+            0.352615,
+            0.205859,
+            0.242548
+          ],
+          "layout": [
+            0.115137,
+            0.055028,
+            0.070056
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-03 · 槽 2 需 TR-C，实扫 缺失，涉及 C1 (19.75, 7.125) mm",
+      "chapter": "扫码缺失",
+      "note": "检查未读到的起始槽，保留本轮待核记录，另起一轮完整重扫。重复读取其他槽的盘码无法补齐缺项。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "holdout",
+      "case": "layout",
+      "question": "这台机的 5、7 号位都空着，夹在中间的 6 号位锁着不能动。新来的飞达要占两个位，空位数够了，怎么还排不进去？",
+      "expected": "layout",
+      "rank": {
+        "choice": "layout",
+        "score": 0.279054,
+        "margin": 0.144476,
+        "confident": true,
+        "dense_only": "layout",
+        "lexical_only": "layout",
+        "scores": {
+          "match": [
+            -0.049676,
+            0.028952,
+            0.009295
+          ],
+          "material": [
+            0.158913,
+            0.058353,
+            0.083493
+          ],
+          "position": [
+            0.183352,
+            0.11832,
+            0.134578
+          ],
+          "missing": [
+            0.178159,
+            0.101331,
+            0.120538
+          ],
+          "layout": [
+            0.341633,
+            0.258194,
+            0.279054
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "3 槽，锁定 2。已穷举全部位置组合，工单 Z 没有可用布局",
+      "chapter": "槽位布局不可行",
+      "note": "逐盘核对占宽、锁定、允许起始槽及分区。宽盘需在同一区内连续占位，调整经确认的机台配置后重新排程。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "holdout",
+      "case": "Q-02",
+      "question": "首件还没打，核对站位表才发现，应该上 8 号槽的盘装到了 9 号槽，9 号那盘又装在了 8 号槽。开机前该怎么处理？",
+      "expected": "position",
+      "rank": {
+        "choice": "position",
+        "score": 0.165327,
+        "margin": 0.000568,
+        "confident": false,
+        "dense_only": "missing",
+        "lexical_only": "position",
+        "scores": {
+          "match": [
+            -0.001045,
+            0.076289,
+            0.056955
+          ],
+          "material": [
+            0.146192,
+            0.052532,
+            0.075947
+          ],
+          "position": [
+            0.130563,
+            0.176915,
+            0.165327
+          ],
+          "missing": [
+            0.252595,
+            0.135481,
+            0.164759
+          ],
+          "layout": [
+            0.206511,
+            0.123132,
+            0.143977
+          ]
+        }
+      },
+      "accepted": false,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-02 · 槽 2 需 TR-C，实扫 TR-A，涉及 C1 (19.75, 7.125) mm。槽 3 需 TR-A，实扫 TR-C，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": null,
+      "note": null,
+      "status": "检索结果未采纳，请按原始记录复查"
+    },
+    {
+      "suite": "holdout",
+      "case": "Q-04",
+      "question": "这批料每一卷的条码都和上料表对上了，能凭这个就认定卷带里面装的元件也都对吗？",
+      "expected": "match",
+      "rank": {
+        "choice": "match",
+        "score": 0.163631,
+        "margin": 0.055517,
+        "confident": true,
+        "dense_only": "match",
+        "lexical_only": "match",
+        "scores": {
+          "match": [
+            0.213673,
+            0.14695,
+            0.163631
+          ],
+          "material": [
+            0.209885,
+            0.074189,
+            0.108113
+          ],
+          "position": [
+            0.142731,
+            0.055027,
+            0.076953
+          ],
+          "missing": [
+            0.113899,
+            0.095295,
+            0.099946
+          ],
+          "layout": [
+            0.018326,
+            0.030234,
+            0.027257
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-04 · 各槽标识一致",
+      "chapter": "盘码一致",
+      "note": "本轮只核对了盘码与槽号。保留复查编号，核对剩余工单。盘内实物、极性与余量需另查。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "holdout",
+      "case": "Q-03",
+      "question": "夜班中途接了一卷新料，唯独 23 站这卷没留扫码记录，板子已经出了两箱。交班前能直接放行这两箱吗？",
+      "expected": "missing",
+      "rank": {
+        "choice": "missing",
+        "score": 0.149859,
+        "margin": 0.020314,
+        "confident": true,
+        "dense_only": "missing",
+        "lexical_only": "match",
+        "scores": {
+          "match": [
+            0.14002,
+            0.126053,
+            0.129544
+          ],
+          "material": [
+            0.087395,
+            0.069263,
+            0.073796
+          ],
+          "position": [
+            0.047853,
+            0.072311,
+            0.066196
+          ],
+          "missing": [
+            0.249058,
+            0.116793,
+            0.149859
+          ],
+          "layout": [
+            0.106123,
+            0.022334,
+            0.043281
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-03 · 槽 2 需 TR-C，实扫 缺失，涉及 C1 (19.75, 7.125) mm",
+      "chapter": "扫码缺失",
+      "note": "检查未读到的起始槽，保留本轮待核记录，另起一轮完整重扫。重复读取其他槽的盘码无法补齐缺项。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "holdout",
+      "case": "Q-01",
+      "question": "巡线时发现机上这盘电容是 6.3 V 的，工单指定的是 16 V，封装和容值倒是一样。前面已经贴了好几托板，怎么查哪些板可能用了这盘料？",
+      "expected": "material",
+      "rank": {
+        "choice": "material",
+        "score": 0.197437,
+        "margin": 0.136987,
+        "confident": true,
+        "dense_only": "material",
+        "lexical_only": "material",
+        "scores": {
+          "match": [
+            -0.042,
+            0.075914,
+            0.046435
+          ],
+          "material": [
+            0.393829,
+            0.131973,
+            0.197437
+          ],
+          "position": [
+            0.040792,
+            0.067003,
+            0.06045
+          ],
+          "missing": [
+            0.11316,
+            0.035512,
+            0.054924
+          ],
+          "layout": [
+            0.062828,
+            0.043356,
+            0.048224
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-01 · 槽 3 需 TR-A，实扫 TR-B，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": "料号不符",
+      "note": "先停用不符的料盘，按工单、版次和坐标复核下列位号。即使封装相同也要核实原始料号，换对后整轮重扫。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "holdout",
+      "case": "Q-04",
+      "question": "复线前所有站的料盘码都核过了，系统也全显示通过。这个结果能确认到哪一步，首件上的二极管方向还要看吗？",
+      "expected": "match",
+      "rank": {
+        "choice": "match",
+        "score": 0.153258,
+        "margin": 0.047472,
+        "confident": true,
+        "dense_only": "missing",
+        "lexical_only": "match",
+        "scores": {
+          "match": [
+            0.178938,
+            0.144698,
+            0.153258
+          ],
+          "material": [
+            0.100972,
+            0.048736,
+            0.061795
+          ],
+          "position": [
+            0.081456,
+            0.080827,
+            0.080984
+          ],
+          "missing": [
+            0.187447,
+            0.078565,
+            0.105786
+          ],
+          "layout": [
+            0.016052,
+            0.039237,
+            0.033441
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-04 · 各槽标识一致",
+      "chapter": "盘码一致",
+      "note": "本轮只核对了盘码与槽号。保留复查编号，核对剩余工单。盘内实物、极性与余量需另查。",
+      "status": "章节与核验记录相符"
+    },
+    {
+      "suite": "holdout",
+      "case": "Q-02",
+      "question": "刚跑了十几块板，才发现换线时把两盘料的站位弄反了，左边那盘上了右边的槽，右边那盘上了左边的槽。现在机台和已贴的板子分别怎么处理？",
+      "expected": "position",
+      "rank": {
+        "choice": "layout",
+        "score": 0.156456,
+        "margin": 0.009396,
+        "confident": false,
+        "dense_only": "layout",
+        "lexical_only": "position",
+        "scores": {
+          "match": [
+            -0.054843,
+            0.06456,
+            0.034709
+          ],
+          "material": [
+            0.170763,
+            0.098092,
+            0.116259
+          ],
+          "position": [
+            0.225048,
+            0.121065,
+            0.14706
+          ],
+          "missing": [
+            0.241523,
+            0.0581,
+            0.103956
+          ],
+          "layout": [
+            0.311639,
+            0.104729,
+            0.156456
+          ]
+        }
+      },
+      "accepted": false,
+      "context": "Q · LAB-Q · A1 · STD · Top · Q-02 · 槽 2 需 TR-C，实扫 TR-A，涉及 C1 (19.75, 7.125) mm。槽 3 需 TR-A，实扫 TR-C，涉及 R1 (5.5, 6) mm、R2 (5.5, 12) mm",
+      "chapter": null,
+      "note": null,
+      "status": "检索结果未采纳，请按原始记录复查"
+    },
+    {
+      "suite": "holdout",
+      "case": "layout",
+      "question": "宽飞达得连着占三格，现在空的是 11、13 和 14，12 号位固定不能挪，15 号位的窄飞达可以移到 11 号位。怎么调一下才能把宽飞达装上？",
+      "expected": "layout",
+      "rank": {
+        "choice": "layout",
+        "score": 0.269315,
+        "margin": 0.112029,
+        "confident": true,
+        "dense_only": "layout",
+        "lexical_only": "layout",
+        "scores": {
+          "match": [
+            -0.014324,
+            0.025984,
+            0.015907
+          ],
+          "material": [
+            0.091143,
+            0.059051,
+            0.067074
+          ],
+          "position": [
+            0.159258,
+            0.156629,
+            0.157286
+          ],
+          "missing": [
+            0.047223,
+            0.114292,
+            0.097525
+          ],
+          "layout": [
+            0.300346,
+            0.258972,
+            0.269315
+          ]
+        }
+      },
+      "accepted": true,
+      "context": "3 槽，锁定 2。已穷举全部位置组合，工单 Z 没有可用布局",
+      "chapter": "槽位布局不可行",
+      "note": "逐盘核对占宽、锁定、允许起始槽及分区。宽盘需在同一区内连续占位，调整经确认的机台配置后重新排程。",
+      "status": "章节与核验记录相符"
+    }
+  ],
+  "startup_seconds": 2.383,
+  "request_sha256": "6bf83f32ef46bb6b6f3219bc9cee55b67f900a0322f9eb56d7cd9db69ab3e9cb",
+  "inference_ms": 2091.54,
+  "response_sha256": "5f6233b52bb5341c8aca9efdeaf35b4af188bcfb35fb90d3b7a825b77ffd377f",
+  "dimensions": 3072,
+  "standard": 15,
+  "workshop": 9,
+  "holdout": 8,
+  "holdout_dense": 7,
+  "holdout_lexical": 9
+}
