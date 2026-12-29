@@ -4,8 +4,8 @@
   "vendor": "DeepSeek",
   "sha256": "a86349a4180c4e6bb43f874c29c404fa2be3f90b15509bd6d86f697dba724ec1",
   "version": "1.1.0",
-  "code_sha256": "917284d1ba85a1bcdf6060c6cb4e08003f3770e82d61656fe7187f000b6f2455",
-  "started_utc": "2026-12-29T05:23:03+00:00",
+  "code_sha256": "20b32b5ac4bfae4f6e7346d978f762c974fe480d3033ee773035513d273ef784",
+  "started_utc": "2026-12-29T05:35:53+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 5.651,
+  "startup_seconds": 5.441,
   "request_sha256": "148a21b92273fb9bd8f5162bf1e89f7336d52596d3683dccbac37ef2d81c6eeb",
-  "inference_ms": 27904.39,
+  "inference_ms": 11869.88,
   "response_sha256": "ff7ca514e25697d3891b4a936cac275ef7a67e0445503a7778ecdca49f8bf3dc",
   "dimensions": 4096,
   "standard": 15,

@@ -9,13 +9,38 @@ sys.path.insert(0, str(ROOT))
 import lab_input
 from reelplan.desk import assistant, localdraft
 from reelplan.desk.app import render_kit
-from reelplan.desk.review import review, verify_record
+from reelplan.desk.review import EXAMPLES, review, verify_record
 from reelplan.files import dump_json, fingerprint, load_json, parse_json
 
 
 def require(test, reason):
     if not test:
         raise ValueError(reason)
+
+
+def check_capture(repeat, *, final=False):
+    code = repeat["case"]
+    require(code in ("indicator", "sensor", "airlight"), "未知的复采案例")
+    a = load_json(ROOT / ("examples/desk/" + code + ".json"))
+    require(fingerprint(a) == repeat["original_digest"], "原始快照不同")
+    lines = a["ipc"].splitlines(keepends=True)
+    require([i["line"] for i in repeat["raw_ipc_changes"]] == [5], "IPC 差异范围不同")
+    for item in repeat["raw_ipc_changes"]:
+        i = item["line"] - 1
+        require(lines[i].rstrip("\r\n") == item["old"] and item["old"].startswith("C  Time:")
+                and item["new"].startswith("C  Time:") and item["old"] != item["new"], "复采时间记录不同")
+        lines[i] = lines[i].replace(item["old"], item["new"])
+    b = dict(a, source=repeat["source"], ipc="".join(lines))
+    require(fingerprint(b) == repeat["repeat_digest"], "复采快照摘要不同")
+    require(b["source"]["project_sha256"] == a["source"]["project_sha256"], "复采源工程不同")
+    opts = EXAMPLES[code][3] if final else dict(need="R1=RP-R0603-1K", separate={"J1": "单列手焊"})
+    pair = review(dict(previous=a, current=b, options=opts))
+    delta = pair["delta"]
+    require(pair["status"] == ("ask" if code == "airlight" else "record") and not delta["changes"]
+            and delta["geometry"]["status"] == delta["net"]["status"] == "match"
+            and delta["same_coordinates"] and delta["same_bom"], "同版复采对照不一致")
+    if final:
+        require(pair["review_id"] == repeat["review_id"], "复采对照的核对编号不同")
 
 
 def main():
@@ -44,24 +69,12 @@ def main():
     else:
         raise ValueError("不应采纳未覆盖料号主题的回答")
     print("不合题反例仍被拒绝")
-    repeat = load_json(records / "recapture.json")
-    a = load_json(ROOT / "examples/desk/indicator.json")
-    require(fingerprint(a) == repeat["original_digest"], "原始快照不同")
-    lines = a["ipc"].splitlines(keepends=True)
-    for item in repeat["raw_ipc_changes"]:
-        i = item["line"] - 1
-        require(lines[i].rstrip("\r\n") == item["old"] and item["old"].startswith("C  Time:")
-                and item["new"].startswith("C  Time:"), "复采时间记录不同")
-        lines[i] = lines[i].replace(item["old"], item["new"])
-    b = dict(a, source=repeat["source"], ipc="".join(lines))
-    require(fingerprint(b) == repeat["repeat_digest"], "复采快照摘要不同")
-    pair = review(dict(previous=a, current=b, options=dict(need="R1=RP-R0603-1K",
-                                                          separate={"J1": "单列手焊"})))
-    delta = pair["delta"]
-    require(pair["status"] == "record" and not delta["changes"] and
-            delta["geometry"]["status"] == delta["net"]["status"] == "match"
-            and delta["same_coordinates"] and delta["same_bom"], "同版复采对照不一致")
-    print("同版两次 IPC 时间不同，位号、连接与受检引脚字段一致。")
+    check_capture(load_json(records / "recapture.json"))
+    repeats = load_json(records / "recapture-final.json")["captures"]
+    require(sorted(v["case"] for v in repeats) == ["airlight", "indicator", "sensor"], "复采样本不完整")
+    for data in repeats:
+        check_capture(data, final=True)
+    print("桌面导入和三板复采已复核。IPC 时间不同，位号、连接与受检引脚字段一致。")
     require(lab_input.DEST.read_bytes() == lab_input.source().encode(), "浏览器试算的输入与原始资料不同")
     print("试算页两版 BOM、坐标、旧单及扫码输入与源文件一致。")
     expected = render_kit()

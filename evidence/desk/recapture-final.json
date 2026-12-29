@@ -1,0 +1,96 @@
+{
+  "scope": "2026-12-29。调用相同版本的 CLI 取数函数从三份本地工程的临时离线副本分别导出。只用时间差异和新来源记录重建复采快照。完整 555 工程不随库发布。",
+  "code": "47d25a077331d2fb8e823435fa70fdea28772784",
+  "captures": [
+    {
+      "case": "indicator",
+      "original_digest": "b4bba44cae273e786456f06e5204f2fa804a1a7a6ba1fe50f3438f7b7321739d",
+      "repeat_digest": "c7fc83caa6c418c49ebb9b0027f184681298bca394a21e0a5c600a3b444b8066",
+      "source": {
+        "client": "4.1.140.8cc86230",
+        "editor": "4.1.140",
+        "mode": "OFFLINE",
+        "project_sha256": "33d2bef6c68daae3acb9e909aa7182b8c29158cf4d2ab13e4b064e6f832ae177",
+        "original_unchanged": true,
+        "session_closed": true,
+        "checks_sha256": "4de3a132db2b12c303474282d3cb074a412869d999558abb10293bddb2b737d6",
+        "bom_sha256": "c48f041fe277567c2a3ea5663a7ca19cc719154156d221c3e341c0b89ba67fcb",
+        "bom_raw_sha256": "c6836bdd1c1f82e5b4c2c54b0926c4524892d83aaaf7940941f7754b925cdb79",
+        "pnp_sha256": "bfd84e5f3cf59d77428886e92b92e43a73ebf4c8a22e739f124d939865013923",
+        "pnp_raw_sha256": "ff58a1928aefcf400f8da002f1856840f47801f77e04475d9f1ca358bbb9c924",
+        "ipc_sha256": "79c5853dc1a8676a0c9d23f59547b5f2a338e15c2a2f52055181703de3c25db0",
+        "ipc_raw_sha256": "79c5853dc1a8676a0c9d23f59547b5f2a338e15c2a2f52055181703de3c25db0",
+        "schNet_sha256": "0fea1ad4c3b0ca570d7b8e143d574804acf553549578c6531b6d98bc45502c7a",
+        "pcbNet_sha256": "0fea1ad4c3b0ca570d7b8e143d574804acf553549578c6531b6d98bc45502c7a"
+      },
+      "raw_ipc_changes": [
+        {
+          "line": 5,
+          "old": "C  Time:12:24:29",
+          "new": "C  Time:13:38:08"
+        }
+      ],
+      "review_id": "ffe9c45ffd4390c30c7b6a89198aa40c4cf3cd7e25cce14b5083350cf8a59abd"
+    },
+    {
+      "case": "sensor",
+      "original_digest": "53c99899354ac289fd6a1a9dbb053747703caaad79ffbc68c541045cfa8ab7af",
+      "repeat_digest": "98eaa484da882a76c2cefd98eb1b51852468bb39189a2fc3a270ed4d2198ea43",
+      "source": {
+        "client": "4.1.140.8cc86230",
+        "editor": "4.1.140",
+        "mode": "OFFLINE",
+        "project_sha256": "a8be87cd15e835d24592807717bf9f747c2292edb0eb32840dff186f30e833e6",
+        "original_unchanged": true,
+        "session_closed": true,
+        "checks_sha256": "4de3a132db2b12c303474282d3cb074a412869d999558abb10293bddb2b737d6",
+        "bom_sha256": "2071f59d1c5251b0b9b621cb41c77f2a1785d608759c8390139bf777d6b5b4fd",
+        "bom_raw_sha256": "6954bcbf6ad8c5f915a5aa4a0443bbb7b960587295ec5eac8b1935017ca279d4",
+        "pnp_sha256": "85961fb6acc64e375b25f6c3f35740f6b95d124f79dbdebcb5ebf1d823d6ffc6",
+        "pnp_raw_sha256": "2dc0cac97ffb0f1538ec649002f9c1137fff3eddd0fbe9e12fd8b122b089488f",
+        "ipc_sha256": "0e3664a4275036e0ff0e0d1f6701724ed83853e33bc274b9247ac871a3e12198",
+        "ipc_raw_sha256": "0e3664a4275036e0ff0e0d1f6701724ed83853e33bc274b9247ac871a3e12198",
+        "schNet_sha256": "747c0aea194459eec97129e1d6c80a32aac7159076830a197fc2e455175da2ae",
+        "pcbNet_sha256": "747c0aea194459eec97129e1d6c80a32aac7159076830a197fc2e455175da2ae"
+      },
+      "raw_ipc_changes": [
+        {
+          "line": 5,
+          "old": "C  Time:12:24:54",
+          "new": "C  Time:13:38:43"
+        }
+      ],
+      "review_id": "440a7784c11d9cf44f74e7e43b6aca1ca02976e9fa87f2c17fb44b93dfd3a5c3"
+    },
+    {
+      "case": "airlight",
+      "original_digest": "6033523413b81eedf6a5d765e8fa0913118134c272ca59cb19c1d9fa6eea9def",
+      "repeat_digest": "7574b2d06766614faaccb8135c6273711654af848d9ece6cb573a10829cb72f3",
+      "source": {
+        "client": "4.1.140.8cc86230",
+        "editor": "4.1.140",
+        "mode": "OFFLINE",
+        "project_sha256": "e2a0299227d9699b7681c84117cec5645a71d900c39fd22152ee3ffb26031a46",
+        "original_unchanged": true,
+        "session_closed": true,
+        "checks_sha256": "a094df09704d5f5b91afdeeeeaa15961a0504087720441089e15075a43999353",
+        "bom_sha256": "684f768b48be55f0300801f58d7556f5173500f73db2fff906809045f6e72b0b",
+        "bom_raw_sha256": "d066e9a1433359cdea4e3e8db2f493bfac580c4e240b86e29c47cfe3a0de280c",
+        "pnp_sha256": "706e7e844257bbca5a5f74f6190de593c730a887604d90257361ac025f978263",
+        "pnp_raw_sha256": "c9ce8f68228491cf19f6f6558802eb2a3a5331192fde468aedcfd424b627dbd7",
+        "ipc_sha256": "4b18c54331630f5fda4146d2bf9c45b228accfded202040463a3d34aff5aaab6",
+        "ipc_raw_sha256": "4b18c54331630f5fda4146d2bf9c45b228accfded202040463a3d34aff5aaab6",
+        "schNet_sha256": "931bdbe221f0e054cbc846b17d5c0cd1b7c25f80a72fc7935d94095b17c650f8",
+        "pcbNet_sha256": "931bdbe221f0e054cbc846b17d5c0cd1b7c25f80a72fc7935d94095b17c650f8"
+      },
+      "raw_ipc_changes": [
+        {
+          "line": 5,
+          "old": "C  Time:12:24:00",
+          "new": "C  Time:13:39:20"
+        }
+      ],
+      "review_id": "47fa1db41648d164879842c08206a8a1be881bf4423e55effc3d85cdab53c269"
+    }
+  ]
+}
