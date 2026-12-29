@@ -14,7 +14,7 @@ from .localdraft import configured, run as local_draft
 
 def _file(path):
     if not path.is_file() or path.stat().st_size > LIMIT:
-        raise ValueError("需要小于 12 MiB 的工程快照文件")
+        raise ValueError("需要不超过 12 MiB 的工程或工单文件")
     return load_json(path)
 
 
@@ -29,7 +29,8 @@ def _inputs(p):
     pick.add_argument("--input", type=Path, help="CLI 取数生成的 JSON 快照")
     pick.add_argument("--sample", choices=tuple(EXAMPLES))
     p.add_argument("--previous", type=Path, help="同一板号的上版快照")
-    p.add_argument("--order", type=Path, help="旧工单包，含 problem、plan 对象，可选 scans")
+    p.add_argument("--order", type=Path, help="原运行目录，或含 problem、plan 和可选 scans 的工单包 JSON")
+    p.add_argument("--scans", type=Path, help="配合原运行目录使用，指定 record 保存的扫码日志")
     p.add_argument("--need", help="客户原话，精确锁料可用 R1=C25804")
     p.add_argument("--slots", type=int)
     p.add_argument("--quantity", type=int)
@@ -37,24 +38,41 @@ def _inputs(p):
     p.add_argument("--boundary", choices=tuple(BOUNDARY))
     p.add_argument("--evidence", help="外置交付说明，仅作人工备注")
     p.add_argument("--separate", action="append", metavar="位号=工序依据")
+    old = p.add_mutually_exclusive_group()
+    old.add_argument("--previous-separate", action="append", metavar="位号=基准版工序依据",
+                     help="单独指定上版工序。默认两版按各自存在的位号共用 --separate")
+    old.add_argument("--previous-none", action="store_true", help="基准版不单列任何工序")
 
 
 def _request(args):
     request = {"sample": args.sample} if args.sample else {"current": _file(args.input)}
     if args.previous:
         request["previous"] = _file(args.previous)
-    if args.order:
+    if args.order and args.order.is_dir():
+        # Accept only these two known files under the explicitly chosen run directory.
+        bundle = {key: _file(args.order / (key + ".json")) for key in ("problem", "plan")}
+        if args.scans:
+            bundle["scans"] = _file(args.scans)
+        request["order"] = bundle
+    elif args.scans:
+        raise ValueError("--scans 只能与指定原运行目录的 --order 一起使用")
+    elif args.order:
         request["order"] = _file(args.order)
     opts = {n: getattr(args, n) for n in ("need", "slots", "quantity", "side", "boundary", "evidence")
             if getattr(args, n) is not None}
-    if args.separate:
+    for field in ("separate", "previous_separate"):
+        values = getattr(args, field)
+        if not values:
+            continue
         notes = {}
-        for value in args.separate:
+        for value in values:
             ref, _, why = value.partition("=")
             if ref in notes or not why:
-                raise ValueError("--separate 应为不重复的 位号=工序依据")
+                raise ValueError(f"--{field.replace('_', '-')} 应为不重复的 位号=工序依据")
             notes[ref] = why
-        opts["separate"] = notes
+        opts[field] = notes
+    if args.previous_none:
+        opts["previous_separate"] = {}
     request["options"] = opts
     return request
 

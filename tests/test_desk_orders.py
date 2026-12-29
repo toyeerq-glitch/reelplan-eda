@@ -16,6 +16,11 @@ def inputs():
                 options=dict(need="R1=RP-R0603-1K", separate={"J1": "手工装配"}))
 
 
+def bind_scans(order):
+    order["scans"].update(problem_sha256=fingerprint(order["problem"]),
+                          plan_sha256=fingerprint(order["plan"]))
+
+
 class OrderTest(unittest.TestCase):
     def test_old_steps_and_scan_regeneration(self):
         old, status = calculate(EX / "boards/batch.json", scans=EX / "boards/scans.json")
@@ -56,7 +61,7 @@ class OrderTest(unittest.TestCase):
         r = inputs()
         data = r["order"]
         checks = data["scans"]
-        checks.update(problem_sha256=fingerprint(data["problem"]), plan_sha256=fingerprint(data["plan"]))
+        bind_scans(data)
         expected = review(r)
         self.assertEqual(expected["delta"]["order"]["binding"], "paired")
         self.assertFalse(expected["delta"]["order"]["demo"])
@@ -71,6 +76,7 @@ class OrderTest(unittest.TestCase):
 
     def test_no_change(self):
         r = inputs()
+        bind_scans(r["order"])
         r["current"] = copy.deepcopy(r["previous"])
         out = review(r)
         self.assertEqual(out["delta"]["order"]["trace"], [])
@@ -97,12 +103,15 @@ class OrderTest(unittest.TestCase):
                     del data["previous"]
                 elif edit == "placements":
                     del target["placements"]
+                # Keep this check about the job and the source, not a missing scan digest.
+                bind_scans(data["order"])
                 with self.assertRaises(ValueError):
                     review(data)
 
     def test_absence_is_not_digest_consistency(self):
         for omit in ("ipc", "schNet", "ratlines"):
             d = inputs()
+            bind_scans(d["order"])
             old = d["current"]
             old.pop(omit)
             old["source"].pop(omit + "_sha256", None)

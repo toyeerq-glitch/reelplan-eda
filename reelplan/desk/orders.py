@@ -91,6 +91,8 @@ def trace_order(bundle, prior, old, new, delta, *, demo=False):
     if not replayed["ok"]:
         raise ValueError("旧动作单不能在原工单上复验，请先检查旧单")
     checks = inspect_scans(problem, plan, events) if events is not None else None
+    if not demo and checks is not None and checks["binding"] != "paired":
+        raise ValueError("导入的扫码记录必须同时绑定原需求与动作单摘要，未绑定记录仅供内置演示")
     jobs = {j["id"]: j for j in problem["jobs"]}
     changed = {c["ref"] for c in delta["changes"]}
     matched, others, history, trace = [], [], defaultdict(list), []
@@ -117,8 +119,21 @@ def trace_order(bundle, prior, old, new, delta, *, demo=False):
                 observations[row["slot"]].append(dict(
                     id=check["id"], overall=check["status"], slot_result=row["message"],
                     observed=[x["code"] for x in row["observed"]]))
-        matched.append(dict(job=job_id, step=number, side=side, quantity=job["quantity"],
-                            refs=impacted, scans=[c["id"] for c in history[job_id]]))
+        entry = dict(job=job_id, step=number, side=side, quantity=job["quantity"],
+                     refs=impacted, scans=[c["id"] for c in history[job_id]])
+        # The last round covers all loaded slots, including unchanged parts.
+        # Never carry over a reading from an earlier round to fill a gap.
+        latest = history[job_id][-1] if history[job_id] else None
+        if latest is None:
+            entry["scan_issue"] = dict(status="unscanned", id=None, slots=[])
+        elif latest["status"] != "passed":
+            slots_at_issue = [
+                dict(slot=row["slot"], reason=row["message"],
+                     refs=sorted(p["ref"] for p in row["placements"]))
+                for row in latest["rows"] if row["issues"]
+            ]
+            entry["scan_issue"] = dict(status=latest["status"], id=latest["id"], slots=slots_at_issue)
+        matched.append(entry)
         grouped = defaultdict(list)
         for ref in impacted:
             grouped[before.get(ref, {}).get("part")].append(ref)
@@ -140,14 +155,31 @@ def trace_order(bundle, prior, old, new, delta, *, demo=False):
                          "scans": fingerprint(events) if events else None})
 
 
+def _scan_finding(job):
+    issue = job["scan_issue"]
+    blocked = issue["status"] == "blocked"
+    if issue["status"] == "unscanned":
+        detail = "未提供该工单的扫码记录，无法核对原批次上料。"
+    else:
+        reasons = "、".join(f"第 {s['slot']} 槽 {s['reason']}" for s in issue["slots"])
+        detail = f"该工单最后一轮扫码 {issue['id']}，{reasons}。"
+    refs = sorted({r for s in issue["slots"] for r in s["refs"]})
+    return finding("revision:scan:" + job["job"], "revision", "block" if blocked else "ask",
+                   "旧工单 " + job["job"] + (" 扫码异常" if blocked else " 扫码记录不完整"),
+                   detail, refs, source="旧动作单与扫码记录", topic="scan", owner="生产",
+                   question="请复查旧批次上料，能否提供与该工单和动作单对应的完整复扫记录？")
+
+
 def order_finding(order):
+    alerts = [_scan_finding(j) for j in order["matched"] if "scan_issue" in j]
     ids = [j["job"] for j in order["matched"] if j["refs"]]
     if not ids:
-        return []
+        return alerts
     refs = sorted({r for j in order["matched"] for r in j["refs"]})
     detail = "涉及旧工单 " + "、".join(ids) + "。旧动作和扫码只能说明旧版，不能转作新版的核验记录。"
     if order["missing_feeders"]:
         detail += "旧机台未登记新料 " + "、".join(order["missing_feeders"]) + "。"
-    return [finding("revision:orders", "revision", "ask", "旧工单需要按改版范围复查",
-                    detail, refs, source="原工单、动作单与两版位号", topic="archive", owner="生产",
-                    question="请核对受影响的工单，哪些旧槽位和备料需重新扫码确认？")]
+    alerts.append(finding("revision:orders", "revision", "ask", "旧工单需要按改版范围复查",
+                          detail, refs, source="原工单、动作单与两版位号", topic="archive", owner="生产",
+                          question="请核对受影响的工单，哪些旧槽位和备料需重新扫码确认？"))
+    return alerts
