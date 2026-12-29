@@ -144,6 +144,10 @@ def _material(row, sch, pcb, has_sch, has_pcb, placement):
         identity = placement.get("Supplier Part") or placement.get("Manufacturer Part")
         if identity:
             problems.append(f"坐标含料号或型号 {identity}，BOM 缺行")
+        elif any(placement.get(k).strip() for k in ("Supplier", "Manufacturer", "Datasheet", "DataSheet")):
+            problems.append("坐标含供应商、制造商或资料表信息，BOM 缺行")
+        if not sch or not pcb:
+            problems.append("BOM 缺行，缺少两份网表中的对应位号，无法确认只是手焊接线区")
     for label, component, present in (("原理图", sch, has_sch), ("PCB", pcb, has_pcb)):
         if present and not component:
             absent.append(label)
@@ -197,6 +201,39 @@ def _board_rows(spec, refs, bom, pnp, problems, sch, pcb):
     return rows
 
 
+def _check_group(check, refs):
+    """Desktop PCB DRC uses nested groups. Visibility is not a severity flag."""
+    stack, labels, affected = [check], [], []
+    blocked = False
+    while stack:
+        node = stack.pop()
+        if not isinstance(node, dict):
+            raise ValueError("DRC 组内条目格式无效")
+        children = node.get("list", [])
+        primitives = node.get("primitives", [])
+        if not isinstance(children, list) or not isinstance(primitives, list):
+            raise ValueError("DRC 子组或图元必须是列表")
+        stack.extend(reversed(children))
+        for part in primitives:
+            if isinstance(part, dict):
+                ref = str(part.get("name", "")).split("(")[0]
+                if ref in refs:
+                    affected.append(ref)
+        for field in ("name", "errorType", "rule", "ruleName"):
+            label = brief(str(node.get(field) or "").strip(), 70)
+            if label and label not in labels and len(labels) < 5:
+                labels.append(label)
+        severity = " ".join(str(node.get(k) or "") for k in ("severity", "type", "level",
+                                                             "errorType", "name")).casefold()
+        if any(word in severity for word in ("fatal", "error", "错误", "致命")):
+            blocked = True
+        # An unclassified leaf does not establish a clean check.
+        if not children and not any(s in severity for s in ("warn", "info", "警告", "提示")):
+            blocked = True
+    rule = " · ".join(labels) or brief(str(check.get("type") or "未分类"), 80)
+    return rule, "block" if blocked else "ask", affected
+
+
 def _check_attention(doc, refs, issues):
     for key, title in (("schDrc", "原理图"), ("pcbDrc", "PCB")):
         if key not in doc:
@@ -205,14 +242,7 @@ def _check_attention(doc, refs, issues):
         if not isinstance(checks, list) or any(not isinstance(v, dict) for v in checks):
             raise ValueError(f"{key} 应为检查结果列表")
         for num, check in enumerate(checks):
-            rule = brief(str(check.get("rule") or check.get("type") or "未分类"), 80)
-            affected = []
-            for part in check.get("primitives") or []:
-                if isinstance(part, dict):
-                    ref = str(part.get("name", "")).split("(")[0]
-                    if ref in refs:
-                        affected.append(ref)
-            severity = "block" if str(check.get("type", "")).lower() in ("error", "fatal", "fatalerror") else "ask"
+            rule, severity, affected = _check_group(check, refs)
             issues.append(finding(f"drc:{key}:{num}", "engineering", severity,
                                   f"{title}提示 · {rule}",
                                   "保留客户端原始检查结果，请打开对应图页确认原因和处理方式。",
@@ -268,8 +298,13 @@ def inspect(doc, separate=None, *, shared=False):
         row["in_sch"], row["in_pcb"] = ref in sch, ref in pcb
         different, absent = _material(row, sch.get(ref), pcb.get(ref), bool(sch), bool(pcb),
                                       pos[0] if pos else None)
-        manual = row["smd"] is False and ASSEMBLY_FLAG in row["issues"] and not (
-            set(row["issues"]) - {ASSEMBLY_FLAG, "坐标有位号，BOM 缺行"})
+        # Missing BOM is exceptional. Only a documented non-SMD point present in
+        # both native nets without a procurement identity can be treated as a pad.
+        allowed = {ASSEMBLY_FLAG}
+        if ref in sch and ref in pcb and not different and not absent:
+            allowed.add("坐标有位号，BOM 缺行")
+        manual = (row["smd"] is False and ASSEMBLY_FLAG in row["issues"]
+                  and set(row["issues"]) <= allowed)
         if manual and not different and not absent and ref in separate:
             # A separate operation resolves only the explicitly documented process.
             # It cannot silence conflicts between sources or any DRC or net issue.
@@ -299,12 +334,15 @@ def inspect(doc, separate=None, *, shared=False):
         if ref not in rows or not rows[ref].get("process_only") or rows[ref]["disposition"] != "exclude":
             issues.append(invalid_separation(ref))
     net = compare_nets(doc.get("schNet"), doc.get("pcbNet"), doc.get("ipc"))
+    # A pair that was supplied but is invalid (including an empty list) is an
+    # inconsistency. A partial import without both lists is only a partial check.
+    net_level = "block" if all(k in doc for k in NET_KEYS) else "ask"
     if net["status"] != "match" and not net["issues"]:
-        issues.append(finding("nets:missing", "engineering", "ask", "未完成跨网表核对",
+        issues.append(finding("nets:missing", "engineering", net_level, "未完成跨网表核对",
                               "当前缺少可比对的网表。", question="请补齐原理图和 PCB 网表。", topic="source"))
     for num, item in enumerate(net["issues"]):
         issues.append(finding(f"nets:{item['code']}:{num}", "engineering",
-                              "block" if sch and pcb else "ask", item["title"], item["detail"],
+                              net_level, item["title"], item["detail"],
                               item.get("refs") or [], question="请按列出的引脚回查工程连接和导出版本。",
                               source="网表与电测" if doc.get("ipc") else "原理图与 PCB", topic="net"))
     _check_attention(doc, refs, issues)
