@@ -4,8 +4,8 @@
   "vendor": "Arcee AI",
   "sha256": "f05516b323f581bebae1af2cbf900d83a2569b0a60c54366daf4a9c15ae30d4f",
   "version": "1.1.0",
-  "code_sha256": "361d2310527c3565264a616ad8cbba5a4afd4dabcb9b6be192508a541560c93e",
-  "started_utc": "2026-12-29T05:41:08+00:00",
+  "code_sha256": "79667aa580d2cfae57b569ba086b321a486ba37aae0c74ccd823239b2b84da74",
+  "started_utc": "2026-12-29T05:49:21+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 2.583,
+  "startup_seconds": 2.76,
   "request_sha256": "7f79d01162d031111f991f8bb6daf9e74a051ff0025c1184d456311f3a900927",
-  "inference_ms": 2725.73,
+  "inference_ms": 2735.19,
   "response_sha256": "3e3a187dc73ec8bc02e413130bccdb6b1c01155f28ad80a6c344a3c77a69a90e",
   "dimensions": 2560,
   "standard": 15,

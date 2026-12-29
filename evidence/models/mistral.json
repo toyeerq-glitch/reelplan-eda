@@ -4,8 +4,8 @@
   "vendor": "Mistral AI",
   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
   "version": "1.1.0",
-  "code_sha256": "361d2310527c3565264a616ad8cbba5a4afd4dabcb9b6be192508a541560c93e",
-  "started_utc": "2026-12-29T05:42:32+00:00",
+  "code_sha256": "79667aa580d2cfae57b569ba086b321a486ba37aae0c74ccd823239b2b84da74",
+  "started_utc": "2026-12-29T05:50:41+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 2.157,
+  "startup_seconds": 2.365,
   "request_sha256": "6bf83f32ef46bb6b6f3219bc9cee55b67f900a0322f9eb56d7cd9db69ab3e9cb",
-  "inference_ms": 2275.42,
+  "inference_ms": 2218.08,
   "response_sha256": "5f6233b52bb5341c8aca9efdeaf35b4af188bcfb35fb90d3b7a825b77ffd377f",
   "dimensions": 3072,
   "standard": 15,

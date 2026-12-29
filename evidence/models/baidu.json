@@ -4,8 +4,8 @@
   "vendor": "Baidu",
   "sha256": "ca1655e92ce4f0d6d7df5a003dbbf95aaf8767d8afcc1f5b33f9ac8e9571673c",
   "version": "1.1.0",
-  "code_sha256": "361d2310527c3565264a616ad8cbba5a4afd4dabcb9b6be192508a541560c93e",
-  "started_utc": "2026-12-29T05:41:17+00:00",
+  "code_sha256": "79667aa580d2cfae57b569ba086b321a486ba37aae0c74ccd823239b2b84da74",
+  "started_utc": "2026-12-29T05:49:30+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 0.915,
+  "startup_seconds": 0.916,
   "request_sha256": "f517d54b5cb3c04b23e05a53001209ce77232b4015faf025940e0c885285a363",
-  "inference_ms": 860.18,
+  "inference_ms": 839.26,
   "response_sha256": "0f4c861e8fe75f447efd2342ce404d839a43e473c40313714591c681f4582745",
   "dimensions": 1024,
   "standard": 15,

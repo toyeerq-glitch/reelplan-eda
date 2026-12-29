@@ -4,8 +4,8 @@
   "vendor": "Google DeepMind",
   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
   "version": "1.1.0",
-  "code_sha256": "361d2310527c3565264a616ad8cbba5a4afd4dabcb9b6be192508a541560c93e",
-  "started_utc": "2026-12-29T05:41:56+00:00",
+  "code_sha256": "79667aa580d2cfae57b569ba086b321a486ba37aae0c74ccd823239b2b84da74",
+  "started_utc": "2026-12-29T05:50:06+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 2.579,
+  "startup_seconds": 2.378,
   "request_sha256": "0ffbb3dbfbbe75892cd6e229ae4af4d52b9ee5e905a611b086f18649a8729cd0",
-  "inference_ms": 2691.25,
+  "inference_ms": 2514.42,
   "response_sha256": "bf755c617c5ccbe5085637edddf3014d84c9ec59c82916429ad5fae7551563a3",
   "dimensions": 1536,
   "standard": 15,

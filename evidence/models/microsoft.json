@@ -4,8 +4,8 @@
   "vendor": "Microsoft",
   "sha256": "88c00229914083cd112853aab84ed51b87bdf6b9ce42f532d8c85c7c63b1730a",
   "version": "1.1.0",
-  "code_sha256": "361d2310527c3565264a616ad8cbba5a4afd4dabcb9b6be192508a541560c93e",
-  "started_utc": "2026-12-29T05:42:16+00:00",
+  "code_sha256": "79667aa580d2cfae57b569ba086b321a486ba37aae0c74ccd823239b2b84da74",
+  "started_utc": "2026-12-29T05:50:26+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 2.353,
+  "startup_seconds": 2.556,
   "request_sha256": "5c0a0e4b358993fb0b5b2dc4948a94a82fd8699013ddc6c7038348ef56e3b820",
-  "inference_ms": 2338.51,
+  "inference_ms": 2436.28,
   "response_sha256": "d60d2113ef173b10df8574f79f7fe5b0b7011d9a30ec2ec3cfc0a33f81aeaf43",
   "dimensions": 3072,
   "standard": 15,
