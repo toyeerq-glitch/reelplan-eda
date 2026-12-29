@@ -2,8 +2,9 @@
 // Narrow, independent browser calculation. It accepts only the fixed sample exports.
 // User projects use the full reader and the replay code in reelplan/desk/.
 function tryReel(data, version, quantity, capacity, checkId) {
-  if (![0,1].includes(version) || !Number.isInteger(quantity) || quantity < 1 || quantity > 1e6 ||
-      !Number.isInteger(capacity) || capacity < 1 || capacity > 96) throw Error("请输入 1 到 1,000,000 的整数板数。");
+  if (![0,1].includes(version)) throw Error("请在 A1 与 A2 之间选择版次。");
+  if (!Number.isInteger(capacity) || capacity < 1 || capacity > 96) throw Error("槽数应为 1 到 96 之间的整数。");
+  if (!Number.isInteger(quantity) || quantity < 1 || quantity > 1e6) throw Error("请输入 1 到 1,000,000 的整数板数。");
   const invalid = () => { throw Error("示例原表与试算格式不一致，请重新下载完整文件。"); };
   function table(s) {
     const rows=s.trimEnd().split(/\r?\n/);
@@ -95,10 +96,11 @@ function runLab(data) {
     for(const {slot,part} of data.after) {
       const active=slot===3;
       const box=node("div","",active?({passed:"active",pending:"active ask",blocked:"active block"})[r.scan]:"");
-      box.append(node("small",slot+" 槽"+(active?" · 模拟":"")),node("strong",active?r.observed||"漏扫":data.codes[part]));
+      box.append(node("small",slot+" 槽"+(active?" · 模拟":" · 旧单")),node("strong",active?r.observed||"漏扫":data.codes[part]));
       $("rack").append(box);
     }
-    $("axis").textContent=r.revision+"  /  "+r.points.length+" 位号";
+    const placed=r.points.filter(p=>p.fit).length;
+    $("axis").textContent=r.revision+" · "+placed+" 贴片 + "+(r.points.length-placed)+" 手焊";
     $("marks").replaceChildren();
     $("origins").replaceChildren();
     const x=r.points.map(p=>p.x),y=r.points.map(p=>p.y);
@@ -112,6 +114,7 @@ function runLab(data) {
       g.append(svg("title",{},`${p.ref} · (${p.x}, ${p.y}) mm`));
       g.append(svg("rect",{x:-25,y:-13,width:50,height:26,rx:6,fill:target?color:"#163d47",stroke:color,"stroke-width":1.6}));
       g.append(svg("text",{"text-anchor":"middle",y:6,"font-size":18,"font-weight":650,fill:target?"#12303a":color},p.ref));
+      if(!p.fit)g.append(svg("text",{"text-anchor":"middle",y:-21,"font-size":16,"font-weight":550,fill:color},"手焊"));
       if(target){
         const word=moved?"改料":"原料";
         g.append(svg("text",{"text-anchor":"middle",y:-21,"font-size":16,"font-weight":600,fill:color},word));
@@ -124,8 +127,9 @@ function runLab(data) {
       $("marks").append(g);
     }
     $("summary").textContent=`${r.revision} · ${num(r.quantity)} 块 · ${r.capacity} 槽`;
-    const notice=r.missing.length?"缺 "+num(r.missing[0].now)+" 颗新料":"料种齐全";
+    const notice=r.missing.length?"缺 "+num(r.missing[0].now)+" 颗新料":"清单覆盖";
     const count=r.deficit?"少 "+r.deficit+" 槽":"容量足够";
+    $("mobile").className=r.scan==="blocked"?"block":(r.missing.length||r.deficit||r.scan==="pending")?"ask":"";
     $("mobile").textContent=[{passed:"盘码相符",blocked:"盘码不符",pending:"漏扫"}[r.scan],notice,count].join("　·　");
     $("decisions").replaceChildren();
     function step(state,tag,title,detail){
@@ -138,7 +142,8 @@ function runLab(data) {
     else if(r.scan==="blocked")step("block","料号不符","先处理旧单错料",`旧单要求 ${r.expected}，读到 ${r.observed}。复查 A1 上的 ${slotRefs}，核清后重新扫码。`);
     else step("ask","待复扫","缺少本轮第 3 槽记录",`旧单应读到 ${r.expected}。不能用上一次的读数填补本次漏扫。`);
     if(r.missing.length)step("block","旧单缺料",`${r.changed.join("、")} 换了料号`,`旧槽位缺少 ${r.missing.map(x=>x.part+" × "+num(x.now)).join("、")}。R2 仍用原料，不能整盘替换。`);
-    else step("","料种齐全","旧单覆盖本版料号",`${r.kinds} 种料均在旧单，仍须确认实物、余量和装配版本。`);
+    else step(r.scan==="passed"?"":"ask","清单覆盖","旧单列出本版全部料号",
+              `共 ${r.kinds} 种，仅比较清单。`+(r.scan==="passed"?"仍须确认实物、余量和装配版本。":"扫码尚未核清，不能据此判断现场物料齐全。"));
     if(r.deficit)step("block","槽位不足",`至少还缺 ${r.deficit} 槽`,`本版需要 ${r.kinds} 种料，试算机台仅有 ${r.capacity} 槽。板数只改变用量。`);
     else step("","容量足够",`${r.kinds} 种料，余 ${r.capacity-r.kinds} 槽`,"仅按空机每种料占一槽估算。"+(r.missing.length?"新增的槽位不会补齐旧单缺少的料号。":"数量和上机条件仍需单独核实。"));
     const next=[];

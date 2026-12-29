@@ -22,6 +22,7 @@ input:focus,select:focus{outline:3px solid #87ccb9;outline-offset:2px}
 .pair{margin:18px 0;grid-template-columns:1.09fr 1fr}
 article{padding:20px 23px;min-width:0}
 .rack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:17px 0 11px}
+.scope{font-size:13px;color:var(--body);margin:-3px 0 11px}
 .rack div{border:1px solid #d7e4e6;color:var(--body);padding:8px 2px;text-align:center;background:#f6f9fa;border-radius:8px}
 .rack strong,.rack small{display:block}
 .rack strong,td:first-child,.name,pre{font-family:Consolas,monospace}
@@ -64,7 +65,7 @@ pre{max-height:330px;border-radius:10px;padding:15px;background:#f2f6f6}
  main{padding:22px 0}.lead{align-items:flex-start;gap:10px}.controls,article,details{padding:15px}
  .controls{gap:12px}.seg button,.controls select{font-size:14px}.seg button{line-height:1.2}
  .name{font-size:14px}.rack{gap:4px}.rack strong{font-size:13px}.plot{padding:4px 9px 9px}
- .plot p{font-size:11px}.rack small{font-size:11px}#origins small{font-size:12px}
+ .plot p{font-size:11px}.rack small{font-size:11px;letter-spacing:-.03em}.scope{font-size:12px}#origins small{font-size:12px}
  h2{font-size:17px}.usage-title h2{gap:8px}#decisions p{font-size:14px}
  #origins>div{gap:8px}#origins b{padding:1px 6px}.pair{gap:13px;margin:13px 0}
  th,td{padding:7px 10px}.bar nav{gap:13px}.bar nav .repo{display:none}
@@ -86,3 +87,4 @@ pre{max-height:330px;border-radius:10px;padding:15px;background:#f2f6f6}
  td:nth-child(5)::before{content:"增减"}
 }
 @media(max-width:365px){#mobile{font-size:12px}h1{font-size:22px}.seg button{font-size:12px}}
+#mobile.ask{background:#fff2d9;color:#814511}#mobile.block{background:#ffeae6;color:var(--brick)}

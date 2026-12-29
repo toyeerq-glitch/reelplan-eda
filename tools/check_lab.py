@@ -82,7 +82,7 @@ def exercise(page, temp):
         page.locator("#boards").fill("1000000")
         page.locator("#slots").select_option("4")
         status = page.locator("#decisions").inner_text()
-        require("料号不符" in status and "料种齐全" in status, "旧扫码与用料应分别显示")
+        require("料号不符" in status and "旧单列出本版全部料号" in status, "旧扫码与用料应分别显示")
         page.locator("#v1").click()
         page.locator("#reading").select_option("none")
         page.locator("#slots").select_option("5")

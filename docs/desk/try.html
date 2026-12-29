@@ -40,6 +40,7 @@
       <article class="sheet">
         <h2>旧单第 3 槽 <span id="oldJob"></span></h2>
         <div class="rack" id="rack"></div>
+        <p class="scope">只模拟第 3 槽，其他槽展示计划码，未核验。</p>
         <div class="plot">
           <svg id="plot" viewBox="0 0 480 220" role="img" aria-label="由贴片坐标生成的顶面位号分布图">
             <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="1" fill="#386068"/></pattern></defs>
@@ -65,7 +66,7 @@
     </article>
   </div>
   <details><summary>查看原始输入和试算方法</summary>
-    <p>网页在本机读取两版 BOM 和相同的贴片坐标，按原始料号逐个统计顶面实装位号。J1 为另列手工接线区。板数同时用于两版，无损耗。每种料占一槽，只比较空机最少槽数。旧单的 4 槽、工单顺序和盘码映射保持原样。</p>
+    <p>摘要中的两个 SHA-256 来自完整工程快照。网页仅提取本例所需的字段，重算摘要请下载仓库中的快照。网页在本机读取两版 BOM 和相同的贴片坐标，按原始料号逐个统计顶面实装位号。J1 为另列手工接线区。板数同时用于两版，无损耗。每种料占一槽，只比较空机最少槽数。旧单的 4 槽、工单顺序和盘码映射保持原样。</p>
     <p>模拟扫码选自旧工单 I 的两轮记录。漏扫只移除第 3 槽读数。网页只核对这个槽的标识、旧单对本版的料号覆盖和容量下界，不判断实物、余量、替代料批准或生产许可。要处理自己的工程、检查完整动作与来源，请用<a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/desk.md">本机版</a>。</p>
     <p><a href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/examples/desk">原始快照与工单</a>　<a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/desk/lab.js">浏览器计算代码</a>　<a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/tools/check_lab.py">与命令行交叉复核</a></p>
     <pre id="raw"></pre>
