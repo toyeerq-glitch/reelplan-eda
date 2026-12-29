@@ -1,45 +1,5 @@
 "use strict";
 
-const film = document.querySelector("#film");
-const chapters = Array.from(document.querySelectorAll("#chapters button"));
-const playback = document.querySelector("#playback");
-
-function highlight(t) {
-  const selected = chapters.filter(b => Number(b.dataset.time) <= t).pop();
-  chapters.forEach(b => {
-    if (b === selected) b.setAttribute("aria-current", "time");
-    else b.removeAttribute("aria-current");
-  });
-}
-
-function seekTo(seconds, play) {
-  if (film.error) {
-    playback.hidden = false;
-    return;
-  }
-  const seek = () => {
-    film.currentTime = seconds;
-    highlight(seconds);
-  };
-  if (film.readyState) seek();
-  else {
-    film.addEventListener("loadedmetadata", seek, {once:true});
-    if (!play) film.load();
-  }
-  if (play) {
-    const rect = film.getBoundingClientRect();
-    if (rect.top < 0 || rect.bottom > window.innerHeight) film.scrollIntoView({block:"center"});
-    film.play().catch(() => { if (film.error) playback.hidden = false; });
-  }
-}
-
-film.addEventListener("error", () => { playback.hidden = false; });
-film.addEventListener("timeupdate", () => highlight(film.currentTime));
-chapters.forEach(btn => btn.addEventListener("click", () => seekTo(Number(btn.dataset.time), true)));
-const at = Number(new URLSearchParams(location.search).get("t"));
-highlight(0);
-if (Number.isFinite(at) && at > 0 && at < 202.5) seekTo(at, false);
-
 // 从 gap/comparison.json 原样选取两种策略的总装入数与前两步。tools/check_demo.py 逐项核对。
 const plans = {"multistart":{"loads":6,"steps":[{"job":"P","keep":[],"unload":[],"load":[{"slot":1,"part":"B"},{"slot":2,"part":"D"}],"after":[{"slot":1,"part":"B"},{"slot":2,"part":"D"}]},{"job":"S","keep":[],"unload":[{"slot":1,"part":"B"},{"slot":2,"part":"D"}],"load":[{"slot":1,"part":"D"},{"slot":2,"part":"W"}],"after":[{"slot":1,"part":"D"},{"slot":2,"part":"W"}]}]},"joint":{"loads":5,"steps":[{"job":"P","keep":[],"unload":[],"load":[{"slot":1,"part":"B"},{"slot":3,"part":"D"}],"after":[{"slot":1,"part":"B"},{"slot":3,"part":"D"}]},{"job":"S","keep":[{"slot":3,"part":"D"}],"unload":[{"slot":1,"part":"B"}],"load":[{"slot":1,"part":"W"}],"after":[{"slot":1,"part":"W"},{"slot":3,"part":"D"}]}]}};
 

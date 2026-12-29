@@ -134,3 +134,10 @@ footer p+p{margin-top:8px}
   video{border-radius:9px}
 }
 @media(max-width:355px){.brand{font-size:16px}nav{font-size:13px;gap:8px}.caption{font-size:12px}}
+
+.newline{display:flex;align-items:center;gap:10px 24px;justify-content:space-between;flex-wrap:wrap;background:#e4f4ef;border:1px solid #c0ded6;border-radius:12px;padding:16px 22px;margin-top:26px;font-size:15px}
+.newline div{display:flex;align-items:center;gap:10px 20px;flex-wrap:wrap}
+.newline b{color:#075744;font-size:17px}.newline .launch{background:#006750;color:white;border-radius:8px;text-decoration:none;padding:7px 14px}
+.newline a:hover{filter:brightness(1.15)}
+.newline+.screening{padding-top:24px}
+@media(max-width:690px){.newline{padding:13px 15px;font-size:14px;margin-top:17px}.newline div{gap:6px 12px}.newline .launch{padding:6px 9px}}

@@ -1,5 +1,28 @@
 # 换线尺 ReelPlan｜目标验收表
 
+工具生态赛道 · #嘉立创EDA AI生态热身赛 · [原始立项目标](goals.md) · [1.1 视频](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html) · [核对台](https://toyeerq-glitch.github.io/reelplan-eda/desk/index.html)
+
+## 1.1 增量验收 · 2026 年 12 月 29 日
+
+仍沿用原有 G1–G4。以下是作者自测结果。读数来自专业版保存的工程副本。生产批量、机台、盘码、扫码及换网故障均属模拟。没有客户试用、产线收益或实物功能结论。
+
+| 目标 | 可执行输入与操作 | 通过条件 | 结果及证据 |
+|---|---|---|---|
+| G1 取数 | `airlight`，定位 J1、U1 | 15 位号，37 脚，10 个网络。J1 有装配待核和原理图警告 | 通过 · [快照](../examples/desk/airlight.json) · [实操 00:17](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=17.7) |
+| G1 需求 | 切换必须板载、允许外置、否定语句 | 板载证据不足时阻断，外置继续索取清单，未知条件保留给人 | 通过 · [需求反例](../tests/test_desk_review.py) |
+| G1 连接 | `mismatch` 模拟只改 C1.1 | 拆分、合并各 1 个，交叉对照 IPC 与原摘要，无原始文件写入 | 通过 · [端点方法](desk-netcheck.md) · [实操 01:36](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=96) |
+| G2 用量和容量 | `indicator`、`sensor`、`change` | 前两例可排。A2 同坐标仅 R1 换料，4 槽不足，5 槽可重排 | 通过 · [双版输入](../examples/desk/) · [实操 01:15](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=75.6) |
+| G3 历史追溯 | [两板旧单](../examples/desk/order.json)与前后版 | 定位工单 I 第 2 步第 3 槽，查到 I-01、I-02，只列 R1 改料，R2 未改 | 通过 · [逐位号和错配测试](../tests/test_desk_orders.py) |
+| G4 旧动作复验 | `change --slots 5` | 新方案可排，回放同参数下生成的基准动作报 `missing_part`。旧四槽机台保留原记录 | 通过 · [实操 01:25](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=85) |
+| 可选模型 | `tools/check_desk.py` | 3 份本地草稿的编号全覆盖，原记录重算一致，遗漏料号主题的失败样例仍被拒绝 | 通过 · [正反例](../evidence/desk/) · [范围与时长](desk.md#模型边界) |
+| 旧版回归 | `tools/check_demo.py` 与 `tools/check_models.py` | 6 页重算、11 份向量重算均一致 | 通过 · [1.1 检索重测](models.md) |
+
+[完整命令、返回值和限制](desk.md#可重跑的验收案例)。193 项标准库回归测试含新增 63 项。另有 [浏览器端到端测试](../tools/check_desk_ui.py)，可自行安装 Playwright 和 Chromium 后执行。云端 DeepSeek 的请求结构、拒绝路径以模拟传输测试，未计作云端实测。
+
+## 1.0 原交件验收记录
+
+下文的版本、测试数和视频时间均指 [1.0.0 归档](https://github.com/toyeerq-glitch/reelplan-eda/tree/v1.0.0)，便于对照。重跑该版请使用对应标签。
+
 工具生态赛道 · #嘉立创EDA AI生态热身赛 · 2026 年 12 月 28 日 · v1.0.0 · [核心提交 ff7c0a7](https://github.com/toyeerq-glitch/reelplan-eda/commit/ff7c0a7903760cbd9696b0e95d645cdac8e618a2)
 
 [立项目标](goals.md) · [开发前验收基线](baseline.md) · [演示与复验](https://toyeerq-glitch.github.io/reelplan-eda/) · [模型记录](models.md)
