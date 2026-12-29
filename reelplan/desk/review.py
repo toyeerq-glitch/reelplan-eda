@@ -5,7 +5,7 @@ from copy import deepcopy
 from pathlib import Path
 
 from ..files import name, fingerprint, load_json, parse_json
-from .snapshot import inspect, LIMIT
+from .snapshot import inspect, invalid_separation, LIMIT
 from .impact import compare_revisions, capacity
 from .orders import trace_order, order_finding
 from .requirements import requirements, BOUNDARY
@@ -65,7 +65,7 @@ def _snapshot(value):
 
 
 def normalize(options):
-    if not isinstance(options, dict) or set(options) - set(DEFAULTS):
+    if not isinstance(options, dict) or set(options) - set(DEFAULTS) - {"previous_separate"}:
         raise ValueError("核对选项中有未知字段")
     opts = {**deepcopy(DEFAULTS), **options}
     if opts["side"] not in ("Top", "Bottom"):
@@ -73,12 +73,15 @@ def normalize(options):
     for key, low, high in (("slots", 1, 96), ("quantity", 1, 1000000)):
         if type(opts[key]) is not int or not low <= opts[key] <= high:
             raise ValueError(f"{key} 应为 {low} 到 {high} 之间的整数")
-    separate = opts["separate"]
-    if not isinstance(separate, dict) or len(separate) > 500:
-        raise ValueError("另列工序必须是位号到原因的对象，最多 500 项")
-    for ref, reason in separate.items():
-        if len(name(ref, "位号")) > 80 or len(name(reason, "工序依据")) > 250:
-            raise ValueError("工序说明超长")
+    if opts.get("previous_separate") is None:
+        opts.pop("previous_separate", None)
+    for field in ("separate", "previous_separate"):
+        separate = opts.get(field, {})
+        if not isinstance(separate, dict) or len(separate) > 500:
+            raise ValueError("另列工序必须是位号到原因的对象，最多 500 项")
+        for ref, reason in separate.items():
+            if len(name(ref, "位号")) > 80 or len(name(reason, "工序依据")) > 250:
+                raise ValueError("工序说明超长")
     if opts["boundary"] != "external":
         opts["evidence"] = ""
     return opts
@@ -101,8 +104,16 @@ def review(request):
             previous = _snapshot(previous)
         title, note = str(current.get("board") or "导入工程")[:90], ""
         opts = normalize(options)
-    view = inspect(current, opts["separate"])
-    old = inspect(previous, opts["separate"]) if previous is not None else None
+    if previous is None and "previous_separate" in opts:
+        raise ValueError("单独指定基准版工序需要上一版快照")
+    shared = previous is not None and "previous_separate" not in opts
+    view = inspect(current, opts["separate"], shared=shared)
+    old = None
+    if previous is not None:
+        old = inspect(previous, opts.get("previous_separate", opts["separate"]), shared=shared)
+        if shared:
+            for ref in sorted(opts["separate"].keys() - view["rows"].keys() - old["rows"].keys()):
+                view["findings"].append(invalid_separation(ref))
     delta = compare_revisions(old, view, previous, current) if old else None
     if sample == "change" or "order" in request:
         demo = sample == "change"
@@ -111,7 +122,7 @@ def review(request):
             trace = trace_order(bundle, previous, old, view, delta, demo=demo)
         except ValueError as exc:
             # The operator can revoke the hand-solder assignment in the example.
-            if not demo or opts["separate"] == preset["separate"]:
+            if not demo or (opts["separate"] == preset["separate"] and "previous_separate" not in opts):
                 raise
             delta["order_hold"] = str(exc)
         else:
@@ -178,13 +189,18 @@ def handoff(view):
             if item["question"]:
                 sections.append("  " + item["question"])
             for ref in item["refs"][:8]:
+                if item["key"].startswith("revision:scan:"):
+                    continue  # the scan belongs to the old part, not the current row
                 row = view["rows"].get(ref)
                 if row:
                     sections.append(f"  {ref} · {row['part'] or '未列料号'} · {row['origin']}")
             sections.append("")
     if opts["separate"]:
-        sections += ["另列工序申请（以各位号核验为准）"]
+        sections += ["本版另列工序申请" if "previous_separate" in opts else "另列工序申请（以各位号核验为准）"]
         sections += [f"  {ref} · {cause}" for ref, cause in opts["separate"].items()]
+    if "previous_separate" in opts:
+        sections.append("基准版独立工序申请" if opts["previous_separate"] else "基准版未申请另列工序")
+        sections += [f"  {ref} · {cause}" for ref, cause in opts["previous_separate"].items()]
     if view["delta"]:
         change_set = view["delta"]
         sections += ["", f"改版差异 · {change_set['before']['revision']} → {meta['revision']}"]

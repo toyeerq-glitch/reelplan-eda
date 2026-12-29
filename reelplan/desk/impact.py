@@ -42,6 +42,23 @@ def compare_revisions(old, new, prev_doc, doc):
         notices.append(finding("revision:origin", "revision", "block", "基准版来源未核实",
                                "可以查看字段变化，不能据此沿用旧工单。",
                                question="请重新提供可复算的基准版导出。", topic="source"))
+    # A repair on the new board does not make a blocked baseline fit for replay.
+    # Do not link its evidence to today's (possibly reassigned) designators.
+    current_issues = {f["key"]: f for f in new["findings"]}
+    for issue in old["findings"]:
+        if issue["key"] == "binding":
+            continue  # revision:origin already covers a missing or mismatched source
+        if issue["status"] != "block":
+            if issue["section"] != "assembly" or issue == current_issues.get(issue["key"]):
+                continue
+        prefix = f"基准版 {before['revision']}"
+        old_refs = "、".join(issue["refs"])
+        detail = (("上版位号 " + old_refs + "。") if old_refs else "") + issue["detail"]
+        notices.append(finding(
+            "revision:base:" + issue["key"], "revision", issue["status"],
+            prefix + " · " + issue["title"], detail,
+            question="请先复查基准版。" + issue["question"], source=prefix + " " + issue["source"],
+            owner=issue["owner"], topic=issue["topic"]))
     if changes:
         changed = [v["ref"] for v in changes]
         labels = sorted({d["label"] for v in changes for d in v["diffs"]})
@@ -69,8 +86,10 @@ def compare_revisions(old, new, prev_doc, doc):
         notices.append(finding("revision:no-pins", "revision", "ask", "缺少可比对的 PCB 网表",
                                "无法排除仅修改连接但制造表不变的情况。",
                                question="请补充两版可核对的 PCB 网表。", topic="source"))
+    # Operator notes can change the process status even with byte-identical exports.
+    field_change = any(diff["field"] != "disposition" for c in changes for diff in c["diffs"])
     if before["revision"] == after["revision"] and (
-            changes or net["status"] == "review" or geometry["status"] == "review" or
+            field_change or net["status"] == "review" or geometry["status"] == "review" or
             any(before["hashes"].get(k) != after["hashes"].get(k)
                 for k in ("bom", "pnp", "pcbNet", "schNet"))):
         notices.append(finding("revision:label", "revision", "block", "同版号出现不同记录",

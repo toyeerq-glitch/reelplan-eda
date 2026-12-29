@@ -7,7 +7,7 @@ from collections import defaultdict
 import re
 
 from ..files import fingerprint, name, sha
-from ..ingest import _index, _reference
+from ..ingest import _check_consistency, _index, _reference
 from ..tabular import LAYERS, flag, read_table, refs_in
 
 SCHEMA = "reelplan.desk.input.v1"
@@ -117,6 +117,8 @@ def _net_index(doc, key):
         for attr in ("fp", "part", "value", "model"):
             if entry.get(attr) is not None and not isinstance(entry[attr], str):
                 raise ValueError(f"{ref} 的 {attr} 应为文本")
+            if len(entry.get(attr) or "") > 2048:
+                raise ValueError(f"{ref} 的 {attr} 过长")
         pins = entry.get("pins")
         if not isinstance(pins, dict) or any(not isinstance(k, str)
                                              or (v is not None and not isinstance(v, str))
@@ -134,14 +136,26 @@ def _sources(row):
     return f"BOM {pos('bom_lines')} 行 · 坐标 {pos('pnp_lines')} 行"
 
 
-def _material(row, sch, pcb, has_sch, has_pcb):
+def _material(row, sch, pcb, has_sch, has_pcb, placement):
     """Cross-check both native lists; a marking may be PCB-only."""
     problems, absent = [], []
+    fitted = row["disposition"] != "exclude"
+    if fitted and not row["bom_lines"] and placement:
+        identity = placement.get("Supplier Part") or placement.get("Manufacturer Part")
+        if identity:
+            problems.append(f"坐标含料号或型号 {identity}，BOM 缺行")
     for label, component, present in (("原理图", sch, has_sch), ("PCB", pcb, has_pcb)):
         if present and not component:
             absent.append(label)
         if not component:
             continue
+        if fitted:
+            part, model = component.get("part"), component.get("model")
+            if not row["part"] and (part or model):
+                missing = "缺少原始料号" if row["bom_lines"] else "缺行"
+                problems.append(f"{label}含料号或型号 {part or model}，BOM {missing}")
+            elif row["part"] and not part:
+                problems.append(f"{label}缺少原始料号，BOM 为 {row['part']}")
         for key, field, title in (("part", "part", "料号"), ("fp", "footprint", "封装"),
                                   ("model", "mpn", "型号"), ("value", "value", "标称值")):
             v, expected = component.get(key), row[field]
@@ -155,6 +169,32 @@ def _material(row, sch, pcb, has_sch, has_pcb):
     if pcb and row.get("pins_count") is not None and len(pcb["pins"]) != row["pins_count"]:
         problems.append(f"坐标标注 {row['pins_count']} 脚，PCB 网表有 {len(pcb['pins'])} 个脚号")
     return problems, absent
+
+
+def _board_rows(spec, refs, bom, pnp, problems, sch, pcb):
+    """Run G1's same-part check before any manual process can hide a conflict."""
+    rows, records = {}, []
+    for ref in sorted(refs):
+        pos = pnp[ref]
+        side = LAYERS.get(pos[0].get("Layer").strip().lower()) if pos else None
+        if not pos and not bom[ref]:
+            problems[ref].append("仅在网表中找到，制造表缺少该位号")
+        row = _reference(ref, bom[ref], pos, {**spec, "side": side or "Top"}, problems[ref])
+        row["smd"] = flag(pos[0].get("SMD")) if pos else None
+        rows[ref] = row
+        # Non-SMD parts also have to be procured. Compare a view sharing only
+        # the issue list for output, preserving raw fields and process state.
+        manual = row["smd"] is False and row["issues"] == [ASSEMBLY_FLAG]
+        if row["disposition"] != "include" and not manual:
+            continue
+        net = pcb.get(ref) or sch.get(ref) or {}
+        records.append(dict(row, disposition="include",
+                            mpn=row["mpn"] or net.get("model"),
+                            value=row["value"] or net.get("value"),
+                            _pins=row["_pins"] or len(net.get("pins", {})) or None))
+    source = spec["board"] + (" · 制造表及网表" if sch or pcb else " · 制造表")
+    _check_consistency([{**spec, "id": source, "records": records}])
+    return rows
 
 
 def _check_attention(doc, refs, issues):
@@ -187,7 +227,13 @@ def _check_attention(doc, refs, issues):
                                   "请回到客户端逐网复查。", question="请核实未连接项是否符合设计预期。", topic="drc"))
 
 
-def inspect(doc, separate=None):
+def invalid_separation(ref):
+    return finding("separate:" + ref, "assembly", "block", f"不能将 {ref} 单列工序",
+                   "只支持明确标为非贴片且无资料冲突的位号。请检查本次工序说明。",
+                   [ref], question="请复核本版的非贴片清单。", topic="process")
+
+
+def inspect(doc, separate=None, *, shared=False):
     from .netcheck import compare_nets
     spec, tables, hashes = _tables(doc)
     integrity, invalid, src = _binding(doc, hashes)
@@ -208,14 +254,9 @@ def inspect(doc, separate=None):
     refs = set(bom) | set(pnp) | set(sch) | set(pcb)
     if len(refs) > MAX_REFS:
         raise ValueError("合并后位号数量超出单板限制")
-    rows = {}
-    for ref in sorted(refs):
+    rows = _board_rows(spec, refs, bom, pnp, problems, sch, pcb)
+    for ref, row in rows.items():
         pos = pnp[ref]
-        side = LAYERS.get(pos[0].get("Layer").strip().lower()) if pos else None
-        if not pos and not bom[ref]:
-            problems[ref].append("仅在网表中找到，制造表缺少该位号")
-        row = _reference(ref, bom[ref], pos, {**spec, "side": side or "Top"}, problems[ref])
-        row["smd"] = flag(pos[0].get("SMD")) if pos else None
         row["pins_count"] = row.pop("_pins")
         row.pop("_assembly")
         row.pop("metadata_source", None)
@@ -225,7 +266,8 @@ def inspect(doc, separate=None):
         row["comment"] = bom[ref][0].get("Comment") if bom[ref] else ""
         row["device"] = pos[0].get("Device") if pos else ""
         row["in_sch"], row["in_pcb"] = ref in sch, ref in pcb
-        different, absent = _material(row, sch.get(ref), pcb.get(ref), bool(sch), bool(pcb))
+        different, absent = _material(row, sch.get(ref), pcb.get(ref), bool(sch), bool(pcb),
+                                      pos[0] if pos else None)
         manual = row["smd"] is False and ASSEMBLY_FLAG in row["issues"] and not (
             set(row["issues"]) - {ASSEMBLY_FLAG, "坐标有位号，BOM 缺行"})
         if manual and not different and not absent and ref in separate:
@@ -250,12 +292,12 @@ def inspect(doc, separate=None):
                                   question=question, source=row["origin"], owner="工艺" if only_process else "工程",
                                   topic="process" if only_process else "material"))
         row.pop("issues", None)
-        rows[ref] = row
     for ref in separate:
+        if shared and ref not in rows:
+            # The caller checks for unknown references against the union of both revisions.
+            continue
         if ref not in rows or not rows[ref].get("process_only") or rows[ref]["disposition"] != "exclude":
-            issues.append(finding("separate:" + ref, "assembly", "block", f"不能将 {ref} 单列工序",
-                                  "只支持明确标为非贴片且无资料冲突的位号。请检查本次工序说明。",
-                                  [ref], question="请复核本版的非贴片清单。", topic="process"))
+            issues.append(invalid_separation(ref))
     net = compare_nets(doc.get("schNet"), doc.get("pcbNet"), doc.get("ipc"))
     if net["status"] != "match" and not net["issues"]:
         issues.append(finding("nets:missing", "engineering", "ask", "未完成跨网表核对",
