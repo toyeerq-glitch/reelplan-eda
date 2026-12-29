@@ -2,7 +2,7 @@
 
 工具生态赛道　#嘉立创EDA AI生态热身赛
 
-[看 1 分 57 秒演示](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html) · [浏览 5 份离线记录](https://toyeerq-glitch.github.io/reelplan-eda/desk/index.html) · [验收表](acceptance.md) · [从专业版取数](desk-export.md) · [连接核对方法](desk-netcheck.md)
+[免安装改板数](https://toyeerq-glitch.github.io/reelplan-eda/desk/try.html) · [看 1 分 57 秒演示](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html) · [浏览 5 份离线记录](https://toyeerq-glitch.github.io/reelplan-eda/desk/index.html) · [验收表](acceptance.md) · [从专业版取数](desk-export.md) · [连接核对方法](desk-netcheck.md)
 
 **客户说要 Type-C 充电，但制造表里只有两针排针。跟单员该问什么？工程师只替换了一只电阻，生产人员手里的旧扫码记录还能说明什么？** 核对台依次把这两个问题追到工程和旧工单，保留录入条件、依据、计算结果和人工复核项。
 
@@ -58,13 +58,30 @@ python -m reelplan.desk showcase --out out/all-desk-records.html
 
 **同版复采对照**　仓内指示灯板在专业版的第二次独立读取中，IPC 原文第 5 行的时间注释改变，文件摘要也应改变。位号与受检引脚字段没有变化。[保留记录](../evidence/desk/recapture.json)仅存两次摘要和差别，复算时可由仓内快照还原该次对照。
 
-**自己的改版**　选择板号与变体一致的前后版。锁料使用 `R1=C25804` 格式，区分大小写。`--separate` 只接受明确非贴片、资料无冲突的工序依据。以下示例使用公开的两份真实快照和归档批次，预期返回 3。
+[发布前的三板复采](../evidence/desk/recapture-final.json)覆盖指示灯、传感器和 555。三次都关闭了临时会话，原工程摘要保持不变。与各自首份快照相比，IPC 文件只变了日期时间注释。运行 `python -B -X utf8 tools/check_desk.py` 可按这些差异重算并检查来源记录。[审查过程与适用边界](desk-review.md)单独列出。
+
+## 从旧工单查到新料号
+
+在[免安装试算](https://toyeerq-glitch.github.io/reelplan-eda/desk/try.html)里，先切到 A1 原版，选择 I-01，再换成 I-02。第三槽从料号不符变为标识相符。保持 I-02，切到 A2，板数填 17，槽数改成 5。旧单仍少 `RP-R0603-1K-ALT` 17 颗。R2 还需要原料 17 颗，不能把整盘旧料直接换走。
+
+试算表使用[实际导出的 BOM、坐标表和公开工单](../examples/desk/)。[输入提取工具](../tools/lab_input.py)只整理原始数据，[网页代码](desk/lab.js)按位号重算数量、料种差集和容量下界。扫码只核旧单第 3 槽，机台容量是另一个假设。可以下载 JSON 核对输入和试算结果。若需要改料号、上传自己的文件或回放整批动作，请用本机核对台。
+
+### 复现一轮绑定扫码
+
+以下命令都在源码根目录运行。请使用新的输出目录和新日志。第 2 行故意扫错，应返回 1，仍会留存这一轮。第 3 行重新扫完整套，应返回 0。第 4 行按新旧两版复核，预期返回 3。最后一行从原始记录重算，预期返回 0。所有扫码都是本地模拟。
 
 ```console
-python -m reelplan.desk check --input examples/desk/indicator-a2.json --previous examples/desk/indicator.json --order examples/desk/order.json --need "R1=RP-R0603-1K" --separate "J1=单列手工装配" --quantity 10 --slots 4 --out out/desk-own
+python -X utf8 -m reelplan run examples/boards/batch.json --out out/line-i
+python -X utf8 -m reelplan record out/line-i/problem.json out/line-i/plan.json --log out/line-i-scan.json --job I --id I-01 --read 1=C-100N 2=LED-AMB 3=R-10K 4=LED-RED
+python -X utf8 -m reelplan record out/line-i/problem.json out/line-i/plan.json --log out/line-i-scan.json --job I --id I-02 --read 1=C-100N 2=LED-AMB 3=R-1K 4=LED-RED
+python -X utf8 -m reelplan.desk check --input examples/desk/indicator-a2.json --previous examples/desk/indicator.json --order out/line-i --scans out/line-i-scan.json --need "R1=RP-R0603-1K" --separate "J1=手工焊接" --quantity 10 --slots 4 --out out/desk-own
+python -X utf8 -m reelplan.desk verify --input examples/desk/indicator-a2.json --previous examples/desk/indicator.json --order out/line-i --scans out/line-i-scan.json --need "R1=RP-R0603-1K" --separate "J1=手工焊接" --quantity 10 --slots 4 --report out/desk-own/review.json
 ```
 
-网页的「CLI 快照」允许分别选择 `problem.json`、`plan.json` 和可选的 `scans.json`。命令行的 `--order` 接受一个 JSON 对象，三个同名字段分别放原始对象，见[示例](../examples/desk/order.json)。核对台不读取其中描述的本机路径。先在原批次重放，再按板号、基准版次、变体、原表字节摘要和逐位号装配属性匹配。旧单没法匹配时请单独导入工程定位原因。现场扫码应同时绑定需求与动作单摘要，未绑定记录只作演示。
+- **旧单和扫码**　在网页的「CLI 快照」里选择前后两份工程快照、`problem.json`、`plan.json` 和可选的现场日志。命令行 `--order` 接受原运行目录或含 `problem`、`plan` 和可选 `scans` 对象的工单包。仅目录形式可另加 `--scans`。核对台在原批次回放动作，按板号、基准版次、变体、原表字节摘要和逐位号装配资料匹配。文件内部的路径不会被打开。
+- **未绑定记录**　内置 `change` 保留[早期模拟扫码](../examples/desk/order.json)并标为「未绑定，仅供演示」。作为自选工单再次导入这份文件会被拒绝，退出码为 2。请用上面的 `record` 从录入时绑定原需求与动作单。没有绑定日志时可不附扫码，系统会提示待核。匹配工单按最近一次完整提交的读数判定，漏扫不借用历史记录。未发生改版差异时也会查旧单。这里只核匹配工单，其他板的全批状态要用[全批检查](input.md#上料复查)。
+- **另列工序**　`--separate` 只适用于明确标为非贴片且无资料冲突的位号。共用说明按两版各自存在的位号处理。两版均无此位号时阻断。工序不同可在网页选择「单独填写基准版工序」，或在命令行中用 `--previous-separate "J1=上版手焊"` 单独指定上版，`--previous-none` 表示上版不另列。手焊备注不能覆盖漏采的真实物料、料号冲突或网表差异。手工只导入 BOM 与坐标时，坐标上的非贴片件缺少 BOM 行也会阻断。自绘接线区若本就没有采购料号，须同时有原理图和 PCB 网表中的对应记录、无采购身份冲突并明确单列依据。
+- **需求与版次**　锁料使用 `R1=C25804` 格式，区分大小写。已识别的充电需求和紧邻的「必须板载」会一起核对。疑问、否定和未覆盖的规格保留给人判断。两版应有相同的板号与变体，旧版飞线或网表阻断不会因新版修正就自动关闭。客户端的分组规则检查会逐层读取，不因折叠或隐藏跳过。含错误或未识别严重度的叶项先暂停试算，原理图警告保留为待核。
 
 ## 模型边界
 

@@ -11,13 +11,21 @@
 | G1 取数 | `airlight`，定位 J1、U1 | 15 位号，37 脚，10 个网络。J1 有装配待核和原理图警告 | 通过 · [快照](../examples/desk/airlight.json) · [实操 00:17](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=17.7) |
 | G1 需求 | 切换必须板载、允许外置、否定语句 | 板载证据不足时阻断，外置继续索取清单，未知条件保留给人 | 通过 · [需求反例](../tests/test_desk_review.py) |
 | G1 连接 | `mismatch` 模拟只改 C1.1 | 拆分、合并各 1 个，交叉对照 IPC 与原摘要，无原始文件写入 | 通过 · [端点方法](desk-netcheck.md) · [实操 01:36](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=96) |
+| G1 物料 | 模拟同一原始料号同时表示 10k 和 1k，另模拟手装 J1 漏列 BOM | 冲突双方均待核，手焊说明不能消除缺行 | 通过 · [物料反例](../tests/test_desk_material_guard.py) |
+| G1 交付边界 | 「Type-C 充电，必须板载」且选择外置，另测锁料后跟「需要电源」 | 前者阻断，后者保留人工项 | 通过 · [语句反例](../tests/test_desk_need_guard.py) |
+| G1 不完整资料 | 纯表导入删除 J1 行、基准网表为空、PCB 分组内含 Netlist Error | 手焊不可消除缺行，空网表或分组错误均阻断并暂停试算 | 通过 · [纯表与空网表](../tests/test_desk_partial.py) · [分组检查](../tests/test_desk_grouped_drc.py) |
 | G2 用量和容量 | `indicator`、`sensor`、`change` | 前两例可排。A2 同坐标仅 R1 换料，4 槽不足，5 槽可重排 | 通过 · [双版输入](../examples/desk/) · [实操 01:15](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=75.6) |
+| G2 基准版 | 基准版尚有飞线，或新版新增手焊位号 | 基准版仍提示阻断。允许两版分别设置单列工序，不忽略无效位号 | 通过 · [分版测试](../tests/test_desk_baseline.py) |
 | G3 历史追溯 | [两板旧单](../examples/desk/order.json)与前后版 | 定位工单 I 第 2 步第 3 槽，查到 I-01、I-02，只列 R1 改料，R2 未改 | 通过 · [逐位号和错配测试](../tests/test_desk_orders.py) |
+| G3 最新轮次 | 两版表格一致，工单 I 最近一轮错料、漏扫或补扫 | 分别阻断、待核、恢复旧单记录。自选未绑定扫码拒收 | 通过 · [扫码反例](../tests/test_desk_order_guard.py) · [绑定实跑](../tests/test_desk_bridge.py) |
 | G4 旧动作复验 | `change --slots 5` | 新方案可排，回放同参数下生成的基准动作报 `missing_part`。旧四槽机台保留原记录 | 通过 · [实操 01:25](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=85) |
+| 独立网页试算 | 2 版 × 7 种板数 × 4 种槽数 × 3 种扫码 | 168 组用量、容量、旧料覆盖、扫码与 Python 一致。六种视口能操作并导出 | 通过 · [试算](https://toyeerq-glitch.github.io/reelplan-eda/desk/try.html) · [对照脚本](../tools/check_lab.py) |
 | 可选模型 | `tools/check_desk.py` | 3 份本地草稿的编号全覆盖，原记录重算一致，遗漏料号主题的失败样例仍被拒绝 | 通过 · [正反例](../evidence/desk/) · [范围与时长](desk.md#模型边界) |
 | 旧版回归 | `tools/check_demo.py` 与 `tools/check_models.py` | 6 页重算、11 份向量重算均一致 | 通过 · [1.1 检索重测](models.md) |
 
-[完整命令、返回值和限制](desk.md#可重跑的验收案例)。193 项标准库回归测试含新增 63 项。另有 [浏览器端到端测试](../tools/check_desk_ui.py)，可自行安装 Playwright 和 Chromium 后执行。云端 DeepSeek 的请求结构、拒绝路径以模拟传输测试，未计作云端实测。
+[完整命令、返回值和限制](desk.md#可重跑的验收案例) · [审查记录](desk-review.md) · [三份工程复采](../evidence/desk/recapture-final.json)。237 项标准库回归测试含核对台 107 项。另有 [浏览器端到端测试](../tools/check_desk_ui.py)，可自行安装 Playwright 和 Chromium 后执行。云端 DeepSeek 的请求结构、拒绝路径以模拟传输测试，未计作云端实测。
+
+**复验入口**　Python 3.10+ 运行 `python -X utf8 tools/check_all.py`，也可用 [Windows 启动文件](../verify-reelplan.cmd)。本轮在 Windows 的 Python 3.11 和 3.14 分别验收。网页交互额外使用 Playwright 和 Chromium，执行 `python tools/check_desk_ui.py` 及 `python tools/check_lab.py`，可用 `--browser` 指定本机 Chromium 可执行文件。
 
 ## 1.0 原交件验收记录
 

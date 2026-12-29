@@ -4,7 +4,7 @@
 
 换线尺从嘉立创 EDA 专业版的 BOM 与贴片坐标出发，保留原始料号，联合安排工单顺序和供料器槽位。交付给现场的是逐槽动作单、能点回原表的中文报告，以及能脱离排程器运行的回放脚本。
 
-[原版演示视频](https://toyeerq-glitch.github.io/reelplan-eda/)　·　[目标验收表](docs/acceptance.md)　·　[两份 EDA 工程](hardware/README.md)　·　[模型实测](docs/models.md)　·　[复核 Skill](skills/reelplan/SKILL.md)
+[免安装试算第 3 槽](https://toyeerq-glitch.github.io/reelplan-eda/desk/try.html)　·　[新版 117 秒演示](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html)　·　[原版演示视频](https://toyeerq-glitch.github.io/reelplan-eda/)　·　[目标验收表](docs/acceptance.md)　·　[两份 EDA 工程](hardware/README.md)　·　[模型实测](docs/models.md)　·　[复核 Skill](skills/reelplan/SKILL.md)
 
 工具生态赛道　#嘉立创EDA AI生态热身赛
 
@@ -14,11 +14,13 @@
 
 ## 新版工程核对台
 
-**第 3 槽明明已经扫对，改完 R1 为什么还要查？** 原来 R1 和 R2 共用一盘。A2 只改了 R1，坐标表和 14 个引脚的网络分组都没变。新人照旧单操作，仍会少装一盘新料。核对台从工程版本追到旧工单和每次扫码，分开列出换料的 R1 和保留原料的 R2。
+**第 3 槽明明已经扫对，改完 R1 为什么还要查？** 原来 R1 和 R2 共用一盘。A2 只改了 R1，坐标表和 14 个引脚的网络分组都没变。按旧单备料，10 块板就会缺 10 颗新料。核对台从工程版本追到旧工单和每次扫码，分开列出换料的 R1 和保留原料的 R2。
 
 [打开五份交互记录](https://toyeerq-glitch.github.io/reelplan-eda/desk/index.html)　·　[1 分 57 秒新版演示](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html)　·　[完整复验与模型设置](docs/desk.md)　·　[原版归档](https://github.com/toyeerq-glitch/reelplan-eda/releases/tag/v1.0.0)
 
 [![工程核对台，读入 555 呼吸灯并检查 Type-C 交付要求](docs/media/desk-poster.jpg)](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html)
+
+**试一次。** 打开[第 3 槽试算](https://toyeerq-glitch.github.io/reelplan-eda/desk/try.html)，保持扫码 I-02，把板数改为 17，再把 4 槽改为 5 槽。你会看到机台容量够了，旧单仍然缺 17 颗新料。[两版原表和工单](examples/desk/)在浏览器本地计算，输入和结果可下载。[168 组交叉检查](tools/check_lab.py)覆盖改料、错扫、漏扫和不同板数。
 
 在源码根目录使用 Python 3.10+。Windows 可双击 [start-desk.cmd](start-desk.cmd)，也可运行下方第一行打开本机网页。第二行是命令行反例，**预期退出 3**。第三行重算同一份反例，**预期退出 0**。
 
@@ -34,7 +36,7 @@ python -X utf8 -m reelplan.desk verify --sample change --report out/desk-check/r
 | 工程 | [只改 R1](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=54.4) · 比较版次、料号、连接分组、IPC 引脚字段。另有模拟 C1 换网的反例。 |
 | 生产 | [第 3 槽的旧记录](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html?t=64.7) · 改成 5 槽可以重新排，旧动作单仍会报 `missing_part`。 |
 
-材料来自嘉立创 EDA 专业版实际导出。机台、板数、扫码与模拟换网是示例输入。555 是报名练习的核对样本。网页上的已存记录可离线浏览，更改输入或起草追问要启动本机服务。无需模型即可核对。可选本机 DeepSeek 或自行配置云端密钥，只有匿名问题类别会提交给模型，**草稿不参与核对结论**。
+材料来自嘉立创 EDA 专业版实际导出。机台、板数、扫码与模拟换网是示例输入。555 是报名练习的核对样本。免安装试算可改板数、槽数、版本和扫码轮次。导入自己的工程或起草追问要启动本机服务。无需模型即可核对。可选本机 DeepSeek 或自行配置云端密钥，只有匿名问题类别会提交给模型，**草稿不参与核对结论**。
 
 ## 先看同一顺序为什么能少装一盘
 
@@ -58,7 +60,7 @@ python -X utf8 -m reelplan --version
 python -X utf8 tools/walkthrough.py --out out/demo
 ```
 
-预期显示 `ReelPlan 1.0.0`。第二条命令退出 0，生成 `out/demo/walkthrough.json` 和五份可双击打开、可打印的离线报告。脚本也会检查应失败的案例，若负例意外通过，演示会报错。
+当前主分支预期显示 `ReelPlan 1.1.0`。第二条命令退出 0，生成 `out/demo/walkthrough.json` 和五份可双击打开、可打印的离线报告。脚本也会检查应失败的案例，若负例意外通过，演示会报错。
 
 **试着查一盘错料。** 打开 [双板报告](https://toyeerq-glitch.github.io/reelplan-eda/demo/boards.html) 或本地 `out/demo/boards/report.html`，点“上料复核” → “I-01” → “R1”。同为 0603，槽 3 应为 `R-1K` 却读到 `R-10K`。可以查到 RP-I / A1 / STD 顶面 R1、R2 的毫米坐标和 BOM、贴片表原始行。切到 I-02 可见更正结果，历史记录保留。RP-S 上同名的 R1 独立核对。
 
@@ -105,6 +107,8 @@ python -X utf8 reelplan/replay.py out/demo/four/problem.json out/demo/tampered/p
 
 ## 复跑工程、测试和模型
 
+**一键离线复验**　在 Windows 双击 [verify-reelplan.cmd](verify-reelplan.cmd)，或执行 `python -X utf8 tools/check_all.py`。它会依次运行下方四组检查，失败时停在对应环节。验收使用随库工程导出和模型记录，不调用 EDA 或云端模型。浏览器实测另见[核对台用法](docs/desk.md#从旧工单查到新料号)。
+
 | 想核实的内容 | 入口与实测证据 |
 |---|---|
 | G1　从专业版提取制造表 | [CLI 实操和 R1 改料实验](docs/eda.md) · [原始导出](examples/boards/) · [导出与差异记录](evidence/live-export.json) |
@@ -120,7 +124,7 @@ python -X utf8 -B tools/check_models.py
 python -X utf8 -B tools/check_desk.py
 ```
 
-预期通过 193 项回归测试，六份换线报告和五份核对记录与重新生成的网页逐字节一致，11 份模型记录能从随附向量离线重算。两套独立核验还覆盖 3,100 和 8,000 个生成小例，后者的 19,184 次删项均被拒绝并定位。比较范围、种子和复跑命令见[目标验收表](docs/acceptance.md)。
+预期通过 237 项回归测试，六份换线报告和五份核对记录与重新生成的网页逐字节一致，11 份模型记录能从随附向量离线重算。两套独立核验还覆盖 3,100 和 8,000 个生成小例，后者的 19,184 次删项均被拒绝并定位。比较范围、种子和复跑命令见[目标验收表](docs/acceptance.md)。
 
 原有手册检索与新版追问分开验证。程序先重做核验，再结合本机模型向量和词项选择章节。建议与已核实事实不符时拒绝采纳。11 份权重均通过 15 道标准题，额外的 10 道独立问题各通过 6–9 道。[生成式追问](docs/desk.md#模型边界)只计入实跑过的本地权重。[失败记录](evidence/model-pilots.json)也已保留。模型不参与排程、扫码判定或设备操作。
 
