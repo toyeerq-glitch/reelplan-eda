@@ -88,8 +88,10 @@ def _binding(doc, hashes):
     invalid = []
     for k in sorted(set(hashes) | set(NET_KEYS) | {"checks", "ipc"}):
         declared = src.get(k + "_sha256")
-        if (declared is not None or k in hashes) and (k not in hashes or declared != hashes[k]):
+        if k not in hashes or declared != hashes[k]:
             invalid.append(k)
+    if not all(k in doc for k in CHECK_KEYS) and "checks" not in invalid:
+        invalid.append("checks")
     if not re.fullmatch("[a-f0-9]{64}", str(src.get("project_sha256", ""))):
         invalid.append("project")
     for flag_name in ("original_unchanged", "session_closed"):
@@ -101,7 +103,7 @@ def _binding(doc, hashes):
 def _net_index(doc, key):
     """Never silently pick one of two records with the same designator."""
     group = doc.get(key)
-    if group is None:
+    if key not in doc:
         return {}
     if not isinstance(group, list) or len(group) > MAX_REFS:
         raise ValueError(f"{key} 数组格式或数量异常")

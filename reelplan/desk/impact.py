@@ -125,7 +125,7 @@ def capacity(new, old, quantity, slots, face):
     if now["pending"] or (was and was["pending"]):
         response["reason"] = "存在未判定的装配位号，仅列已识别物料。"
     elif any(v["meta"]["integrity"] != "consistent" or v["nets"]["status"] != "match" or
-             any(f["status"] == "block" for f in v["findings"] if f["section"] == "engineering")
+             any(f["status"] == "block" for f in v["findings"])
              for v in (new, old) if v):
         response["reason"] = "来源、连接或工程检查尚未核清，暂停排程试算。"
     if "reason" in response:
@@ -153,5 +153,6 @@ def capacity(new, old, quantity, slots, face):
         response["findings"].append(finding(
             "capacity:slots", "revision", "block", "所选机台的槽位不足",
             f"本面需 {len(now['demand'])} 种料，当前 {slots} 槽。即使每种只占一槽，也无法同时上料。",
-            owner="生产", question="请确认能否更换机台或调整工序，并重新核对上料方案。", topic="capacity"))
+            source="机台槽数与本面已确认料种", owner="生产",
+            question="请确认能否更换机台或调整工序，并重新核对上料方案。", topic="capacity"))
     return response

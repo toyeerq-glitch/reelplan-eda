@@ -20,6 +20,29 @@ def item(r, key):
 
 
 class TestReview(unittest.TestCase):
+    def test_negated_clause_cannot_leak_into_positive_checks(self):
+        rows = review({"sample": "airlight"})["rows"]
+        examples = ["R1=C25804 或 R1=C22809", "禁用 555", "不采用 555", "LED 取消"]
+        for need in examples:
+            got = requirements(rows, need)
+            self.assertEqual([f["key"] for f in got], ["need:rest"])
+        self.assertNotIn("need:timer", {i["key"] for i in requirements(rows, "型号 C555")})
+        got = requirements(rows, "无需充电，锂电池供电，禁止呼吸效果，LED 指示灯")
+        self.assertIn("电池供电", got[0]["title"])
+        self.assertNotIn("充电芯片", got[0]["detail"])
+        self.assertIn("灯光效果待实测", [g["title"] for g in got])
+        self.assertIn("need:rest", [g["key"] for g in got])
+
+    def test_hard_scope_and_conflicting_form(self):
+        rows = review({"sample": "airlight"})["rows"]
+        self.assertEqual(requirements(rows, "Type-C 充电必须板载")[0]["status"], "block")
+        got = requirements(rows, "Type-C 接口必须板载", "external")
+        self.assertEqual(got[0]["status"], "block")
+        self.assertIn("冲突", got[0]["title"])
+        got = requirements(rows, "禁止板载充电，必须外置充电", "external")
+        self.assertEqual(got[0]["status"], "ask")
+        self.assertIn("need:rest", [g["key"] for g in got])
+
     def test_real_555_is_not_an_approval(self):
         s = review({"sample": "airlight"})
         self.assertEqual(s["meta"]["integrity"], "consistent")

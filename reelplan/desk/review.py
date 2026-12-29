@@ -7,6 +7,7 @@ from pathlib import Path
 from ..files import name, fingerprint, load_json, parse_json
 from .snapshot import inspect, LIMIT
 from .impact import compare_revisions, capacity
+from .orders import trace_order, order_finding
 from .requirements import requirements, BOUNDARY
 
 AIR = "做一块锂电池供电的 555 呼吸灯板，要能 Type-C 充电。"
@@ -84,13 +85,13 @@ def normalize(options):
 
 
 def review(request):
-    if not isinstance(request, dict) or set(request) - {"current", "previous", "sample", "options"}:
+    if not isinstance(request, dict) or set(request) - {"current", "previous", "sample", "options", "order"}:
         raise ValueError("核对请求字段无效")
     sample, options = request.get("sample"), request.get("options", {})
     if not isinstance(options, dict):
         raise ValueError("选项必须是对象")
     if sample is not None:
-        if "current" in request or "previous" in request:
+        if "current" in request or "previous" in request or "order" in request:
             raise ValueError("自选资料和样例不能混用")
         title, current, previous, preset, note = _example(sample)
         opts = normalize({**preset, **options})
@@ -103,6 +104,19 @@ def review(request):
     view = inspect(current, opts["separate"])
     old = inspect(previous, opts["separate"]) if previous is not None else None
     delta = compare_revisions(old, view, previous, current) if old else None
+    if sample == "change" or "order" in request:
+        demo = sample == "change"
+        bundle = load_json(examples_directory() / "order.json") if demo else request["order"]
+        try:
+            trace = trace_order(bundle, previous, old, view, delta, demo=demo)
+        except ValueError as exc:
+            # The operator can revoke the hand-solder assignment in the example.
+            if not demo or opts["separate"] == preset["separate"]:
+                raise
+            delta["order_hold"] = str(exc)
+        else:
+            delta["order"] = trace
+            delta["findings"] += order_finding(trace)
     trial = capacity(view, old, opts["quantity"], opts["slots"], opts["side"])
     facts = requirements(view["rows"], opts["need"], opts["boundary"], opts["evidence"])
     if view["meta"]["integrity"] == "mismatch":
@@ -172,15 +186,39 @@ def handoff(view):
         sections += ["另列工序申请（以各位号核验为准）"]
         sections += [f"  {ref} · {cause}" for ref, cause in opts["separate"].items()]
     if view["delta"]:
-        sections += ["", "改版差异"]
-        for change in view["delta"]["changes"]:
+        change_set = view["delta"]
+        sections += ["", f"改版差异 · {change_set['before']['revision']} → {meta['revision']}"]
+        for change in change_set["changes"]:
             for d in change["diffs"]:
                 sections.append(f"  {change['ref']} · {d['label']} · {d['before']} → {d['after']}")
+        for diff in view["trial"]["diff"]:
+            sections.append(f"  {diff['part']} · 用量 {diff['before']} → {diff['after']}")
+        sections += [change_set["geometry"]["detail"]]
+        if "order_hold" in change_set:
+            sections.append("旧批次暂停复查 · " + change_set["order_hold"])
+        if "order" in change_set:
+            order = change_set["order"]
+            sections += ["", "旧批次追溯 · 仅限旧版" + ("（模拟工单与扫码）" if order["demo"] else ""),
+                         "扫码绑定 · " + {"none": "未提供", "paired": "摘要已匹配",
+                                         "unbound": "未绑定，仅供演示"}[order["binding"]]]
+            for row in order["trace"]:
+                sections.append(f"  工单 {row['job']} · 旧槽 {row['slot'] or '—'} · {row['old_part'] or '新增'}")
+                for ref, target in row["targets"].items():
+                    sections.append(f"  {ref} → {target or '不在本面贴装'}")
+                if row["peers"]:
+                    sections.append("  同槽未改位号 · " + "、".join(row["peers"]))
+                for event in row["history"]:
+                    sections.append(f"  旧记录 {event['id']} · {event['slot_result']} · "
+                                    + ("、".join(event["observed"]) or "未扫"))
+            sections.append("旧版扫码不能用于新版放行。")
     trial = view["trial"]
     sections += ["", "容量预估", trial["assumed"],
                  f"{opts['quantity']} 板 · {opts['slots']} 槽 · " +
                  ("顶面" if opts["side"] == "Top" else "底面") + f" · 已识别 {len(trial['current']['demand'])} 种料",
                  trial.get("reason", ""), "本版快照 " + meta["digest"]]
+    if trial["previous_plan"]:
+        old = trial["previous_plan"]
+        sections.append("旧动作按新需求回放 · " + str(old["code"]) + " · " + str(old["message"]))
     if view["delta"]:
         sections.append("上版快照 " + view["delta"]["before"]["digest"])
     return "\n".join(sections) + "\n"

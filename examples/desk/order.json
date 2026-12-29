@@ -1,0 +1,558 @@
+{
+  "problem": {
+    "schema": "reelplan.problem.v1",
+    "machine": {
+      "slots": 4,
+      "feeders": {
+        "RP-C0603-100N": {
+          "width": 1,
+          "code": "C-100N"
+        },
+        "RP-R0603-10K": {
+          "width": 1,
+          "code": "R-10K"
+        },
+        "RP-R0603-1K": {
+          "width": 1,
+          "code": "R-1K"
+        },
+        "RP-LED0603-RED": {
+          "width": 1,
+          "code": "LED-RED"
+        },
+        "RP-LED0603-AMB": {
+          "width": 1,
+          "code": "LED-AMB"
+        }
+      },
+      "initial": [
+        {
+          "slot": 1,
+          "part": "RP-C0603-100N",
+          "locked": true
+        },
+        {
+          "slot": 2,
+          "part": "RP-R0603-10K",
+          "locked": false
+        }
+      ]
+    },
+    "jobs": [
+      {
+        "id": "I",
+        "board": "RP-I",
+        "revision": "A1",
+        "variant": "STD",
+        "side": "Top",
+        "quantity": 10,
+        "needs": {
+          "RP-C0603-100N": 10,
+          "RP-LED0603-AMB": 10,
+          "RP-LED0603-RED": 10,
+          "RP-R0603-1K": 20
+        },
+        "placements": [
+          {
+            "ref": "C1",
+            "bom_lines": [
+              2
+            ],
+            "pnp_lines": [
+              3
+            ],
+            "part": "RP-C0603-100N",
+            "footprint": "RP_C0603",
+            "side": "Top",
+            "metadata_source": {
+              "value": [
+                "bom",
+                "pnp"
+              ],
+              "mpn": [],
+              "supplier": [
+                "bom",
+                "pnp"
+              ]
+            },
+            "x_mm": 8.382,
+            "y_mm": 10.16,
+            "rotation": 270.0,
+            "value": "100nF",
+            "mpn": "",
+            "supplier": "ReelPlan"
+          },
+          {
+            "ref": "D1",
+            "bom_lines": [
+              3
+            ],
+            "pnp_lines": [
+              5
+            ],
+            "part": "RP-LED0603-RED",
+            "footprint": "RP_LED0603",
+            "side": "Top",
+            "metadata_source": {
+              "value": [
+                "bom",
+                "pnp"
+              ],
+              "mpn": [],
+              "supplier": [
+                "bom",
+                "pnp"
+              ]
+            },
+            "x_mm": 19.558,
+            "y_mm": 8.636,
+            "rotation": 0.0,
+            "value": "RED",
+            "mpn": "",
+            "supplier": "ReelPlan"
+          },
+          {
+            "ref": "D2",
+            "bom_lines": [
+              4
+            ],
+            "pnp_lines": [
+              7
+            ],
+            "part": "RP-LED0603-AMB",
+            "footprint": "RP_LED0603",
+            "side": "Top",
+            "metadata_source": {
+              "value": [
+                "bom",
+                "pnp"
+              ],
+              "mpn": [],
+              "supplier": [
+                "bom",
+                "pnp"
+              ]
+            },
+            "x_mm": 19.558,
+            "y_mm": 4.064,
+            "rotation": 0.0,
+            "value": "AMBER",
+            "mpn": "",
+            "supplier": "ReelPlan"
+          },
+          {
+            "ref": "R1",
+            "bom_lines": [
+              5
+            ],
+            "pnp_lines": [
+              4
+            ],
+            "part": "RP-R0603-1K",
+            "footprint": "RP_R0603",
+            "side": "Top",
+            "metadata_source": {
+              "value": [
+                "bom",
+                "pnp"
+              ],
+              "mpn": [],
+              "supplier": [
+                "bom",
+                "pnp"
+              ]
+            },
+            "x_mm": 13.843,
+            "y_mm": 8.636,
+            "rotation": 0.0,
+            "value": "1k",
+            "mpn": "",
+            "supplier": "ReelPlan"
+          },
+          {
+            "ref": "R2",
+            "bom_lines": [
+              5
+            ],
+            "pnp_lines": [
+              6
+            ],
+            "part": "RP-R0603-1K",
+            "footprint": "RP_R0603",
+            "side": "Top",
+            "metadata_source": {
+              "value": [
+                "bom",
+                "pnp"
+              ],
+              "mpn": [],
+              "supplier": [
+                "bom",
+                "pnp"
+              ]
+            },
+            "x_mm": 13.843,
+            "y_mm": 4.064,
+            "rotation": 0.0,
+            "value": "1k",
+            "mpn": "",
+            "supplier": "ReelPlan"
+          }
+        ],
+        "sources": {
+          "bom": {
+            "file": "indicator/BOM.csv",
+            "sha256": "c6836bdd1c1f82e5b4c2c54b0926c4524892d83aaaf7940941f7754b925cdb79",
+            "bytes": 624,
+            "encoding": "utf-16",
+            "delimiter": "tab",
+            "rows": 4,
+            "extended_eol": 0
+          },
+          "pnp": {
+            "file": "indicator/PickAndPlace.tsv",
+            "sha256": "ff58a1928aefcf400f8da002f1856840f47801f77e04475d9f1ca358bbb9c924",
+            "bytes": 1954,
+            "encoding": "utf-16",
+            "delimiter": "tab",
+            "rows": 6,
+            "extended_eol": 0
+          },
+          "source": "indicator/source.json"
+        }
+      },
+      {
+        "id": "S",
+        "board": "RP-S",
+        "revision": "A1",
+        "variant": "STD",
+        "side": "Top",
+        "quantity": 10,
+        "needs": {
+          "RP-C0603-100N": 20,
+          "RP-R0603-10K": 10,
+          "RP-R0603-1K": 10
+        },
+        "placements": [
+          {
+            "ref": "C1",
+            "bom_lines": [
+              2
+            ],
+            "pnp_lines": [
+              4
+            ],
+            "part": "RP-C0603-100N",
+            "footprint": "RP_C0603",
+            "side": "Top",
+            "metadata_source": {
+              "value": [
+                "bom",
+                "pnp"
+              ],
+              "mpn": [],
+              "supplier": [
+                "bom",
+                "pnp"
+              ]
+            },
+            "x_mm": 8.382,
+            "y_mm": 9.398,
+            "rotation": 270.0,
+            "value": "100nF",
+            "mpn": "",
+            "supplier": "ReelPlan"
+          },
+          {
+            "ref": "C2",
+            "bom_lines": [
+              2
+            ],
+            "pnp_lines": [
+              5
+            ],
+            "part": "RP-C0603-100N",
+            "footprint": "RP_C0603",
+            "side": "Top",
+            "metadata_source": {
+              "value": [
+                "bom",
+                "pnp"
+              ],
+              "mpn": [],
+              "supplier": [
+                "bom",
+                "pnp"
+              ]
+            },
+            "x_mm": 8.382,
+            "y_mm": 5.842,
+            "rotation": 90.0,
+            "value": "100nF",
+            "mpn": "",
+            "supplier": "ReelPlan"
+          },
+          {
+            "ref": "R1",
+            "bom_lines": [
+              3
+            ],
+            "pnp_lines": [
+              6
+            ],
+            "part": "RP-R0603-10K",
+            "footprint": "RP_R0603",
+            "side": "Top",
+            "metadata_source": {
+              "value": [
+                "bom",
+                "pnp"
+              ],
+              "mpn": [],
+              "supplier": [
+                "bom",
+                "pnp"
+              ]
+            },
+            "x_mm": 14.097,
+            "y_mm": 10.16,
+            "rotation": 0.0,
+            "value": "10k",
+            "mpn": "",
+            "supplier": "ReelPlan"
+          },
+          {
+            "ref": "R2",
+            "bom_lines": [
+              4
+            ],
+            "pnp_lines": [
+              7
+            ],
+            "part": "RP-R0603-1K",
+            "footprint": "RP_R0603",
+            "side": "Top",
+            "metadata_source": {
+              "value": [
+                "bom",
+                "pnp"
+              ],
+              "mpn": [],
+              "supplier": [
+                "bom",
+                "pnp"
+              ]
+            },
+            "x_mm": 14.097,
+            "y_mm": 5.08,
+            "rotation": 0.0,
+            "value": "1k",
+            "mpn": "",
+            "supplier": "ReelPlan"
+          }
+        ],
+        "sources": {
+          "bom": {
+            "file": "sensor/BOM.csv",
+            "sha256": "6954bcbf6ad8c5f915a5aa4a0443bbb7b960587295ec5eac8b1935017ca279d4",
+            "bytes": 504,
+            "encoding": "utf-16",
+            "delimiter": "tab",
+            "rows": 3,
+            "extended_eol": 0
+          },
+          "pnp": {
+            "file": "sensor/PickAndPlace.tsv",
+            "sha256": "2dc0cac97ffb0f1538ec649002f9c1137fff3eddd0fbe9e12fd8b122b089488f",
+            "bytes": 1908,
+            "encoding": "utf-16",
+            "delimiter": "tab",
+            "rows": 6,
+            "extended_eol": 0
+          },
+          "source": "sensor/source.json"
+        }
+      }
+    ]
+  },
+  "plan": {
+    "schema": "reelplan.plan.v1",
+    "strategy": "joint",
+    "status": "optimal",
+    "lower_bound": 3,
+    "reason": "初态缺少 3 种必需料盘，装入 3 次达到下界。",
+    "steps": [
+      {
+        "job": "S",
+        "keep": [
+          {
+            "slot": 1,
+            "part": "RP-C0603-100N"
+          },
+          {
+            "slot": 2,
+            "part": "RP-R0603-10K"
+          }
+        ],
+        "unload": [],
+        "load": [
+          {
+            "slot": 3,
+            "part": "RP-R0603-1K"
+          }
+        ],
+        "after": [
+          {
+            "slot": 1,
+            "part": "RP-C0603-100N"
+          },
+          {
+            "slot": 2,
+            "part": "RP-R0603-10K"
+          },
+          {
+            "slot": 3,
+            "part": "RP-R0603-1K"
+          }
+        ]
+      },
+      {
+        "job": "I",
+        "keep": [
+          {
+            "slot": 1,
+            "part": "RP-C0603-100N"
+          },
+          {
+            "slot": 3,
+            "part": "RP-R0603-1K"
+          }
+        ],
+        "unload": [
+          {
+            "slot": 2,
+            "part": "RP-R0603-10K"
+          }
+        ],
+        "load": [
+          {
+            "slot": 2,
+            "part": "RP-LED0603-AMB"
+          },
+          {
+            "slot": 4,
+            "part": "RP-LED0603-RED"
+          }
+        ],
+        "after": [
+          {
+            "slot": 1,
+            "part": "RP-C0603-100N"
+          },
+          {
+            "slot": 2,
+            "part": "RP-LED0603-AMB"
+          },
+          {
+            "slot": 3,
+            "part": "RP-R0603-1K"
+          },
+          {
+            "slot": 4,
+            "part": "RP-LED0603-RED"
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "loads": 3,
+      "unloads": 1,
+      "first_loads": 1,
+      "changeover_loads": 2,
+      "changeovers": 1
+    },
+    "stats": {
+      "budget": 200000,
+      "nodes": 8,
+      "budget_exhausted": false,
+      "proof": "bound",
+      "gap": 0,
+      "distinct_bound": 3,
+      "first_bound": 1,
+      "tree_bound": 2,
+      "greedy_starts": 2,
+      "seed_loads": 3,
+      "lookahead_loads": 4,
+      "states": 0,
+      "pruned": 0,
+      "symmetric_slots": true
+    }
+  },
+  "scans": {
+    "schema": "reelplan.scans.v1",
+    "checks": [
+      {
+        "id": "S-01",
+        "job": "S",
+        "readings": [
+          {
+            "slot": 1,
+            "code": "C-100N"
+          },
+          {
+            "slot": 2,
+            "code": "R-10K"
+          },
+          {
+            "slot": 3,
+            "code": "R-1K"
+          }
+        ]
+      },
+      {
+        "id": "I-01",
+        "job": "I",
+        "readings": [
+          {
+            "slot": 1,
+            "code": "C-100N"
+          },
+          {
+            "slot": 2,
+            "code": "LED-AMB"
+          },
+          {
+            "slot": 3,
+            "code": "R-10K"
+          },
+          {
+            "slot": 4,
+            "code": "LED-RED"
+          }
+        ]
+      },
+      {
+        "id": "I-02",
+        "job": "I",
+        "readings": [
+          {
+            "slot": 1,
+            "code": "C-100N"
+          },
+          {
+            "slot": 2,
+            "code": "LED-AMB"
+          },
+          {
+            "slot": 3,
+            "code": "R-1K"
+          },
+          {
+            "slot": 4,
+            "code": "LED-RED"
+          }
+        ]
+      }
+    ]
+  }
+}
