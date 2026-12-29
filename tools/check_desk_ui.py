@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from reelplan.desk.app import make_server, render_kit
+from reelplan.files import fingerprint
 from reelplan.desk.review import review, verify_record
 from reelplan.desk.localdraft import configured
 
@@ -74,7 +75,37 @@ def exercise(page, folder, url, local):
     click('[data-tab="diff"]')
     check_text("#view", "missing_part")
     check_text("#view", "槽位不足")
-    page.locator("#trialSlots").fill("5")
+    # The same controls also appear inside a modal, above an existing form.
+    click('.cardfoot [data-act="options"]')
+    form = page.locator("#optionsForm")
+    assert page.locator("#oldSeparate").is_hidden()
+    assert page.evaluate("new Set([...document.querySelectorAll('[id]')].map(x=>x.id)).size === "
+                         "document.querySelectorAll('[id]').length"), "non-unique ids"
+    form.locator("#baselineMode").select_option("distinct")
+    form.locator("#oldSeparate").fill("J1=基准版另列手焊")
+    form.get_by_label("可用槽位").fill("7")
+    form.get_by_label("生产板数").fill("23")
+    form.get_by_label("试算板面").select_option("Bottom")
+    click('#optionsForm [type="submit"]')
+    page.locator("#modal").wait_for(state="hidden")
+    inline = page.locator("#trialForm")
+    assert inline.get_by_label("可用槽位").input_value() == "7", "stale modal slot count"
+    assert inline.get_by_label("生产板数").input_value() == "23", "stale modal quantity"
+    assert inline.get_by_label("试算板面").input_value() == "Bottom", "stale modal side"
+    click('[data-tab="pass"]')
+    other = download('[data-act="json"]', "changed-parameters.json")
+    verify_record({"sample": "change", "options": {"slots": 7, "quantity": 23, "side": "Bottom",
+                                                   "previous_separate": {"J1": "基准版另列手焊"}}},
+                  json.loads(other.read_text("utf8")))
+    click('[data-tab="diff"]')
+    click('.cardfoot [data-act="options"]')
+    assert form.locator("#oldSeparate").input_value() == "J1=基准版另列手焊"
+    form.locator("#baselineMode").select_option("shared")
+    click('#optionsForm [type="submit"]')
+    page.locator("#modal").wait_for(state="hidden")
+    inline.get_by_label("试算板面").select_option("Top")
+    inline.get_by_label("生产板数").fill("10")
+    inline.get_by_label("可用槽位").fill("5")
     click('[data-act="trial"]')
     page.locator(".tile .seen").nth(1).wait_for()
     check_text("#view", "missing_part")
@@ -98,7 +129,11 @@ def exercise(page, folder, url, local):
     page.locator("#filePrev").set_input_files(cases / "indicator.json")
     page.locator("#need").fill("R1=RP-R0603-1K")
     click("#importForm details summary")
-    for key, obj in json.loads((cases / "order.json").read_text("utf8")).items():
+    package = json.loads((cases / "order.json").read_text("utf8"))
+    # Simulated bound scan for the upload path. The embedded demo stays unbound.
+    package["scans"].update(problem_sha256=fingerprint(package["problem"]),
+                            plan_sha256=fingerprint(package["plan"]))
+    for key, obj in package.items():
         location = folder / (key + ".json")
         location.write_text(json.dumps(obj), encoding="utf8")
         page.locator("#file" + key.capitalize()).set_input_files(location)
