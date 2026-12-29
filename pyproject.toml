@@ -18,12 +18,18 @@ Repository = "https://github.com/toyeerq-glitch/reelplan-eda"
 [project.scripts]
 reelplan = "reelplan.__main__:main"
 reelplan-explain = "reelplan.explain:main"
+reelplan-desk = "reelplan.desk.__main__:main"
 
 [tool.setuptools]
-packages = ["reelplan"]
+packages = ["reelplan", "reelplan.desk", "reelplan.desk.cases"]
+
+[tool.setuptools.package-dir]
+"reelplan.desk.cases" = "examples/desk"
 
 [tool.setuptools.package-data]
 reelplan = ["eda_export.js", "web/*.html", "web/*.css", "web/*.js"]
+"reelplan.desk" = ["capture.js", "web/*"]
+"reelplan.desk.cases" = ["*.json"]
 
 [tool.setuptools.dynamic]
 version = {attr = "reelplan.__version__"}

@@ -72,6 +72,8 @@ def version_digest():
     paths = [ROOT / "tools/bench_models.py", ROOT / "tools/models.json", ROOT / "tools/field_questions.json",
              ROOT / "tools/blind_questions.json", *(ROOT / "reelplan").glob("*.py"),
              *(ROOT / "reelplan/web").glob("*"), ROOT / "reelplan/eda_export.js",
+             *(ROOT / "reelplan/desk").glob("*.py"), ROOT / "reelplan/desk/capture.js",
+             *(ROOT / "reelplan/desk/web").glob("*"), *(ROOT / "examples/desk").glob("*.json"),
              *(ROOT / "examples/four").glob("*"),
              ROOT / "examples/middle.json"]
     return fingerprint({p.relative_to(ROOT).as_posix(): sha(p.read_bytes()) for p in paths if p.is_file()})
