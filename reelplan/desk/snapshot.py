@@ -223,12 +223,14 @@ def _check_group(check, refs):
             label = brief(str(node.get(field) or "").strip(), 70)
             if label and label not in labels and len(labels) < 5:
                 labels.append(label)
-        severity = " ".join(str(node.get(k) or "") for k in ("severity", "type", "level",
-                                                             "errorType", "name")).casefold()
-        if any(word in severity for word in ("fatal", "error", "错误", "致命")):
+        levels = [str(node.get(k) or "").strip().casefold() for k in ("severity", "type", "level")]
+        labels_for_errors = [*levels, str(node.get("errorType") or "").casefold(),
+                             str(node.get("name") or "").casefold()]
+        if any(word in label for label in labels_for_errors for word in ("fatal", "error", "错误", "致命")):
             blocked = True
-        # An unclassified leaf does not establish a clean check.
-        if not children and not any(s in severity for s in ("warn", "info", "警告", "提示")):
+        # A rule or group name containing "info" is not a severity classification.
+        known = {"warn", "warning", "info", "information", "警告", "提示", "信息"}
+        if not children and (not any(levels) or any(v not in known for v in levels if v)):
             blocked = True
     rule = " · ".join(labels) or brief(str(check.get("type") or "未分类"), 80)
     return rule, "block" if blocked else "ask", affected
@@ -336,7 +338,9 @@ def inspect(doc, separate=None, *, shared=False):
     net = compare_nets(doc.get("schNet"), doc.get("pcbNet"), doc.get("ipc"))
     # A pair that was supplied but is invalid (including an empty list) is an
     # inconsistency. A partial import without both lists is only a partial check.
-    net_level = "block" if all(k in doc for k in NET_KEYS) else "ask"
+    supplied = {k for k in NET_KEYS if k in doc}
+    invalid_net = len(supplied) == len(NET_KEYS) or any(not doc[k] for k in supplied)
+    net_level = "block" if invalid_net else "ask"
     if net["status"] != "match" and not net["issues"]:
         issues.append(finding("nets:missing", "engineering", net_level, "未完成跨网表核对",
                               "当前缺少可比对的网表。", question="请补齐原理图和 PCB 网表。", topic="source"))

@@ -75,6 +75,17 @@ class PartialEvidenceTest(unittest.TestCase):
                 if where == "previous":
                     self.assertIn("基准版 A1", handoff(result))
 
+    def test_explicit_empty_list_is_invalid_even_without_the_other_list(self):
+        # The airlight connector has a BOM row, so a missing row cannot mask the net finding.
+        for key in ("schNet", "pcbNet"):
+            with self.subTest(key=key):
+                doc = {**tables(example("airlight")), key: []}
+                r = review(dict(current=doc))
+                self.assertEqual(r["status"], "block")
+                self.assertTrue(any(i["key"].startswith("nets:invalid_" + key[:3]) and
+                                    i["status"] == "block" for i in r["items"]))
+                self.assertEqual(r["trial"]["current"]["status"], "hold")
+
     def test_no_record_when_a_partial_baseline_holds_the_trial(self):
         for fields in product((0, 1, 2), repeat=2):
             with self.subTest(fields=fields):

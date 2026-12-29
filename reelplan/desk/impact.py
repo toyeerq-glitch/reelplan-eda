@@ -48,10 +48,8 @@ def compare_revisions(old, new, prev_doc, doc):
     for issue in old["findings"]:
         if issue["key"] == "binding":
             continue  # revision:origin already covers a missing or mismatched source
-        if issue["status"] != "block":
-            holds_trial = issue["section"] == "assembly" or issue["key"].startswith("nets:")
-            if not holds_trial or issue == current_issues.get(issue["key"]):
-                continue
+        if issue["status"] == "ask" and issue == current_issues.get(issue["key"]):
+            continue  # same action is still visible in the current version
         prefix = f"基准版 {before['revision']}"
         old_refs = "、".join(issue["refs"])
         detail = (("上版位号 " + old_refs + "。") if old_refs else "") + issue["detail"]

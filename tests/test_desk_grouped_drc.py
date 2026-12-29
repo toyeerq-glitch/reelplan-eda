@@ -47,6 +47,24 @@ class DrcTest(unittest.TestCase):
         g["list"].append(group())
         self.assertEqual(report(g)["status"], "block")
 
+    def test_unrelated_names_are_not_severity_evidence(self):
+        for name in ("InfoViaCollision", "预警提示记录", "Warnings for missing net"):
+            with self.subTest(name=name):
+                group_data = dict(name=name, errorType="Constraint failed")
+                for previous in (False, True):
+                    r = report(group_data, previous)
+                    self.assertEqual(r["status"], "block")
+                    self.assertEqual(r["trial"]["current"]["status"], "hold")
+
+    def test_warning_on_baseline_remains_visible_when_current_board_is_clean(self):
+        group_data = dict(type="warn", rule="TraceWidth")
+        r = report(group_data, True)
+        self.assertEqual(r["status"], "ask")
+        self.assertIn("revision:base:drc:pcbDrc:0", [i["key"] for i in r["items"]])
+        self.assertIn("TraceWidth", handoff(r))
+        self.assertIn("基准版 A1", handoff(r))
+        self.assertIn("drc:pcbDrc:0", r["delta"]["followup"]["no_longer_seen"])
+
     def test_invalid_children_are_not_treated_as_clean_results(self):
         for entry in ({"list": "broken"}, {"list": [False]}, {"primitives": 5}):
             with self.subTest(entry=entry), self.assertRaises(ValueError):
