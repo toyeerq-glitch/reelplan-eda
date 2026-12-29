@@ -4,8 +4,8 @@
   "vendor": "OpenBMB",
   "sha256": "c5415f8989bf88a8288f1b55a3cc371af53c07b0faa220a63bd7a990cfaba078",
   "version": "1.1.0",
-  "code_sha256": "20b32b5ac4bfae4f6e7346d978f762c974fe480d3033ee773035513d273ef784",
-  "started_utc": "2026-12-29T05:36:51+00:00",
+  "code_sha256": "361d2310527c3565264a616ad8cbba5a4afd4dabcb9b6be192508a541560c93e",
+  "started_utc": "2026-12-29T05:42:24+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 4.44,
+  "startup_seconds": 2.373,
   "request_sha256": "69f9f3137442e5b5fefd8337ca385359be772906ec973766712cdc94dd7b4ad7",
-  "inference_ms": 2840.34,
+  "inference_ms": 1797.34,
   "response_sha256": "c9ee408fb7b7bb0dd7da1a9363d25ef218e304afdcfd586d627f60a1dc48de18",
   "dimensions": 2048,
   "standard": 15,
