@@ -1,0 +1,166 @@
+{
+  "schema": "reelplan.desk.input.v1",
+  "board": "RP-S",
+  "revision": "A1",
+  "ratlines": 0,
+  "schDrc": [],
+  "pcbDrc": [],
+  "source": {
+    "client": "4.1.140.8cc86230",
+    "editor": "4.1.140",
+    "mode": "OFFLINE",
+    "project_sha256": "a8be87cd15e835d24592807717bf9f747c2292edb0eb32840dff186f30e833e6",
+    "original_unchanged": true,
+    "session_closed": true,
+    "checks_sha256": "4de3a132db2b12c303474282d3cb074a412869d999558abb10293bddb2b737d6",
+    "bom_sha256": "2071f59d1c5251b0b9b621cb41c77f2a1785d608759c8390139bf777d6b5b4fd",
+    "bom_raw_sha256": "6954bcbf6ad8c5f915a5aa4a0443bbb7b960587295ec5eac8b1935017ca279d4",
+    "pnp_sha256": "85961fb6acc64e375b25f6c3f35740f6b95d124f79dbdebcb5ebf1d823d6ffc6",
+    "pnp_raw_sha256": "2dc0cac97ffb0f1538ec649002f9c1137fff3eddd0fbe9e12fd8b122b089488f",
+    "ipc_sha256": "8fe18ca0a733516e0672663274f64f72d436becf9e8d37eae9f0b64432207f1d",
+    "ipc_raw_sha256": "8fe18ca0a733516e0672663274f64f72d436becf9e8d37eae9f0b64432207f1d",
+    "schNet_sha256": "747c0aea194459eec97129e1d6c80a32aac7159076830a197fc2e455175da2ae",
+    "pcbNet_sha256": "747c0aea194459eec97129e1d6c80a32aac7159076830a197fc2e455175da2ae"
+  },
+  "bom": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t2\t100nF\tC1,C2\tRP_C0603\t100nF\t\t\tRP-C0603-100N\tReelPlan\n2\t1\t10k\tR1\tRP_R0603\t10k\t\t\tRP-R0603-10K\tReelPlan\n3\t1\t1k\tR2\tRP_R0603\t1k\t\t\tRP-R0603-1K\tReelPlan\n",
+  "pnp": "Designator\tDevice\tFootprint\tMid X\tMid Y\tRef X\tRef Y\tPad X\tPad Y\tPins\tLayer\tRotation\tSMD\tComment\tValue\tType\tSupplier\tDatasheet\r\n\"J1\"\t\"RP-WIRE-3\"\t\"RP_WIRE_1x3\"\t\"2.286mm\"\t\"7.62mm\"\t\"2.286mm\"\t\"7.62mm\"\t\"2.286mm\"\t\"10.16mm\"\t\"3\"\t\"T\"\t\"0\"\t\"No\"\t\"1x3\"\t\"1x3\"\t\"\"\t\"\"\t\"\"\r\n\"J2\"\t\"RP-WIRE-2\"\t\"RP_WIRE_1x2\"\t\"22.098mm\"\t\"7.62mm\"\t\"22.098mm\"\t\"7.62mm\"\t\"22.098mm\"\t\"8.89mm\"\t\"2\"\t\"T\"\t\"0\"\t\"No\"\t\"1x2\"\t\"1x2\"\t\"\"\t\"\"\t\"\"\r\n\"C1\"\t\"RP-C0603-100N\"\t\"RP_C0603\"\t\"8.382mm\"\t\"9.398mm\"\t\"8.382mm\"\t\"9.398mm\"\t\"8.382mm\"\t\"10.16mm\"\t\"2\"\t\"T\"\t\"270\"\t\"Yes\"\t\"100nF\"\t\"100nF\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"C2\"\t\"RP-C0603-100N\"\t\"RP_C0603\"\t\"8.382mm\"\t\"5.842mm\"\t\"8.382mm\"\t\"5.842mm\"\t\"8.382mm\"\t\"5.08mm\"\t\"2\"\t\"T\"\t\"90\"\t\"Yes\"\t\"100nF\"\t\"100nF\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"R1\"\t\"RP-R0603-10K\"\t\"RP_R0603\"\t\"14.097mm\"\t\"10.16mm\"\t\"14.097mm\"\t\"10.16mm\"\t\"13.335mm\"\t\"10.16mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"10k\"\t\"10k\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"R2\"\t\"RP-R0603-1K\"\t\"RP_R0603\"\t\"14.097mm\"\t\"5.08mm\"\t\"14.097mm\"\t\"5.08mm\"\t\"13.335mm\"\t\"5.08mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"1k\"\t\"1k\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n",
+  "ipc": "C  Project Name:Sensor\nC  Board Name:\nC  PCB Name:RP-S-A1\nC  Date:2026/12/29\nC  Time:12:24:54\nC  --------------- Layer Stackup --------------------\nC  Top Layer\nC  Bottom Layer\nC  ------------- Replace The Group ------------------\nC  --------------------------------------------------\nP  JOB \nP  CODE  UTF-8\nP  UNITS  CUST 0\nP  TITLE  \nP  NUM   1.0\nP  REV   A\nP  VER   IPC-D-356A\n3173V3              J1    -1    D0380PA00X 000900Y 004000X0680Y0680R000 S0\n317GND              J1    -2    D0380PA00X 000900Y 003000X0680Y         S0\n317ADC              J1    -3    D0380PA00X 000900Y 002000X0680Y         S0\n317SENSE            J2    -1    D0380PA00X 008700Y 003500X0680Y0680R000 S0\n317GND              J2    -2    D0380PA00X 008700Y 002500X0680Y         S0\n3273V3              C1    -1         PA01X 003300Y 004000X0340Y0380R270 S2\n327GND              C1    -2         PA01X 003300Y 003400X0340Y0380R270 S2\n327ADC              C2    -1         PA01X 003300Y 002000X0340Y0380R090 S2\n327GND              C2    -2         PA01X 003300Y 002600X0340Y0380R090 S2\n3273V3              R1    -1         PA01X 005250Y 004000X0340Y0380R000 S2\n327SENSE            R1    -2         PA01X 005850Y 004000X0340Y0380R000 S2\n327ADC              R2    -1         PA01X 005250Y 002000X0340Y0380R000 S2\n327SENSE            R2    -2         PA01X 005850Y 002000X0340Y0380R000 S2\n3783V3            L01 X180 X900Y4000 X3300  X5250\n378GND            L01 X180 X900Y3000 X3300  Y3400\n378GND            L01 X180 X3300Y3000 Y2600\n378GND            L02 X240 X900Y3000 X6450  X6950Y2500  X8700\n378ADC            L01 X140 X900Y2000 X3300  X5250\n378SENSE          L01 X140 X5850Y4000 X6400  X6900Y3500  Y2500  X6400Y2000 \n078  X5850\n378SENSE          L01 X140 X6900Y3500 X8700\n389BOARD_EDGE         X100Y100 X0Y0 X9600  Y6000  X0  Y0\n999\n",
+  "schNet": [
+    {
+      "ref": "C1",
+      "fp": "RP_C0603",
+      "part": "RP-C0603-100N",
+      "model": "",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C2",
+      "fp": "RP_C0603",
+      "part": "RP-C0603-100N",
+      "model": "",
+      "value": "100nF",
+      "pins": {
+        "1": "ADC",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "J1",
+      "fp": "RP_WIRE_1x3",
+      "part": "",
+      "model": "",
+      "value": "1x3",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "ADC"
+      }
+    },
+    {
+      "ref": "J2",
+      "fp": "RP_WIRE_1x2",
+      "part": "",
+      "model": "",
+      "value": "1x2",
+      "pins": {
+        "1": "SENSE",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "R1",
+      "fp": "RP_R0603",
+      "part": "RP-R0603-10K",
+      "model": "",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "SENSE"
+      }
+    },
+    {
+      "ref": "R2",
+      "fp": "RP_R0603",
+      "part": "RP-R0603-1K",
+      "model": "",
+      "value": "1k",
+      "pins": {
+        "1": "ADC",
+        "2": "SENSE"
+      }
+    }
+  ],
+  "pcbNet": [
+    {
+      "ref": "C1",
+      "fp": "RP_C0603",
+      "part": "RP-C0603-100N",
+      "model": "",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C2",
+      "fp": "RP_C0603",
+      "part": "RP-C0603-100N",
+      "model": "",
+      "value": "100nF",
+      "pins": {
+        "1": "ADC",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "J1",
+      "fp": "RP_WIRE_1x3",
+      "part": "",
+      "model": "",
+      "value": "1x3",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "ADC"
+      }
+    },
+    {
+      "ref": "J2",
+      "fp": "RP_WIRE_1x2",
+      "part": "",
+      "model": "",
+      "value": "1x2",
+      "pins": {
+        "1": "SENSE",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "R1",
+      "fp": "RP_R0603",
+      "part": "RP-R0603-10K",
+      "model": "",
+      "value": "10k",
+      "pins": {
+        "1": "3V3",
+        "2": "SENSE"
+      }
+    },
+    {
+      "ref": "R2",
+      "fp": "RP_R0603",
+      "part": "RP-R0603-1K",
+      "model": "",
+      "value": "1k",
+      "pins": {
+        "1": "ADC",
+        "2": "SENSE"
+      }
+    }
+  ]
+}

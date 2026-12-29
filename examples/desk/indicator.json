@@ -1,0 +1,168 @@
+{
+  "schema": "reelplan.desk.input.v1",
+  "board": "RP-I",
+  "revision": "A1",
+  "ratlines": 0,
+  "schDrc": [],
+  "pcbDrc": [],
+  "source": {
+    "client": "4.1.140.8cc86230",
+    "editor": "4.1.140",
+    "mode": "OFFLINE",
+    "project_sha256": "33d2bef6c68daae3acb9e909aa7182b8c29158cf4d2ab13e4b064e6f832ae177",
+    "original_unchanged": true,
+    "session_closed": true,
+    "checks_sha256": "4de3a132db2b12c303474282d3cb074a412869d999558abb10293bddb2b737d6",
+    "bom_sha256": "c48f041fe277567c2a3ea5663a7ca19cc719154156d221c3e341c0b89ba67fcb",
+    "bom_raw_sha256": "c6836bdd1c1f82e5b4c2c54b0926c4524892d83aaaf7940941f7754b925cdb79",
+    "pnp_sha256": "bfd84e5f3cf59d77428886e92b92e43a73ebf4c8a22e739f124d939865013923",
+    "pnp_raw_sha256": "ff58a1928aefcf400f8da002f1856840f47801f77e04475d9f1ca358bbb9c924",
+    "ipc_sha256": "9edf4a6ee12efecc4428e74aeccdd5ef181af471ea1b494cb922f13873a4d121",
+    "ipc_raw_sha256": "9edf4a6ee12efecc4428e74aeccdd5ef181af471ea1b494cb922f13873a4d121",
+    "schNet_sha256": "0fea1ad4c3b0ca570d7b8e143d574804acf553549578c6531b6d98bc45502c7a",
+    "pcbNet_sha256": "0fea1ad4c3b0ca570d7b8e143d574804acf553549578c6531b6d98bc45502c7a"
+  },
+  "bom": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t1\t100nF\tC1\tRP_C0603\t100nF\t\t\tRP-C0603-100N\tReelPlan\n2\t1\tRED\tD1\tRP_LED0603\tRED\t\t\tRP-LED0603-RED\tReelPlan\n3\t1\tAMBER\tD2\tRP_LED0603\tAMBER\t\t\tRP-LED0603-AMB\tReelPlan\n4\t2\t1k\tR1,R2\tRP_R0603\t1k\t\t\tRP-R0603-1K\tReelPlan\n",
+  "pnp": "Designator\tDevice\tFootprint\tMid X\tMid Y\tRef X\tRef Y\tPad X\tPad Y\tPins\tLayer\tRotation\tSMD\tComment\tValue\tType\tSupplier\tDatasheet\r\n\"J1\"\t\"RP-WIRE-4\"\t\"RP_WIRE_1x4\"\t\"2.286mm\"\t\"7.62mm\"\t\"2.286mm\"\t\"7.62mm\"\t\"2.286mm\"\t\"11.43mm\"\t\"4\"\t\"T\"\t\"0\"\t\"No\"\t\"1x4\"\t\"1x4\"\t\"\"\t\"\"\t\"\"\r\n\"C1\"\t\"RP-C0603-100N\"\t\"RP_C0603\"\t\"8.382mm\"\t\"10.16mm\"\t\"8.382mm\"\t\"10.16mm\"\t\"8.382mm\"\t\"10.922mm\"\t\"2\"\t\"T\"\t\"270\"\t\"Yes\"\t\"100nF\"\t\"100nF\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"R1\"\t\"RP-R0603-1K\"\t\"RP_R0603\"\t\"13.843mm\"\t\"8.636mm\"\t\"13.843mm\"\t\"8.636mm\"\t\"13.081mm\"\t\"8.636mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"1k\"\t\"1k\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"D1\"\t\"RP-LED0603-RED\"\t\"RP_LED0603\"\t\"19.558mm\"\t\"8.636mm\"\t\"19.558mm\"\t\"8.636mm\"\t\"18.796mm\"\t\"8.636mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"RED\"\t\"RED\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"R2\"\t\"RP-R0603-1K\"\t\"RP_R0603\"\t\"13.843mm\"\t\"4.064mm\"\t\"13.843mm\"\t\"4.064mm\"\t\"13.081mm\"\t\"4.064mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"1k\"\t\"1k\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"D2\"\t\"RP-LED0603-AMB\"\t\"RP_LED0603\"\t\"19.558mm\"\t\"4.064mm\"\t\"19.558mm\"\t\"4.064mm\"\t\"18.796mm\"\t\"4.064mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"AMBER\"\t\"AMBER\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n",
+  "ipc": "C  Project Name:Indicator\nC  Board Name:\nC  PCB Name:RP-I-A1\nC  Date:2026/12/29\nC  Time:12:24:29\nC  --------------- Layer Stackup --------------------\nC  Top Layer\nC  Bottom Layer\nC  ------------- Replace The Group ------------------\nC  --------------------------------------------------\nP  JOB \nP  CODE  UTF-8\nP  UNITS  CUST 0\nP  TITLE  \nP  NUM   1.0\nP  REV   A\nP  VER   IPC-D-356A\n3173V3              J1    -1    D0380PA00X 000900Y 004500X0680Y0680R000 S0\n317GND              J1    -2    D0380PA00X 000900Y 003500X0680Y         S0\n317A_N              J1    -3    D0380PA00X 000900Y 002500X0680Y         S0\n317B_N              J1    -4    D0380PA00X 000900Y 001500X0680Y         S0\n3273V3              C1    -1         PA01X 003300Y 004300X0340Y0380R270 S2\n327GND              C1    -2         PA01X 003300Y 003700X0340Y0380R270 S2\n327A_N              R1    -1         PA01X 005150Y 003400X0340Y0380R000 S2\n327K_RED            R1    -2         PA01X 005750Y 003400X0340Y0380R000 S2\n327K_RED            D1    -1         PA01X 007400Y 003400X0340Y0380R000 S2\n3273V3              D1    -2         PA01X 008000Y 003400X0340Y0380R000 S2\n327B_N              R2    -1         PA01X 005150Y 001600X0340Y0380R000 S2\n327K_AMB            R2    -2         PA01X 005750Y 001600X0340Y0380R000 S2\n327K_AMB            D2    -1         PA01X 007400Y 001600X0340Y0380R000 S2\n3273V3              D2    -2         PA01X 008000Y 001600X0340Y0380R000 S2\n3783V3            L01 X180 X900Y4500 X3300  Y4300\n3783V3            L01 X180 X3300Y4500 X8150  X8650Y4000  Y3400  X8000\n3783V3            L01 X180 X8650Y3400 Y2250  X8000Y1600\n378GND            L01 X180 X900Y3500 X3100  X3300Y3700\n378A_N            L01 X140 X900Y2500 X3400  X4300Y3400  X5150\n378K_RED          L01 X140 X5750Y3400 X7400\n378B_N            L01 X140 X900Y1500 X3400  X3500Y1600  X5150\n378K_AMB          L01 X140 X5750Y1600 X7400\n389BOARD_EDGE         X100Y100 X0Y0 X9600  Y6000  X0  Y0\n999\n",
+  "schNet": [
+    {
+      "ref": "C1",
+      "fp": "RP_C0603",
+      "part": "RP-C0603-100N",
+      "model": "",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "D1",
+      "fp": "RP_LED0603",
+      "part": "RP-LED0603-RED",
+      "model": "",
+      "value": "RED",
+      "pins": {
+        "1": "K_RED",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "D2",
+      "fp": "RP_LED0603",
+      "part": "RP-LED0603-AMB",
+      "model": "",
+      "value": "AMBER",
+      "pins": {
+        "1": "K_AMB",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "J1",
+      "fp": "RP_WIRE_1x4",
+      "part": "",
+      "model": "",
+      "value": "1x4",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "A_N",
+        "4": "B_N"
+      }
+    },
+    {
+      "ref": "R1",
+      "fp": "RP_R0603",
+      "part": "RP-R0603-1K",
+      "model": "",
+      "value": "1k",
+      "pins": {
+        "1": "A_N",
+        "2": "K_RED"
+      }
+    },
+    {
+      "ref": "R2",
+      "fp": "RP_R0603",
+      "part": "RP-R0603-1K",
+      "model": "",
+      "value": "1k",
+      "pins": {
+        "1": "B_N",
+        "2": "K_AMB"
+      }
+    }
+  ],
+  "pcbNet": [
+    {
+      "ref": "C1",
+      "fp": "RP_C0603",
+      "part": "RP-C0603-100N",
+      "model": "",
+      "value": "100nF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "D1",
+      "fp": "RP_LED0603",
+      "part": "RP-LED0603-RED",
+      "model": "",
+      "value": "RED",
+      "pins": {
+        "1": "K_RED",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "D2",
+      "fp": "RP_LED0603",
+      "part": "RP-LED0603-AMB",
+      "model": "",
+      "value": "AMBER",
+      "pins": {
+        "1": "K_AMB",
+        "2": "3V3"
+      }
+    },
+    {
+      "ref": "J1",
+      "fp": "RP_WIRE_1x4",
+      "part": "",
+      "model": "",
+      "value": "1x4",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "A_N",
+        "4": "B_N"
+      }
+    },
+    {
+      "ref": "R1",
+      "fp": "RP_R0603",
+      "part": "RP-R0603-1K",
+      "model": "",
+      "value": "1k",
+      "pins": {
+        "1": "A_N",
+        "2": "K_RED"
+      }
+    },
+    {
+      "ref": "R2",
+      "fp": "RP_R0603",
+      "part": "RP-R0603-1K",
+      "model": "",
+      "value": "1k",
+      "pins": {
+        "1": "B_N",
+        "2": "K_AMB"
+      }
+    }
+  ]
+}

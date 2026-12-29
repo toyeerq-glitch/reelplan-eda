@@ -1,0 +1,386 @@
+{
+  "schema": "reelplan.desk.input.v1",
+  "board": "Airlight555",
+  "revision": "A1",
+  "ratlines": 0,
+  "schDrc": [
+    {
+      "type": "warn",
+      "rule": "ATTRMATCHCODE",
+      "primitives": [
+        {
+          "name": "J1($1I6)"
+        }
+      ]
+    }
+  ],
+  "pcbDrc": [],
+  "source": {
+    "client": "4.1.140.8cc86230",
+    "editor": "4.1.140",
+    "mode": "OFFLINE",
+    "project_sha256": "e2a0299227d9699b7681c84117cec5645a71d900c39fd22152ee3ffb26031a46",
+    "original_unchanged": true,
+    "session_closed": true,
+    "checks_sha256": "a094df09704d5f5b91afdeeeeaa15961a0504087720441089e15075a43999353",
+    "bom_sha256": "684f768b48be55f0300801f58d7556f5173500f73db2fff906809045f6e72b0b",
+    "bom_raw_sha256": "d066e9a1433359cdea4e3e8db2f493bfac580c4e240b86e29c47cfe3a0de280c",
+    "pnp_sha256": "706e7e844257bbca5a5f74f6190de593c730a887604d90257361ac025f978263",
+    "pnp_raw_sha256": "c9ce8f68228491cf19f6f6558802eb2a3a5331192fde468aedcfd424b627dbd7",
+    "ipc_sha256": "071e55ba311c5ef9cb5aca54e1a2dee603e6b7ea7fa24c0e4a343be082495905",
+    "ipc_raw_sha256": "071e55ba311c5ef9cb5aca54e1a2dee603e6b7ea7fa24c0e4a343be082495905",
+    "schNet_sha256": "931bdbe221f0e054cbc846b17d5c0cd1b7c25f80a72fc7935d94095b17c650f8",
+    "pcbNet_sha256": "931bdbe221f0e054cbc846b17d5c0cd1b7c25f80a72fc7935d94095b17c650f8"
+  },
+  "bom": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t1\t4.7uF\tC1\tC0805\t4.7uF\tCL21A475KAQNNNE\tSAMSUNG(三星)\tC1779\tLCSC\n2\t1\t100nF\tC2\tC0603\t100nF\tCC0603KRX7R9BB104\tYAGEO(国巨)\tC14663\tLCSC\n3\t1\t10uF\tC3\tC1206\t10uF\tCC1206X5R25V106KN\tTORCH(火炬)\tC54157530\tLCSC\n4\t1\t10nF\tC4\tC0603\t10nF\t0603B103K500NT\tFH(风华)\tC57112\tLCSC\n5\t1\t220uF\tC5\tCAP-SMD_BD6.3-L6.6-W6.6-FD\t220uF\tRVT220UF10V67RV0037\tKNSCHA(科尼盛)\tC2833309\tLCSC\n6\t1\t19-217/R6C-AL1M2VY/3T\tD1\tLED0603-RD\t\t19-217/R6C-AL1M2VY/3T\tEVERLIGHT(亿光)\tC72044\tLCSC\n7\t1\tB-2100S02P-A110\tJ1\tHDR-TH_2P-P2.54-V-M-1\t\tB-2100S02P-A110\tCkmtw\tC124375\tLCSC\n8\t1\tMMBT3904LT1G\tQ1\tSOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR\t\tMMBT3904LT1G\tonsemi(安森美)\tC81464\tLCSC\n9\t1\t10kΩ\tR1\tR0603\t10kΩ\t0603WAF1002T5E\tUNI-ROYAL(厚声)\tC25804\tLCSC\n10\t1\t470kΩ\tR2\tR0603\t470kΩ\t0603WAF4703T5E\tUNI-ROYAL(厚声)\tC23178\tLCSC\n11\t1\t6.8kΩ\tR3\tR0603\t6.8kΩ\t0603WAF6801T5E\tUNI-ROYAL(厚声)\tC23212\tLCSC\n12\t1\t15kΩ\tR4\tR0603\t15kΩ\t0603WAF1502T5E\tUNI-ROYAL(厚声)\tC22809\tLCSC\n13\t1\t330Ω\tR5\tR0603\t330Ω\t0603WAF3300T5E\tUNI-ROYAL(厚声)\tC23138\tLCSC\n14\t1\t120Ω\tR6\tR0603\t120Ω\t0603WAF1200T5E\tUNI-ROYAL(厚声)\tC22787\tLCSC\n15\t1\tTLC555CDR\tU1\tSOIC-8_L5.0-W4.0-P1.27-LS6.0-BL\t\tTLC555CDR\tTI(德州仪器)\tC6986\tLCSC\n",
+  "pnp": "Designator\tDevice\tFootprint\tMid X\tMid Y\tRef X\tRef Y\tPad X\tPad Y\tPins\tLayer\tRotation\tSMD\tComment\tValue\tType\tSupplier\tDatasheet\r\n\"C1\"\t\"CL21A475KAQNNNE\"\t\"C0805\"\t\"4.953mm\"\t\"9.525mm\"\t\"4.953mm\"\t\"9.525mm\"\t\"4.953mm\"\t\"10.525mm\"\t\"2\"\t\"T\"\t\"270\"\t\"Yes\"\t\"4.7uF\"\t\"4.7uF\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/CL21A475KAQNNNE/2131.html\"\r\n\"C2\"\t\"CC0603KRX7R9BB104\"\t\"C0603\"\t\"6.858mm\"\t\"13.589mm\"\t\"6.858mm\"\t\"13.589mm\"\t\"6.858mm\"\t\"14.289mm\"\t\"2\"\t\"T\"\t\"270\"\t\"Yes\"\t\"100nF\"\t\"100nF\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html\"\r\n\"C3\"\t\"CC1206X5R25V106KN\"\t\"C1206\"\t\"16.129mm\"\t\"17.145mm\"\t\"16.129mm\"\t\"17.145mm\"\t\"14.536mm\"\t\"17.145mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"10uF\"\t\"10uF\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/CC1206X5R25V106KN/57394911.html\"\r\n\"C4\"\t\"0603B103K500NT\"\t\"C0603\"\t\"15.138mm\"\t\"12.37mm\"\t\"15.138mm\"\t\"12.37mm\"\t\"14.438mm\"\t\"12.37mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"10nF\"\t\"10nF\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/0603B103K500NT/58143.html\"\r\n\"C5\"\t\"RVT220UF10V67RV0037\"\t\"CAP-SMD_BD6.3-L6.6-W6.6-FD\"\t\"21.463mm\"\t\"4.699mm\"\t\"21.463mm\"\t\"4.699mm\"\t\"18.793mm\"\t\"4.699mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"220uF\"\t\"220uF\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/RVT220UF10V67RV0037/2993504.html\"\r\n\"D1\"\t\"19-217/R6C-AL1M2VY/3T\"\t\"LED0603-RD\"\t\"27.94mm\"\t\"10.922mm\"\t\"27.94mm\"\t\"10.922mm\"\t\"27.191mm\"\t\"10.922mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"19-217/R6C-AL1M2VY/3T\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"J1\"\t\"HDR-M_2.54_1x2P\"\t\"HDR-TH_2P-P2.54-V-M-1\"\t\"2.159mm\"\t\"9.525mm\"\t\"2.159mm\"\t\"9.525mm\"\t\"2.159mm\"\t\"10.795mm\"\t\"2\"\t\"T\"\t\"270\"\t\"No\"\t\"B-2100S02P-A110\"\t\"\"\t\"\"\t\"LCSC\"\t\"\"\r\n\"Q1\"\t\"MMBT3904LT1G\"\t\"SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR\"\t\"22.86mm\"\t\"10.922mm\"\t\"22.86mm\"\t\"10.922mm\"\t\"21.625mm\"\t\"11.872mm\"\t\"3\"\t\"T\"\t\"180\"\t\"Yes\"\t\"MMBT3904LT1G\"\t\"\"\t\"\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/MMBT3904LT1G/82615.html\"\r\n\"R1\"\t\"0603WAF1002T5E\"\t\"R0603\"\t\"9.246mm\"\t\"15.392mm\"\t\"9.246mm\"\t\"15.392mm\"\t\"8.492mm\"\t\"15.392mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"10kΩ\"\t\"10kΩ\"\t\"厚膜电阻\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html\"\r\n\"R2\"\t\"0603WAF4703T5E\"\t\"R0603\"\t\"11.303mm\"\t\"17.145mm\"\t\"11.303mm\"\t\"17.145mm\"\t\"10.55mm\"\t\"17.145mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"470kΩ\"\t\"470kΩ\"\t\"厚膜电阻\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/0603WAF4703T5E/23905.html\"\r\n\"R3\"\t\"0603WAF6801T5E\"\t\"R0603\"\t\"14.478mm\"\t\"4.572mm\"\t\"14.478mm\"\t\"4.572mm\"\t\"13.725mm\"\t\"4.572mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"6.8kΩ\"\t\"6.8kΩ\"\t\"厚膜电阻\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/0603WAF6801T5E/23939.html\"\r\n\"R4\"\t\"0603WAF1502T5E\"\t\"R0603\"\t\"18.793mm\"\t\"12.625mm\"\t\"18.793mm\"\t\"12.625mm\"\t\"18.793mm\"\t\"11.872mm\"\t\"2\"\t\"T\"\t\"90\"\t\"Yes\"\t\"15kΩ\"\t\"15kΩ\"\t\"厚膜电阻\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/0603WAF1502T5E/23536.html\"\r\n\"R5\"\t\"0603WAF3300T5E\"\t\"R0603\"\t\"27.94mm\"\t\"6.223mm\"\t\"27.94mm\"\t\"6.223mm\"\t\"27.187mm\"\t\"6.223mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"330Ω\"\t\"330Ω\"\t\"厚膜电阻\"\t\"LCSC\"\t\"https://atta.szlcsc.com/upload/public/pdf/source/20200306/C422600_1E6D84923E4A46A82E41ADD87F860B5C.pdf\"\r\n\"R6\"\t\"0603WAF1200T5E\"\t\"R0603\"\t\"28.689mm\"\t\"14.986mm\"\t\"28.689mm\"\t\"14.986mm\"\t\"28.689mm\"\t\"15.739mm\"\t\"2\"\t\"T\"\t\"270\"\t\"Yes\"\t\"120Ω\"\t\"120Ω\"\t\"厚膜电阻\"\t\"LCSC\"\t\"https://item.szlcsc.com/datasheet/0603WAF1200T5E/23514.html\"\r\n\"U1\"\t\"TLC555CDR\"\t\"SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL\"\t\"10.668mm\"\t\"9.652mm\"\t\"10.668mm\"\t\"9.652mm\"\t\"8.763mm\"\t\"6.947mm\"\t\"8\"\t\"T\"\t\"0\"\t\"Yes\"\t\"TLC555CDR\"\t\"\"\t\"\"\t\"LCSC\"\t\"https://www.ti.com/cn/lit/gpn/tlc555\"\r\n",
+  "ipc": "C  Project Name:Airlight555\nC  Board Name:\nC  PCB Name:PCB1\nC  Date:2026/12/29\nC  Time:12:24:00\nC  --------------- Layer Stackup --------------------\nC  Top Layer\nC  Bottom Layer\nC  ------------- Replace The Group ------------------\nC  --------------------------------------------------\nP  JOB \nP  CODE  UTF-8\nP  UNITS  CUST 0\nP  TITLE  \nP  NUM   1.0\nP  REV   A\nP  VER   IPC-D-356A\n327GND              C1    -2         PA01X 001950Y 003356X0555Y0531R270 S2\n327VLOAD            C1    -1         PA01X 001950Y 004144X0555Y0531R270 S2\n327GND              C2    -2         PA01X 002700Y 005074X0315Y0354R270 S2\n327VLOAD            C2    -1         PA01X 002700Y 005626X0315Y0354R270 S2\n327GND              C3    -2         PA01X 006977Y 006750X0585Y0680R000 S2\n327RAMP             C3    -1         PA01X 005723Y 006750X0585Y0680R000 S2\n327GND              C4    -2         PA01X 006236Y 004870X0315Y0354R000 S2\n327CTRL             C4    -1         PA01X 005684Y 004870X0315Y0354R000 S2\n327FADE             C5    -1         PA01X 007399Y 001850X1378Y0472R000 S2\n327GND              C5    -2         PA01X 009501Y 001850X1378Y0472R000 S2\n327ANODE            D1    -2         PA01X 011295Y 004300X0315Y0315R090 S2\n327CATHODE          D1    -1         PA01X 010705Y 004300X0315Y0315R090 S2\n317GND              J1    -2    D0433PA00X 000850Y 003250X0709Y         S0\n317VLOAD            J1    -1    D0433PA00X 000850Y 004250X0709Y0709R270 S0\n327FADE             Q1    -1         PA01X 008514Y 004674X0421Y0236R180 S2\n327EMIT             Q1    -2         PA01X 008514Y 003926X0421Y0236R180 S2\n327CATHODE          Q1    -3         PA01X 009486Y 004300X0421Y0236R180 S2\n327DISCH            R1    -2         PA01X 003937Y 006060X0318Y0340R000 S2\n327VLOAD            R1    -1         PA01X 003343Y 006060X0318Y0340R000 S2\n327RAMP             R2    -2         PA01X 004747Y 006750X0318Y0340R000 S2\n327DISCH            R2    -1         PA01X 004153Y 006750X0318Y0340R000 S2\n327FADE             R3    -2         PA01X 005997Y 001800X0318Y0340R000 S2\n327PULSE            R3    -1         PA01X 005403Y 001800X0318Y0340R000 S2\n327GND              R4    -2         PA01X 007399Y 005267X0318Y0340R090 S2\n327FADE             R4    -1         PA01X 007399Y 004674X0318Y0340R090 S2\n327GND              R5    -2         PA01X 011297Y 002450X0318Y0340R000 S2\n327EMIT             R5    -1         PA01X 010703Y 002450X0318Y0340R000 S2\n327ANODE            R6    -2         PA01X 011295Y 005603X0318Y0340R270 S2\n327VLOAD            R6    -1         PA01X 011295Y 006197X0318Y0340R270 S2\n327GND              U1    -1         PA01X 003450Y 002735X0224Y0544R000 S2\n327RAMP             U1    -2         PA01X 003950Y 002735X0224Y0544R000 S2\n327PULSE            U1    -3         PA01X 004450Y 002735X0224Y0544R000 S2\n327VLOAD            U1    -4         PA01X 004950Y 002735X0224Y0544R000 S2\n327VLOAD            U1    -8         PA01X 003450Y 004865X0224Y0544R000 S2\n327DISCH            U1    -7         PA01X 003950Y 004865X0224Y0544R000 S2\n327RAMP             U1    -6         PA01X 004450Y 004865X0224Y0544R000 S2\n327CTRL             U1    -5         PA01X 004950Y 004865X0224Y0544R000 S2\n317VLOAD            VIA   -     D0120PA00X 002700Y 006200X0280Y         S3\n317VLOAD            VIA   -     D0120PA00X 010300Y 006200X0280Y         S3\n317VLOAD            VIA   -     D0120PA00X 003450Y 003970X0280Y         S3\n317VLOAD            VIA   -     D0120PA00X 004950Y 003970X0280Y         S3\n317GND              VIA   -     D0120PA00X 002700Y 002735X0280Y         S3\n317GND              VIA   -     D0120PA00X 006660Y 005267X0280Y         S3\n317GND              VIA   -     D0120PA00X 009501Y 000950X0280Y         S3\n317GND              VIA   -     D0120PA00X 011297Y 000950X0280Y         S3\n378VLOAD          L01 X160 X850Y4250 X1400  X1506Y4144  X1950  Y5126  \n078 X2450Y5626  X2700  Y6200\n378VLOAD          L01 X160 X2700Y5626 X3343  Y6060\n378VLOAD          L01 X160 X3343Y5626 X3450Y5519  Y4865  Y3970\n378VLOAD          L02 X160 X2700Y6200 X10300\n378VLOAD          L01 X160 X10300Y6200 X11295Y6197\n378VLOAD          L02 X140 X3450Y3970 X4950\n378VLOAD          L01 X140 X4950Y3970 Y2735\n378GND            L01 X160 X850Y3250 X1420  X1526Y3356  X1950  X2250  \n078 X2700Y3806  Y2735  X3450\n378GND            L01 X160 X2700Y3806 Y5074\n378GND            L02 X200 X2700Y2735 Y1470  X3220Y950  X6660  Y5267\n378GND            L02 X200 X6660Y950 X9501  X11297\n378GND            L01 X160 X9501Y1850 Y950\n378GND            L01 X160 X11297Y2450 Y950\n378GND            L01 X140 X6236Y4870 X6263  X6660Y5267  Y5890  X6977Y6207 \n078  Y6750\n378GND            L01 X140 X6660Y5267 X7399\n378RAMP           L01 X100 X3950Y2735 Y3420  X4450Y3920  Y4865  Y5800  \n078 X4747Y6097  Y6750  X5723\n378DISCH          L01 X100 X3950Y4865 Y5670  X3937Y5683  Y6060  Y6420  \n078 X4153Y6637  Y6750\n378CTRL           L01 X100 X4950Y4865 X5684Y4870\n378PULSE          L01 X100 X4450Y2735 Y2140  X4790Y1800  X5403\n378FADE           L01 X100 X5997Y1800 X6440  X6490Y1850  X7399  Y4674  \n078 X8514\n378EMIT           L01 X100 X8514Y3926 X8790Y3650  X10423  X10703Y3370  \n078 Y2450\n378CATHODE        L01 X100 X9486Y4300 X10705Y4300\n378ANODE          L01 X100 X11295Y5603 Y4300\n389BOARD_EDGE         X100Y100 X0Y0 X12500  Y8000  X0  Y0\n999\n",
+  "schNet": [
+    {
+      "ref": "C1",
+      "fp": "C0805",
+      "part": "C1779",
+      "model": "CL21A475KAQNNNE",
+      "value": "4.7uF",
+      "pins": {
+        "1": "VLOAD",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C2",
+      "fp": "C0603",
+      "part": "C14663",
+      "model": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "pins": {
+        "1": "VLOAD",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C3",
+      "fp": "C1206",
+      "part": "C54157530",
+      "model": "CC1206X5R25V106KN",
+      "value": "10uF",
+      "pins": {
+        "1": "RAMP",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C4",
+      "fp": "C0603",
+      "part": "C57112",
+      "model": "0603B103K500NT",
+      "value": "10nF",
+      "pins": {
+        "1": "CTRL",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C5",
+      "fp": "CAP-SMD_BD6.3-L6.6-W6.6-FD",
+      "part": "C2833309",
+      "model": "RVT220UF10V67RV0037",
+      "value": "220uF",
+      "pins": {
+        "1": "FADE",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "D1",
+      "fp": "LED0603-RD",
+      "part": "C72044",
+      "model": "19-217/R6C-AL1M2VY/3T",
+      "value": "",
+      "pins": {
+        "1": "CATHODE",
+        "2": "ANODE"
+      }
+    },
+    {
+      "ref": "J1",
+      "fp": "HDR-TH_2P-P2.54-V-M-1",
+      "part": "C124375",
+      "model": "B-2100S02P-A110",
+      "value": "",
+      "pins": {
+        "1": "VLOAD",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "Q1",
+      "fp": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+      "part": "C81464",
+      "model": "MMBT3904LT1G",
+      "value": "",
+      "pins": {
+        "1": "FADE",
+        "2": "EMIT",
+        "3": "CATHODE"
+      }
+    },
+    {
+      "ref": "R1",
+      "fp": "R0603",
+      "part": "C25804",
+      "model": "0603WAF1002T5E",
+      "value": "10kΩ",
+      "pins": {
+        "1": "VLOAD",
+        "2": "DISCH"
+      }
+    },
+    {
+      "ref": "R2",
+      "fp": "R0603",
+      "part": "C23178",
+      "model": "0603WAF4703T5E",
+      "value": "470kΩ",
+      "pins": {
+        "1": "DISCH",
+        "2": "RAMP"
+      }
+    },
+    {
+      "ref": "R3",
+      "fp": "R0603",
+      "part": "C23212",
+      "model": "0603WAF6801T5E",
+      "value": "6.8kΩ",
+      "pins": {
+        "1": "PULSE",
+        "2": "FADE"
+      }
+    },
+    {
+      "ref": "R4",
+      "fp": "R0603",
+      "part": "C22809",
+      "model": "0603WAF1502T5E",
+      "value": "15kΩ",
+      "pins": {
+        "1": "FADE",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "R5",
+      "fp": "R0603",
+      "part": "C23138",
+      "model": "0603WAF3300T5E",
+      "value": "330Ω",
+      "pins": {
+        "1": "EMIT",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "R6",
+      "fp": "R0603",
+      "part": "C22787",
+      "model": "0603WAF1200T5E",
+      "value": "120Ω",
+      "pins": {
+        "1": "VLOAD",
+        "2": "ANODE"
+      }
+    },
+    {
+      "ref": "U1",
+      "fp": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "part": "C6986",
+      "model": "TLC555CDR",
+      "value": "",
+      "pins": {
+        "1": "GND",
+        "2": "RAMP",
+        "3": "PULSE",
+        "4": "VLOAD",
+        "5": "CTRL",
+        "6": "RAMP",
+        "7": "DISCH",
+        "8": "VLOAD"
+      }
+    }
+  ],
+  "pcbNet": [
+    {
+      "ref": "C1",
+      "fp": "C0805",
+      "part": "C1779",
+      "model": "CL21A475KAQNNNE",
+      "value": "4.7uF",
+      "pins": {
+        "1": "VLOAD",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C2",
+      "fp": "C0603",
+      "part": "C14663",
+      "model": "CC0603KRX7R9BB104",
+      "value": "100nF",
+      "pins": {
+        "1": "VLOAD",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C3",
+      "fp": "C1206",
+      "part": "C54157530",
+      "model": "CC1206X5R25V106KN",
+      "value": "10uF",
+      "pins": {
+        "1": "RAMP",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C4",
+      "fp": "C0603",
+      "part": "C57112",
+      "model": "0603B103K500NT",
+      "value": "10nF",
+      "pins": {
+        "1": "CTRL",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "C5",
+      "fp": "CAP-SMD_BD6.3-L6.6-W6.6-FD",
+      "part": "C2833309",
+      "model": "RVT220UF10V67RV0037",
+      "value": "220uF",
+      "pins": {
+        "1": "FADE",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "D1",
+      "fp": "LED0603-RD",
+      "part": "C72044",
+      "model": "19-217/R6C-AL1M2VY/3T",
+      "value": "",
+      "pins": {
+        "1": "CATHODE",
+        "2": "ANODE"
+      }
+    },
+    {
+      "ref": "J1",
+      "fp": "HDR-TH_2P-P2.54-V-M-1",
+      "part": "C124375",
+      "model": "B-2100S02P-A110",
+      "value": "",
+      "pins": {
+        "1": "VLOAD",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "Q1",
+      "fp": "SOT-23-3_L2.9-W1.6-P1.90-LS2.8-BR",
+      "part": "C81464",
+      "model": "MMBT3904LT1G",
+      "value": "",
+      "pins": {
+        "1": "FADE",
+        "2": "EMIT",
+        "3": "CATHODE"
+      }
+    },
+    {
+      "ref": "R1",
+      "fp": "R0603",
+      "part": "C25804",
+      "model": "0603WAF1002T5E",
+      "value": "10kΩ",
+      "pins": {
+        "1": "VLOAD",
+        "2": "DISCH"
+      }
+    },
+    {
+      "ref": "R2",
+      "fp": "R0603",
+      "part": "C23178",
+      "model": "0603WAF4703T5E",
+      "value": "470kΩ",
+      "pins": {
+        "1": "DISCH",
+        "2": "RAMP"
+      }
+    },
+    {
+      "ref": "R3",
+      "fp": "R0603",
+      "part": "C23212",
+      "model": "0603WAF6801T5E",
+      "value": "6.8kΩ",
+      "pins": {
+        "1": "PULSE",
+        "2": "FADE"
+      }
+    },
+    {
+      "ref": "R4",
+      "fp": "R0603",
+      "part": "C22809",
+      "model": "0603WAF1502T5E",
+      "value": "15kΩ",
+      "pins": {
+        "1": "FADE",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "R5",
+      "fp": "R0603",
+      "part": "C23138",
+      "model": "0603WAF3300T5E",
+      "value": "330Ω",
+      "pins": {
+        "1": "EMIT",
+        "2": "GND"
+      }
+    },
+    {
+      "ref": "R6",
+      "fp": "R0603",
+      "part": "C22787",
+      "model": "0603WAF1200T5E",
+      "value": "120Ω",
+      "pins": {
+        "1": "VLOAD",
+        "2": "ANODE"
+      }
+    },
+    {
+      "ref": "U1",
+      "fp": "SOIC-8_L5.0-W4.0-P1.27-LS6.0-BL",
+      "part": "C6986",
+      "model": "TLC555CDR",
+      "value": "",
+      "pins": {
+        "1": "GND",
+        "2": "RAMP",
+        "3": "PULSE",
+        "4": "VLOAD",
+        "5": "CTRL",
+        "6": "RAMP",
+        "7": "DISCH",
+        "8": "VLOAD"
+      }
+    }
+  ]
+}
