@@ -223,14 +223,17 @@ def _check_group(check, refs):
             label = brief(str(node.get(field) or "").strip(), 70)
             if label and label not in labels and len(labels) < 5:
                 labels.append(label)
-        levels = [str(node.get(k) or "").strip().casefold() for k in ("severity", "type", "level")]
+        levels = [str(node[k]).strip().casefold() for k in ("severity", "type", "level")
+                  if node.get(k) is not None]
         labels_for_errors = [*levels, str(node.get("errorType") or "").casefold(),
                              str(node.get("name") or "").casefold()]
-        if any(word in label for label in labels_for_errors for word in ("fatal", "error", "错误", "致命")):
+        if any(word in label for label in labels_for_errors
+               for word in ("critical", "fatal", "error", "错误", "致命", "严重")):
             blocked = True
-        # A rule or group name containing "info" is not a severity classification.
+        # A neutral heading may omit severity. Never let mild children erase a
+        # parent's explicit severity, even if we don't recognise the encoding.
         known = {"warn", "warning", "info", "information", "警告", "提示", "信息"}
-        if not children and (not any(levels) or any(v not in known for v in levels if v)):
+        if (not children and not any(levels)) or any(v not in known for v in levels if v):
             blocked = True
     rule = " · ".join(labels) or brief(str(check.get("type") or "未分类"), 80)
     return rule, "block" if blocked else "ask", affected
@@ -336,15 +339,14 @@ def inspect(doc, separate=None, *, shared=False):
         if ref not in rows or not rows[ref].get("process_only") or rows[ref]["disposition"] != "exclude":
             issues.append(invalid_separation(ref))
     net = compare_nets(doc.get("schNet"), doc.get("pcbNet"), doc.get("ipc"))
-    # A pair that was supplied but is invalid (including an empty list) is an
-    # inconsistency. A partial import without both lists is only a partial check.
-    supplied = {k for k in NET_KEYS if k in doc}
-    invalid_net = len(supplied) == len(NET_KEYS) or any(not doc[k] for k in supplied)
-    net_level = "block" if invalid_net else "ask"
+    # Only absent input can be a request for more evidence. A fault in a
+    # supplied netlist or IPC record must stand on its own, even in a partial import.
+    missing = {"invalid_" + k[:3] for k in NET_KEYS if k not in doc}
     if net["status"] != "match" and not net["issues"]:
-        issues.append(finding("nets:missing", "engineering", net_level, "未完成跨网表核对",
+        issues.append(finding("nets:missing", "engineering", "ask" if missing else "block", "未完成跨网表核对",
                               "当前缺少可比对的网表。", question="请补齐原理图和 PCB 网表。", topic="source"))
     for num, item in enumerate(net["issues"]):
+        net_level = "ask" if item["code"] in missing else "block"
         issues.append(finding(f"nets:{item['code']}:{num}", "engineering",
                               net_level, item["title"], item["detail"],
                               item.get("refs") or [], question="请按列出的引脚回查工程连接和导出版本。",

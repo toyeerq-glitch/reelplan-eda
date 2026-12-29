@@ -86,6 +86,23 @@ class PartialEvidenceTest(unittest.TestCase):
                                     i["status"] == "block" for i in r["items"]))
                 self.assertEqual(r["trial"]["current"]["status"], "hold")
 
+    def test_distinguish_bad_evidence_from_an_absent_counterpart(self):
+        for key, other in (("schNet", "pcbNet"), ("pcbNet", "schNet")):
+            for pins in ({}, {"1": None}, {"1": " GND"}):
+                with self.subTest(key=key, pins=pins):
+                    doc = example("airlight")
+                    doc[key][0]["pins"] = pins
+                    r = review(dict(current={**tables(doc), key: doc[key]}))
+                    levels = {i["key"].split(":")[1]: i["status"]
+                              for i in r["items"] if i["key"].startswith("nets:")}
+                    self.assertEqual(levels["invalid_" + key[:3]], "block")
+                    self.assertEqual(levels["invalid_" + other[:3]], "ask")
+                    self.assertEqual(r["trial"]["current"]["status"], "hold")
+        doc = example("airlight")
+        r = review(dict(current={**tables(doc), "pcbNet": doc["pcbNet"], "ipc": "bad"}))
+        self.assertTrue(any(i["key"].startswith("nets:invalid_ipc:") and i["status"] == "block"
+                            for i in r["items"]))
+
     def test_no_record_when_a_partial_baseline_holds_the_trial(self):
         for fields in product((0, 1, 2), repeat=2):
             with self.subTest(fields=fields):

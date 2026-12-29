@@ -129,8 +129,7 @@ function runLab(data) {
     $("summary").textContent=`${r.revision} · ${num(r.quantity)} 块 · ${r.capacity} 槽`;
     const notice=r.missing.length?"缺 "+num(r.missing[0].now)+" 颗新料":"清单覆盖";
     const count=r.deficit?"少 "+r.deficit+" 槽":"容量足够";
-    $("mobile").className=r.scan==="blocked"?"block":(r.missing.length||r.deficit||r.scan==="pending")?"ask":"";
-    $("mobile").textContent=[{passed:"盘码相符",blocked:"盘码不符",pending:"漏扫"}[r.scan],notice,count].join("　·　");
+    $("mobile").textContent=["第 3 槽"+{passed:"相符",blocked:"错料",pending:"漏扫"}[r.scan],notice,count].join(" · ");
     $("decisions").replaceChildren();
     function step(state,tag,title,detail){
       const wrap=node("div"),h=node("h3");
@@ -146,6 +145,8 @@ function runLab(data) {
               `共 ${r.kinds} 种，仅比较清单。`+(r.scan==="passed"?"仍须确认实物、余量和装配版本。":"扫码尚未核清，不能据此判断现场物料齐全。"));
     if(r.deficit)step("block","槽位不足",`至少还缺 ${r.deficit} 槽`,`本版需要 ${r.kinds} 种料，试算机台仅有 ${r.capacity} 槽。板数只改变用量。`);
     else step("","容量足够",`${r.kinds} 种料，余 ${r.capacity-r.kinds} 槽`,"仅按空机每种料占一槽估算。"+(r.missing.length?"新增的槽位不会补齐旧单缺少的料号。":"数量和上机条件仍需单独核实。"));
+    const card=$("decisions");
+    $("mobile").className=card.querySelector(".block")?"block":card.querySelector(".ask")?"ask":"";
     const next=[];
     if(r.scan!=="passed")next.push(r.scan==="blocked"?"先隔离旧单错料并复扫。":"先补扫旧单。");
     if(r.deficit)next.push("试试 "+r.kinds+" 槽。");

@@ -77,6 +77,17 @@ def compare(page):
 def exercise(page, temp):
     for size in (1440, 1024, 768, 390, 360, 320):
         page.set_viewport_size({"width": size, "height": 850})
+        for version, slots, scan, state in (
+            ("v1", "5", "I-02", "block"), ("v0", "3", "I-02", "block"),
+            ("v0", "5", "I-02", ""), ("v0", "5", "none", "ask"),
+            ("v1", "4", "none", "block"), ("v0", "4", "I-01", "block"),
+        ):
+            page.locator("#" + version).click()
+            page.locator("#slots").select_option(slots)
+            page.locator("#reading").select_option(scan)
+            summary = page.locator("#mobile")
+            require((summary.get_attribute("class") or "") == state, "移动摘要应取最严重的结论")
+            require("第 3 槽" in summary.text_content(), "移动摘要未说明扫码范围")
         page.locator("#v0").click()
         page.locator("#reading").select_option("I-01")
         page.locator("#boards").fill("1000000")

@@ -56,6 +56,17 @@ class DrcTest(unittest.TestCase):
                     self.assertEqual(r["status"], "block")
                     self.assertEqual(r["trial"]["current"]["status"], "hold")
 
+    def test_parent_severity_cannot_be_cancelled_by_a_mild_child(self):
+        for field, value in (("severity", "critical"), ("level", "danger"),
+                             ("type", "Critical"), ("severity", 0), ("errorType", "critical")):
+            for previous in (False, True):
+                with self.subTest(field=field, value=value, previous=previous):
+                    data = {field: value, "list": [{"list": [{"type": "info"}]}]}
+                    r = report(data, previous)
+                    self.assertEqual(r["status"], "block")
+                    self.assertEqual(r["trial"]["current"]["status"], "hold")
+        self.assertEqual(report({"level": "warning", "list": [{"type": "info"}]})["status"], "ask")
+
     def test_warning_on_baseline_remains_visible_when_current_board_is_clean(self):
         group_data = dict(type="warn", rule="TraceWidth")
         r = report(group_data, True)
