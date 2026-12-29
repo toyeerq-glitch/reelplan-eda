@@ -29,7 +29,7 @@ packages = ["reelplan", "reelplan.desk", "reelplan.desk.cases"]
 [tool.setuptools.package-data]
 reelplan = ["eda_export.js", "web/*.html", "web/*.css", "web/*.js"]
 "reelplan.desk" = ["capture.js", "web/*"]
-"reelplan.desk.cases" = ["*.json"]
+"reelplan.desk.cases" = ["*.json", "LICENSE-upstream-MIT.txt"]
 
 [tool.setuptools.dynamic]
 version = {attr = "reelplan.__version__"}

@@ -3,9 +3,9 @@
   "model": "AFM-4.5B",
   "vendor": "Arcee AI",
   "sha256": "f05516b323f581bebae1af2cbf900d83a2569b0a60c54366daf4a9c15ae30d4f",
-  "version": "1.0.0",
-  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
-  "started_utc": "2026-12-28T03:40:08+00:00",
+  "version": "1.1.0",
+  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
+  "started_utc": "2026-12-29T04:59:41+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 2.504,
+  "startup_seconds": 2.205,
   "request_sha256": "7f79d01162d031111f991f8bb6daf9e74a051ff0025c1184d456311f3a900927",
-  "inference_ms": 2396.56,
+  "inference_ms": 2429.66,
   "response_sha256": "3e3a187dc73ec8bc02e413130bccdb6b1c01155f28ad80a6c344a3c77a69a90e",
   "dimensions": 2560,
   "standard": 15,

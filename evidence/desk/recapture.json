@@ -1,0 +1,38 @@
+{
+  "test": "桌面导入按钮 → 系统选择器返回仓内 Indicator.eprj3 → 原样调用真实客户端 → 下载快照和核对记录 → 与随库同版快照比较",
+  "scope": "文件选择使用测试适配器代选自绘工程，专业版取数、会话和重算均实际执行。",
+  "source": {
+    "client": "4.1.140.8cc86230",
+    "editor": "4.1.140",
+    "mode": "OFFLINE",
+    "project_sha256": "33d2bef6c68daae3acb9e909aa7182b8c29158cf4d2ab13e4b064e6f832ae177",
+    "original_unchanged": true,
+    "session_closed": true,
+    "checks_sha256": "4de3a132db2b12c303474282d3cb074a412869d999558abb10293bddb2b737d6",
+    "bom_sha256": "c48f041fe277567c2a3ea5663a7ca19cc719154156d221c3e341c0b89ba67fcb",
+    "bom_raw_sha256": "c6836bdd1c1f82e5b4c2c54b0926c4524892d83aaaf7940941f7754b925cdb79",
+    "pnp_sha256": "bfd84e5f3cf59d77428886e92b92e43a73ebf4c8a22e739f124d939865013923",
+    "pnp_raw_sha256": "ff58a1928aefcf400f8da002f1856840f47801f77e04475d9f1ca358bbb9c924",
+    "ipc_sha256": "b9a1d4600eebe39223e73a6e4833e60597b2a7e29a5003429019e84a9cd34837",
+    "ipc_raw_sha256": "b9a1d4600eebe39223e73a6e4833e60597b2a7e29a5003429019e84a9cd34837",
+    "schNet_sha256": "0fea1ad4c3b0ca570d7b8e143d574804acf553549578c6531b6d98bc45502c7a",
+    "pcbNet_sha256": "0fea1ad4c3b0ca570d7b8e143d574804acf553549578c6531b6d98bc45502c7a"
+  },
+  "case": "indicator",
+  "original_digest": "b4bba44cae273e786456f06e5204f2fa804a1a7a6ba1fe50f3438f7b7321739d",
+  "repeat_digest": "c6a7e678fc3a86ea092e38092329a32b9e334672393de530178871a64919dd52",
+  "raw_ipc_changes": [
+    {
+      "line": 5,
+      "old": "C  Time:12:24:29",
+      "new": "C  Time:12:54:28"
+    }
+  ],
+  "summary": {
+    "changes": [],
+    "geometry": "match",
+    "net": "match",
+    "same_coordinates": true,
+    "same_bom": true
+  }
+}

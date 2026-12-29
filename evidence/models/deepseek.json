@@ -3,9 +3,9 @@
   "model": "DeepSeek-R1-0528-Qwen3-8B",
   "vendor": "DeepSeek",
   "sha256": "a86349a4180c4e6bb43f874c29c404fa2be3f90b15509bd6d86f697dba724ec1",
-  "version": "1.0.0",
-  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
-  "started_utc": "2026-12-28T03:40:18+00:00",
+  "version": "1.1.0",
+  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
+  "started_utc": "2026-12-29T04:59:51+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 3.04,
+  "startup_seconds": 5.041,
   "request_sha256": "148a21b92273fb9bd8f5162bf1e89f7336d52596d3683dccbac37ef2d81c6eeb",
-  "inference_ms": 3397.06,
+  "inference_ms": 13568.12,
   "response_sha256": "ff7ca514e25697d3891b4a936cac275ef7a67e0445503a7778ecdca49f8bf3dc",
   "dimensions": 4096,
   "standard": 15,

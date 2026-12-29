@@ -3,9 +3,9 @@
   "model": "Spark-X2.6-1.7B",
   "vendor": "SparkLLM / XHToken",
   "sha256": "8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4",
-  "version": "1.0.0",
-  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
-  "started_utc": "2026-12-28T03:41:10+00:00",
+  "version": "1.1.0",
+  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
+  "started_utc": "2026-12-29T05:01:15+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 1.544,
+  "startup_seconds": 2.149,
   "request_sha256": "2168e3e6feb1a6963172d798b1bf6f54f3f09b490b6c320a8b15955a602b46c0",
-  "inference_ms": 1277.53,
+  "inference_ms": 4276.66,
   "response_sha256": "d8a6d3a4b7e6c8e97235f60608015f6d70340be9338ddd7266b85da5cd86d1c1",
   "dimensions": 2048,
   "standard": 15,

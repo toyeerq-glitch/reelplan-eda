@@ -3,9 +3,9 @@
   "model": "Gemma 4 E2B IT QAT",
   "vendor": "Google DeepMind",
   "sha256": "fa401b55b07ee70a54c6dae3903c783a6e65064312529ea57175cb5f8dec6634",
-  "version": "1.0.0",
-  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
-  "started_utc": "2026-12-28T03:40:29+00:00",
+  "version": "1.1.0",
+  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
+  "started_utc": "2026-12-29T05:00:17+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 2.221,
+  "startup_seconds": 2.157,
   "request_sha256": "0ffbb3dbfbbe75892cd6e229ae4af4d52b9ee5e905a611b086f18649a8729cd0",
-  "inference_ms": 2172.67,
+  "inference_ms": 2298.17,
   "response_sha256": "bf755c617c5ccbe5085637edddf3014d84c9ec59c82916429ad5fae7551563a3",
   "dimensions": 1536,
   "standard": 15,

@@ -1,0 +1,28 @@
+{
+  "sample": "change",
+  "stage": "增加 terms 提示之前",
+  "model": "DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf",
+  "result": "rejected",
+  "reason": "模型问题包含越界信息或偏离主题",
+  "elapsed_s": 23.811,
+  "response": {
+    "questions": [
+      {
+        "id": "Q1",
+        "ask": "采购请确认具体需要哪些资料？"
+      },
+      {
+        "id": "Q4",
+        "ask": "生产请确认机台槽位约束及上料方案是否需要调整？"
+      },
+      {
+        "id": "Q2",
+        "ask": "工程请确认改版依据及同步范围？"
+      },
+      {
+        "id": "Q3",
+        "ask": "生产请确认改版对旧工单中的装配点影响及是否需要复查？"
+      }
+    ]
+  }
+}

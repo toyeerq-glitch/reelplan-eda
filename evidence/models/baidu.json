@@ -3,9 +3,9 @@
   "model": "ERNIE-4.5-0.3B-PT",
   "vendor": "Baidu",
   "sha256": "ca1655e92ce4f0d6d7df5a003dbbf95aaf8767d8afcc1f5b33f9ac8e9571673c",
-  "version": "1.0.0",
-  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
-  "started_utc": "2026-12-28T03:40:16+00:00",
+  "version": "1.1.0",
+  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
+  "started_utc": "2026-12-29T04:59:49+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 0.734,
+  "startup_seconds": 0.727,
   "request_sha256": "f517d54b5cb3c04b23e05a53001209ce77232b4015faf025940e0c885285a363",
-  "inference_ms": 658.43,
+  "inference_ms": 688.79,
   "response_sha256": "0f4c861e8fe75f447efd2342ce404d839a43e473c40313714591c681f4582745",
   "dimensions": 1024,
   "standard": 15,

@@ -3,9 +3,9 @@
   "model": "Ministral 3 3B Instruct 2512",
   "vendor": "Mistral AI",
   "sha256": "9ed150d4367e68df0ac8e1540f6ddc65b42d0ee26378329d1ecbca60f93fc5f8",
-  "version": "1.0.0",
-  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
-  "started_utc": "2026-12-28T03:40:59+00:00",
+  "version": "1.1.0",
+  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
+  "started_utc": "2026-12-29T05:00:56+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 2.013,
+  "startup_seconds": 2.376,
   "request_sha256": "6bf83f32ef46bb6b6f3219bc9cee55b67f900a0322f9eb56d7cd9db69ab3e9cb",
-  "inference_ms": 1821.5,
+  "inference_ms": 3273.11,
   "response_sha256": "5f6233b52bb5341c8aca9efdeaf35b4af188bcfb35fb90d3b7a825b77ffd377f",
   "dimensions": 3072,
   "standard": 15,

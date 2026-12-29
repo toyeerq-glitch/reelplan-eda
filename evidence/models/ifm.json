@@ -3,9 +3,9 @@
   "model": "K2-Horizon-0.9B",
   "vendor": "IFM (launched by MBZUAI)",
   "sha256": "741fb9ad263956c003883cb7caddeb14b4dfb9b4b67b5414ad12967e965dd547",
-  "version": "1.0.0",
-  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
-  "started_utc": "2026-12-28T03:40:42+00:00",
+  "version": "1.1.0",
+  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
+  "started_utc": "2026-12-29T05:00:31+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 1.152,
+  "startup_seconds": 1.124,
   "request_sha256": "54d76843437c87ea7be424d30eaf4c4b887579c0767c8f3cbe5ffedba9d57243",
-  "inference_ms": 996.94,
+  "inference_ms": 1069.1,
   "response_sha256": "f0865abc7375bd59778dbcadfb346a82fbd28782a4a0a99f404a1f0dd739bef2",
   "dimensions": 1536,
   "standard": 15,

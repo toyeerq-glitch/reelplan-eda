@@ -3,9 +3,9 @@
   "model": "Qwen3-1.7B",
   "vendor": "Alibaba / Qwen",
   "sha256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
-  "version": "1.0.0",
-  "code_sha256": "c090016a4496230b441263b554e2747cbcd793bc28825d08f18e661d16bda32d",
-  "started_utc": "2026-12-28T03:41:06+00:00",
+  "version": "1.1.0",
+  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
+  "started_utc": "2026-12-29T05:01:07+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 1.556,
+  "startup_seconds": 2.162,
   "request_sha256": "e286623767a5c27357ea9a7ce0c05dfb5d426b8ddda18cdf96897f2c3c014174",
-  "inference_ms": 1106.45,
+  "inference_ms": 2150.93,
   "response_sha256": "47a83b007a682d58f0263288b51444b5bf9836dfc9aa1489449176f87b798f0a",
   "dimensions": 2048,
   "standard": 15,
