@@ -11,9 +11,12 @@ CHARGER = re.compile(r"^(?:MCP7383[12]|TP405[67]|TP4054|BQ2407[024579]|CN3065|ET
                      r"(?:$|[A-Z][A-Z0-9/._+-]*$|[-_/])", re.I)
 LED = re.compile(r"(^|[_-])(?:LED|LIGHT[-_]?EMITTING)(?:[0-9_-]|$)", re.I)
 WANT_TIMER = re.compile(r"(?<![A-Z0-9])(?:NE|TLC|LMC|LM|TS|SA|SE|ICM7|MC1)?555(?!\d)", re.I)
-WANT_C = re.compile(r"(?:type|usb)[ \-‐‑–—_]*(?:type[ \-]*)?c(?![a-z])", re.I)
-WANT_LIGHT = re.compile(r"呼吸|发光|指示灯|闪烁|(?<![a-z])led(?![a-z])", re.I)
-WANT_CHARGE = re.compile(r"充电|锂电池?|电池|li[- ]?ion|battery|charg(?:e|ing)", re.I)
+WANT_C = re.compile(r"(?<![a-z0-9])(?:type|usb)[ \-‐‑–—_]*(?:type[ \-]*)?c(?![a-z])(?:\s*接口)?", re.I)
+WANT_LIGHT = re.compile(r"呼吸灯?|发光|指示灯|闪烁|(?<![a-z])led(?![a-z])", re.I)
+WANT_CHARGE = re.compile(r"充电|(?:锂电池?|电池|li[- ]?ion|battery)(?:\s*供电)?|charg(?:e|ing)", re.I)
+SCOPE = re.compile(r"(?:必须要?|要求|只能|务必|须|需要?|仅限|一定要)\s*(?:(?:采用|使用|为|是)\s*)?"
+                   r"(板载|外置)(?:\s*模块)?")
+ADJACENT_SCOPE = re.compile(SCOPE.pattern + r"\s*(?=$|且|并|同时|另外|还要|以及)")
 LOCK = re.compile(r"(?<![A-Za-z0-9_.-])([A-Za-z]+[0-9]+[A-Za-z0-9_.-]*)\s*(?:=|＝)\s*"
                   r"([A-Za-z0-9][A-Za-z0-9._+/#-]{0,94})(?![A-Za-z0-9._+/#-])")
 BOUNDARY = {"unspecified": "待客户明确", "onboard": "客户要求板载", "external": "允许外置模块"}
@@ -38,8 +41,24 @@ def _fact(key, title, detail, records, question="", *, status="seen", topic="req
 
 
 def _ambiguous(line):
-    return bool(re.search(r"不|无需|禁止|免装|无须|取消|去掉|移除|排除|除外|不得|避免|严禁|禁用|未装|未定|暂缓|"
-                          r"without|\bno\b|\bnot\b|\bor\b|可选|或者|或是|二选一|[或否]", line, re.I))
+    return bool(re.search(r"[不勿禁未没或否吗？?]|非(?!常)|无(?!线|刷|源|铅)|免装|免用|取消|去掉|移除|排除|除外|避免|暂缓|待定|"
+                          r"(?<![a-z])(?:without|no|not|or)(?![a-z])|可选|二选一", line, re.I))
+
+
+def _power_positions(lines, tails):
+    """Only bind an isolated '必须板载' to an adjacent, affirmative power requirement."""
+    positions = set()
+    for i, tail in enumerate(tails):
+        if not tail or not (WANT_C.search(tail) or WANT_CHARGE.search(tail)
+                            or "供电" in tail or "电源" in tail):
+            continue
+        positions.add(i)
+        for step in (-1, 1):
+            j = i + step
+            while 0 <= j < len(lines) and tails[j] is not None and ADJACENT_SCOPE.match(lines[j]):
+                positions.add(j)
+                j += step
+    return positions
 
 
 def requirements(rows, text, boundary="unspecified", evidence=""):
@@ -52,35 +71,32 @@ def requirements(rows, text, boundary="unspecified", evidence=""):
         raise ValueError("未知的供电交付范围")
     facts, tokens, rest, locks = [], set(), [], {}
     explicit = set()
-    lines = re.split(r"[。；;\n，,！!？?]+", text.strip())
-    for raw in lines:
-        line = raw.strip()
-        if not line:
-            continue
-        if _ambiguous(line):
+    # Preserve question marks so a question does not turn into an affirmative instruction.
+    lines = [s.strip() for s in re.split(r"[。；;\n，,！!]+|(?<=[？?])", text) if s.strip()]
+    tails = [None if _ambiguous(line) else LOCK.sub(" ", line).strip() for line in lines]
+    power_positions = _power_positions(lines, tails)
+    for i, (line, tail) in enumerate(zip(lines, tails)):
+        if tail is None:
             rest.append(line)
             continue
         for ref, part in LOCK.findall(line):
             locks.setdefault(ref, set()).add(part)
-        tail = LOCK.sub("", line)
         if "呼吸" in tail:
             tokens.add("breathing")
         if re.search("充电|charg(?:e|ing)", tail, re.I):
             tokens.add("charging")
-        if WANT_C.search(tail) or WANT_CHARGE.search(tail):
-            for label, term in (("onboard", "板载"), ("external", "外置")):
-                if re.search(r"(?:必须|要求|只能|务必)\s*" + term, tail):
-                    explicit.add(label)
+        if i in power_positions:
+            for term in SCOPE.findall(tail):
+                explicit.add("onboard" if term == "板载" else "external")
+            tail = SCOPE.sub(" ", tail)
         for key, regex in [("timer", WANT_TIMER), ("light", WANT_LIGHT), ("typec", WANT_C),
                            ("charge", WANT_CHARGE)]:
             if regex.search(tail):
                 tokens.add(key)
-                tail = regex.sub("", tail)
-        # Never hide a second condition just because one phrase on the same line matched.
-        tail = re.sub(r"做一块|请做|设计|实现|单节|供电|支持|要能|采用|需要|配备|电路|锁定|原料号|料号|"
-                      r"板载|外置|必须|能用|接口|使用|要求|必须|保留|增加|一块|[的板灯要能需和带用与由有可为及接上电源"
-                      r"、：: \t/()+（）：。]+", "", tail)
-        if tail:
+                tail = regex.sub(" ", tail)
+        # Do not erase unmatched clauses, or discard supply/interface words as filler.
+        if tail == line or re.sub(r"做一块|请做|设计|实现|支持|要能|采用|需要|配备|锁定|原料号|料号|能用|使用|"
+                                   r"要求|保留|增加|一块|[的板要能需和带用与由有可为及、：: \t/()+（）。]+", "", tail):
             rest.append(line)
     if len(locks) > 150:
         raise ValueError("锁定料号最多 150 项")
@@ -112,7 +128,7 @@ def requirements(rows, text, boundary="unspecified", evidence=""):
                            detail + " 网表和封装无法证明实际亮度或变化曲线。", lights,
                            "请确认呼吸周期与亮度验收条件，并补充样机记录。" if breathing else
                            "请确认发光验收条件，并补充样机记录。", status="ask", topic="light", owner="测试"))
-    if tokens.intersection({"charge", "typec"}):
+    if tokens.intersection({"charge", "typec"}) or explicit:
         has_c = "typec" in tokens
         has_chg = "charging" in tokens
         ports = _pick(rows, lambda r: any(TYPEC.search(r[f]) for f in ("mpn", "footprint", "device")))
@@ -132,7 +148,7 @@ def requirements(rows, text, boundary="unspecified", evidence=""):
         missing = (has_c and not ports) or (has_chg and not chargers)
         topic = "charge" if has_chg else "supply"
         problem = ("Type-C 充电" if has_c and has_chg else "Type-C 接口" if has_c else
-                   "充电功能" if has_chg else "电池供电")
+                   "充电功能" if has_chg else "电池供电" if "charge" in tokens else "供电方案")
         if len(explicit) == 1 and boundary == "unspecified":
             boundary = next(iter(explicit))
             notes.append("需求原文明确写有" + ("板载" if boundary == "onboard" else "外置") + "要求")
