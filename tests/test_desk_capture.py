@@ -47,9 +47,10 @@ class CaptureBoundary(unittest.TestCase):
                      "schDrc": [{"type": "warn", "rule": "RULE", "primitives": [
                          {"sheet": "page-id", "primitiveId": "local-id", "name": "R1"}]}],
                      "pcbDrc": [], "ratlines": 2}
-        self.cli = patch.object(eda, "_call", side_effect=self.client).start()
-        self.addCleanup(patch.stopall)
-        patch.object(eda, "executable", return_value="local-eda").start()
+        for fake in (patch.object(eda, "_call", side_effect=self.client),
+                     patch.object(eda, "executable", return_value="local-eda")):
+            fake.start()
+            self.addCleanup(fake.stop)
 
     def client(self, cli, *args):
         self.calls.append(args)
@@ -125,6 +126,19 @@ class CaptureBoundary(unittest.TestCase):
             self.take()
         self.assertFalse(self.calls)
 
+    def test_orphan_sheet_and_incomplete_local_files(self):
+        document = load_json(self.original)
+        pages = document["profile"]["sheets"]
+        pages["extra"] = {"uuid": "extra", "schematic_uuid": "other"}
+        write_json(self.original, document)
+        with self.assertRaisesRegex(ValueError, "图页归属"):
+            self.take()
+        pages["extra"]["schematic_uuid"] = next(iter(document["profile"]["schematics"]))
+        write_json(self.original, document)
+        with self.assertRaisesRegex(ValueError, "文件数量"):
+            self.take()
+        self.assertFalse(self.calls)
+
     def test_unowned_session_never_invoked_or_closed(self):
         self.origin = "user"
         with self.assertRaisesRegex(RuntimeError, "不属于"):
@@ -163,6 +177,7 @@ class CaptureBoundary(unittest.TestCase):
     def test_invalid_client_payload_does_not_become_clean_evidence(self):
         for field, value in (("schDrc", False), ("pcbDrc", None), ("ratlines", True),
                              ("ratlines", -1), ("bom", "not base64"), ("ipc", encoded(b"truncated")),
+                             ("ipc", encoded(b"P  VER   IPC-D-356A\n319123999")),
                              ("pcbNet", encoded(b'{"components":{}}'))):
             with self.subTest(field=field, value=value), patch.dict(self.data, {field: value}):
                 with self.assertRaises(ValueError):
@@ -172,6 +187,25 @@ class CaptureBoundary(unittest.TestCase):
 
 
 class RealCaptures(unittest.TestCase):
+    def test_indicator_replay_changes_one_supplier_part(self):
+        first = load_json(SAMPLES / "indicator.json")
+        changed = load_json(SAMPLES / "indicator-a2.json")
+        self.assertEqual(("RP-I", "A1", "RP-I", "A2"),
+                         (first["board"], first["revision"], changed["board"], changed["revision"]))
+        self.assertEqual(first["pnp"], changed["pnp"])
+        self.assertEqual(first["source"]["pnp_raw_sha256"], changed["source"]["pnp_raw_sha256"])
+        for key in ("schNet", "pcbNet"):
+            expected = {row["ref"]: row for row in first[key]}
+            self.assertEqual("RP-R0603-1K", expected["R1"]["part"])
+            expected["R1"] = dict(expected["R1"], part="RP-R0603-1K-ALT")
+            self.assertEqual(expected, {row["ref"]: row for row in changed[key]})
+
+        def without_time(doc):
+            return [line for line in doc["ipc"].splitlines()
+                    if not line.startswith(("C  Date:", "C  Time:"))]
+
+        self.assertEqual(without_time(first), without_time(changed))
+
     def test_readings_and_digests(self):
         for sample, pins, nets in (("airlight", 37, 10), ("indicator", 14, 6),
                                    ("sensor", 13, 4), ("indicator-a2", 14, 6)):

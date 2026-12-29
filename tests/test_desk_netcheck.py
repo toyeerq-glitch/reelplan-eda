@@ -5,8 +5,10 @@ from itertools import combinations, product
 from pathlib import Path
 import unittest
 
-from reelplan.desk.netcheck import compare_nets
+from reelplan.desk.netcheck import compare_ipc_geometry, compare_nets, compare_revisions
 from reelplan.files import load_json, parse_json
+
+EXAMPLES = Path(__file__).resolve().parents[1] / "examples/desk"
 
 
 def row(ref, *nets):
@@ -144,14 +146,17 @@ P  VER   IPC-D-356A
 class IpcCrossCheck(unittest.TestCase):
     pins = [row("R1", "A", "B"), row("J1", "A", "B")]
 
-    def test_airlight_export(self):
-        doc = load_json(Path(__file__).resolve().parents[1] / "examples/desk/airlight.json")
-        result = compare_nets(doc["schNet"], doc["pcbNet"], doc["ipc"])
-        self.assertEqual("match", result["status"], result["issues"])
-        for source in ("sch", "pcb", "ipc"):
-            self.assertEqual(37, result["counts"][source + "_pins"])
-            self.assertEqual(10, result["counts"][source + "_nets"])
-        self.assertEqual(8, result["counts"]["ipc_vias"])
+    def test_measured_exports(self):
+        for name, pins, nets, vias in (("airlight", 37, 10, 8), ("sensor", 13, 4, 0),
+                                       ("indicator", 14, 6, 0), ("indicator-a2", 14, 6, 0)):
+            with self.subTest(name=name):
+                doc = load_json(EXAMPLES / f"{name}.json")
+                result = compare_nets(doc["schNet"], doc["pcbNet"], doc["ipc"])
+                self.assertEqual("match", result["status"], result["issues"])
+                for source in ("sch", "pcb", "ipc"):
+                    self.assertEqual(pins, result["counts"][source + "_pins"])
+                    self.assertEqual(nets, result["counts"][source + "_nets"])
+                self.assertEqual(vias, result["counts"]["ipc_vias"])
 
     def test_optional_ipc_does_not_count_vias_or_geometry_as_component_pins(self):
         self.assertNotIn("ipc", compare_nets(self.pins, self.pins))
@@ -192,6 +197,90 @@ class IpcCrossCheck(unittest.TestCase):
         self.assertEqual("unavailable", compare_nets(None, self.pins, IPC)["status"])
         self.assertEqual("unavailable", compare_nets(self.pins, [], IPC)["status"])
         self.assertEqual("review", compare_nets([row("R1", "A", "B")], self.pins, IPC)["status"])
+
+
+class RevisionChecks(unittest.TestCase):
+    text = IPC.replace("C  Test", "P  UNITS  CUST 0")
+
+    def test_revision_evidence_labels_and_both_sides(self):
+        result = compare_revisions([row("U1", "A", "A")], [row("U1", "A", "B")])
+        issue, = result["issues"]
+        self.assertEqual("net_split", issue["code"])
+        self.assertIn("旧版 PCB", issue["detail"])
+        self.assertIn("新版 PCB", issue["detail"])
+        self.assertNotIn("原理图", issue["detail"])
+        self.assertEqual({"ref": "U1", "pin": "2", "previous": "A", "current": "B"},
+                         issue["endpoints"][1])
+        self.assertEqual("unavailable", compare_revisions(None, [])["status"])
+
+    def test_measured_revisions(self):
+        previous = load_json(EXAMPLES / "indicator.json")
+        current = load_json(EXAMPLES / "indicator-a2.json")
+        result = compare_revisions(previous["pcbNet"], current["pcbNet"])
+        self.assertEqual("match", result["status"])
+        self.assertEqual(14, result["counts"]["shared_pins"])
+        geometry = compare_ipc_geometry(previous["ipc"], current["ipc"])
+        self.assertEqual("match", geometry["status"], geometry)
+        self.assertEqual(14, geometry["counts"]["shared_pins"])
+        self.assertEqual([], geometry["changes"])
+
+    def test_geometry_ignores_metadata_order_net_names_and_non_contact_records(self):
+        lines = self.text.splitlines()
+        lines[2], lines[4] = lines[4], lines[2]
+        changed = "C  Date: synthetic\n" + "\n".join(lines)
+        changed = changed.replace("327B", "327C").replace("D0100", "D0200")
+        changed = changed.replace("X101Y101", "X202Y101").replace("X300", "X400")
+        self.assertEqual("match", compare_ipc_geometry(self.text, changed)["status"])
+
+    def test_geometry_identifies_each_supported_field(self):
+        for old, new, key, before, after in (
+            ("D0300", "D0350", "drill", "0300", "0350"),
+            ("A01X", "A02X", "access", "01", "02"),
+            ("X 000101", "X-000081", "x", "000101", "-000081"),
+            ("Y 000101", "Y+000222", "y", "000101", "000222"),
+            ("X0200", "X0300", "size_x", "0200", "0300"),
+            ("Y0200", "Y0400", "size_y", "0200", "0400"),
+            ("R000", "R270", "rotation", "000", "270"),
+            (" S2", " S1", "mask", "2", "1"),
+        ):
+            with self.subTest(key=key):
+                changed = self.text.replace(old, new, 1)
+                result = compare_ipc_geometry(self.text, changed)
+                self.assertEqual("review", result["status"])
+                change, = result["changes"]
+                self.assertEqual((key, before, after),
+                                 (change["field"], change["before"], change["after"]))
+                self.assertIn(change["before_raw"], self.text)
+                self.assertIn(change["after_raw"], changed)
+        changed = self.text.replace("317A", "327A", 1).replace("D0300", "     ", 1)
+        result = compare_ipc_geometry(self.text, changed)
+        self.assertEqual(["record_type", "drill"], [c["field"] for c in result["changes"]])
+
+    def test_omitted_contact_fields_are_distinct_from_numeric_zero(self):
+        changed = self.text.replace("Y0600R000", "Y        ", 1)
+        result = compare_ipc_geometry(self.text, changed)
+        self.assertEqual("review", result["status"])
+        self.assertEqual(1, result["counts"]["changed_pins"])
+        self.assertEqual(2, result["counts"]["changed_fields"])
+        self.assertEqual([("size_y", "0600", None), ("rotation", "000", None)],
+                         [(c["field"], c["before"], c["after"]) for c in result["changes"]])
+        for change in result["changes"]:
+            self.assertEqual(("J1", "1"), (change["ref"], change["pin"]))
+            self.assertEqual((5, 5), (change["before_line"], change["after_line"]))
+            self.assertIn("空白", change["detail"])
+
+    def test_missing_endpoint_and_incomparable_units(self):
+        changed = self.text.replace("J1    -1", "J1    -3")
+        result = compare_ipc_geometry(self.text, changed)
+        self.assertEqual("review", result["status"])
+        self.assertEqual(2, result["counts"]["changed_pins"])
+        self.assertEqual([("1", True, False), ("3", False, True)],
+                         [(c["pin"], c["before"], c["after"]) for c in result["changes"]])
+        for bad in [None, "", IPC, self.text[:-10], self.text.replace("CUST 0", "CUST 1"),
+                    self.text.replace("P  VER", "P  UNITS CUST 0\nP  VER")]:
+            result = compare_ipc_geometry(self.text, bad)
+            self.assertEqual("unavailable", result["status"])
+            self.assertEqual([], result["changes"])
 
 
 if __name__ == "__main__":

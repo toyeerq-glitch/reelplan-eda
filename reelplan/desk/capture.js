@@ -50,7 +50,8 @@ async function countRatlines() {
     }
     if (!page.hasMore) break;
     cursor = page.nextCursor;
-    if (!cursor || seen.has(cursor) || !page.items.length) throw Error("飞线分页未完成");
+    if (typeof cursor !== "string" || !cursor || seen.has(cursor) || !page.items.length)
+      throw Error("飞线分页未完成");
     seen.add(cursor);
   } while (true);
   if (total !== undefined && count !== total) throw Error("飞线分页数量不一致");

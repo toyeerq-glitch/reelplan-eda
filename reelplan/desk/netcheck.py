@@ -361,8 +361,10 @@ def compare_ipc_geometry(previous_ipc, current_ipc) -> dict:
     counts["changed_fields"] = len(result["changes"])
     result["status"] = "review" if result["changes"] else "match"
     result["units"] = previous.units
-    outcome = (f"其中有差异或仅一版存在的引脚共 {counts['changed_pins']} 个，"
-               f"涉及 {counts['changed_fields']} 项。") if result["changes"] else "受检引脚字段一致。"
+    outcome = "受检引脚字段一致。"
+    if result["changes"]:
+        outcome = (f"记录差异共 {counts['changed_fields']} 项，涉及 {counts['changed_pins']} 个引脚。"
+                   + result["changes"][0]["detail"])
     result["detail"] = (f"两版共有 {counts['shared_pins']} 个器件引脚。{outcome}"
                         "未比较过孔、布线或板框。")
     return result

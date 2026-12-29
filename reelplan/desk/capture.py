@@ -10,9 +10,9 @@ from tempfile import TemporaryDirectory
 from .. import eda
 from ..files import dump_json, fingerprint, load_json, name, parse_json, sha
 from ..tabular import read_table
+from .snapshot import SCHEMA, _check_rows, _label, _net_index
 
 SCRIPT = Path(__file__).with_suffix(".js").resolve()
-SCHEMA = "reelplan.desk.input.v1"
 
 
 def _targets(project):
@@ -42,6 +42,8 @@ def _targets(project):
         raise ValueError("原理图和 PCB 必须属于同一块板")
     if any(page.get("schematic_uuid") != schematic for page in pages.values()):
         raise ValueError("原理图图页归属不一致")
+    if len({board, pcb, schematic, *pages}) != len(pages) + 3:
+        raise ValueError("工程中有重复的文档标识")
     files = [p.suffix.lower() for p in eda.project_files(project)]
     if files.count(".epcb2") != 1 or files.count(".esch2") != len(pages):
         raise ValueError("PCB 或原理图文件数量与工程清单不符")
@@ -71,8 +73,8 @@ def _session(cli, copy):
     if not isinstance(opened, dict):
         raise RuntimeError("未收到工程副本会话信息")
     sid = name(opened.get("sessionId"), "CLI 会话")
-    _owned(cli, sid, copy)
     try:
+        _owned(cli, sid, copy)
         if (opened.get("mode") != "OFFLINE" or opened.get("headless") is not True
                 or not isinstance(opened.get("path"), str) or Path(opened["path"]).resolve() != copy):
             raise RuntimeError("需要匹配工程副本的离线隐藏会话")
@@ -170,26 +172,31 @@ def _snapshot(data, version, digest, board, revision):
         raw = _file(data, key)
         if key == "ipc":
             text = raw.decode("utf-8-sig")
-            if "IPC-D-356A" not in text or not text.rstrip().endswith("999"):
+            lines = text.splitlines()
+            if (not lines or lines[-1].rstrip(" ") != "999"
+                    or not any(line.split() == ["P", "VER", "IPC-D-356A"] for line in lines)):
                 raise ValueError("未取得完整的 IPC-D-356A 文件")
         else:
             rows, metadata = read_table(raw, key)
             if not rows or metadata["delimiter"] != "tab":
                 raise ValueError(f"{key} 需要带数据行的制表符文本")
+            _check_rows(rows, key == "bom")
             text = raw.decode(metadata["encoding"])
         result[key] = text
         source[key + "_sha256"] = sha(text.encode("utf-8"))
         source[key + "_raw_sha256"] = sha(raw)
     for key in ("schNet", "pcbNet"):
         result[key] = _netlist(_file(data, key))
+        _net_index(result, key)
         source[key + "_sha256"] = fingerprint(result[key])
     return result
 
 
 def capture(project, out, *, board, revision, eda_path=None):
     """Create one new snapshot. The EDA client never receives the source path."""
-    name(board, "board")
-    name(revision, "revision")
+    labels = {"board": board, "revision": revision}
+    for key in labels:
+        _label(labels, key)
     project = Path(project).absolute()
     targets = _targets(project)
     out = Path(out).absolute()
