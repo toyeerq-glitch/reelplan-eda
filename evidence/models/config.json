@@ -1,6 +1,6 @@
 {
   "version": "1.1.0",
-  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
+  "code_sha256": "917284d1ba85a1bcdf6060c6cb4e08003f3770e82d61656fe7187f000b6f2455",
   "server_version": [
     "version: 1.2.0-dev (build 13729, commit a7309679f)",
     "built with Clang 22.1.8 for Windows x86_64"

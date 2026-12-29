@@ -4,8 +4,8 @@
   "vendor": "SparkLLM / XHToken",
   "sha256": "8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4",
   "version": "1.1.0",
-  "code_sha256": "7ed87f23ca5c871f5f554bd96212ce9a56393a8f4ab4a5d0e8f8d4db110d1989",
-  "started_utc": "2026-12-29T05:01:15+00:00",
+  "code_sha256": "917284d1ba85a1bcdf6060c6cb4e08003f3770e82d61656fe7187f000b6f2455",
+  "started_utc": "2026-12-29T05:24:38+00:00",
   "passed": true,
   "cases": [
     {
@@ -1619,9 +1619,9 @@
       "status": "章节与核验记录相符"
     }
   ],
-  "startup_seconds": 2.149,
+  "startup_seconds": 2.141,
   "request_sha256": "2168e3e6feb1a6963172d798b1bf6f54f3f09b490b6c320a8b15955a602b46c0",
-  "inference_ms": 4276.66,
+  "inference_ms": 1742.18,
   "response_sha256": "d8a6d3a4b7e6c8e97235f60608015f6d70340be9338ddd7266b85da5cd86d1c1",
   "dimensions": 2048,
   "standard": 15,

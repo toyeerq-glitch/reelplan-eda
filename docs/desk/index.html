@@ -357,7 +357,7 @@ function detail(x,idx){
  const open=expanded===x.key;
  return `<li class="item ${x.status} ${open?"isopen":""}"><button class="item-button" data-act="issue" data-pos="${idx}" aria-expanded="${open}">
  <span class="marker">${ic(x.status,17)}</span><strong class="grow">${esc(x.title)}</strong><span class="owner">${esc(x.owner)}</span>${badge(x.status)}<span class="chev">${ic("down")}</span></button>
- ${open?`<div class="item-detail"><p>${esc(x.detail)}</p><div class="row wrapline"><span class="tiny">${esc(x.source)}</span>${x.refs.slice(0,20).map(refBtn).join("")}${x.refs.length>20?bit("另 "+(x.refs.length-20)):""}</div>
+ ${open?`<div class="item-detail"><p>${esc(x.detail)}</p><div class="row wrapline"><span class="tiny">${esc(x.source)}</span>${x.refs.slice(0,20).map(x.key.startsWith("revision:scan:")?v=>bit("旧版 "+v):refBtn).join("")}${x.refs.length>20?bit("另 "+(x.refs.length-20)):""}</div>
  ${x.question?`<div class="askline"><div class="row"><b>向${esc(x.owner)}确认</b><div class="right">${link("copyask","复制","copy",`data-pos="${idx}"`)}</div></div>${esc(x.question)}</div>`:""}
  ${x.section==="revision"?btn("diff","查看改版影响","diff","btn mini soft mtop"):!offline&&x.key.startsWith("need:")&&report.options.boundary==="external"?link("options","补充外置模块依据","edit"):!offline&&x.section==="assembly"?link("options","核对装配工序","edit"):""}</div>`:""}</li>`;
 }
@@ -385,13 +385,14 @@ function home(){
  return `<div class="panes home"><div class="stack left-col"><section class="card boardfig order2" id="locator">${figHead()}${canvas()}${focused()}</section>${engineering()}</div><div class="stack right-col">${demand()}${issues()}</div></div>${traceTable()}`;
 }
 
-function settings(o){
- return `<div class="formline"><label>试算板面<select id="trialSide"><option value="Top">顶面</option><option value="Bottom" ${o.side==="Bottom"?"selected":""}>底面</option></select></label>
- <label>可用槽位<input id="trialSlots" type="number" min="1" max="96" value="${o.slots}" required></label>
- <label>生产板数<input id="trialQty" type="number" min="1" max="1000000" value="${o.quantity}" required></label></div>`;
+function settings(o,prefix="trial"){
+ return `<div class="formline"><label>试算板面<select id="${prefix}Side" name="side"><option value="Top">顶面</option><option value="Bottom" ${o.side==="Bottom"?"selected":""}>底面</option></select></label>
+ <label>可用槽位<input id="${prefix}Slots" name="slots" type="number" min="1" max="96" value="${o.slots}" required></label>
+ <label>生产板数<input id="${prefix}Qty" name="quantity" type="number" min="1" max="1000000" value="${o.quantity}" required></label></div>`;
 }
-function trialOpts(){
- return {side:$("trialSide").value,slots:$("trialSlots").valueAsNumber,quantity:$("trialQty").valueAsNumber};
+function trialOpts(form){
+ const {side,slots,quantity}=form.elements;
+ return {side:side.value,slots:slots.valueAsNumber,quantity:quantity.valueAsNumber};
 }
 const heading=(name,extra="")=>`<div class="cardtop"><h2>${esc(name)}</h2><div class="right">${extra}</div></div>`;
 const facts=rows=>`<div class="numbers">${rows.map(([num,name])=>`<div><small>${esc(name)}</small><strong>${esc(num)}</strong></div>`).join("")}</div>`;
@@ -411,6 +412,7 @@ function changes(){
  <div class="tally mtop">${datum("原始导出文件",esc(fmtRev(d.same_bom,"BOM")+" · "+fmtRev(d.same_coordinates,"坐标文件")))}
  ${datum("两版 PCB 网络分组",badge(tone(n.status),names[n.status]))}${datum("IPC 焊盘字段",badge(tone(g.status),names[g.status]))}</div>
  <p class="tiny">${esc(g.detail)}</p>${g.changes?.length?`<details class="mtop"><summary>展开焊盘记录</summary><pre>${esc(JSON.stringify(g.changes,null,2))}</pre></details>`:""}</div>
+ ${report.items.filter(x=>x.key.startsWith("revision:base:")||x.key==="revision:origin").map(x=>`<div class="pad"><div class="callout ${esc(x.status)}"><b>${esc(x.title)}</b><p>${esc(x.detail)}</p></div></div>`).join("")}
  ${diffs||'<div class="cardfoot">受检位号字段未发现变化，仍须核对网络与来源。</div>'}</section>`;
 }
 function followup(){
@@ -418,7 +420,7 @@ function followup(){
  const label=k=>report.items.find(r=>r.key===k)?.title||d.old_labels[k]||k;
  return `<section class="card">${heading("需求与工程问题跟踪")}<div class="pad"><div class="tally">${[["appeared","本次新增"],["persistent","两版均有"],["no_longer_seen","本次未见"]].map(([key,title])=>{
  const entries=d.followup[key];return datum(title+" · "+entries.length,esc(entries.map(label).join("、")||"—"))}).join("")}</div>
- <p class="tiny mtop">两版使用相同需求与工序口径复核。“本次未见”只表示当前规则没再触发，仍需人工确认是否关闭。</p></div></section>`;
+ <p class="tiny mtop">${report.options.previous_separate?"需求相同，工序按前后版分别填写。":"两版共用需求，工序按各版实际位号核对。"}“本次未见”只表示当前规则没再触发，仍需人工确认是否关闭。</p></div></section>`;
 }
 function capacity(){
  const t=report.trial,prev=t.previous,now=t.current,old=t.previous_plan;
@@ -448,10 +450,12 @@ function orderCard(){
  const d=report.delta,order=d?.order;
  if(d?.order_hold)return `<section class="card">${heading("旧工单追溯")}<div class="pad"><p class="desc">${esc(d.order_hold)}</p></div></section>`;
  if(!order)return "";
+ const alerts=report.items.filter(i=>i.key.startsWith("revision:scan:"));
  const binder=({unbound:"未绑定，仅供演示",paired:"摘要与旧单相符",none:"未附扫码记录"})[order.binding];
  const matches=order.matched.map(j=>datum("旧工单 "+j.job+" · 第 "+j.step+" 步",esc(names[j.side]+" · "+j.quantity+" 板 · "+j.refs.length+" 处变化"))).join("");
  return `<section class="card" id="orderTrace">${heading("旧工单追溯",badge(order.demo?"ask":"record",order.demo?"模拟工单与扫码":"旧动作已回放"))}
  <div class="pad"><p class="desc">旧批次 ${order.jobs} 单 · ${order.slots} 槽。按板号、版次、配置、原文件摘要和位号表定位。此处始终使用原机台，不受右侧试算影响。</p><div class="tally">${matches}</div>
+ ${alerts.map(i=>`<div class="callout mtop ${esc(i.status)}"><b>${esc(i.title)}</b><p>${esc(i.detail)}</p></div>`).join("")}
  ${order.trace.map(row=>`<div class="callout mtop"><div class="row wrapline"><b>工单 ${esc(row.job)} · ${row.slot===null?"新增装配点":"旧槽 "+row.slot}</b>${bit(row.old_part||"原单无此料")}</div>
  ${Object.entries(row.targets).map(([ref,part])=>`<div class="row wrapline mtop">${refBtn(ref)}→ <b class="mono">${esc(part||"不在本面贴装")}</b></div>`).join("")}
  ${row.peers.length?`<div class="row wrapline mtop"><small>同槽未改位号</small>${row.peers.slice(0,30).map(refBtn).join("")}${row.peers.length>30?bit("共 "+row.peers.length+" 项"):""}</div>`:""}
@@ -479,7 +483,7 @@ function questions(){
  ${roles.map(role=>`<div class="sourcehead">${esc(role)}</div>${qs.filter(x=>x.owner===role).map(x=>`<div class="trace"><span class="seq">${++i}</span><div>
  <div class="line2">${badge(x.status)}<b>${esc(x.title)}</b><div class="right">${link("copyask","复制","copy",`data-pos="${report.items.indexOf(x)}"`)}</div></div>
  <p class="question">${esc(x.question)}</p>
- <details><summary>核对依据${x.source?" · "+esc(x.source):""}</summary><p class="desc">${esc(x.detail)}</p>${x.refs.slice(0,30).map(refBtn).join("")}</details></div></div>`).join("")}`).join("")||'<div class="pad"><div class="callout seen">本次规则未生成追问。请结合实物与工艺要求复查。</div></div>'}
+ <details><summary>核对依据${x.source?" · "+esc(x.source):""}</summary><p class="desc">${esc(x.detail)}</p>${x.refs.slice(0,30).map(x.key.startsWith("revision:scan:")?v=>bit("旧版 "+v):refBtn).join("")}</details></div></div>`).join("")}`).join("")||'<div class="pad"><div class="callout seen">本次规则未生成追问。请结合实物与工艺要求复查。</div></div>'}
  <div class="cardfoot"><span class="grow">规则生成 · 保留原始依据</span>${btn("copy","复制交接单","copy","btn mini soft")}</div></section>`;
 }
 function modelCard(){
@@ -536,6 +540,14 @@ function cases(){
 }
 const textEntry=o=>`<label>客户需求原文<textarea rows="3" maxlength="4000" id="need" placeholder="例如，做一块 555 呼吸灯板，或指定 R1=C25804">${esc(o.need||"")}</textarea></label>
  <p class="tiny">可检查 555、呼吸灯、Type-C 充电、供电范围和精确锁料。其他要求请人工核对。</p>`;
+function oldProcess(notes){
+ const specific=notes!==undefined;
+ return `<label>两版工序设置<select id="baselineMode"><option value="shared">共用说明，按各版实际位号核对</option><option value="distinct" ${specific?"selected":""}>单独填写基准版工序</option></select></label>
+ <label id="baselineNotes" ${specific?"":"hidden"}>基准版单列工序 · 留空表示上版不单列<textarea rows="2" id="oldSeparate" placeholder="例如 J1=上版接线区手焊">${esc(Object.entries(notes||{}).map(([k,v])=>k+"="+v).join("\n"))}</textarea></label>`;
+}
+function oldNotes(){
+ return $("baselineMode")?.value==="distinct"?readSeparate($("oldSeparate").value):null;
+}
 function options(){
  const o=report.options;
  if(offline)return show("options","核对输入条件",`<pre>${esc(JSON.stringify(o,null,2))}</pre><div class="operations">${btn("how","查看重跑步骤","play")}</div>`);
@@ -543,8 +555,9 @@ function options(){
  <label>充电交付范围<select id="scope">${["unspecified","onboard","external"].map(key=>`<option value="${key}" ${o.boundary===key?"selected":""}>${names[key]}</option>`).join("")}</select></label>
  <label id="evField" ${o.boundary!=="external"?"hidden":""}>外置说明 · 客户确认与供货依据<textarea rows="2" id="ev" maxlength="500" placeholder="仅作人工备注，仍需复核">${esc(o.evidence)}</textarea></label>
  <label>单列的装配工序 · 每行写一个位号和依据<textarea rows="3" id="separate" placeholder="例如 J1=连接器单独手焊">${esc(Object.entries(o.separate).map(([k,v])=>k+"="+v).join("\n"))}</textarea></label>
- <p class="tiny">只可对待定的非贴片工序作说明。两版对比共用本次条件，不能用此项跳过错料。</p>
- ${settings(o)}<div class="operations"><button type="button" class="btn outline" data-act="close">取消</button><button type="submit" class="btn primary">重新核对</button></div></form>`);
+ ${report.delta?oldProcess(o.previous_separate):""}
+ <p class="tiny">只可对待定的非贴片工序作说明。新增、移除的位号仅在存在的版本核对。若同一位号的工序改变，请分别填写。</p>
+ ${settings(o,"options")}<div class="operations"><button type="button" class="btn outline" data-act="close">取消</button><button type="submit" class="btn primary">重新核对</button></div></form>`);
 }
 function readSeparate(text){
  const separate=Object.create(null);
@@ -556,9 +569,9 @@ function readSeparate(text){
  }
  return separate;
 }
-function getOptions(){
+function getOptions(form){
  const separate=readSeparate($("separate").value);
- return {...trialOpts(),need:$("need").value,boundary:$("scope").value,evidence:$("ev").value,separate};
+ return {...trialOpts(form),previous_separate:oldNotes(),need:$("need").value,boundary:$("scope").value,evidence:$("ev").value,separate};
 }
 const captureCmd="python -m reelplan.desk.capture hardware/indicator/Indicator.eprj3 --board RP-I --revision A1 --out rp-i.json";
 function importer(mode="snapshot"){
@@ -571,9 +584,10 @@ function importer(mode="snapshot"){
  ${labels}<p class="tiny">仅在临时副本中导出，不保存原工程路径。完成后请下载快照，方便下次对比。</p>`:snap?`<p class="desc">请选择核对台从嘉立创 EDA 导出的 JSON 文件。对比两版时，板号和变体必须相同。每份不超过 12 MiB。</p>
  ${input("fileCurrent","当前版本 *",".json")}${input("filePrev","上一版本 · 可选",".json",false)}
  <details><summary>追溯旧批次 · 可选</summary><div class="form mtop">
- <p class="tiny">选择上版运行目录里的原文件，需要同时导入前后两版快照。追溯要求旧单含位号和原始来源摘要。每个单列工序都要注明依据。</p>
+ <p class="tiny">选择上版运行目录里的原文件，需要同时导入前后两版快照。追溯要求旧单含位号和原始来源摘要。扫码须带需求和动作单两份摘要，缺少时不选扫码文件，系统会列为待确认。</p>
  ${input("fileProblem","旧需求 problem.json",".json",false)}${input("filePlan","旧动作 plan.json",".json",false)}${input("fileScans","旧扫码 scans.json · 可选",".json",false)}
- <label>两版共用的单列装配工序<textarea rows="2" id="importSeparate" placeholder="J1=接线区单独手焊"></textarea></label>
+ <label>单列装配工序<textarea rows="2" id="importSeparate" placeholder="J1=接线区单独手焊"></textarea></label>
+ ${oldProcess()}
  </div></details>
  <details><summary>如何生成工程快照</summary><p class="tiny">打开专业版，保存工程。在换线尺仓库根目录执行以下示例。换成自己的工程路径、板号与版本即可。</p><pre>${esc(captureCmd)}</pre></details>`:
  `<div class="callout ask">部分核对。需要专业版导出的文本表，不支持 Excel 二进制文件。手动表格缺少网表、DRC 和同版来源，无法据此判定连接一致。</div>
@@ -607,6 +621,7 @@ async function importRequest(form){
  const [current,previous]=await Promise.all([contents(get("fileCurrent")),contents(get("filePrev"))]);
  const [problem,plan,scans]=await Promise.all(["fileProblem","filePlan","fileScans"].map(id=>contents(get(id))));
  o.separate=readSeparate(get("importSeparate").value);
+ o.previous_separate=oldNotes();
  if([problem,plan,scans].some(x=>x!==null)){
   if(!problem||!plan||!previous)throw Error("追溯旧批次需同时选择两版快照、旧需求和旧动作单");
   return {current,previous,options:o,order:{problem,plan,...(scans===null?{}:{scans})}};
@@ -755,6 +770,7 @@ function initEvents(){
  });
  document.addEventListener("change",e=>{
   switch(e.target.id){
+   case "baselineMode":$("baselineNotes").hidden=e.target.value!=="distinct";break;
    case "scope":$("evField").hidden=e.target.value!=="external";break;
    case "selState":sidePick=e.target.value;$("tablearea").innerHTML=refRows();break;
    case "modelPick":draftModel=e.target.value;model().catch(fail);break;
@@ -765,8 +781,8 @@ function initEvents(){
   e.preventDefault();const f=e.target;if(offline||f.dataset.wait==="1")return;
   f.dataset.wait="1";
   try{
-   if(f.id==="trialForm"){await changeOptions(trialOpts());toast("试算已更新");return}
-   if(f.id==="optionsForm"){await changeOptions(getOptions());if(f.isConnected)close();toast("已按新条件重新核对");return}
+   if(f.id==="trialForm"){await changeOptions(trialOpts(f));toast("试算已更新");return}
+   if(f.id==="optionsForm"){await changeOptions(getOptions(f));if(f.isConnected)close();toast("已按新条件重新核对");return}
    if(f.id==="importForm"){
     const req=await importRequest(f);if(!f.isConnected)return;
     await startReview(req);if(f.isConnected)close();window.scrollTo(0,0);
