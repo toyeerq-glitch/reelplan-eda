@@ -6,6 +6,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
+import lab_input
 from reelplan.desk import assistant, localdraft
 from reelplan.desk.app import render_kit
 from reelplan.desk.review import review, verify_record
@@ -61,6 +62,8 @@ def main():
             delta["geometry"]["status"] == delta["net"]["status"] == "match"
             and delta["same_coordinates"] and delta["same_bom"], "同版复采对照不一致")
     print("同版两次 IPC 时间不同，位号、连接与受检引脚字段一致。")
+    require(lab_input.DEST.read_bytes() == lab_input.source().encode(), "浏览器试算的输入与原始资料不同")
+    print("试算页两版 BOM、坐标、旧单及扫码输入与源文件一致。")
     expected = render_kit()
     public = (ROOT / "docs/desk/index.html").read_bytes()
     require(public == expected.encode("utf8"), "离线页面与重跑结果不一致")

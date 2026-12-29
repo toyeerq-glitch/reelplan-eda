@@ -29,7 +29,7 @@
 <main class="wrap">
   <div class="newline" aria-label="新增工程核对台">
     <div><b>工程核对台 1.1</b><span>坐标没动，R1 换了料。旧单第 3 槽还能沿用吗？</span></div>
-    <div><a href="desk/video.html">看新版演示 · 1 分 57 秒</a><a class="launch" href="desk/index.html">打开核对台 →</a></div>
+    <div><a href="desk/video.html">新版视频 · 1 分 57 秒</a><a href="desk/try.html">改板数试算</a><a class="launch" href="desk/index.html">打开核对台 →</a></div>
   </div>
   <section class="screening" aria-labelledby="headline">
     <div class="lead">
@@ -100,9 +100,9 @@
   </section>
 
   <section id="run" aria-labelledby="verify">
-    <p class="eyebrow">离线复验 <span>／</span> v1.0.0</p>
+    <p class="eyebrow">离线复验 <span>／</span> 多板换线</p>
     <h2 id="verify">从源码生成报告</h2>
-    <p><a href="https://github.com/toyeerq-glitch/reelplan-eda/archive/refs/heads/main.zip">下载源码</a>并解压，在仓库根目录用 Python 3.10 或更新版本执行。演示只用标准库，包含五个案例和删去装料动作的反例。再次运行请换一个新目录。</p>
+    <p><a href="https://github.com/toyeerq-glitch/reelplan-eda/archive/refs/heads/main.zip">下载当前源码</a>或<a href="https://github.com/toyeerq-glitch/reelplan-eda/releases/tag/v1.0.0">查看原交件 v1.0.0</a>。解压后，在仓库根目录用 Python 3.10 或更新版本执行。演示只用标准库，包含五个案例和删去装料动作的反例。再次运行请换一个新目录。</p>
     <div class="command"><code id="cmd">python -X utf8 tools/walkthrough.py --out out/demo</code><button id="copy" type="button">复制命令</button></div>
     <p><a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/eda.md">重新导出与改料</a>　<a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/acceptance.md">目标验收表</a>　<a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/models.md">模型实测</a>　<a href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/skills/reelplan">复核 Skill</a></p>
   </section>
