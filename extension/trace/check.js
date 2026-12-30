@@ -96,7 +96,7 @@ export async function inspectPack({ id, zip, report, reader, references, exporte
   const j1 = rows.find((r) => r.ref === 'J1');
   requireEvidence(j1 && j1.smd === false, '没有可核实的四针接口 J1');
   return {
-    id, pcb, references,
+    id, pcb, references, traces: board.traces,
     summary: {
       j1, rows,
       tag: profile.profile.tag, stage: profile.stage, order: profile.order,
