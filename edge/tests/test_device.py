@@ -77,8 +77,7 @@ class Firmware(unittest.TestCase):
         self.device = Device(self.screen, self.skin, self.nvm, self.port, self.time)
 
     def page(self):
-        frame = next(x for _, x in reversed(self.bus.log) if len(x) == 1025)
-        return p.FRAMES[frame[1]]
+        return p.FRAMES[self.screen.buffer[0]]
 
     def at(self, t, a=False, b=False):
         self.time = t
@@ -161,6 +160,39 @@ class Firmware(unittest.TestCase):
         self.assertEqual(self.page(), "a2")
         self.assertEqual(self.four([900, 330, 280]), "b1")
 
+    def test_retry_does_not_consume_the_next_tap(self):
+        self.press(1, True, 1600)
+        self.four([900, 330, 280])
+        self.assertEqual(self.four([200, 300, 910]), "retry")
+        self.assertEqual(self.four([900, 330, 280]), "b1")
+        self.four([900, 330, 280])
+        self.assertEqual(self.four([900, 330, 280]), "different")
+        self.assertEqual(self.four([210, 300, 910]), "b2")
+
+    def test_bounded_transfers_and_priority_overlay(self):
+        data = bytes((i // 64) for i in range(1024))
+        self.screen.paint(data)
+        start = len(self.bus.log)
+        for _ in range(16):
+            self.screen.service()
+        self.assertTrue(self.screen.lit)
+        log = [body for _, body in self.bus.log[start:]]
+        self.assertLessEqual(max(map(len, log)), 65)
+        frames = [v[1:] for v in log if v[0] == 64]
+        self.assertEqual(b"".join(frames), data)
+        for i in range(16):
+            x = 64 * (i % 2)
+            self.assertEqual(log[2 * i], bytes([0, 33, x, x + 63, 34, i // 2, i // 2]))
+        self.screen.paint(data)
+        self.screen.dots(2)
+        self.screen.service()
+        self.assertEqual(self.screen.cursor, 0)
+        line = self.bus.log[-1][1][1:]
+        for _ in range(16):
+            self.screen.service()
+        self.assertEqual(self.screen.buffer[940:980], line)
+        self.assertEqual(self.bus.log[-3][1][45:] + self.bus.log[-1][1][1:21], line)
+
     def test_rollover_and_bounce(self):
         self.at(0, True)
         self.at(9)
@@ -178,7 +210,9 @@ class Firmware(unittest.TestCase):
 
     def test_i2c_address_and_failure(self):
         other = Bus([61])
-        Screen(other).paint(bytes(1024))
+        screen = Screen(other)
+        screen.paint(bytes(1024))
+        screen.service()
         self.assertTrue(all(addr == 61 for addr, _ in other.log))
         for wrong in ([], [0x20], [60, 61], [0x32, 60]):
             bus = Bus(wrong)

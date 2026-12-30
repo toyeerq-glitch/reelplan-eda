@@ -66,9 +66,9 @@ class Device:
         if a == 1 and not self.b.stable and self.press is None:
             if not self.screen.awake:
                 self.show(self.game.home(), now)
-            elif self.return_delay is not None and self.game.train is not None:
-                self.show(self.game.prompt, now)
             else:
+                if self.return_delay is not None:
+                    self.show(self.game.prompt, now)
                 self.show(self.game.tap(now), now)
         result = self.game.expire(now)
         if result:
@@ -79,6 +79,7 @@ class Device:
             self.game.home()
             self.screen.sleep()
         self.serial(now)
+        self.screen.service()
         return self.a.stable or self.b.stable
 
     def serial(self, now):

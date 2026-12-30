@@ -86,7 +86,6 @@ class Skin:
     """EDK1, 8 ASCII board ID bytes, then twelve pages of 1024 pixels bytes + checksum."""
 
     def __init__(self, file):
-        self.file = file
         header = file.read(12)
         if (
             len(header) != 12
@@ -95,17 +94,19 @@ class Skin:
         ):
             raise ValueError("skin id")
         self.ident = header[4:]
+        # Cache the twelve checked screens at boot (12 KiB of pixel data).
+        # File reads and per-byte Python checksums stay out of the timing loop.
+        self.pages = {}
         for key in FRAMES:
-            self.page(key)
+            raw = checked(file.read(SIZE + 4))
+            if len(raw) != SIZE:
+                raise ValueError("skin size")
+            self.pages[key] = raw
         if file.read(1):
             raise ValueError("skin length")
 
     def page(self, key):
-        self.file.seek(12 + FRAMES.index(key) * (SIZE + 4))
-        raw = checked(self.file.read(SIZE + 4))
-        if len(raw) != SIZE:
-            raise ValueError("skin size")
-        return raw
+        return self.pages[key]
 
 
 class Receiver:
