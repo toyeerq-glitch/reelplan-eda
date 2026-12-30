@@ -16,6 +16,16 @@ async function getAssets(assets) {
   }
   return cache;
 }
+export async function boardSource(assets, order, stage = 'routed') {
+  if (!['GV', 'VG'].includes(order) || !['layout', 'routed'].includes(stage))
+    throw Error('未支持的工程样例');
+  const archive = await getAssets(assets);
+  const file = 'pcb/EDGE-' + order + '-01.epcb2';
+  const value = await archive.file(stage + '/' + order + '/' + file).async('string');
+  if (stage === 'routed' && hash(value) !== assets.evidence[order].sourceSHA256[file])
+    throw Error('参考工程已变更');
+  return value;
+}
 export async function proof(assets, order, which) {
   if (!['GV', 'VG'].includes(order) || !['schematic', 'preview', 'pcb'].includes(which))
     throw Error('未知参考图');

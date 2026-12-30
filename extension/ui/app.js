@@ -1,3 +1,4 @@
+import { beginner } from './beginner.js';
 import { inspectReport, pairFiles } from '../src/proof.js';
 import { grid, encodeGrid, isInk } from '../src/motif.js';
 import { boardSVG, escape as esc } from './board.js';
@@ -767,6 +768,14 @@ function checkPanel() {
         const pass = r.outcome === 'PCB_CHECKED';
         $('audit-status').innerHTML =
           `<div class="${pass ? 'ok' : 'warning'}"><b>${esc(r.board)} · ${pass ? '本次 PCB 检查通过' : '暂缓打样'}</b>引脚 ${r.padsMatched} / 58　·　飞线 ${r.ratlines}　·　DRC ${r.pcbDrcGroups} 组</div>`;
+        if (!pass) {
+          const reason = r.issues.some((x) => x.ref === 'J1' && /第 [12] 脚/.test(x.reason))
+            ? '先别通电。核对 J1 供电和地。若实物确实与工程相反，请按实物重新选屏、导出，再复查。'
+            : r.ratlines > 0
+              ? '先确认打开的是布线版。若仍有飞线，检查断开的网络后再复查。'
+              : '请按下方位号定位问题，修正、保存并重新检查。';
+          $('audit-status').insertAdjacentHTML('beforeend', `<div class="hint">${reason}</div>`);
+        }
         $('audit-actions').innerHTML =
           r.issues
             .slice(0, 7)
@@ -974,6 +983,7 @@ async function boot() {
       : '独立版 · 文件在本机生成';
   on('dismiss', () => $('dialog').close());
   on('guide', guidePanel);
+  on('beginner', () => beginner(assets, popup, download, () => goTo('check')));
   on('zoom', () => {
     const title =
       state.view === 'back'
@@ -1027,6 +1037,7 @@ async function boot() {
   if (start?.idea) applyIdea(start.idea, start.advice);
   else goTo(['check', 'assembly', 'flash'].includes(start?.page) ? start.page : 'start');
   document.body.dataset.ready = 'true';
+  if (!native && location.hash === '#self-check') $('beginner').click();
 }
 boot().catch(failure);
 
