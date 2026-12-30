@@ -1,0 +1,317 @@
+import { plan, pins, release } from './intent.js';
+import { capture, locate } from './eda.js';
+import { digest } from './hash.js';
+import { install as assembly } from './tools.js';
+
+const ns = 'edgedesk';
+const string = (name, description) => ({ name, type: 'string', description, required: true });
+const idea = string('idea', '用户的原始描述，禁止添加推断的电压或引脚');
+const candidate = {
+  name: 'candidate',
+  type: 'object',
+  required: false,
+  description: '可选。仅提取原文中的 name、tag、a、b 文本，可另带 icon 取 orbit、chip、sprout',
+};
+const order = string(
+  'order',
+  '由人确认的实物排针，正面朝人且排针在上。GV 指 GND VCC SCL SDA，VG 指 VCC GND SCL SDA'
+);
+const defs = {
+  plan: [
+    '整理新手板需求',
+    [idea, candidate],
+    '输出待核对资料或四针名牌定制建议。任何建议均不代表电气确认。',
+    "{idea:'做个叫小电工的名牌，丝印 LAB-07'}",
+  ],
+  check: [
+    '核对当前桌面屏 PCB',
+    [order],
+    '读取实际活动 PCB，检查 58 个引脚、板框、放置、飞线及 PCB DRC。原理图复核需用生成包的 verify.py。',
+    "{order:'GV'}",
+  ],
+  locate: [
+    '定位需要复核的元件',
+    [order, string('snapshot', 'check 给出的图形与连接标记'), string('ref', '精确位号，例如 J1')],
+    '重读并比对，选中对应器件。不会写入。',
+    "{order:'GV',snapshot:result.snapshot,ref:'J1'}",
+  ],
+  open: [
+    '在专业版打开定制面板',
+    [idea, candidate],
+    '需要已安装扩展的可见窗口。只预填文字，交由本人复核脚序和布局。',
+    "{idea:'做一块桌面名牌'}",
+  ],
+};
+const help = Object.fromEntries(
+  Object.entries(defs).map(([key, [t, params, description, example]]) => [
+    key,
+    {
+      title: 'EdgeDesk ' + release + ' · ' + t,
+      params,
+      description,
+      returns: { type: 'Promise<object>', description: '仅供人工复核，不表示可投产。' },
+      example: 'await external.edgedesk.' + key + '(' + example + ')',
+    },
+  ])
+);
+function normalize(p, k) {
+  if (
+    !p ||
+    typeof p !== 'object' ||
+    Array.isArray(p) ||
+    Object.keys(p).some((key) => !help[k].params.some((f) => f.name === key))
+  )
+    throw Error('只接收工具定义中的参数');
+  for (const f of help[k].params) {
+    if (!(f.name in p) && !f.required) continue;
+    if (typeof p[f.name] !== f.type || p[f.name] == null || (f.type === 'string' && !p[f.name].trim()))
+      throw Error('参数不正确 ' + f.name);
+  }
+  if (p.order !== undefined && !['GV', 'VG'].includes(p.order))
+    throw Error('请确认屏幕正面从左到右四针实物标识，不能猜测');
+  return p;
+}
+function expected(order) {
+  const u = Array(40).fill('');
+  for (const i of [3, 8, 13, 18, 23, 28, 38]) u[i - 1] = 'GND';
+  u[35] = '3V3';
+  u[20] = 'KEY_B';
+  u[21] = 'KEY_A';
+  u[25] = 'SDA';
+  u[26] = 'SCL';
+  return {
+    U1: [u, 580, 1190, 0, 'ED_PICO_H_SOCKET_2x20', 'PICO H'],
+    J1: [pins[order], 2040, 1810, 0, 'ED_OLED_' + order + '_4P', 'SSD1306 / ' + order],
+    R1: [['3V3', 'SCL'], 1460, 2010, 0, 'ED_R_AXIAL_762', '4.7k'],
+    R2: [['SDA', '3V3'], 2440, 2010, 0, 'ED_R_AXIAL_762', '4.7k'],
+    C1: [['3V3', 'GND'], 1320, 1690, 270, 'ED_C_DTH_254', '100nF'],
+    SW1: [['KEY_A', 'KEY_A', 'GND', 'GND'], 1600, 430, 0, 'ED_B3F_1000', 'B3F-1000'],
+    SW2: [['KEY_B', 'KEY_B', 'GND', 'GND'], 2540, 430, 0, 'ED_B3F_1000', 'B3F-1000'],
+  };
+}
+function padMatches(ref, n, net, p) {
+  const mm = (v, t) => Number.isFinite(v) && Math.abs(v - t * 0.0254) < 0.00005;
+  let x, y;
+  if (ref === 'U1') {
+    x = n <= 20 ? 230 : 930;
+    y = n <= 20 ? 2240 - 100 * n : 240 + 100 * (n - 21);
+  } else if (ref === 'J1') {
+    x = 1790 + n * 100;
+    y = 1810;
+  } else if (ref === 'C1') {
+    x = 1320;
+    y = 1840 - 100 * n;
+  } else if (ref[0] === 'R') {
+    x = (ref === 'R1' ? 1310 : 2290) + 300 * (n - 1);
+    y = 2010;
+  } else {
+    x = (ref === 'SW1' ? 1600 : 2540) + (n % 2 ? -128 : 128);
+    y = n <= 2 ? 519 : 341;
+  }
+  const size = /^[CR]/.test(ref) ? 64 : 68,
+    hole = size === 64 ? 36 : ref[0] === 'S' ? 40 : 42;
+  const shape = n === 1 && ['U1', 'J1'].includes(ref) ? 'RECT' : 'ELLIPSE';
+  return (
+    !!p &&
+    p.net === net &&
+    mm(p.x, x) &&
+    mm(p.y, y) &&
+    mm(p.w, size) &&
+    mm(p.h, size) &&
+    mm(p.hole, hole) &&
+    p.shape === shape &&
+    p.drill === 'ROUND' &&
+    p.layer === 12 &&
+    p.rot === (ref === 'C1' ? 270 : 0)
+  );
+}
+function geometry(parts) {
+  return parts.map((p) => [p.ref, p.pads?.slice().sort((a, b) => Number(a.n) - Number(b.n))]);
+}
+export function compareBoard({ record, net, ratlines, groups, ground }, order) {
+  if (!['GV', 'VG'].includes(order)) throw Error('请先确认屏幕脚序');
+  const issues = [],
+    req = expected(order);
+  const warn = (ref, reason) => issues.push({ ref, reason });
+  const eps = (x, y) => Number.isFinite(x) && Math.abs(x - y) < 0.002;
+  const list = record.parts;
+  const shape = record.outlines[0];
+  if (
+    record.outlines.length !== 1 ||
+    shape?.length !== 5 ||
+    ![
+      [0, 0],
+      [76.2, 0],
+      [76.2, 55.88],
+      [0, 55.88],
+    ].every(([x, y]) => shape.some((v) => eps(v[0], x) && eps(v[1], y)))
+  )
+    warn('', '板框不符或无法读取，应为 76.20 × 55.88 mm');
+  if (list.length !== 7 || Object.keys(net).length !== 7) warn('', '位号数量不符，应为 7 个');
+  let good = 0;
+  for (const [ref, [ns, x, y, a, fp, value]] of Object.entries(req)) {
+    const part = list.find((p) => p.ref === ref),
+      obs = net[ref];
+    if (!part || !obs) {
+      warn(ref, '缺器件或连接表记录');
+      continue;
+    }
+    if (part.side !== 'T' || !eps(part.x, x * 0.0254) || !eps(part.y, y * 0.0254) || !eps(part.rot, a))
+      warn(ref, '位置、方向或板面已变化');
+    if (obs.fp !== fp || obs.value !== value) warn(ref, '封装或数值不符，请核对 ' + value);
+    if (Object.keys(obs.pins).length !== ns.length) warn(ref, '引脚数量不符');
+    if (part.pads?.length !== ns.length) warn(ref, '实测焊盘数量不符');
+    ns.forEach((v, i) => {
+      const pad = part.pads?.find((p) => p.n === String(i + 1));
+      if (v === obs.pins[i + 1]) {
+        if (padMatches(ref, i + 1, v, pad)) good++;
+        else warn(ref, '第 ' + (i + 1) + ' 脚实际焊盘位置、孔径、方向、形状或网络不符');
+      } else
+        warn(
+          ref,
+          '第 ' +
+            (i + 1) +
+            ' 脚应为 ' +
+            (v || '未连接') +
+            '，读到 ' +
+            (obs.pins[i + 1] || '未连接或缺失')
+        );
+    });
+  }
+  if (groups !== 0) warn('', 'PCB DRC 有 ' + groups + ' 组待核查项');
+  if (ratlines !== 0) warn('', '仍有 ' + ratlines + ' 条飞线。布局版不能用于生产');
+  if (!ground) warn('', '未读到底层已填充的 GND 区域');
+  const snapshot = digest([
+    record.snapshot,
+    record.outlines,
+    geometry(list),
+    net,
+    ratlines,
+    groups,
+    ground,
+    order,
+  ]);
+  return {
+    outcome: issues.length ? 'HOLD' : 'PCB_CHECKED',
+    snapshot,
+    board: record.title,
+    padsMatched: good,
+    expectedPads: 58,
+    J1: net.J1?.pins ?? null,
+    order,
+    ratlines,
+    pcbDrcGroups: groups,
+    ground,
+    issues,
+    schematicChecked: false,
+    hardwareTested: false,
+    releaseAuthorized: false,
+    designWritten: false,
+  };
+}
+async function map(api) {
+  const f = await api.pcb_ManufactureData.getNetlistFile('EdgeDesk', 'JLCEDA');
+  if (!f?.size || f.size > 8 * 1024 * 1024) throw Error('连接表为空或超过 8 MiB');
+  const doc = JSON.parse((await f.text()).replace(/^\uFEFF/, ''));
+  const net = Object.create(null);
+  for (const v of Object.values(doc.components)) {
+    const ref = v.props.Designator;
+    if (!ref || net[ref]) throw Error('连接表存在重复或空位号');
+    net[ref] = {
+      fp: v.props.FootprintName,
+      value: v.props.Value,
+      pins: Object.fromEntries(Object.entries(v.pinInfoMap).map(([n, p]) => [n, p.net])),
+    };
+  }
+  return net;
+}
+export async function boardCheck(api, p) {
+  normalize(p, 'check');
+  const before = await capture(api);
+  if (before.parts.length > 50) throw Error('该工程与七器件参考板不符，请切换到 ED-01 PCB');
+  const net = await map(api);
+  const drc = await api.pcb_Drc.check(true, false, true);
+  const rat = await api.pcb_Document.getRatlines();
+  const pours = await api.pcb_PrimitivePour.getAll();
+  const copper = await api.pcb_PrimitivePoured.getAll();
+  const ground =
+    pours.length === 1 &&
+    copper.length === 1 &&
+    pours[0].getState_Net() === 'GND' &&
+    pours[0].getState_Layer() === 2 &&
+    copper[0].getState_PourPrimitiveId() === pours[0].getState_PrimitiveId();
+  if (!Array.isArray(drc) || !Number.isInteger(rat?.total) || rat.total < 0)
+    throw Error('未取得完整 DRC 或飞线');
+  const after = await capture(api);
+  if (
+    before.snapshot !== after.snapshot ||
+    digest(geometry(before.parts)) !== digest(geometry(after.parts)) ||
+    digest(before.outlines) !== digest(after.outlines) ||
+    digest(net) !== digest(await map(api))
+  )
+    throw Error('工程已变化，停止核对');
+  return {
+    summary: compareBoard(
+      { record: after, net, ratlines: rat.total, groups: drc.length, ground },
+      p.order
+    ),
+    record: after,
+  };
+}
+export async function pick(api, p) {
+  normalize(p, 'locate');
+  const x = await boardCheck(api, { order: p.order });
+  if (x.summary.snapshot !== p.snapshot) throw Error('核对结果过期，请重新读板');
+  return locate(api, { ref: p.ref, snapshot: x.record.snapshot });
+}
+export async function registerEdge(api, open) {
+  const tools = {
+    plan: (p) => plan(p),
+    check: async (p) => (await boardCheck(api, p)).summary,
+    locate: (p) => pick(api, p),
+  };
+  if (open)
+    tools.open = async (p) => ({
+      opened: await open({ page: 'start', idea: p.idea, advice: plan(p) }),
+      designWritten: false,
+    });
+  const added = [];
+  for (const [key, tool] of Object.entries(tools)) {
+    let old;
+    try {
+      old = await api.sys_Help.help('external', ns, key);
+    } catch {}
+    if (old?.title && old.title !== help[key].title) throw Error('同名接口冲突 ' + key);
+    if (!old?.title) {
+      api.sys_ExternalApi.register(
+        ns,
+        key,
+        async (params) => {
+          try {
+            return await tool(normalize(params, key));
+          } catch (e) {
+            return {
+              outcome: 'ERROR',
+              issue: String(e?.message || e).slice(0, 320),
+              designWritten: false,
+              releaseAuthorized: false,
+            };
+          }
+        },
+        help[key]
+      );
+      added.push(key);
+    }
+    if ((await api.sys_Help.help('external', ns, key))?.title !== help[key].title)
+      throw Error('工具注册失败 ' + key);
+  }
+  return { namespace: ns, version: release, tools: Object.keys(tools), added, designWritten: false };
+}
+export async function installAll(api, open) {
+  const primary = await registerEdge(api, open);
+  const secondary = await assembly(
+    api,
+    open ? (p) => open({ page: 'assembly', request: p }) : undefined
+  );
+  return { ...primary, assembly: secondary };
+}

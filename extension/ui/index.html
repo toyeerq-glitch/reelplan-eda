@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2040%2040%22%20xmlns%3D%22http://www.w3.org/2000/svg%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%2212%22%20fill%3D%22%2307584e%22/%3E%3Cpath%20d%3D%22M27%2010H16l-5%205v10l5%205h11M11%2020h14%22%20fill%3D%22none%22%20stroke%3D%22%23e2faf2%22%20stroke-width%3D%223%22%20stroke-linecap%3D%22round%22/%3E%3Ccircle%20cx%3D%2228%22%20cy%3D%2220%22%20r%3D%224%22%20fill%3D%22%23ffac61%22/%3E%3C/svg%3E">
+<title>EdgeDesk · 我的第一块 AI 板</title>
+<style>/*STYLE*/</style></head>
+<body>
+<header class="top"><div class="bar">
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#07584e"/><path d="M27 10H16l-5 5v10l5 5h11M11 20h14" fill="none" stroke="#e2faf2" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="20" r="4" fill="#ffac61"/></svg>EdgeDesk<span>我的第一块 AI 板</span></div>
+  <nav id="nav" aria-label="工具"><button data-page="start" class="sel">做一块板</button><button data-page="check">复核工程</button><button data-page="flash">点亮与传屏</button></nav>
+  <button class="help" id="guide"><span>?</span>使用指南</button>
+</div></header>
+<main id="studio">
+ <section id="product">
+  <div class="product-head"><div class="subtitle"><i class="pulse"></i><b>ED–01</b><span id="revision"></span></div>
+    <div id="views" class="tabs" aria-label="板子视角"><button class="sel" data-view="front">装配</button><button data-view="bare">裸板</button><button data-view="back">背面</button></div>
+  </div>
+  <div class="stage" id="stage"><div id="board"></div></div>
+  <div class="caption"><span id="caption"></span><button class="txt" id="zoom" type="button">放大查看 <span>↗</span></button></div>
+  <div class="interaction">
+    <div id="play-label"><b id="beatTitle">试试板上节奏</b><small id="beats" role="status">敲 4 下，或点一个节奏示例</small></div>
+    <div class="beat-controls"><button id="patA" class="example" title="三段间隔约 800、250、250 毫秒"><span class="wave">━ ━ ┃┃</span>长短短</button><button id="patB" class="example" title="三段间隔约 250、250、800 毫秒"><span class="wave">┃┃ ━ ━</span>短短长</button><button class="tap" id="tap" title="也可按键盘空格">敲一下</button></div>
+  </div>
+ </section>
+ <section class="panel" id="side" aria-live="off">
+  <div class="steps" id="steps"><button data-step="1" class="now"><i>1</i>定制</button><span></span><button data-step="2"><i>2</i>选屏</button><span></span><button data-step="3"><i>3</i>交付</button></div>
+  <div id="content"></div>
+ </section>
+</main>
+<footer><span id="connection">本地模式</span><span id="scope">RP2040　/　SSD1306　/　双层通孔板</span><button id="secondary">换线尺 · 装配核对 ↗</button></footer>
+<div class="toast" role="status" id="toast" hidden></div>
+<dialog id="dialog"><div class="dialogbar"><h2 id="dlg-title"></h2><button id="dismiss" aria-label="关闭">×</button></div><div id="dlg-body"></div></dialog>
+<script>const EDGEDESK_REQUEST=/*REQUEST*/null;const EDGEDESK_MODEL=/*LOCAL_PROVIDER*/null;const EDGEDESK_BOOT=/*INPUT*/null;</script>
+<script>/*APP*/</script></body></html>

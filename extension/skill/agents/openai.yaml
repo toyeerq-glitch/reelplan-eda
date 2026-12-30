@@ -1,0 +1,4 @@
+interface:
+  display_name: "EdgeDesk · 我的第一块 AI 板"
+  short_description: "做一块会学节奏的桌面小屏，在嘉立创 EDA 复核接线和布局"
+  default_prompt: "请用 $edgedesk 帮我定制一块离线节奏名牌，先核对屏幕脚序和布局，再交付可编辑的嘉立创 EDA 工程。"

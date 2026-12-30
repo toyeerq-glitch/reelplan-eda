@@ -1,2 +1,2 @@
-import {install} from './tools.js';
-export const register = () => install(eda);
+import { installAll } from './edge-tools.js';
+export const register = () => installAll(eda);
