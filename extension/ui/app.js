@@ -740,7 +740,7 @@ function checkPanel() {
    native
      ? `<div class="hint">直接读取当前 PCB。检查放置、58 脚、底层铺铜、飞线和 PCB DRC。完整原理图回读请用生成包内的 verify.py。</div>
  ${button('run-check', '读取当前 PCB 并检查', 'btn w100', !!o)}`
-     : `<div class="info"><b>独立版如何复核你导出的工程</b>完整解压，按实物脚序在包内运行 <code>python -B -X utf8 verify/verify.py --order ${o || 'GV或VG'}</code>。脚本会在专业版重开副本。再选报告和 EDA 文件夹核对摘要，文件仅本地读取。</div>
+     : `<div class="info"><b>独立版如何复核你导出的工程</b>完整解压，按实物脚序在包内运行 <code>python -B -X utf8 verify/verify.py --order ${o || 'GV或VG'}</code>。脚本会在专业版重开副本。再选报告，按提示核对解压包。仅在本机读取文件。</div>
  ${button('load-check', '打开复核报告 report.json', 'ghost w100', !!o)}<input id="upload-check" type="file" accept=".json" hidden>`
  }
  <div class="actions">${button('go-design', '回到定制', 'ghost')}${button('go-flash', '查看点亮步骤 <span>→</span>')}</div>`;
@@ -806,25 +806,34 @@ function checkPanel() {
       if (f.size > 2e6) throw Error('报告大小异常');
       const r = JSON.parse(await f.text());
       if (e.target !== $('upload-check') || o !== state.order || state.page !== 'check') return;
-      inspectReport(r, o);
+      const count = inspectReport(r, o).length;
+      const full = count === 25;
+      const pick = full
+        ? '解压后的工程包根目录，包含 EDA 和 CIRCUITPY'
+        : '解压包中的 EDA 文件夹。本报告仅能匹配工程，不包含固件核对';
+      const scope = full ? '工程包' : 'EDA 文件夹';
       $('audit-status').innerHTML =
-        '<div class="note"><b>已读 ' +
-        o +
-        ' 报告 · 工程待匹配</b>尚未核对文件。请选择本次下载解压后的 EDA 目录。</div>';
+        '<div class="note"><b>已读 ' + o + ' 报告 · 文件待匹配</b>请选择' + pick + '。</div>';
       $('audit-actions').innerHTML =
-        button('choose-project', '核对 EDA 文件夹的 5 份文件', 'ghost w100') +
+        button('choose-project', '核对 ' + scope + '的 ' + count + ' 份文件', 'ghost w100') +
         '<input type="file" id="proof-files" webkitdirectory multiple hidden>';
       on('choose-project', () => $('proof-files').click());
       $('proof-files').onchange = safely(async (evt) => {
-        $('audit-status').innerHTML = '<div class="note">正在核对 5 份文件…</div>';
+        $('audit-status').innerHTML = '<div class="note">正在核对 ' + count + ' 份文件…</div>';
         const input = evt.target;
         try {
           await pairFiles(r, o, input.files);
           if (input !== $('proof-files') || o !== state.order || state.page !== 'check') return;
           $('audit-status').innerHTML =
-            '<div class="ok"><b>5 份文件与 ' +
+            '<div class="ok"><b>' +
+            count +
+            ' 份文件与 ' +
             o +
-            ' 报告一致</b>记录为 58 个焊盘、0 条飞线。本页仅比对摘要，无法证明报告来源及实物适配。</div>';
+            ' 报告一致</b>记录为 58 个焊盘、0 条飞线。' +
+            (full
+              ? '已核对配置、固件、12 帧显示文件和节奏模型的摘要。'
+              : '仅匹配 5 份 EDA 文件，未核对固件和定制内容。') +
+            '无法证明报告来源及实物适配。</div>';
         } catch (err) {
           if (input === $('proof-files'))
             $('audit-status').innerHTML = '<div class="warning">' + esc(err.message) + '</div>';

@@ -4,10 +4,9 @@ import sys
 from hashlib import sha256
 from pathlib import Path
 
+from design import INK, TEAL, poly
 from docio import encode, parse, title, write
 from routes import design
-
-from design import INK, TEAL, poly
 
 
 def silk(add, order):

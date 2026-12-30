@@ -46,4 +46,6 @@ The check reads the active PCB. The locate action selects and zooms to an existi
 
     python -B -X utf8 verify/verify.py --order GV
 
+For an unconnected layout package append --layout to the verify.py command. Keep LAYOUT_ONLY separate from a routed board. A current routed package report contains 25 file digests. Compare it to the extracted root in the local panel. A five-file record covers the EDA originals only.
+
 Describe the actual readback, DRC groups, ratlines and limits. The draft should have 24 ratlines. A finished reference has 58 pads, including 28 intentionally unused, and zero ratlines. Treat those as targets and never substitute them for a fresh result. A clean editor result does not prove hardware bring-up. A browser can optionally fit two rhythm centroids before export. The RP2040 runs inference and can learn again with the two on-board buttons. Use the packaged skin.bin and rhythm.bin together. Any large-model replies run on the computer and reach the screen as pixels.

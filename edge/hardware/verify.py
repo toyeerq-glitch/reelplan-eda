@@ -381,7 +381,7 @@ def shape_checks(root, order, layout):
     }
 
 
-def check_manifest(folder, cfg):
+def check_manifest(folder, cfg, *, collect=False):
     """Detect mismatched files, without resolving arbitrary paths from an archive."""
     need(cfg["schema"] == "edgedesk.design/1", "未知工程包版本")
     need(cfg["stage"] in ("layout", "routed"), "未知工程阶段")
@@ -441,7 +441,7 @@ def check_manifest(folder, cfg):
             and digest(path) == sums[name],
             "交付文件不匹配 " + name,
         )
-    return len(names)
+    return sums if collect else len(names)
 
 
 def decode_marks(marks):
@@ -579,7 +579,9 @@ def evaluate(root, out, order, layout, data, checks, files, package=None):
         "format": checks,
     }
     if package is not None:
-        report["checkedFiles"] = check_manifest(root.parent, package)
+        sums = check_manifest(root.parent, package, collect=True)
+        report["checkedFiles"] = len(sums)
+        report["packageSHA256"] = sums
         report["artwork"] = artwork_proof(root.parent, package, data)
     save(out / "report.json", report)
     return report
@@ -629,7 +631,10 @@ def main():
         )
         need(not args.layout or cfg["stage"] == "layout", "--layout 仅限未布线布局包")
         need(args.order == cfg["order"], "所选实物脚序与交付包冲突")
-        args.layout = cfg["stage"] == "layout"
+        need(
+            args.layout or cfg["stage"] != "layout",
+            "这是未布线布局包，请明确加 --layout。布局包不能用于打样。",
+        )
         check_manifest(HERE.parent, cfg)
         need(
             cfg["files"] == fingerprints(args.project.parent),

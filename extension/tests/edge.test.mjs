@@ -6,6 +6,7 @@ import { compareBoard, registerEdge } from '../src/edge-tools.js';
 import { configuration, defaults, plan, questionsFor, pins, validateProfile } from '../src/intent.js';
 import { grid, encodeGrid, strokes, personalize } from '../src/motif.js';
 import { inspectReport, pairFiles } from '../src/proof.js';
+import { hash } from '../src/hash.js';
 import { createArchive, receipt, permit } from '../ui/export.js';
 import {
   encodeModel,
@@ -301,6 +302,97 @@ test('one-pixel orientation and invalid ink', () => {
   ]);
   assert.throws(() => encodeGrid(Array(256).fill(0)));
 });
+test('report pairing validates all 25 declared files, including edited firmware and profile', async () => {
+  const r = report('GV');
+  for (const patch of [{ traces: 0 }, { version: '' }, { version: null }, { traces: -1 }])
+    assert.throws(() => inspectReport({ ...r, ...patch }, 'GV'));
+  const packet = {
+    ...r,
+    checkedFiles: 25,
+    artwork: {
+      matched: true,
+      designId: 'abcdef012345',
+      tag: 'LAB-01',
+      skinFrames: 12,
+      pixels: 24,
+      silkRuns: 12,
+      rhythm: 'default',
+    },
+  };
+  const bytes = new Map(Object.keys(r.sourceSHA256).map((k) => ['EDA/' + k, read('templates/GV/' + k)]));
+  for (const path of [
+    '先读我.md',
+    '采购和装配.csv',
+    '逐脚接线.tsv',
+    '参考底板-BOM.tsv',
+    '参考底板-坐标.tsv',
+    '实物对照-原尺寸.html',
+    '首板点亮记录.html',
+    'LICENSE.txt',
+    'verify/verify.py',
+    'verify/review.js',
+    'verify/docio.py',
+    ...[
+      'boot.py',
+      'code.py',
+      'device.py',
+      'oled.py',
+      'packets.py',
+      'rhythm.py',
+      'skin.bin',
+      'rhythm.bin',
+    ].map((n) => 'CIRCUITPY/' + n),
+  ])
+    bytes.set(path, Buffer.from('fixture ' + path));
+  bytes.set(
+    'profile.json',
+    Buffer.from(
+      JSON.stringify({
+        schema: 'edgedesk.design/1',
+        id: packet.artwork.designId,
+        order: 'GV',
+        stage: 'routed',
+        profile: { tag: packet.artwork.tag },
+      })
+    )
+  );
+  packet.packageSHA256 = Object.fromEntries([...bytes].map(([path, body]) => [path, hash(body)]));
+  const files = [...bytes].map(([path, body]) => ({
+    name: path.split('/').at(-1),
+    size: body.length,
+    webkitRelativePath: 'project/' + path,
+    arrayBuffer: () => bytes.get(path),
+  }));
+  assert.equal(await pairFiles(packet, 'GV', files), 25);
+  for (const change of [
+    { checkedFiles: 24 },
+    { artwork: null },
+    { artwork: { ...packet.artwork, skinFrames: 11 } },
+    { packageSHA256: {} },
+    { artwork: { ...packet.artwork, designId: '884411004488' } },
+  ])
+    await assert.rejects(pairFiles({ ...packet, ...change }, 'GV', files));
+  for (const path of [
+    'CIRCUITPY/boot.py',
+    'CIRCUITPY/skin.bin',
+    'CIRCUITPY/rhythm.bin',
+    'profile.json',
+    'verify/verify.py',
+  ]) {
+    const before = bytes.get(path);
+    bytes.set(path, Buffer.from('changed'));
+    await assert.rejects(pairFiles(packet, 'GV', files), /与复核记录不一致/);
+    bytes.set(path, before);
+  }
+  await assert.rejects(pairFiles(packet, 'GV', files.slice(1)));
+  await assert.rejects(pairFiles(packet, 'GV', [...files, files[5]]));
+  await assert.rejects(
+    pairFiles(packet, 'GV', [
+      ...files,
+      { webkitRelativePath: 'project/CIRCUITPY/main.py', name: 'main.py' },
+    ])
+  );
+});
 test('real offline archive with no routing has no firmware or copper', async () => {
   const bundle = await collect();
   const result = await createArchive(base(), bundle, 'layout');
@@ -314,6 +406,7 @@ test('real offline archive with no routing has no firmware or copper', async () 
   );
   const cfg = JSON.parse(await zip.file('profile.json').async('string'));
   assert.equal(cfg.layoutConfirmed, false);
+  assert.match(await zip.file('先读我.md').async('string'), /verify\.py --order GV --layout/);
   assert.equal(cfg.customProjectReopened, false);
   assert.equal(cfg.hardwareTested, false);
   await assert.rejects(createArchive(base(), bundle, 'routed'));
