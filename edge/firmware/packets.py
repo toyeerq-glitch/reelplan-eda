@@ -18,7 +18,7 @@ FRAMES = (
     "saved",
     "ram",
 )
-SLOT = 20
+SLOT = 28
 SIZE = 1024
 PREFIX = b"EDP1"
 
@@ -38,16 +38,16 @@ def checked(raw):
     return raw[:-4]
 
 
-def restore(nvm):
+def restore(nvm, ident=None):
     if nvm is None or len(nvm) < SLOT:
         return None
     try:
         blob = checked(bytes(nvm[:SLOT]))
     except (ValueError, OSError):
         return None
-    if blob[:4] != b"EDR1":
+    if blob[:4] != b"EDR2" or (ident is not None and blob[4:12] != ident):
         return None
-    values = struct.unpack("<6H", blob[4:])
+    values = struct.unpack("<6H", blob[12:])
     model = (values[:3], values[3:])
     if (
         min(values) < 1
@@ -58,12 +58,21 @@ def restore(nvm):
     return model
 
 
-def remember(nvm, model):
+def preset(raw, ident):
+    result = restore(raw, ident)
+    if len(raw) != SLOT or result is None:
+        raise ValueError("wrong rhythm data or design ID")
+    return result
+
+
+def remember(nvm, model, ident):
     """Never overwrite a different application's data. One write per changed model."""
     try:
         if nvm is None or len(nvm) < SLOT:
             return False
-        current = restore(nvm)
+        if len(ident) != 8:
+            return False
+        current = restore(nvm, ident)
         if current == model:
             return True
         # Only take an otherwise empty region on a clean module.
@@ -71,15 +80,15 @@ def remember(nvm, model):
             all(x == 0 for x in nvm) or all(x == 255 for x in nvm)
         ):
             return False
-        payload = b"EDR1" + struct.pack("<6H", *(model[0] + model[1]))
+        payload = b"EDR2" + ident + struct.pack("<6H", *(model[0] + model[1]))
         nvm[:SLOT] = payload + struct.pack("<I", checksum(payload))
-        return model == restore(nvm)
+        return model == restore(nvm, ident)
     except (ValueError, RuntimeError, OSError, TypeError):
         return False
 
 
-def load_model(nvm):
-    return restore(nvm) or DEFAULT
+def load_model(nvm, ident, initial=DEFAULT):
+    return restore(nvm, ident) or initial
 
 
 class Skin:

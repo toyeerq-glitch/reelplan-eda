@@ -130,15 +130,38 @@ class Firmware(unittest.TestCase):
         self.assertEqual(p.restore(self.nvm), self.device.game.model)
         self.assertNotEqual(p.restore(self.nvm), r.DEFAULT)
         self.nvm[8] ^= 1
-        self.assertEqual(p.load_model(self.nvm), r.DEFAULT)
+        self.assertEqual(p.load_model(self.nvm, self.skin.ident), r.DEFAULT)
 
     def test_unknown_nv_storage_is_not_overwritten(self):
         self.nvm[33] = 0x5A
         before = bytes(self.nvm)
-        self.assertFalse(p.remember(self.nvm, r.DEFAULT))
-        self.assertFalse(p.remember(None, r.DEFAULT))
-        self.assertFalse(p.remember(bytearray(8), r.DEFAULT))
+        self.assertFalse(p.remember(self.nvm, r.DEFAULT, self.skin.ident))
+        self.assertFalse(p.remember(None, r.DEFAULT, self.skin.ident))
+        self.assertFalse(p.remember(bytearray(8), r.DEFAULT, self.skin.ident))
         self.assertEqual(before, bytes(self.nvm))
+
+    def test_preset_is_bound_to_the_current_design(self):
+        alt = (r.DEFAULT[1], r.DEFAULT[0])
+        ident = self.skin.ident
+        other = b"feed1234"
+        raw = packet(b"EDR2" + ident + struct.pack("<6H", *(alt[0] + alt[1])))
+        self.assertEqual(p.preset(raw, ident), alt)
+        self.assertEqual(p.load_model(self.nvm, ident, alt), alt)
+        self.assertTrue(p.remember(self.nvm, r.DEFAULT, ident))
+        self.assertEqual(p.load_model(self.nvm, ident, alt), r.DEFAULT)
+        self.assertEqual(p.load_model(self.nvm, other, alt), alt)
+        before = bytes(self.nvm)
+        self.assertFalse(p.remember(self.nvm, alt, other))
+        self.assertEqual(before, bytes(self.nvm))
+        for wrong in [
+            raw[:-1],
+            raw + b"0",
+            raw[1:],
+            packet(b"EDR2" + other + raw[12:24]),
+            packet(b"EDR2" + ident + bytes(12)),
+        ]:
+            with self.assertRaises(ValueError):
+                p.preset(wrong, ident)
 
     def test_ambiguous_training_rejected(self):
         self.press(1, True, 1600)

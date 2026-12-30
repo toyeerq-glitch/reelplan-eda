@@ -8,6 +8,7 @@ import io
 import json
 import os
 import shutil
+import struct
 import subprocess
 import sys
 import tempfile
@@ -388,6 +389,8 @@ def check_manifest(folder, cfg):
     design = {
         k: cfg[k] for k in ("schema", "revision", "artVersion", "order", "profile")
     }
+    if "rhythm" in cfg:
+        design["rhythm"] = cfg["rhythm"]
     raw = json.dumps(
         design, sort_keys=True, ensure_ascii=False, separators=(",", ":")
     ).encode("utf-8")
@@ -418,6 +421,7 @@ def check_manifest(folder, cfg):
                 "packets.py",
                 "rhythm.py",
                 "skin.bin",
+                "rhythm.bin",
             )
         )
     manifest = (folder / "SHA256SUMS.txt").read_text("utf-8").splitlines()
@@ -487,6 +491,28 @@ def check_skin(skin, ident, mask):
         need(observed == mask, f"屏幕第 {page + 1} 帧图案与板上丝印不一致")
 
 
+def check_rhythm(raw, design):
+    need(
+        len(raw) == 28 and raw[:12] == b"EDR2" + design["id"][:8].encode("ascii"),
+        "节奏模型长度或板号不符",
+    )
+    need(
+        zlib.adler32(raw[:24]) == int.from_bytes(raw[24:], "little"), "节奏模型校验失败"
+    )
+    values = struct.unpack("<6H", raw[12:24])
+    a, b = list(values[:3]), list(values[3:])
+    need(
+        min(values) > 0
+        and sum(a) == sum(b) == 1024
+        and sum((x - y) ** 2 for x, y in zip(a, b, strict=True)) >= 390**2,
+        "节奏模型非法或两类太近",
+    )
+    need(
+        [a, b] == design.get("rhythm", [[628, 198, 198], [198, 198, 628]]),
+        "节奏模型与本次定制不匹配",
+    )
+
+
 def artwork_proof(folder, cfg, data):
     proof = data["artwork"]
     tag = cfg["profile"]["tag"]
@@ -499,12 +525,14 @@ def artwork_proof(folder, cfg, data):
     routed = cfg["stage"] == "routed"
     if routed:
         check_skin((folder / "CIRCUITPY" / "skin.bin").read_bytes(), cfg["id"], mask)
+        check_rhythm((folder / "CIRCUITPY" / "rhythm.bin").read_bytes(), cfg)
     return {
         "designId": cfg["id"],
         "tag": tag,
         "silkRuns": len(proof["marks"]),
         "pixels": mask.bit_count(),
         "skinFrames": 12 if routed else 0,
+        "rhythm": ("personal" if "rhythm" in cfg else "default") if routed else None,
         "matched": True,
     }
 

@@ -10,7 +10,7 @@ import supervisor
 import usb_cdc
 from device import Device
 from oled import Screen
-from packets import Skin
+from packets import SLOT, Skin, preset
 
 led = digitalio.DigitalInOut(board.LED)
 led.switch_to_output(value=False)
@@ -36,12 +36,15 @@ def button(pin):
 def main():
     try:
         with open("/skin.bin", "rb") as pages:
-            run(Skin(pages))
+            skin = Skin(pages)
+        with open("/rhythm.bin", "rb") as raw:
+            initial = preset(raw.read(SLOT + 1), skin.ident)
+        run(skin, initial)
     except (OSError, ValueError) as exc:
         fault(3, exc)
 
 
-def run(skin):
+def run(skin, initial):
     tap = button(board.GP17)
     mode = button(board.GP16)
     try:
@@ -58,6 +61,7 @@ def run(skin):
             getattr(microcontroller, "nvm", None),
             getattr(usb_cdc, "data", None),
             supervisor.ticks_ms(),
+            initial,
         )
         while True:
             led.value = controller.update(

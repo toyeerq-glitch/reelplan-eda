@@ -1,7 +1,7 @@
 """Hardware-independent state machine. Called with active-high pressed flags."""
 
 from packets import Receiver, load_model, remember
-from rhythm import Game, elapsed
+from rhythm import DEFAULT, Game, elapsed
 
 
 class Button:
@@ -21,12 +21,12 @@ class Button:
 
 
 class Device:
-    def __init__(self, screen, skin, nvm, port, now):
+    def __init__(self, screen, skin, nvm, port, now, initial=DEFAULT):
         self.screen = screen
         self.skin = skin
         self.nvm = nvm
         self.port = port
-        self.game = Game(load_model(nvm))
+        self.game = Game(load_model(nvm, skin.ident, initial))
         self.rx = Receiver()
         self.a = Button()
         self.b = Button()
@@ -43,7 +43,11 @@ class Device:
         self.last = now
         self.return_delay = None
         if key == "save":
-            key = "saved" if remember(self.nvm, self.game.model) else "ram"
+            key = (
+                "saved"
+                if remember(self.nvm, self.game.model, self.skin.ident)
+                else "ram"
+            )
         if key.startswith("dot"):
             self.screen.dots(int(key[-1]))
         else:
