@@ -1,0 +1,137 @@
+"""Fixed-length display data, never executable code. Simple error detection only."""
+
+import struct
+
+from rhythm import DEFAULT, MIN_SEPARATION, SCALE, distance, elapsed
+
+FRAMES = (
+    "home",
+    "a",
+    "b",
+    "miss",
+    "a1",
+    "a2",
+    "b1",
+    "b2",
+    "retry",
+    "different",
+    "saved",
+    "ram",
+)
+SLOT = 20
+SIZE = 1024
+PREFIX = b"EDP1"
+
+
+def checksum(blob):
+    a = 1
+    b = 0
+    for x in blob:
+        a = (a + x) % 65521
+        b = (b + a) % 65521
+    return (b << 16) | a
+
+
+def checked(raw):
+    if len(raw) < 5 or checksum(raw[:-4]) != struct.unpack("<I", raw[-4:])[0]:
+        raise ValueError("checksum")
+    return raw[:-4]
+
+
+def restore(nvm):
+    if nvm is None or len(nvm) < SLOT:
+        return None
+    try:
+        blob = checked(bytes(nvm[:SLOT]))
+    except (ValueError, OSError):
+        return None
+    if blob[:4] != b"EDR1":
+        return None
+    values = struct.unpack("<6H", blob[4:])
+    model = (values[:3], values[3:])
+    if (
+        min(values) < 1
+        or any(sum(v) != SCALE for v in model)
+        or distance(*model) < MIN_SEPARATION
+    ):
+        return None
+    return model
+
+
+def remember(nvm, model):
+    """Never overwrite a different application's data. One write per changed model."""
+    try:
+        if nvm is None or len(nvm) < SLOT:
+            return False
+        current = restore(nvm)
+        if current == model:
+            return True
+        # Only take an otherwise empty region on a clean module.
+        if current is None and not (
+            all(x == 0 for x in nvm) or all(x == 255 for x in nvm)
+        ):
+            return False
+        payload = b"EDR1" + struct.pack("<6H", *(model[0] + model[1]))
+        nvm[:SLOT] = payload + struct.pack("<I", checksum(payload))
+        return model == restore(nvm)
+    except (ValueError, RuntimeError, OSError, TypeError):
+        return False
+
+
+def load_model(nvm):
+    return restore(nvm) or DEFAULT
+
+
+class Skin:
+    """EDK1, 8 ASCII board ID bytes, then twelve pages of 1024 pixels bytes + checksum."""
+
+    def __init__(self, file):
+        self.file = file
+        header = file.read(12)
+        if (
+            len(header) != 12
+            or header[:4] != b"EDK1"
+            or not all(x in b"0123456789abcdef" for x in header[4:])
+        ):
+            raise ValueError("skin id")
+        self.ident = header[4:]
+        for key in FRAMES:
+            self.page(key)
+        if file.read(1):
+            raise ValueError("skin length")
+
+    def page(self, key):
+        self.file.seek(12 + FRAMES.index(key) * (SIZE + 4))
+        raw = checked(self.file.read(SIZE + 4))
+        if len(raw) != SIZE:
+            raise ValueError("skin size")
+        return raw
+
+
+class Receiver:
+    """Small bounded decoder. Discard stale fragments and resynchronize on the next frame."""
+
+    def __init__(self):
+        self.reset()
+
+    def reset(self):
+        self.data = bytearray()
+        self.last = None
+
+    def feed(self, now, block):
+        if self.last is not None and elapsed(now, self.last) > 1500:
+            self.reset()
+        if not block:
+            return None
+        self.last = now
+        self.data.extend(block[:128])
+        while self.data and self.data[:4] != PREFIX[: min(4, len(self.data))]:
+            del self.data[0]
+        if len(self.data) < SIZE + 8:
+            return None
+        frame = self.data[4 : SIZE + 8]
+        self.reset()
+        try:
+            return checked(frame)
+        except ValueError:
+            return False
