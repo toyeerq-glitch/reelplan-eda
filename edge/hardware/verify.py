@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
 from docio import parse
@@ -214,18 +215,80 @@ def read_table(raw):
     return list(csv.DictReader(io.StringIO(raw.decode("utf-16")), delimiter="\t"))
 
 
+def pad_contract(ref, n):
+    # Coordinates in mil from the module pitch and fixed ED-01A origins.
+    if ref == "U1":
+        x, y = (230, 2240 - 100 * n) if n <= 20 else (930, 240 + 100 * (n - 21))
+    elif ref == "J1":
+        x, y = 1790 + 100 * n, 1810
+    elif ref == "C1":
+        x, y = 1320, 1840 - 100 * n
+    elif ref in ("R1", "R2"):
+        x, y = (1310 if ref == "R1" else 2290) + 300 * (n - 1), 2010
+    else:
+        x, y = (
+            (1600 if ref == "SW1" else 2540) + (128 if n % 2 == 0 else -128),
+            519 if n <= 2 else 341,
+        )
+    size = 64 if ref in ("C1", "R1", "R2") else 68
+    drill = 36 if size == 64 else 40 if ref.startswith("SW") else 42
+    pad = (
+        ["RECT", 68, 68, 4]
+        if ref in ("U1", "J1") and n == 1
+        else ["ELLIPSE", size, size]
+    )
+    return x, y, pad, ["ROUND", drill]
+
+
+def check_pads(rows, order):
+    parts = contract(order)
+    need(set(rows) == set(parts), "焊盘所属器件不符")
+    total = 0
+    for ref, (nets, *_) in parts.items():
+        seen = set()
+        for pin, x, y, net, shape, drill, layer, rotation in rows[ref]:
+            n = int(pin)
+            label = f"{ref}.{pin}"
+            need(
+                pin == str(n) and n not in seen and 1 <= n <= len(nets),
+                label + " 焊盘编号错误",
+            )
+            seen.add(n)
+            px, py, sh, hole = pad_contract(ref, n)
+            need((x, y) == (px, py), label + " 焊盘实际位置不符")
+            need(net == nets[n - 1], label + " 物理焊盘网络不符")
+            need(
+                shape == sh and drill == hole and layer == 12,
+                label + " 焊盘形状、孔径或层不符",
+            )
+            need(abs(rotation % 360 - parts[ref][-1]) < 0.0001, label + " 焊盘角度不符")
+        need(len(seen) == len(nets), ref + " 焊盘不完整")
+        total += len(seen)
+    return total
+
+
 def check_connectivity(data, order, layout):
     entries = contract(order)
     need(data["schNet"] == data["pcbNet"], "原理图和 PCB 网表不同")
     need(set(data["pcbNet"]) == set(entries), "位号增减")
+    values = {
+        "U1": "PICO H",
+        "J1": "SSD1306 / " + order,
+        "C1": "100nF",
+        "R1": "4.7k",
+        "R2": "4.7k",
+        "SW1": "B3F-1000",
+        "SW2": "B3F-1000",
+    }
     connected = 0
     for ref, (pins, package, sku, *_) in entries.items():
         part = data["pcbNet"][ref]
         need(
             part["footprint"] == package
             and part["sku"] == sku
+            and part["value"] == values[ref]
             and part["intoBom"] == "yes",
-            ref + " 型号或封装不符",
+            ref + " 标称值、型号或封装不符",
         )
         need(len(part["pins"]) == len(pins), ref + " 引脚数量不符")
         for i, expected in enumerate(pins, 1):
@@ -285,8 +348,9 @@ def check_tables(raw_bom, raw_positions, order):
 
 
 def shape_checks(root, order, layout):
-    sch = parse(next(root.rglob("*.esch2")))[-1]
-    pcb = parse(next(root.rglob("*.epcb2")))[-1]
+    docs = {file.suffix: file for file in sources(root)}
+    sch = parse(docs[".esch2"])[-1]
+    pcb = parse(docs[".epcb2"])[-1]
     nc = {
         b["parentId"]
         for h, b in sch
@@ -316,9 +380,140 @@ def shape_checks(root, order, layout):
     }
 
 
-def evaluate(root, out, order, layout, data, checks, files):
+def check_manifest(folder, cfg):
+    """Detect mismatched files, without resolving arbitrary paths from an archive."""
+    need(cfg["schema"] == "edgedesk.design/1", "未知工程包版本")
+    need(cfg["stage"] in ("layout", "routed"), "未知工程阶段")
+    need(cfg["physicalOrder"] == contract(cfg["order"])["J1"][0], "配置脚序不符")
+    design = {
+        k: cfg[k] for k in ("schema", "revision", "artVersion", "order", "profile")
+    }
+    raw = json.dumps(
+        design, sort_keys=True, ensure_ascii=False, separators=(",", ":")
+    ).encode("utf-8")
+    need(
+        hashlib.sha256(raw).hexdigest()[:12] == cfg["id"], "板号、屏幕内容或板型已变化"
+    )
+    names = {
+        "profile.json",
+        "先读我.md",
+        "采购和装配.csv",
+        "逐脚接线.tsv",
+        "参考底板-BOM.tsv",
+        "参考底板-坐标.tsv",
+        "实物对照-原尺寸.html",
+        "LICENSE.txt",
+    }
+    names.update("EDA/" + name for name in fingerprints(folder / "EDA"))
+    names.update("verify/" + name for name in ("verify.py", "review.js", "docio.py"))
+    if cfg["stage"] == "routed":
+        names.add("首板点亮记录.html")
+        names.update(
+            "CIRCUITPY/" + name
+            for name in (
+                "boot.py",
+                "code.py",
+                "device.py",
+                "oled.py",
+                "packets.py",
+                "rhythm.py",
+                "skin.bin",
+            )
+        )
+    manifest = (folder / "SHA256SUMS.txt").read_text("utf-8").splitlines()
+    sums = {}
+    for line in manifest:
+        value, name = line.split("  ", 1)
+        need(name in names and name not in sums, "归档清单含未知或重复文件")
+        sums[name] = value
+    need(set(sums) == names, "归档清单缺少文件")
+    for name in names:
+        path = folder / name
+        need(
+            path.is_file()
+            and path.resolve() == folder.resolve() / name
+            and not path.is_symlink()
+            and path.stat().st_size < 20000000
+            and digest(path) == sums[name],
+            "交付文件不匹配 " + name,
+        )
+    return len(names)
+
+
+def decode_marks(marks):
+    """Reconstruct physical 16×16 cells from EDA top silk, independent of the JS emitter."""
+    mask = 0
+    for x, y, op, end, y2 in marks:
+        need(
+            op == "L"
+            and y == y2
+            and all(type(v) in (int, float) and int(v) == v for v in (x, end, y)),
+            "图案线段不符合水平像素行",
+        )
+        row, ry = divmod(int(595 - y), 22)
+        left, lx = divmod(int(x - 1904), 22)
+        right, rx = divmod(int(end - 1906), 22)
+        need(
+            not (ry or lx or rx) and 0 <= row < 16 and 0 <= left <= right < 16,
+            "丝印偏离 16×16 指定区域",
+        )
+        for col in range(left, right + 1):
+            bit = 1 << (255 - 16 * row - col)
+            need(not mask & bit, "图案丝印重叠")
+            mask |= bit
+    need(mask != 0, "缺失个性图案")
+    return mask
+
+
+def check_skin(skin, ident, mask):
+    need(
+        len(skin) == 12 + 12 * 1028
+        and skin[:12] == b"EDK1" + ident[:8].encode("ascii"),
+        "屏幕文件长度或板号不符",
+    )
+    for page in range(12):
+        pos = 12 + 1028 * page
+        pixels = skin[pos : pos + 1024]
+        need(
+            zlib.adler32(pixels)
+            == int.from_bytes(skin[pos + 1024 : pos + 1028], "little"),
+            f"屏幕第 {page + 1} 帧校验失败",
+        )
+        observed = 0
+        for row in range(16):
+            for col in range(16):
+                val = pixels[128 * (row // 8) + 2 + col]
+                observed = (observed << 1) | ((val >> (row % 8)) & 1)
+        need(observed == mask, f"屏幕第 {page + 1} 帧图案与板上丝印不一致")
+
+
+def artwork_proof(folder, cfg, data):
+    proof = data["artwork"]
+    tag = cfg["profile"]["tag"]
+    need(proof["tags"] == [[230, 60, tag, 0, False]], "打开后的 PCB 板号或方向不符")
+    mask = decode_marks(proof["marks"])
+    motif = f"pix:{mask:064x}"
+    need(cfg["motif"] == motif, "打开后的 PCB 图案与配置不符")
+    if cfg["profile"]["icon"].startswith("pix:"):
+        need(cfg["profile"]["icon"] == motif, "手绘记录不一致")
+    routed = cfg["stage"] == "routed"
+    if routed:
+        check_skin((folder / "CIRCUITPY" / "skin.bin").read_bytes(), cfg["id"], mask)
+    return {
+        "designId": cfg["id"],
+        "tag": tag,
+        "silkRuns": len(proof["marks"]),
+        "pixels": mask.bit_count(),
+        "skinFrames": 12 if routed else 0,
+        "matched": True,
+    }
+
+
+def evaluate(root, out, order, layout, data, checks, files, package=None):
     dims = shape_checks(root, order, layout)
     pins = check_connectivity(data, order, layout)
+    physical = check_pads(data["padInfo"], order)
+    need(physical == pins + dims["noConnect"], "实际焊盘和引脚数量不一致")
     raw = {
         key: base64.b64decode(data.pop(key), validate=True)
         for key in ("bom", "pnp", *IMAGES)
@@ -345,6 +540,8 @@ def evaluate(root, out, order, layout, data, checks, files):
         "pads": pins + dims["noConnect"],
         "connectedPins": pins,
         "positions": n,
+        "physicalPads": physical,
+        "physicalOrderTested": False,
         **dims,
         "schDrc": len(data["schDrc"]),
         "pcbDrcGroups": len(data["pcbDrc"]),
@@ -353,11 +550,14 @@ def evaluate(root, out, order, layout, data, checks, files):
         "sourceSHA256": files,
         "format": checks,
     }
+    if package is not None:
+        report["checkedFiles"] = check_manifest(root.parent, package)
+        report["artwork"] = artwork_proof(root.parent, package, data)
     save(out / "report.json", report)
     return report
 
 
-def audit(project, order, out, cmd, layout=False):
+def audit(project, order, out, cmd, layout=False, package=None):
     root = project.parent
     need(project.is_file() and project.suffix == ".eprj3", "请选择 .eprj3 文件")
     need(not out.exists(), "请为本次复核指定新目录")
@@ -372,7 +572,7 @@ def audit(project, order, out, cmd, layout=False):
         data = session(path, cmd, "review.js")
     need(files == fingerprints(root), "复核期间原工程发生了变化，请重新复核")
     out.mkdir(parents=True, exist_ok=False)
-    return evaluate(root, out, order, layout, data, checks, files)
+    return evaluate(root, out, order, layout, data, checks, files, package)
 
 
 def main():
@@ -391,11 +591,18 @@ def main():
         "--layout", action="store_true", help="只查未布线布局，不判定 PCB 通过"
     )
     args = ap.parse_args()
+    cfg = None
     if not args.project:
         cfg = load(HERE.parent / "profile.json")
         args.project = next((HERE.parent / "EDA").glob("*.eprj3"))
-        args.order = args.order or cfg["order"]
+        need(
+            args.order,
+            "请先按实物或原厂资料确定脚序，再明确指定 --order GV 或 --order VG。不可从文件推断。",
+        )
+        need(not args.layout or cfg["stage"] == "layout", "--layout 仅限未布线布局包")
+        need(args.order == cfg["order"], "所选实物脚序与交付包冲突")
         args.layout = cfg["stage"] == "layout"
+        check_manifest(HERE.parent, cfg)
         need(
             cfg["files"] == fingerprints(args.project.parent),
             "下载包的 EDA 文件已变化。核对工程来源或用 --project 和 --order 独立检查。",
@@ -403,7 +610,12 @@ def main():
     need(args.order, "请指定 --order GV 或 --order VG")
     out = args.out or args.project.parent.parent / time.strftime("review-%Y%m%d-%H%M%S")
     result = audit(
-        args.project.absolute(), args.order, out, eda_command(args.eda), args.layout
+        args.project.absolute(),
+        args.order,
+        out,
+        eda_command(args.eda),
+        args.layout,
+        cfg,
     )
     print(
         result["status"],
@@ -414,6 +626,11 @@ def main():
         "。输出路径",
         out,
     )
+    if cfg:
+        a = result["artwork"]
+        print(
+            f"板号 {a['tag']}，专业版读回 {a['silkRuns']} 段图案丝印、{a['pixels']} 个像素，屏幕比对 {a['skinFrames']} 帧。"
+        )
     print(
         "未布线，仅用于布局讨论。"
         if args.layout
@@ -428,6 +645,9 @@ if __name__ == "__main__":
         ValueError,
         RuntimeError,
         KeyError,
+        TypeError,
+        AttributeError,
+        IndexError,
         OSError,
         StopIteration,
         subprocess.TimeoutExpired,

@@ -56,6 +56,33 @@ const rat = await eda.pcb_Document.getRatlines();
 const pours = (await eda.pcb_PrimitivePour.getAll()).map(p =>
   [p.getState_PrimitiveId(), p.getState_Net(), p.getState_Layer()]);
 const copper = (await eda.pcb_PrimitivePoured.getAll()).map(c => c.getState_PourPrimitiveId());
+async function readArtwork() {
+  async function refresh(api, listed){
+    const items = [];
+    for(let i=0; i<listed.length; i+=20){
+      const group=await Promise.all(listed.slice(i,i+20).map(p => api.get(p.getState_PrimitiveId())));
+      items.push(...group.filter(p => p && p.getState_Layer()===3));
+    }
+    return items;
+  }
+  const ink=eda.pcb_PrimitivePolyline, letters=eda.pcb_PrimitiveString;
+  const tags=(await refresh(letters, await letters.getAll(3)))
+    .map(p=>[p.getState_X(),p.getState_Y(),p.getState_Text(),p.getState_Rotation(),p.getState_Mirror()]);
+  const marks=(await refresh(ink, await ink.getAll(undefined,3)))
+    .map(p=>[p.getState_LineWidth(),p.getState_Polygon().getSource()]);
+  return {tags,marks};
+}
+const padInfo={};
+for(const part of await eda.pcb_PrimitiveComponent.getAll()){
+  const ref=part.getState_Designator();
+  if(!ref||Object.hasOwn(padInfo,ref))throw Error('Duplicate designator in PCB geometry');
+  padInfo[ref]=(await part.getAllPins()).map(p=>[String(p.getState_PadNumber()),p.getState_X(),p.getState_Y(),p.getState_Net(),p.getState_Pad(),p.getState_Hole(),p.getState_Layer(),p.getState_Rotation()]);
+}
+const graphics=await readArtwork();
+const artwork={
+  tags:graphics.tags.filter(([x,y])=>x===230&&y===60),
+  marks:graphics.marks.filter(([w])=>w===14).map(([,path])=>path)
+};
 const bom = await encode(await eda.pcb_ManufactureData.getBomFile("EdgeDesk", "csv"));
 const pnp = await encode(await eda.pcb_ManufactureData.getPickAndPlaceFile("EdgeDesk.tsv", "csv", "mm"));
 const pcbImage = await encode(await editor.getCurrentRenderedAreaImage(tab));
@@ -63,4 +90,4 @@ const pcbImage = await encode(await editor.getCurrentRenderedAreaImage(tab));
 const previewTab = await editor.openPcb2DPreview(tab);
 if (!previewTab || !await editor.waitForDocumentReady(previewTab, 30000)) throw Error("No 2D preview");
 const preview = await encode(await editor.getCurrentRenderedAreaImage(previewTab));
-return { schNet, pcbNet, schDrc, pcbDrc, rat, pours, copper, bom, pnp, pcbImage, schPrint, preview };
+return { padInfo, artwork, schNet, pcbNet, schDrc, pcbDrc, rat, pours, copper, bom, pnp, pcbImage, schPrint, preview };
