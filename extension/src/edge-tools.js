@@ -1,6 +1,7 @@
 import { plan, pins, release } from './intent.js';
 import { capture, locate } from './eda.js';
 import { digest } from './hash.js';
+import { readLegends } from './self-check.js';
 import { install as assembly } from './tools.js';
 
 const ns = 'edgedesk';
@@ -28,6 +29,12 @@ const defs = {
     [order],
     '读取实际活动 PCB，检查 58 个引脚、板框、放置、飞线及 PCB DRC。原理图复核需用生成包的 verify.py。',
     "{order:'GV'}",
+  ],
+  checkScreen: [
+    '新手自检 · 屏幕标记与当前 PCB',
+    [string('markings', '请本人按实物或原厂引脚表抄下四个标记，空格分隔，禁止模型猜测')],
+    '读取当前 PCB 并返回 J1 四脚差异、焊盘、飞线、DRC 和复查建议。只读，不能代替实物核验。',
+    "{markings:'GND VCC SCL SDA'}",
   ],
   locate: [
     '定位需要复核的元件',
@@ -148,6 +155,7 @@ export function compareBoard({ record, net, ratlines, groups, ground }, order) {
   )
     warn('', '板框不符或无法读取，应为 76.20 × 55.88 mm');
   if (list.length !== 7 || Object.keys(net).length !== 7) warn('', '位号数量不符，应为 7 个');
+  const j1Pads = [];
   let good = 0;
   for (const [ref, [ns, x, y, a, fp, value]] of Object.entries(req)) {
     const part = list.find((p) => p.ref === ref),
@@ -156,14 +164,25 @@ export function compareBoard({ record, net, ratlines, groups, ground }, order) {
       warn(ref, '缺器件或连接表记录');
       continue;
     }
-    if (part.side !== 'T' || !eps(part.x, x * 0.0254) || !eps(part.y, y * 0.0254) || !eps(part.rot, a))
-      warn(ref, '位置、方向或板面已变化');
+    const placementOK =
+      part.side === 'T' && eps(part.x, x * 0.0254) && eps(part.y, y * 0.0254) && eps(part.rot, a);
+    if (!placementOK) warn(ref, '位置、方向或板面已变化');
     if (obs.fp !== fp || obs.value !== value) warn(ref, '封装或数值不符，请核对 ' + value);
     if (Object.keys(obs.pins).length !== ns.length) warn(ref, '引脚数量不符');
     if (part.pads?.length !== ns.length) warn(ref, '实测焊盘数量不符');
     ns.forEach((v, i) => {
       const pad = part.pads?.find((p) => p.n === String(i + 1));
+      if (ref === 'J1')
+        j1Pads.push({
+          pin: i + 1,
+          expected: v,
+          actual: obs.pins[i + 1] ?? null,
+          padNet: pad?.net ?? null,
+          placementOK,
+          exact: placementOK && v === obs.pins[i + 1] && padMatches(ref, i + 1, v, pad),
+        });
       if (v === obs.pins[i + 1]) {
+        if (!placementOK) return;
         if (padMatches(ref, i + 1, v, pad)) good++;
         else warn(ref, '第 ' + (i + 1) + ' 脚实际焊盘位置、孔径、方向、形状或网络不符');
       } else
@@ -198,6 +217,7 @@ export function compareBoard({ record, net, ratlines, groups, ground }, order) {
     padsMatched: good,
     expectedPads: 58,
     J1: net.J1?.pins ?? null,
+    j1Pads,
     order,
     ratlines,
     pcbDrcGroups: groups,
@@ -264,11 +284,95 @@ export async function pick(api, p) {
   if (x.summary.snapshot !== p.snapshot) throw Error('核对结果过期，请重新读板');
   return locate(api, { ref: p.ref, snapshot: x.record.snapshot });
 }
+export function guidance(r, labels) {
+  const links = r.j1Pads.map((row) => ({ ...row, mark: labels[row.pin - 1] }));
+  const base = { ...r, links, liveCheck: true, physicalOrderTested: false };
+  const advise = (reason, headline, next) => ({ ...base, reason, headline, next });
+  if (links.length !== 4)
+    return advise(
+      'MISSING_HEADER',
+      '未找到完整的 J1 插座',
+      '只支持 EdgeDesk 的 Pico H 载板。请确认当前文档，检查 J1 的位号和四个焊盘。'
+    );
+  if (links.some((p) => !p.placementOK))
+    return advise(
+      'PLACEMENT_HOLD',
+      'J1 的位置、朝向或板面有变化',
+      '不要通电。定位 J1，核实元件面与方形第 1 脚，修正后再查。'
+    );
+  if (links.slice(0, 2).some((v) => !v.exact)) {
+    const swapped = links[0].actual === links[1].expected && links[1].actual === links[0].expected;
+    return advise(
+      'POWER_HOLD',
+      swapped ? 'J1 与录入的供电脚序相反' : 'J1 供电脚需要核对',
+      '先别通电。定位 J1，对照方形的第 1 脚。若标记无误，按实物选 ' +
+        r.order +
+        ' 版重新生成并复查。不要反插。'
+    );
+  }
+  if (links.slice(2).some((v) => !v.exact))
+    return advise(
+      'SIGNAL_HOLD',
+      'J1 信号脚不一致',
+      '核对第 3 脚 SCL 和第 4 脚 SDA。检查原理图，修正后同步 PCB，再读一次。'
+    );
+  if (r.ratlines > 0)
+    return advise(
+      'UNROUTED',
+      '还有 ' + r.ratlines + ' 条飞线',
+      '即使焊盘都匹配，飞线仍表示连接没有完成。请确认打开的是布线版，解决未连接网络后重查。'
+    );
+  if (r.pcbDrcGroups > 0)
+    return advise(
+      'RULE_HOLD',
+      '规则检查有待处理项',
+      '打开专业版的 DRC 列表，查清对应位置，修正后重查。'
+    );
+  if (!r.ground)
+    return advise(
+      'GROUND_HOLD',
+      '底层地铜需要核对',
+      '检查底层 GND 铺铜与实际填充区域，在专业版重新铺铜后复核。'
+    );
+  if (r.outcome !== 'PCB_CHECKED' || r.padsMatched !== 58 || r.issues.length)
+    return advise(
+      'BOARD_HOLD',
+      '工程有差异',
+      '按下方位号定位差异。核对放置和封装后保存副本，重新检查。'
+    );
+  return advise(
+    'PCB_MATCH',
+    '本次 PCB 核对通过',
+    '再用交付包 verify.py 复核原理图和固件。打样前须核实实物脚序、电压与尺寸。'
+  );
+}
+export async function checkScreen(api, p) {
+  normalize(p, 'checkScreen');
+  let typed;
+  try {
+    typed = readLegends(p.markings);
+  } catch (e) {
+    return {
+      outcome: 'HOLD',
+      reason: 'NEED_MARKINGS',
+      headline: '请先核对屏幕上的标记',
+      next: e.message,
+      liveCheck: false,
+      designWritten: false,
+      hardwareTested: false,
+      releaseAuthorized: false,
+      physicalOrderTested: false,
+    };
+  }
+  const { summary } = await boardCheck(api, { order: typed.order });
+  return guidance(summary, typed.labels);
+}
 export async function registerEdge(api, open) {
   const tools = {
     plan: (p) => plan(p),
     check: async (p) => (await boardCheck(api, p)).summary,
     locate: (p) => pick(api, p),
+    checkScreen: (p) => checkScreen(api, p),
   };
   if (open)
     tools.open = async (p) => ({

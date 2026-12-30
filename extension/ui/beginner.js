@@ -42,7 +42,7 @@ export function beginner(assets, popup, download, goCheck) {
     <label class="field" for="legend-input"><span class="coach-step">2　从屏幕正面抄下四个标记</span>
       <input id="legend-input" type="text" autocomplete="off" spellcheck="false" maxlength="90" placeholder="排针朝上，从左到右，用空格隔开">
     </label>
-    <p class="fine">按屏幕或原厂资料抄写，不照抄板上的字。仅适用于已确认 3.3 V 供电与逻辑兼容的四针 SSD1306。VCC 不代表已确认额定电压。</p>
+    <p class="fine">按屏幕或原厂资料抄写，不照抄板上的字。仅适用于已确认 3.3 V 供电与逻辑兼容的四针 SSD1306。VCC、VDD 均需另查额定电压。</p>
     <button id="coach-run" class="btn w100">逐脚检查</button>
     <p class="fine">${disclaimer}</p>
   </div>

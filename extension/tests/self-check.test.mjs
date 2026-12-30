@@ -85,6 +85,30 @@ test('both routing variants match with custom artwork but the layout does not qu
     assert.equal(draft.traces, 0);
   }
 });
+test('rotated, mirrored and opposite-side J1 are never marked correct based on the same nets', () => {
+  assert.equal(readLegends('VDD GND SCL SDA').order, 'VG');
+  for (const patch of [
+    { angle: 180 },
+    { rotation: 180 },
+    { mirror: true },
+    { flip: true },
+    { layerId: 2 },
+    { pinSwap: true },
+  ]) {
+    const file = changed(
+      gv,
+      (h, b) => h.type === 'COMPONENT' && b.x === 2040,
+      (b) => ({ ...b, ...patch })
+    );
+    const result = inspect(file);
+    assert.equal(result.code, 'PLACEMENT_HOLD');
+    assert.equal(result.matched, 54);
+    assert.equal(
+      result.j1.some((row) => row.exact),
+      false
+    );
+  }
+});
 test('missing track and missing fill stay distinct from a correct pin map', () => {
   for (const kind of ['LINE', 'POURED']) {
     const file = changed(

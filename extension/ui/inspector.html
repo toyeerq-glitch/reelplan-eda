@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>EdgeDesk · 新手自检</title>
+<style>
+:root {font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:14px;color:#183c35;background:#f5f8f5;--g:#086859;--line:#d6e3dc;--o:#9a4510}
+*{box-sizing:border-box}body,h1,p{margin:0}body{max-width:680px;margin:auto;padding:15px 17px 18px}input,button{color:inherit;font:inherit}button{border:1px solid #c6d9d0;border-radius:9px;padding:9px 12px;cursor:pointer;font-weight:620;background:white}button:not(:disabled):hover{background:#e7f2ed}button:disabled{cursor:default;opacity:.55}button:focus-visible,input:focus-visible{outline:2px solid #cc7e28;outline-offset:3px}header,.line,.tools,.pin-row,.meter{display:flex;align-items:center;gap:9px}header,.line{justify-content:space-between}.identity{font-size:17px;font-weight:710;letter-spacing:-.2px}.identity span{display:inline-flex;align-items:center;justify-content:center;width:25px;height:25px;border-radius:8px;color:#ccf6df;background:#07594e;margin-right:7px;font:700 16px monospace}.pill{font-size:12px;background:#e0eee8;color:#146153;padding:5px 9px;border-radius:6px}h1{font-size:17px;line-height:1.35}p{line-height:1.55;font-size:13px}.tip,small,footer{font-size:12px;color:#537269;line-height:1.55}form,.sheet{background:#fff;border:1px solid var(--line);border-radius:13px;margin-top:12px;padding:14px}.step{font-weight:650;color:#173a35}.tip{margin:5px 0 10px}input{width:100%;font:600 15px/1.35 Consolas,monospace;padding:10px 12px;border:1px solid #bad0c5;background:#fbfdfa;border-radius:8px;letter-spacing:.3px;text-transform:uppercase}input::placeholder{font:13px "Microsoft YaHei",sans-serif;color:#688077;letter-spacing:0}.go{background:var(--g);color:white;border-color:transparent;width:100%;margin-top:10px;min-height:40px}.go:not(:disabled):hover{background:#054e44}.pin-row{gap:5px}.pin-row i{display:grid;place-items:center;color:#7d490d;font:600 10px/1 Consolas,monospace;width:17px;height:17px;border:1.5px solid #d59646;background:#fff7e8;border-radius:50%;font-style:normal}.pin-row i:first-child{border-radius:3px}.idle{padding:21px 17px}.idle ol{margin:12px 0 0;padding-left:19px;line-height:1.75;font-size:13px}.idle li+li{margin-top:7px}.sheet{overflow-wrap:anywhere}.sheet.amber{border-color:#f1cfab}.sheet.good{border-color:#b2d7c9}.amber h1{color:var(--o)}.good h1{color:var(--g)}.tagline{margin-bottom:6px;color:#537269;font-size:12px}.meter{margin:11px 0;gap:6px}.meter>div{background:#f1f6f3;border-radius:7px;padding:7px 10px;flex:1}.meter span{display:block;font-size:11px;color:#536f65}.meter b{font:700 16px/1.4 Consolas,monospace}table{width:100%;border-spacing:0;text-align:left;font-size:12px;border-radius:7px;overflow:hidden;border:1px solid var(--line)}th,td{padding:5px 8px}th{background:#ebf2ef;color:#45645b;font-weight:500}td{font:13px/1.3 "Segoe UI","Microsoft YaHei",sans-serif}td:last-child{color:var(--g);font-weight:600}.mismatch td{background:#fff1de;color:#883806}.advice{margin-top:10px}details{margin-top:8px;font-size:12px}summary{cursor:pointer;color:#81512d}details p{margin:6px 0}.tools{margin-top:11px;flex-wrap:wrap}.tools button{padding:7px 10px;font-size:13px;flex:1;white-space:nowrap}.tools button:first-child{background:#e7f5ef;color:var(--g);border-color:#b6d7c9}#status:not(:empty){margin:10px 0 2px;font-size:13px;color:#68420f}footer{margin:12px 3px 0}.wait{color:var(--g)}.wait:before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;background:#0f846c;margin-right:10px}strong{font-weight:670}
+@media(max-width:395px){body{padding:10px}.step{font-size:13px}form,.sheet{padding:11px}th,td{padding:6px 5px}.pin-row{gap:3px}}
+.quick-read{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+.quick-read .go{width:auto;min-height:41px;padding:7px 12px;margin:0;font-size:13px}
+@media(max-height:750px){body{padding:10px 14px}form,.sheet{padding:10px 12px;margin-top:9px}.tip{margin:3px 0 7px}.advice{margin-top:7px}.meter{margin:8px 0}.tools{margin-top:8px}footer{margin:8px 2px 0}#status:not(:empty){margin-top:5px}.tagline{margin-bottom:4px}.meter>div{padding-block:5px}}
+@media(max-width:360px){.quick-read{grid-template-columns:1fr}.step{font-size:12px}.pin-row{gap:2px}.pin-row i{width:13px;height:13px}}
+</style></head>
+<body>
+<header><div class="identity"><span>E</span>EdgeDesk</div><span class="pill">当前 PCB · 只读检查</span></header>
+<form id="form">
+<div class="line"><label class="step" for="marks">屏幕正面的四个引脚标记</label><div class="pin-row" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div></div>
+<p class="tip">排针向上，按实物或原厂资料从左到右抄写。不要照抄 PCB。</p>
+<div class="quick-read"><input id="marks" spellcheck="false" autocomplete="off" required maxlength="90" placeholder="逐个输入，用空格分隔">
+<button class="go" id="read" type="submit">检查当前 PCB</button></div></form>
+<main id="report" aria-live="polite"></main><div id="status" role="status"></div>
+<footer>仅适用于 EdgeDesk 初代 Pico H 载板和四针 SSD1306。VCC 或 VDD 标签不能证明 3.3 V 兼容性。检查只覆盖读取时的 PCB，切换或修改后请重新检查。</footer>
+<script>/*INSPECTOR*/</script>
+</body></html>

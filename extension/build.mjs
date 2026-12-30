@@ -63,7 +63,7 @@ for (const name of ['inspect', 'review', 'checkBom', 'locate', 'report', 'open']
     'return await external.reelplan.' + name + '(__CLI__.args || {});\n'
   );
 write('skill/bin/help.js', "return await eda.sys_Help.help('external','reelplan',__CLI__.args.name);\n");
-for (const name of ['plan', 'check', 'locate', 'open'])
+for (const name of ['plan', 'check', 'locate', 'checkScreen', 'open'])
   write(
     'skill/bin/edge-' + name + '.js',
     'return await external.edgedesk.' + name + '(__CLI__.args || {});\n'
@@ -99,7 +99,13 @@ function panel(payload) {
   );
 }
 write('skill/bin/panel.html', panel(null));
+const inspector = read('ui/inspector.html').replace('/*INSPECTOR*/', () =>
+  read('ui/inspector.js').replaceAll(/<\/script/gi, '<\\/script')
+);
 const files = {
+  'README.md': read('README.md'),
+  'CHANGELOG.md': read('CHANGELOG.md'),
+  'iframe/inspector.html': inspector,
   'extension.json': read('extension.json'),
   'dist/index.js': entry,
   'iframe/index.html': panel(null),

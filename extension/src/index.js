@@ -1,4 +1,4 @@
-import { installAll, boardCheck, pick } from './edge-tools.js';
+import { installAll, boardCheck, pick, checkScreen } from './edge-tools.js';
 import { capture, locate } from './eda.js';
 let pending, registrations;
 async function showPanel(request = { page: 'start' }) {
@@ -19,6 +19,7 @@ function startup() {
       rpc.rpcService('edgedesk.start.v1', () => pending || { page: 'start' });
       rpc.rpcService('edgedesk.check.v1', async (p) => (await boardCheck(eda, p)).summary);
       rpc.rpcService('edgedesk.pick.v1', (p) => pick(eda, p));
+      rpc.rpcService('edgedesk.screen.v1', (p) => checkScreen(eda, p));
       rpc.rpcService('reelplan.read.v1', async () => ({
         record: await capture(eda),
         request: pending?.request,
@@ -41,6 +42,22 @@ async function launch(page) {
   try {
     await startup();
     return await showPanel({ page });
+  } catch (e) {
+    await eda.sys_Dialog.showInformationMessage(String(e.message || e), 'EdgeDesk');
+    return false;
+  }
+}
+export async function openInspector() {
+  try {
+    await startup();
+    const ok = await eda.sys_IFrame.openIFrame('/iframe/inspector.html', 438, 656, 'edgeDeskInspector', {
+      title: 'EdgeDesk · 新手自检',
+      grayscaleMask: false,
+      maximizeButton: true,
+      minimizeButton: true,
+    });
+    if (!ok) throw Error('自检窗口未能打开。若已打开，请回到已有窗口。');
+    return true;
   } catch (e) {
     await eda.sys_Dialog.showInformationMessage(String(e.message || e), 'EdgeDesk');
     return false;

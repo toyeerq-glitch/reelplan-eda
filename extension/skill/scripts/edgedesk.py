@@ -60,7 +60,17 @@ def main():
         description="EdgeDesk • 在指定官方会话注册和运行工具。仅 panel 可无客户端运行。"
     )
     ap.add_argument(
-        "action", choices=("plan", "panel", "open", "check", "locate", "init", "help")
+        "action",
+        choices=(
+            "plan",
+            "panel",
+            "open",
+            "check",
+            "checkScreen",
+            "locate",
+            "init",
+            "help",
+        ),
     )
     ap.add_argument("--session")
     ap.add_argument("--eda")
@@ -69,10 +79,13 @@ def main():
         "--candidate", type=Path, help="可选的纯文本建议 JSON，不接受硬件参数"
     )
     ap.add_argument("--order", choices=("GV", "VG"))
+    ap.add_argument("--markings", help="屏幕正面的四个标记，空格分隔")
     ap.add_argument("--snapshot")
     ap.add_argument("--ref")
     ap.add_argument(
-        "--name", choices=("plan", "check", "locate", "open"), default="plan"
+        "--name",
+        choices=("plan", "check", "checkScreen", "locate", "open"),
+        default="plan",
     )
     ap.add_argument("--out", type=Path, help="plan 或 panel 可写入新的 HTML 文件")
     a = ap.parse_args()
@@ -100,6 +113,10 @@ def main():
         if not a.order:
             ap.error("需要本人已确认的 --order GV 或 VG")
         payload["order"] = a.order
+    if cmd == "checkScreen":
+        if not a.markings or not 1 <= len(a.markings.strip()) <= 90 or a.order:
+            ap.error("请单独提供本人抄录的 --markings，不能与 --order 混用")
+        payload["markings"] = a.markings
     if cmd == "locate":
         if not a.ref or not a.snapshot:
             ap.error("请用上次 check 给出的 --snapshot 和要定位的 --ref")

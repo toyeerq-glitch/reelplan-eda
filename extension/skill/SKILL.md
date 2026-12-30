@@ -35,6 +35,14 @@ An init or plan call can register the session-only tools. A session registration
 - Face the display toward the viewer, with the pin row at the top. GV is GND, VCC, SCL, SDA. VG is VCC, GND, SCL, SDA. If the order is unknown or unsupported, request a clear photo or the exact manufacturer's drawing. Do not infer from screen color, price or online examples.
 - Show the unconnected layout and the calibration paper first. Let a human check physical clearance, USB orientation, pin order and button placement. Never automate their confirmation boxes. Changing text, icon, learned rhythm, or order invalidates the previous approval. Never write into a user’s existing project. No production order is part of this workflow.
 
+## Check the actual display connector
+
+Use only markings the user independently read from the real module or its drawing, with the screen facing the user and pins up. Never infer them from the PCB, name, example or saved project. Pass the four markings verbatim. Example for a training fixture only.
+
+    python -B -X utf8 scripts/edgedesk.py checkScreen --session SID --markings "VCC GND SCL SDA"
+
+A HOLD with liveCheck false means that no board comparison was made. If a live comparison produces a snapshot, use the returned order and snapshot for locate. Rerun after changes. Never report measured hardware compatibility.
+
 ## Check a board
 
 After the user explicitly supplies the module order, open the target PCB tab. The example below assumes a confirmed GV module. Substitute the actual order and snapshot from the same session.

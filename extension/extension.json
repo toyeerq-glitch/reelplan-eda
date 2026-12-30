@@ -2,19 +2,20 @@
   "name": "reelplan-edgedesk",
   "uuid": "f810fbc2bb054467a6230e4c312d25a6",
   "displayName": "EdgeDesk · 我的第一块 AI 板",
-  "description": "从一句愿望到四针屏节奏名牌。定制丝印和中文屏幕，分步生成嘉立创工程，核对真实 PCB 的引脚与飞线。支持官方 CLI 和 Agent。",
-  "version": "1.2.1",
+  "description": "面向新手的 Pico H 小屏载板定制与 PCB 自检。按屏幕标记逐脚复核，检查飞线和 DRC，定位器件。可通过专业版 CLI 调用。",
+  "version": "1.3.0",
   "publisher": "toyeerq-glitch",
   "engines": {
     "eda": "^4.1.140"
   },
   "license": "MIT",
   "repository": {
-    "type": "github",
-    "url": "https://github.com/toyeerq-glitch/reelplan-eda"
+    "type": "extension-store",
+    "url": ""
   },
-  "categories": "PCB",
+  "categories": ["PCB", "Project"],
   "keywords": [
+    "新手自检",
     "RP2040",
     "OLED",
     "端侧学习",
@@ -26,8 +27,8 @@
   "images": {
     "logo": "./images/logo.png"
   },
-  "homepage": "https://github.com/toyeerq-glitch/reelplan-eda",
-  "bugs": "https://github.com/toyeerq-glitch/reelplan-eda/issues",
+  "homepage": "",
+  "bugs": "",
   "activationEvents": {},
   "entry": "./dist/index",
   "dependentExtensions": {},
@@ -41,6 +42,11 @@
             "id": "edDesignpcb",
             "title": "定制我的 AI 板…",
             "registerFn": "openDesigner"
+          },
+          {
+            "id": "edInspectorpcb",
+            "title": "新手自检 · 读取当前 PCB…",
+            "registerFn": "openInspector"
           },
           {
             "id": "edCheckpcb",

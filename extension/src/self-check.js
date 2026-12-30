@@ -19,7 +19,7 @@ export function readLegends(raw) {
     label.length <= 90 && names.length === 4,
     '需要从左到右的 4 个标记。请换到屏幕正面，排针向上，每个标记用空格分隔。看不清就先查原厂资料。'
   );
-  const n = names.map((x) => (['VCC', '3V3', '3.3V'].includes(x) ? '3V3' : x));
+  const n = names.map((x) => (['VCC', 'VDD', '3V3', '3.3V'].includes(x) ? '3V3' : x));
   requireValue(
     !names.some((x) => ['5V', '5.0V', 'VBUS', 'VIN'].includes(x)),
     '这个供电标记不能按 3.3 V 参考设计处理。先核对模组的供电和逻辑电平，不要试插。'
@@ -116,7 +116,20 @@ export function readSavedBoard(text) {
     const title = single(by(doc, 'META')).b.title;
     const body = {
       title,
-      place: digest([b.x, b.y, b.layerId, b.angle, b.mirror ?? false, b.flip ?? false]),
+      place: digest([
+        b.x,
+        b.y,
+        b.layerId,
+        b.angle,
+        b.rotation ?? 0,
+        b.mirror ?? false,
+        b.flip ?? false,
+        b.flipX ?? false,
+        b.flipY ?? false,
+        b.pinSwap ?? false,
+        b.transform ?? null,
+        b.footprintPrimitives ?? null,
+      ]),
     };
     refs.set(ref, body);
     index.set(id, ref);
@@ -190,7 +203,8 @@ export function checkSavedBoard(text, reference, marks) {
   for (const [k, pad] of standard.pads) {
     const actual = board.fileNets.get(k),
       target = standard.fileNets.get(k);
-    const exact = actual === target && board.pads.get(k)?.geometry === pad.geometry;
+    const placementOK = board.refs.get(pad.ref)?.place === standard.refs.get(pad.ref).place;
+    const exact = placementOK && actual === target && board.pads.get(k)?.geometry === pad.geometry;
     if (exact) matched++;
     else
       misses.push({
@@ -198,12 +212,15 @@ export function checkSavedBoard(text, reference, marks) {
         reason:
           actual !== target
             ? '应为 ' + describe(target) + '，读到 ' + describe(actual)
-            : '焊盘几何或孔径不同',
+            : !placementOK
+              ? '元件位置、朝向或板面不符'
+              : '焊盘几何或孔径不同',
       });
     if (pad.ref === 'J1')
       j1.push({
         pin: +pad.n,
         label: labels[pad.n - 1],
+        placementOK,
         net: describe(actual),
         want: describe(target),
         exact,
@@ -228,7 +245,11 @@ export function checkSavedBoard(text, reference, marks) {
   let code = 'FILE_MATCH',
     headline = '文件中的接线与参考设计一致',
     next = '再用专业版打开同一工程，核对原理图、飞线和 DRC。打样前还要核实模组电压、方向与尺寸。';
-  if (power) {
+  if (j1.some((p) => !p.placementOK)) {
+    code = 'PLACEMENT_HOLD';
+    headline = 'J1 缺失或安装方向、位置异常';
+    next = '暂停装配。将元件面朝上，核对 J1 所在板面、方形第 1 脚和插座朝向。修正工程后重新保存并检查。';
+  } else if (power) {
     code = 'POWER_HOLD';
     headline = switched ? 'J1 第 1、2 脚的电源与地相反' : 'J1 电源脚不匹配';
     next =

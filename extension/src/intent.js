@@ -2,7 +2,7 @@
 // A language model may suggest text. Electrical choices are only made by the builder.
 import { digest } from './hash.js';
 import { isInk } from './motif.js';
-export const release = '1.2.1';
+export const release = '1.3.0';
 export const pins = { GV: ['GND', '3V3', 'SCL', 'SDA'], VG: ['3V3', 'GND', 'SCL', 'SDA'] };
 export const defaults = { name: '小焊匠', tag: 'MY-LAB', a: '专注中', b: '来聊聊', icon: 'orbit' };
 // Only remove explicit negative lists of known features. "不确定" stays unresolved.

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { collect } from '../assets.mjs';
-import { compareBoard, registerEdge } from '../src/edge-tools.js';
+import { compareBoard, registerEdge, guidance, checkScreen } from '../src/edge-tools.js';
 import { configuration, defaults, plan, questionsFor, pins, validateProfile } from '../src/intent.js';
 import { grid, encodeGrid, strokes, personalize } from '../src/motif.js';
 import { inspectReport, pairFiles } from '../src/proof.js';
@@ -108,6 +108,22 @@ test('repeated matching pin order remains a constraint and conflicting orders st
   for (const noun of ['工位名牌', '桌面电子名牌', '桌牌', '小屏']) {
     assert.equal(plan({ idea: '做一个叫小叶的' + noun }).suggested.name, '小叶');
   }
+});
+test('live screen comparison catches a turned or flipped J1 even with unchanged net names', async () => {
+  for (const patch of [{ side: 'B' }, { rot: 180 }, { x: 0 }]) {
+    const active = measured('GV');
+    Object.assign(
+      active.record.parts.find((p) => p.ref === 'J1'),
+      patch
+    );
+    const result = guidance(compareBoard(active, 'GV'), ['GND', 'VCC', 'SCL', 'SDA']);
+    assert.equal(result.reason, 'PLACEMENT_HOLD');
+    assert.equal(result.padsMatched, 54);
+    assert.equal(result.links.filter((p) => p.exact).length, 0);
+  }
+  const early = await checkScreen({}, { markings: 'GND VCC SDA SCL' });
+  assert.equal(early.reason, 'NEED_MARKINGS');
+  assert.equal(early.liveCheck, false);
 });
 test('foreign hardware specifications enter the evidence form', () => {
   const requests = [
@@ -438,7 +454,7 @@ test('CLI tool registration is idempotent and does not promote user input', asyn
     sys_Help: { help: async (_, namespace, key) => map.get(key)?.meta },
   };
   const initial = await registerEdge(fake);
-  assert.deepEqual(initial.added, ['plan', 'check', 'locate']);
+  assert.deepEqual(initial.added, ['plan', 'check', 'locate', 'checkScreen']);
   assert.deepEqual((await registerEdge(fake)).added, []);
   assert.equal((await map.get('check').action({ order: 'auto' })).outcome, 'ERROR');
   assert.equal((await map.get('plan').action({ idea: '桌牌', accept: true })).outcome, 'ERROR');
