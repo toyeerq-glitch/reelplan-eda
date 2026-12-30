@@ -1,0 +1,41 @@
+{
+  "name": "EdgeDesk",
+  "function": "User-personalized OLED name badge with on-board tap rhythm classification. Raspberry Pi Pico H socket carrier, two tactile buttons, 3V3 I2C, no batteries.",
+  "power": {
+    "input": "USB on Pico H only",
+    "rails": [
+      "3V3",
+      "GND"
+    ],
+    "current_mA": null
+  },
+  "interfaces": [
+    "I2C0 OLED GP20 GP21",
+    "GP16 GP17 tactile keys"
+  ],
+  "mcu": "Raspberry Pi Pico H (RP2040)",
+  "board": {
+    "width": 3000,
+    "height": 2200,
+    "layers": 2
+  },
+  "package": "Through hole",
+  "constraints": {
+    "differential": [],
+    "crystal": null
+  },
+  "cost": {
+    "target_usd": null,
+    "quantity": 1
+  },
+  "environment": {
+    "temp_c": [
+      10,
+      35
+    ]
+  },
+  "output": {
+    "schematic_only": false
+  },
+  "recipes": []
+}
