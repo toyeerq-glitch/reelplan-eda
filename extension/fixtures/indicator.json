@@ -1,0 +1,312 @@
+{
+  "format": "reelplan.assembly.pcb/1",
+  "client": "4.1.140",
+  "title": "RP-I-A1",
+  "pcbKey": "27fceacbc68ad3a9ad4bfbb320c3c30b0b25f124dae980bbc46855b412ed8bc7",
+  "documentKey": "4e721b96ebff95547efdff308239fad3771b7eb2df42d9cd9e59a60a68b2965a",
+  "sources": {
+    "bom": "c6836bdd1c1f82e5b4c2c54b0926c4524892d83aaaf7940941f7754b925cdb79",
+    "pnp": "ff58a1928aefcf400f8da002f1856840f47801f77e04475d9f1ca358bbb9c924"
+  },
+  "snapshot": "418b768189d03b7c1e5d478b505313f16ecde3b0ca1c27cd913c62d10aad5dd5",
+  "origin": [
+    0,
+    0
+  ],
+  "parts": [
+    {
+      "id": "c057f39c8f469e77",
+      "uid": "gge2",
+      "ref": "C1",
+      "fp": "RP_C0603",
+      "value": "100nF",
+      "sku": "RP-C0603-100N",
+      "vendor": "ReelPlan",
+      "mpn": "",
+      "inBom": true,
+      "side": "T",
+      "x": 8.382,
+      "y": 10.16,
+      "rot": 270,
+      "padNos": [
+        "1",
+        "2"
+      ],
+      "pads": [
+        {
+          "n": "1",
+          "x": 8.382,
+          "y": 10.922,
+          "rot": 270,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        },
+        {
+          "n": "2",
+          "x": 8.382,
+          "y": 9.398,
+          "rot": 270,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        }
+      ]
+    },
+    {
+      "id": "6645e3959c436690",
+      "uid": "gge4",
+      "ref": "D1",
+      "fp": "RP_LED0603",
+      "value": "RED",
+      "sku": "RP-LED0603-RED",
+      "vendor": "ReelPlan",
+      "mpn": "",
+      "inBom": true,
+      "side": "T",
+      "x": 19.558,
+      "y": 8.636,
+      "rot": 0,
+      "padNos": [
+        "1",
+        "2"
+      ],
+      "pads": [
+        {
+          "n": "1",
+          "x": 18.796,
+          "y": 8.636,
+          "rot": 0,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        },
+        {
+          "n": "2",
+          "x": 20.32,
+          "y": 8.636,
+          "rot": 0,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        }
+      ]
+    },
+    {
+      "id": "61c141c39271a4a7",
+      "uid": "gge6",
+      "ref": "D2",
+      "fp": "RP_LED0603",
+      "value": "AMBER",
+      "sku": "RP-LED0603-AMB",
+      "vendor": "ReelPlan",
+      "mpn": "",
+      "inBom": true,
+      "side": "T",
+      "x": 19.558,
+      "y": 4.064,
+      "rot": 0,
+      "padNos": [
+        "1",
+        "2"
+      ],
+      "pads": [
+        {
+          "n": "1",
+          "x": 18.796,
+          "y": 4.064,
+          "rot": 0,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        },
+        {
+          "n": "2",
+          "x": 20.32,
+          "y": 4.064,
+          "rot": 0,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        }
+      ]
+    },
+    {
+      "id": "bbaa0f0be6aa6e7f",
+      "uid": "gge1",
+      "ref": "J1",
+      "fp": "RP_WIRE_1x4",
+      "value": "1x4",
+      "sku": "",
+      "vendor": "",
+      "mpn": "",
+      "inBom": false,
+      "side": "T",
+      "x": 2.286,
+      "y": 7.62,
+      "rot": 0,
+      "padNos": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ],
+      "pads": [
+        {
+          "n": "1",
+          "x": 2.286,
+          "y": 11.43,
+          "rot": 0,
+          "w": 1.7272,
+          "h": 1.7272,
+          "shape": "RECT",
+          "hole": 0.9652
+        },
+        {
+          "n": "2",
+          "x": 2.286,
+          "y": 8.89,
+          "rot": 0,
+          "w": 1.7272,
+          "h": 1.7272,
+          "shape": "ELLIPSE",
+          "hole": 0.9652
+        },
+        {
+          "n": "3",
+          "x": 2.286,
+          "y": 6.35,
+          "rot": 0,
+          "w": 1.7272,
+          "h": 1.7272,
+          "shape": "ELLIPSE",
+          "hole": 0.9652
+        },
+        {
+          "n": "4",
+          "x": 2.286,
+          "y": 3.81,
+          "rot": 0,
+          "w": 1.7272,
+          "h": 1.7272,
+          "shape": "ELLIPSE",
+          "hole": 0.9652
+        }
+      ]
+    },
+    {
+      "id": "0c3a7d5077884f57",
+      "uid": "gge3",
+      "ref": "R1",
+      "fp": "RP_R0603",
+      "value": "1k",
+      "sku": "RP-R0603-1K",
+      "vendor": "ReelPlan",
+      "mpn": "",
+      "inBom": true,
+      "side": "T",
+      "x": 13.843,
+      "y": 8.636,
+      "rot": 0,
+      "padNos": [
+        "1",
+        "2"
+      ],
+      "pads": [
+        {
+          "n": "1",
+          "x": 13.081,
+          "y": 8.636,
+          "rot": 0,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        },
+        {
+          "n": "2",
+          "x": 14.605,
+          "y": 8.636,
+          "rot": 0,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        }
+      ]
+    },
+    {
+      "id": "ce349d6d6ea54b57",
+      "uid": "gge5",
+      "ref": "R2",
+      "fp": "RP_R0603",
+      "value": "1k",
+      "sku": "RP-R0603-1K",
+      "vendor": "ReelPlan",
+      "mpn": "",
+      "inBom": true,
+      "side": "T",
+      "x": 13.843,
+      "y": 4.064,
+      "rot": 0,
+      "padNos": [
+        "1",
+        "2"
+      ],
+      "pads": [
+        {
+          "n": "1",
+          "x": 13.081,
+          "y": 4.064,
+          "rot": 0,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        },
+        {
+          "n": "2",
+          "x": 14.605,
+          "y": 4.064,
+          "rot": 0,
+          "w": 0.8636,
+          "h": 0.9652,
+          "shape": "RECT",
+          "hole": null
+        }
+      ]
+    }
+  ],
+  "outlines": [
+    [
+      [
+        0,
+        15.24
+      ],
+      [
+        24.384,
+        15.24
+      ],
+      [
+        24.384,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        15.24
+      ]
+    ]
+  ],
+  "bom": "No.\tQuantity\tComment\tDesignator\tFootprint\tValue\tManufacturer Part\tManufacturer\tSupplier Part\tSupplier\n1\t1\t100nF\tC1\tRP_C0603\t100nF\t\t\tRP-C0603-100N\tReelPlan\n2\t1\tRED\tD1\tRP_LED0603\tRED\t\t\tRP-LED0603-RED\tReelPlan\n3\t1\tAMBER\tD2\tRP_LED0603\tAMBER\t\t\tRP-LED0603-AMB\tReelPlan\n4\t2\t1k\tR1,R2\tRP_R0603\t1k\t\t\tRP-R0603-1K\tReelPlan\n",
+  "pnp": "Designator\tDevice\tFootprint\tMid X\tMid Y\tRef X\tRef Y\tPad X\tPad Y\tPins\tLayer\tRotation\tSMD\tComment\tValue\tType\tSupplier\tDatasheet\r\n\"J1\"\t\"RP-WIRE-4\"\t\"RP_WIRE_1x4\"\t\"2.286mm\"\t\"7.62mm\"\t\"2.286mm\"\t\"7.62mm\"\t\"2.286mm\"\t\"11.43mm\"\t\"4\"\t\"T\"\t\"0\"\t\"No\"\t\"1x4\"\t\"1x4\"\t\"\"\t\"\"\t\"\"\r\n\"C1\"\t\"RP-C0603-100N\"\t\"RP_C0603\"\t\"8.382mm\"\t\"10.16mm\"\t\"8.382mm\"\t\"10.16mm\"\t\"8.382mm\"\t\"10.922mm\"\t\"2\"\t\"T\"\t\"270\"\t\"Yes\"\t\"100nF\"\t\"100nF\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"R1\"\t\"RP-R0603-1K\"\t\"RP_R0603\"\t\"13.843mm\"\t\"8.636mm\"\t\"13.843mm\"\t\"8.636mm\"\t\"13.081mm\"\t\"8.636mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"1k\"\t\"1k\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"D1\"\t\"RP-LED0603-RED\"\t\"RP_LED0603\"\t\"19.558mm\"\t\"8.636mm\"\t\"19.558mm\"\t\"8.636mm\"\t\"18.796mm\"\t\"8.636mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"RED\"\t\"RED\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"R2\"\t\"RP-R0603-1K\"\t\"RP_R0603\"\t\"13.843mm\"\t\"4.064mm\"\t\"13.843mm\"\t\"4.064mm\"\t\"13.081mm\"\t\"4.064mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"1k\"\t\"1k\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n\"D2\"\t\"RP-LED0603-AMB\"\t\"RP_LED0603\"\t\"19.558mm\"\t\"4.064mm\"\t\"19.558mm\"\t\"4.064mm\"\t\"18.796mm\"\t\"4.064mm\"\t\"2\"\t\"T\"\t\"0\"\t\"Yes\"\t\"AMBER\"\t\"AMBER\"\t\"\"\t\"ReelPlan\"\t\"\"\r\n"
+}
