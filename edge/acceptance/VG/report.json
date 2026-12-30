@@ -1,0 +1,98 @@
+{
+  "stage": "routed",
+  "status": "CHECKED_IN_EDA",
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "order": "VG",
+  "version": "4.1.140.8cc86230",
+  "mode": "OFFLINE",
+  "pin1To4": [
+    "3V3",
+    "GND",
+    "SCL",
+    "SDA"
+  ],
+  "pads": 58,
+  "connectedPins": 30,
+  "positions": 7,
+  "physicalPads": 58,
+  "physicalOrderTested": false,
+  "widthMm": 76.2,
+  "heightMm": 55.88,
+  "noConnect": 28,
+  "traces": 54,
+  "schDrc": 0,
+  "pcbDrcGroups": 0,
+  "ratlines": 0,
+  "bottomGndFills": 1,
+  "sourceSHA256": {
+    "EdgeDeskVG.eprj3": "42d977c510cc449f098f9f7cfc451a08f1fdfb0021e113746b11149cd41f2fc4",
+    "pcb/EDGE-VG-01.epcb2": "b87a00fefc11d3c95a196d1f179b5b007b65683f7647e73b1d1630633c42f22e",
+    "sch/Schematic1/EdgeDeskVG.esch2": "919f87859596f6554a857a0dce66114899b6e312aafe22681c1864203f9ec7eb",
+    "sch/Schematic1/Schematic1.ecfg": "db6c0ba16aeadb22af98b5b3f731c333fe468fceb8df7d9d58ddfbdefdf2e58c",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "format": {
+    ".epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".ecfg": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "checkedFiles": 25,
+  "packageSHA256": {
+    "CIRCUITPY/boot.py": "d0941a16e2ca5289501d919e16721febb903e234f18ffd29742d4eee65f02b6b",
+    "CIRCUITPY/code.py": "58a39c1957dc9bc5121dc08d0f046b47ce7cfdbf200df66e35c1b3eaf37610ac",
+    "CIRCUITPY/device.py": "96be2487b4eef2219b0cd04e8c3b048cd35bad491c6f6da4e68195b3dbca640f",
+    "CIRCUITPY/oled.py": "a6113ffce109b7adfcd24158db8d1fdfdc6bc883aa28cdd0dff8f88d7fea9dca",
+    "CIRCUITPY/packets.py": "99bd955417cc204913d266a3e347a562240996da83062a49d3d075c6e3c18ef3",
+    "CIRCUITPY/rhythm.bin": "b9876f9ddcd7f10bc181537b95b9e438fca01f212cc98329b7982aa059461e55",
+    "CIRCUITPY/rhythm.py": "c74902a972ddf644031ff3ac326429bc84fde74ddd79a1d091406c19dbbc3e3e",
+    "CIRCUITPY/skin.bin": "516245ff25d8192b3aa120f51f741a7f57421c8df7c69c8120aebe99ce63b13e",
+    "EDA/EdgeDeskVG.eprj3": "42d977c510cc449f098f9f7cfc451a08f1fdfb0021e113746b11149cd41f2fc4",
+    "EDA/pcb/EDGE-VG-01.epcb2": "b87a00fefc11d3c95a196d1f179b5b007b65683f7647e73b1d1630633c42f22e",
+    "EDA/sch/Schematic1/EdgeDeskVG.esch2": "919f87859596f6554a857a0dce66114899b6e312aafe22681c1864203f9ec7eb",
+    "EDA/sch/Schematic1/Schematic1.ecfg": "db6c0ba16aeadb22af98b5b3f731c333fe468fceb8df7d9d58ddfbdefdf2e58c",
+    "EDA/sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LICENSE.txt": "2fecb070f4a19abae90fae9610b7291092f55a00109f74cf25c4bfe599cc5a36",
+    "profile.json": "04437063ea7d4bc15049a92819c557ce95d855a7f10d24b35bf69d670d9dde36",
+    "verify/docio.py": "eb4dfdeba71219e0f6733559edc45739b8bb40eb690bdfff04f854b813334c16",
+    "verify/review.js": "8723420ab723ef60aeb775322b820778daf138fa67a6da207f1df2b397c66cb3",
+    "verify/verify.py": "a2b00f912f299a28798eaea069e177c6e1da44c5c290931421c30f049bf695f0",
+    "先读我.md": "15d9c0d29aa539fba54b62d69be045b56867d93f5ea47172dc82c9b97b3e5f58",
+    "参考底板-BOM.tsv": "7cadec93e0394afdb2f708e9c1ec4636d1819210ecb0b459cb86e5c320736864",
+    "参考底板-坐标.tsv": "4df3996846e98a59e292146116bdbc17b3b67b104dcc381c3700f0673d2f951e",
+    "实物对照-原尺寸.html": "66f0f2c96fded83897fe35429a13bb6f4f83c3d56dda5b77164850e31444ae39",
+    "逐脚接线.tsv": "85a071477ea05d600c4a62907fdd470cce939d5990158e4b1e6fd9d05bf182de",
+    "采购和装配.csv": "6800484f78173aa38dc5a0606604573cdbfdda472cfa4ba48937d73f0ae70de0",
+    "首板点亮记录.html": "5fe6b0683b439204805d9c0b7691e78d7ef850f142438d984a266353fa5e10b2"
+  },
+  "artwork": {
+    "designId": "a2b1cac567d3",
+    "tag": "SUN-2",
+    "silkRuns": 37,
+    "pixels": 71,
+    "skinFrames": 12,
+    "rhythm": "personal",
+    "matched": true
+  }
+}

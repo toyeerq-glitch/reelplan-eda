@@ -1,0 +1,89 @@
+{
+  "stage": "layout",
+  "status": "LAYOUT_ONLY",
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "order": "GV",
+  "version": "4.1.140.8cc86230",
+  "mode": "OFFLINE",
+  "pin1To4": [
+    "GND",
+    "3V3",
+    "SCL",
+    "SDA"
+  ],
+  "pads": 58,
+  "connectedPins": 30,
+  "positions": 7,
+  "physicalPads": 58,
+  "physicalOrderTested": false,
+  "widthMm": 76.2,
+  "heightMm": 55.88,
+  "noConnect": 28,
+  "traces": 0,
+  "schDrc": 0,
+  "pcbDrcGroups": 1,
+  "ratlines": 24,
+  "bottomGndFills": 0,
+  "sourceSHA256": {
+    "EdgeDeskGV.eprj3": "7dc8c314316d12541581593ca8d5905a53bdb8eb2774b6d9e5c27dea6007ee51",
+    "pcb/EDGE-GV-01.epcb2": "59cc7ef3b6b715926c0fb1de9bc15c25958cca7fe42ddba9d38657423b02c8ab",
+    "sch/Schematic1/EdgeDeskGV.esch2": "54ec50e493eac0a8cfb296fdf171e395aac6afe842cc9a3c8da9e62a38ce1389",
+    "sch/Schematic1/Schematic1.ecfg": "3fb0040ecac9ed6e9f3aeae251b6818c2fd7a520527aa53952eab9d608969bfc",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "format": {
+    ".epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".ecfg": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "checkedFiles": 16,
+  "packageSHA256": {
+    "EDA/EdgeDeskGV.eprj3": "7dc8c314316d12541581593ca8d5905a53bdb8eb2774b6d9e5c27dea6007ee51",
+    "EDA/pcb/EDGE-GV-01.epcb2": "59cc7ef3b6b715926c0fb1de9bc15c25958cca7fe42ddba9d38657423b02c8ab",
+    "EDA/sch/Schematic1/EdgeDeskGV.esch2": "54ec50e493eac0a8cfb296fdf171e395aac6afe842cc9a3c8da9e62a38ce1389",
+    "EDA/sch/Schematic1/Schematic1.ecfg": "3fb0040ecac9ed6e9f3aeae251b6818c2fd7a520527aa53952eab9d608969bfc",
+    "EDA/sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "LICENSE.txt": "2fecb070f4a19abae90fae9610b7291092f55a00109f74cf25c4bfe599cc5a36",
+    "profile.json": "e86e7a15ad2dad391f0c10eef7f598c9b945455d58cbae64cde2e03fa77dfced",
+    "verify/docio.py": "eb4dfdeba71219e0f6733559edc45739b8bb40eb690bdfff04f854b813334c16",
+    "verify/review.js": "8723420ab723ef60aeb775322b820778daf138fa67a6da207f1df2b397c66cb3",
+    "verify/verify.py": "a2b00f912f299a28798eaea069e177c6e1da44c5c290931421c30f049bf695f0",
+    "先读我.md": "942e79b1949ca687552741c93b04365d3540c4736ccd934eff4865bb545c3169",
+    "参考底板-BOM.tsv": "bc524990ed09c5e06b65ee23c263c40dfd2956eb85660286ab7eb1acd78f5f61",
+    "参考底板-坐标.tsv": "30d2bca5501bc4a8d29a3affd174d03c66faa24a40f1ed8ce7c858716dfede0e",
+    "实物对照-原尺寸.html": "0721baac12cbea66588054c927447a3b13b32b0b1bc5b3e775b8258cda50c48f",
+    "逐脚接线.tsv": "78f7fad1484215b03e6e6bfe883e86109310a8a1ead11526ee23ec7eb8d9aa05",
+    "采购和装配.csv": "ddeba7faa965527a3ac9fff4b8b178b02eab60556163a48e17535d29568db8a5"
+  },
+  "artwork": {
+    "designId": "3eefe842940e",
+    "tag": "YU-01",
+    "silkRuns": 36,
+    "pixels": 62,
+    "skinFrames": 0,
+    "rhythm": null,
+    "matched": true
+  }
+}

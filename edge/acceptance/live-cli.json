@@ -1,0 +1,131 @@
+{
+  "help": {
+    "title": "EdgeDesk 1.2.1 · 核对当前桌面屏 PCB",
+    "remarks": "读取实际活动 PCB，检查 58 个引脚、板框、放置、飞线及 PCB DRC。原理图复核需用生成包的 verify.py。",
+    "params": [
+      {
+        "name": "order",
+        "type": "string",
+        "description": "由人确认的实物排针，正面朝人且排针在上。GV 指 GND VCC SCL SDA，VG 指 VCC GND SCL SDA",
+        "required": true
+      }
+    ],
+    "returns": {
+      "type": "Promise<object>",
+      "description": "仅供人工复核，不表示可投产。"
+    },
+    "example": "await external.edgedesk.check({order:'GV'})"
+  },
+  "intent": {
+    "schema": "edgedesk.intent/1",
+    "next": "CONFIRM_SCREEN",
+    "reasons": [],
+    "screenHint": null,
+    "suggested": {
+      "name": "小叶",
+      "tag": "LEAF-01",
+      "a": "专注",
+      "b": "休息",
+      "icon": "sprout"
+    },
+    "modelSuggestion": "NONE",
+    "questions": [
+      "请确认手上是 3.3 V、128×64、I²C、四针 SSD1306 模组，触点间距 2.54 mm。",
+      "屏幕朝向自己且排针朝上，从左到右四个标记是什么？",
+      "核对 Pico H 的 USB 方向、板框、按键与结构，再由本人确认布局。"
+    ],
+    "profileId": "5128b9c62c6d",
+    "orderConfirmed": false,
+    "designWritten": false,
+    "releaseAuthorized": false,
+    "htmlGenerated": true
+  },
+  "advanced": {
+    "schema": "edgedesk.intent/1",
+    "next": "NEED_SPECS",
+    "reasons": [
+      "描述中有超出四针 OLED 和 Pico H 参考板的功能，先核对专用资料。"
+    ],
+    "screenHint": null,
+    "suggested": {},
+    "modelSuggestion": "NONE",
+    "questions": [
+      "具体模组型号、最新版 PDF、31 个引脚逐脚定义及 NC、连接器间距、上下接触面和 1 脚方向。",
+      "每路额定电压、峰值电流、上电次序与掉电行为，记录模组是否自带电源电路。",
+      "圆形外径公差、排线出线方向、折弯半径、开窗、安装点、连接器高度及禁布区。",
+      "主控准确后缀、存储接口、可用引脚、天线净空和机壳材质。",
+      "接口协议和初始化序列，额外功能、复位及下载测试点。",
+      "供应商料号、封装图、库存日期、板厂叠层与最小间距，首板数量和预算。"
+    ],
+    "profileId": "bf43fdca4665",
+    "orderConfirmed": false,
+    "designWritten": false,
+    "releaseAuthorized": false,
+    "htmlGenerated": true
+  },
+  "match": {
+    "outcome": "PCB_CHECKED",
+    "snapshot": "f34f7906fde7def3c2dbd6eb3c5838547d725932356d9f4f8355d6ebde39a6bf",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "order": "GV",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "ground": true,
+    "issues": [],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false
+  },
+  "swapped": {
+    "outcome": "HOLD",
+    "snapshot": "7969d371a089214b4b8f09d63207b950814f93dacb2a25df566f86663b365ff3",
+    "board": "EDGE-GV-01",
+    "padsMatched": 56,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "order": "VG",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "ground": true,
+    "issues": [
+      {
+        "ref": "J1",
+        "reason": "封装或数值不符，请核对 SSD1306 / VG"
+      },
+      {
+        "ref": "J1",
+        "reason": "第 1 脚应为 3V3，读到 GND"
+      },
+      {
+        "ref": "J1",
+        "reason": "第 2 脚应为 GND，读到 3V3"
+      }
+    ],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false
+  },
+  "locate": {
+    "ref": "J1",
+    "selected": true,
+    "selectedCount": 1,
+    "zoomed": true,
+    "snapshot": "ecb1e7a2e7ca34ff1c101ee1d7ab6224d63c4f4c99f957d7f5656a3938c4b105",
+    "designWritten": false
+  }
+}
