@@ -2,7 +2,7 @@
 // A language model may suggest text. Electrical choices are only made by the builder.
 import { digest } from './hash.js';
 import { isInk } from './motif.js';
-export const release = '1.2.0';
+export const release = '1.2.1';
 export const pins = { GV: ['GND', '3V3', 'SCL', 'SDA'], VG: ['3V3', 'GND', 'SCL', 'SDA'] };
 export const defaults = { name: '小焊匠', tag: 'MY-LAB', a: '专注中', b: '来聊聊', icon: 'orbit' };
 // Only remove explicit negative lists of known features. "不确定" stays unresolved.
@@ -174,17 +174,18 @@ export function plan({ idea, candidate } = {}) {
           : 'other'
       : 'other'
   );
-  const screenHint = orders.length === 1 && orders[0] !== 'other' ? orders[0] : null;
+  const uniqueOrders = new Set(orders);
+  const screenHint = uniqueOrders.size === 1 && orders[0] !== 'other' ? orders[0] : null;
   const reasons = [];
   if (incompatible(hardwareText(text)))
     reasons.push('描述中有超出四针 OLED 和 Pico H 参考板的功能，先核对专用资料。');
-  if (orders.includes('other') || new Set(orders).size > 1)
+  if (orders.includes('other') || uniqueOrders.size > 1)
     reasons.push('出现未支持或冲突的屏幕脚序，请核对实物。');
   const suggested = {};
   const pieces = {
     name: first(
       text,
-      /(?:名字(?:是|叫|为)?|名牌(?:写|叫|是)|昵称(?:叫|是|为)?|叫(?:做)?|显示名字)[“「"：:\s]*([\u3400-\u9fffA-Za-z0-9·_-]{1,8}?)(?=的(?:桌面)?(?:名牌|牌子|小板|小屏)|[\s,，。；;”」"！]|$)/u
+      /(?:名字(?:是|叫|为)?|名牌(?:写|叫|是)|昵称(?:叫|是|为)?|叫(?:做)?|显示名字)[“「"：:\s]*([\u3400-\u9fffA-Za-z0-9·_-]{1,8}?)(?=的(?:桌面电子|桌面|工位|电子)?(?:名牌|牌子|小板|小屏|桌牌)|[\s,，。；;”」"！]|$)/u
     ),
     tag: first(
       text,

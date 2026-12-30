@@ -3,7 +3,7 @@
   "uuid": "f810fbc2bb054467a6230e4c312d25a6",
   "displayName": "EdgeDesk · 我的第一块 AI 板",
   "description": "从一句愿望到四针屏节奏名牌。定制丝印和中文屏幕，分步生成嘉立创工程，核对真实 PCB 的引脚与飞线。支持官方 CLI 和 Agent。",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "publisher": "toyeerq-glitch",
   "engines": {
     "eda": "^4.1.140"

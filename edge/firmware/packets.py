@@ -38,6 +38,14 @@ def checked(raw):
     return raw[:-4]
 
 
+def valid_id(ident):
+    return (
+        isinstance(ident, (bytes, bytearray))
+        and len(ident) == 8
+        and all(x in b"0123456789abcdef" for x in ident)
+    )
+
+
 def restore(nvm, ident=None):
     if nvm is None or len(nvm) < SLOT:
         return None
@@ -45,7 +53,11 @@ def restore(nvm, ident=None):
         blob = checked(bytes(nvm[:SLOT]))
     except (ValueError, OSError):
         return None
-    if blob[:4] != b"EDR2" or (ident is not None and blob[4:12] != ident):
+    if (
+        blob[:4] != b"EDR2"
+        or not valid_id(blob[4:12])
+        or (ident is not None and blob[4:12] != ident)
+    ):
         return None
     values = struct.unpack("<6H", blob[12:])
     model = (values[:3], values[3:])
@@ -70,7 +82,7 @@ def remember(nvm, model, ident):
     try:
         if nvm is None or len(nvm) < SLOT:
             return False
-        if len(ident) != 8:
+        if not valid_id(ident):
             return False
         current = restore(nvm, ident)
         if current == model:
@@ -99,7 +111,7 @@ class Skin:
         if (
             len(header) != 12
             or header[:4] != b"EDK1"
-            or not all(x in b"0123456789abcdef" for x in header[4:])
+            or not valid_id(header[4:])
         ):
             raise ValueError("skin id")
         self.ident = header[4:]

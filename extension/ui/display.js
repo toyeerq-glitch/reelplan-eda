@@ -45,8 +45,11 @@ function pixelData(c) {
   const bytes = new Uint8Array(1024);
   const pixels = c.getContext('2d').getImageData(0, 0, 128, 64).data;
   for (let y = 0; y < 64; y++)
-    for (let x = 0; x < 128; x++)
-      if (pixels[4 * (128 * y + x)] >= 114) bytes[(y >> 3) * 128 + x] |= 1 << y % 8;
+    for (let x = 0; x < 128; x++) {
+      // Canvas RGBA uses unpremultiplied color. Threshold brightness on a black OLED.
+      const i = 4 * (128 * y + x);
+      if (pixels[i] * pixels[i + 3] >= 114 * 255) bytes[(y >> 3) * 128 + x] |= 1 << y % 8;
+    }
   return bytes;
 }
 import { grid } from '../src/motif.js';
@@ -90,7 +93,6 @@ export function draw(profile, key) {
     ram: ['学会了', '本次有效'],
   };
   const [big, small] = lines[key];
-  icon(ctx, profile.icon, 2, 0);
   type(
     ctx,
     key === 'home' ? profile.tag : key === 'a' ? 'TAP / A' : key === 'b' ? 'TAP / B' : 'EDGEDESK',
@@ -106,6 +108,9 @@ export function draw(profile, key) {
   type(ctx, big, 64, 30, 21, 124, 500);
   type(ctx, small, 64, 50, 12, 122, 500);
   for (let i = 0; i < 4; i++) ctx.fillRect(47 + i * 10, 60, 5, 2);
+  // Keep all 256 pixels independent of text shaping and fallback fonts.
+  ctx.clearRect(2, 0, 16, 16);
+  icon(ctx, profile.icon, 2, 0);
   return pixelData(c);
 }
 export function renderSkin(profile, id) {

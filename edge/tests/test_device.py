@@ -117,6 +117,17 @@ class Firmware(unittest.TestCase):
         self.assertTrue(self.screen.awake)
         self.assertIsNone(self.device.game.last)
 
+    def test_invalid_design_rejected_without_writes(self):
+        ident = b"g1b2c3d4"
+        bad = packet(b"EDR2" + ident + struct.pack("<6H", *(r.DEFAULT[0] + r.DEFAULT[1])))
+        self.assertIsNone(p.restore(bad))
+        self.assertIsNone(p.restore(bad, ident))
+        with self.assertRaises(ValueError):
+            p.preset(bad, ident)
+        before = bytes(self.nvm)
+        self.assertFalse(p.remember(self.nvm, r.DEFAULT, ident))
+        self.assertEqual(before, bytes(self.nvm))
+
     def test_relearn_and_restore(self):
         self.press(3, True, 1600)
         self.assertEqual(self.page(), "a1")

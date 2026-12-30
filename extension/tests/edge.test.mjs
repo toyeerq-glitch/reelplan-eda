@@ -91,6 +91,23 @@ test('one-line nameplate never chooses electrical options', () => {
   assert.equal(t.orderConfirmed || t.designWritten || t.releaseAuthorized, false);
   assert.equal(plan({ idea: 'VCC GND SCL SDA' }).screenHint, 'VG');
 });
+test('repeated matching pin order remains a constraint and conflicting orders stop generation', () => {
+  for (const [line, code] of [
+    ['GND VCC SCL SDA', 'GV'],
+    ['VCC GND SCL SDA', 'VG'],
+  ]) {
+    const t = plan({ idea: '脚序 ' + line + '，再确认 ' + line });
+    assert.equal(t.screenHint, code);
+    assert.equal(t.orderConfirmed, false);
+    assert.deepEqual(t.reasons, []);
+  }
+  const conflict = plan({ idea: 'GND VCC SCL SDA 或 VCC GND SCL SDA' });
+  assert.equal(conflict.screenHint, null);
+  assert.ok(conflict.reasons.length);
+  for (const noun of ['工位名牌', '桌面电子名牌', '桌牌', '小屏']) {
+    assert.equal(plan({ idea: '做一个叫小叶的' + noun }).suggested.name, '小叶');
+  }
+});
 test('foreign hardware specifications enter the evidence form', () => {
   const requests = [
     '五伏',
