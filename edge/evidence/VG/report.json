@@ -1,0 +1,59 @@
+{
+  "stage": "routed",
+  "status": "CHECKED_IN_EDA",
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "order": "VG",
+  "version": "4.1.140.8cc86230",
+  "mode": "OFFLINE",
+  "pin1To4": [
+    "3V3",
+    "GND",
+    "SCL",
+    "SDA"
+  ],
+  "pads": 58,
+  "connectedPins": 30,
+  "positions": 7,
+  "widthMm": 76.2,
+  "heightMm": 55.88,
+  "noConnect": 28,
+  "traces": 54,
+  "schDrc": 0,
+  "pcbDrcGroups": 0,
+  "ratlines": 0,
+  "bottomGndFills": 1,
+  "sourceSHA256": {
+    "EdgeDeskVG.eprj3": "9004bb20e1d8bf2e1447a1ba35a94e7c4b6bbebd974d1292f406dad5853ce25c",
+    "pcb/EDGE-VG-01.epcb2": "15bec8ccd2e6a2fae9d4e859a2bf4446f8d8f599a49092c58628d17d116f5c63",
+    "sch/Schematic1/EdgeDeskVG.esch2": "b0c9ee15ffa0cfa8a0023b901b9510682840c1e0fead58aa9e6d7337bc92a828",
+    "sch/Schematic1/Schematic1.ecfg": "9877add3fd9d419d4e6d9452f46b83785c1d1072363c5084d708c76940044c5d",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "format": {
+    ".epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".ecfg": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  }
+}

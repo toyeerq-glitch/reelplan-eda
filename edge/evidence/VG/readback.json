@@ -1,0 +1,267 @@
+{
+  "schNet": {
+    "U1": {
+      "footprint": "ED_PICO_H_SOCKET_2x20",
+      "value": "PICO H",
+      "sku": "ED-PICO-H",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "",
+        "2": "",
+        "3": "GND",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "GND",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "GND",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": "GND",
+        "19": "",
+        "20": "",
+        "21": "KEY_B",
+        "22": "KEY_A",
+        "23": "GND",
+        "24": "",
+        "25": "",
+        "26": "SDA",
+        "27": "SCL",
+        "28": "GND",
+        "29": "",
+        "30": "",
+        "31": "",
+        "32": "",
+        "33": "",
+        "34": "",
+        "35": "",
+        "36": "3V3",
+        "37": "",
+        "38": "GND",
+        "39": "",
+        "40": ""
+      }
+    },
+    "J1": {
+      "footprint": "ED_OLED_VG_4P",
+      "value": "SSD1306 / VG",
+      "sku": "ED-OLED-VG",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "SCL",
+        "4": "SDA"
+      }
+    },
+    "C1": {
+      "footprint": "ED_C_DTH_254",
+      "value": "100nF",
+      "sku": "ED-C100N-P254",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    "R1": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "SCL"
+      }
+    },
+    "R2": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "SDA",
+        "2": "3V3"
+      }
+    },
+    "SW1": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_A",
+        "2": "KEY_A",
+        "3": "GND",
+        "4": "GND"
+      }
+    },
+    "SW2": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_B",
+        "2": "KEY_B",
+        "3": "GND",
+        "4": "GND"
+      }
+    }
+  },
+  "pcbNet": {
+    "U1": {
+      "footprint": "ED_PICO_H_SOCKET_2x20",
+      "value": "PICO H",
+      "sku": "ED-PICO-H",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "",
+        "2": "",
+        "3": "GND",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "GND",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "GND",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": "GND",
+        "19": "",
+        "20": "",
+        "21": "KEY_B",
+        "22": "KEY_A",
+        "23": "GND",
+        "24": "",
+        "25": "",
+        "26": "SDA",
+        "27": "SCL",
+        "28": "GND",
+        "29": "",
+        "30": "",
+        "31": "",
+        "32": "",
+        "33": "",
+        "34": "",
+        "35": "",
+        "36": "3V3",
+        "37": "",
+        "38": "GND",
+        "39": "",
+        "40": ""
+      }
+    },
+    "J1": {
+      "footprint": "ED_OLED_VG_4P",
+      "value": "SSD1306 / VG",
+      "sku": "ED-OLED-VG",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "SCL",
+        "4": "SDA"
+      }
+    },
+    "C1": {
+      "footprint": "ED_C_DTH_254",
+      "value": "100nF",
+      "sku": "ED-C100N-P254",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    "R1": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "SCL"
+      }
+    },
+    "R2": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "SDA",
+        "2": "3V3"
+      }
+    },
+    "SW1": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_A",
+        "2": "KEY_A",
+        "3": "GND",
+        "4": "GND"
+      }
+    },
+    "SW2": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_B",
+        "2": "KEY_B",
+        "3": "GND",
+        "4": "GND"
+      }
+    }
+  },
+  "schDrc": [],
+  "pcbDrc": [],
+  "rat": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "pours": [
+    [
+      "55bdf0db73e6c1f3",
+      "GND",
+      2
+    ]
+  ],
+  "copper": [
+    "55bdf0db73e6c1f3"
+  ],
+  "version": "4.1.140.8cc86230",
+  "mode": "OFFLINE"
+}

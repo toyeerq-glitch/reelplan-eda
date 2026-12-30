@@ -1,0 +1,31 @@
+{
+  "netcheck": {
+    "schematic": {
+      "pins": 30,
+      "nets": 6,
+      "parts": 7
+    },
+    "pcb": [
+      {
+        "pcb": "EDGE-GV-01",
+        "pads": 58
+      }
+    ],
+    "unconnected": 0
+  },
+  "counts": {
+    "pads": 58,
+    "tracks": 53,
+    "vias": 0,
+    "pours": 1
+  },
+  "passed": [
+    "validate",
+    "erc",
+    "layout",
+    "padcheck",
+    "drc"
+  ],
+  "layoutScore": 100,
+  "routingScore": 100
+}

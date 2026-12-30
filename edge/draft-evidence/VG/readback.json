@@ -1,0 +1,2060 @@
+{
+  "schNet": {
+    "U1": {
+      "footprint": "ED_PICO_H_SOCKET_2x20",
+      "value": "PICO H",
+      "sku": "ED-PICO-H",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "",
+        "2": "",
+        "3": "GND",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "GND",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "GND",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": "GND",
+        "19": "",
+        "20": "",
+        "21": "KEY_B",
+        "22": "KEY_A",
+        "23": "GND",
+        "24": "",
+        "25": "",
+        "26": "SDA",
+        "27": "SCL",
+        "28": "GND",
+        "29": "",
+        "30": "",
+        "31": "",
+        "32": "",
+        "33": "",
+        "34": "",
+        "35": "",
+        "36": "3V3",
+        "37": "",
+        "38": "GND",
+        "39": "",
+        "40": ""
+      }
+    },
+    "J1": {
+      "footprint": "ED_OLED_VG_4P",
+      "value": "SSD1306 / VG",
+      "sku": "ED-OLED-VG",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "SCL",
+        "4": "SDA"
+      }
+    },
+    "C1": {
+      "footprint": "ED_C_DTH_254",
+      "value": "100nF",
+      "sku": "ED-C100N-P254",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    "R1": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "SCL"
+      }
+    },
+    "R2": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "SDA",
+        "2": "3V3"
+      }
+    },
+    "SW1": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_A",
+        "2": "KEY_A",
+        "3": "GND",
+        "4": "GND"
+      }
+    },
+    "SW2": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_B",
+        "2": "KEY_B",
+        "3": "GND",
+        "4": "GND"
+      }
+    }
+  },
+  "pcbNet": {
+    "U1": {
+      "footprint": "ED_PICO_H_SOCKET_2x20",
+      "value": "PICO H",
+      "sku": "ED-PICO-H",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "",
+        "2": "",
+        "3": "GND",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "GND",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "GND",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": "GND",
+        "19": "",
+        "20": "",
+        "21": "KEY_B",
+        "22": "KEY_A",
+        "23": "GND",
+        "24": "",
+        "25": "",
+        "26": "SDA",
+        "27": "SCL",
+        "28": "GND",
+        "29": "",
+        "30": "",
+        "31": "",
+        "32": "",
+        "33": "",
+        "34": "",
+        "35": "",
+        "36": "3V3",
+        "37": "",
+        "38": "GND",
+        "39": "",
+        "40": ""
+      }
+    },
+    "J1": {
+      "footprint": "ED_OLED_VG_4P",
+      "value": "SSD1306 / VG",
+      "sku": "ED-OLED-VG",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND",
+        "3": "SCL",
+        "4": "SDA"
+      }
+    },
+    "C1": {
+      "footprint": "ED_C_DTH_254",
+      "value": "100nF",
+      "sku": "ED-C100N-P254",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    "R1": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "SCL"
+      }
+    },
+    "R2": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "SDA",
+        "2": "3V3"
+      }
+    },
+    "SW1": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_A",
+        "2": "KEY_A",
+        "3": "GND",
+        "4": "GND"
+      }
+    },
+    "SW2": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_B",
+        "2": "KEY_B",
+        "3": "GND",
+        "4": "GND"
+      }
+    }
+  },
+  "schDrc": [],
+  "pcbDrc": [
+    {
+      "name": "Connection Error",
+      "list": [
+        {
+          "name": "GND",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): SW2_3"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err0",
+                  "position": {
+                    "x": 241.2,
+                    "y": 34.1
+                  },
+                  "name": "Common",
+                  "obj1": "e69e72b114d418e4e3",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): SW2_3"
+                }
+              },
+              "objs": [
+                "e69e72b114d418e4e3"
+              ],
+              "globalIndex": "err0",
+              "pos": {
+                "x": 241.2,
+                "y": 34.1
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): SW2_4"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err1",
+                  "position": {
+                    "x": 266.8,
+                    "y": 34.1
+                  },
+                  "name": "Common",
+                  "obj1": "e69e72b114d418e4e4",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): SW2_4"
+                }
+              },
+              "objs": [
+                "e69e72b114d418e4e4"
+              ],
+              "globalIndex": "err1",
+              "pos": {
+                "x": 266.8,
+                "y": 34.1
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): SW1_3"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err2",
+                  "position": {
+                    "x": 147.2,
+                    "y": 34.1
+                  },
+                  "name": "Common",
+                  "obj1": "5e115196f0a302b3e3",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): SW1_3"
+                }
+              },
+              "objs": [
+                "5e115196f0a302b3e3"
+              ],
+              "globalIndex": "err2",
+              "pos": {
+                "x": 147.2,
+                "y": 34.1
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): SW1_4"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err3",
+                  "position": {
+                    "x": 172.8,
+                    "y": 34.1
+                  },
+                  "name": "Common",
+                  "obj1": "5e115196f0a302b3e4",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): SW1_4"
+                }
+              },
+              "objs": [
+                "5e115196f0a302b3e4"
+              ],
+              "globalIndex": "err3",
+              "pos": {
+                "x": 172.8,
+                "y": 34.1
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): U1_38"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err4",
+                  "position": {
+                    "x": 93,
+                    "y": 194
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee38",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): U1_38"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee38"
+              ],
+              "globalIndex": "err4",
+              "pos": {
+                "x": 93,
+                "y": 194
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): C1_2"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err5",
+                  "position": {
+                    "x": 132,
+                    "y": 164
+                  },
+                  "name": "Common",
+                  "obj1": "d25aa903ab1ed416e2",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): C1_2"
+                }
+              },
+              "objs": [
+                "d25aa903ab1ed416e2"
+              ],
+              "globalIndex": "err5",
+              "pos": {
+                "x": 132,
+                "y": 164
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): U1_13"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err6",
+                  "position": {
+                    "x": 23,
+                    "y": 94
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee13",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): U1_13"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee13"
+              ],
+              "globalIndex": "err6",
+              "pos": {
+                "x": 23,
+                "y": 94
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): U1_8"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err7",
+                  "position": {
+                    "x": 23,
+                    "y": 144
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee8",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): U1_8"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee8"
+              ],
+              "globalIndex": "err7",
+              "pos": {
+                "x": 23,
+                "y": 144
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): U1_23"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err8",
+                  "position": {
+                    "x": 93,
+                    "y": 44
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee23",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): U1_23"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee23"
+              ],
+              "globalIndex": "err8",
+              "pos": {
+                "x": 93,
+                "y": 44
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): U1_28"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err9",
+                  "position": {
+                    "x": 93,
+                    "y": 94
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee28",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): U1_28"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee28"
+              ],
+              "globalIndex": "err9",
+              "pos": {
+                "x": 93,
+                "y": 94
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): U1_18"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err10",
+                  "position": {
+                    "x": 23,
+                    "y": 44
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee18",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): U1_18"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee18"
+              ],
+              "globalIndex": "err10",
+              "pos": {
+                "x": 23,
+                "y": 44
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): U1_3"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err11",
+                  "position": {
+                    "x": 23,
+                    "y": 194
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee3",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): U1_3"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee3"
+              ],
+              "globalIndex": "err11",
+              "pos": {
+                "x": 23,
+                "y": 194
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(GND): J1_2"
+              },
+              "isFree": false,
+              "net": "GND",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err12",
+                  "position": {
+                    "x": 199,
+                    "y": 181
+                  },
+                  "name": "Common",
+                  "obj1": "7710802014b5bc76e2",
+                  "obj1Type": "TH Pad",
+                  "net": "GND",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(GND): J1_2"
+                }
+              },
+              "objs": [
+                "7710802014b5bc76e2"
+              ],
+              "globalIndex": "err12",
+              "pos": {
+                "x": 199,
+                "y": 181
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|GND"
+            }
+          ],
+          "doNotTranslate": true,
+          "count": 13,
+          "title": "GND (13)",
+          "visible": true
+        },
+        {
+          "name": "KEY_B",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(KEY_B): SW2_1"
+              },
+              "isFree": false,
+              "net": "KEY_B",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err13",
+                  "position": {
+                    "x": 241.2,
+                    "y": 51.9
+                  },
+                  "name": "Common",
+                  "obj1": "e69e72b114d418e4e1",
+                  "obj1Type": "TH Pad",
+                  "net": "KEY_B",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(KEY_B): SW2_1"
+                }
+              },
+              "objs": [
+                "e69e72b114d418e4e1"
+              ],
+              "globalIndex": "err13",
+              "pos": {
+                "x": 241.2,
+                "y": 51.9
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|KEY_B"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(KEY_B): SW2_2"
+              },
+              "isFree": false,
+              "net": "KEY_B",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err14",
+                  "position": {
+                    "x": 266.8,
+                    "y": 51.9
+                  },
+                  "name": "Common",
+                  "obj1": "e69e72b114d418e4e2",
+                  "obj1Type": "TH Pad",
+                  "net": "KEY_B",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(KEY_B): SW2_2"
+                }
+              },
+              "objs": [
+                "e69e72b114d418e4e2"
+              ],
+              "globalIndex": "err14",
+              "pos": {
+                "x": 266.8,
+                "y": 51.9
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|KEY_B"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(KEY_B): U1_21"
+              },
+              "isFree": false,
+              "net": "KEY_B",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err15",
+                  "position": {
+                    "x": 93,
+                    "y": 24
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee21",
+                  "obj1Type": "TH Pad",
+                  "net": "KEY_B",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(KEY_B): U1_21"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee21"
+              ],
+              "globalIndex": "err15",
+              "pos": {
+                "x": 93,
+                "y": 24
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|KEY_B"
+            }
+          ],
+          "doNotTranslate": true,
+          "count": 3,
+          "title": "KEY_B (3)",
+          "visible": true
+        },
+        {
+          "name": "KEY_A",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(KEY_A): SW1_1"
+              },
+              "isFree": false,
+              "net": "KEY_A",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err16",
+                  "position": {
+                    "x": 147.2,
+                    "y": 51.9
+                  },
+                  "name": "Common",
+                  "obj1": "5e115196f0a302b3e1",
+                  "obj1Type": "TH Pad",
+                  "net": "KEY_A",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(KEY_A): SW1_1"
+                }
+              },
+              "objs": [
+                "5e115196f0a302b3e1"
+              ],
+              "globalIndex": "err16",
+              "pos": {
+                "x": 147.2,
+                "y": 51.9
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|KEY_A"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(KEY_A): SW1_2"
+              },
+              "isFree": false,
+              "net": "KEY_A",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err17",
+                  "position": {
+                    "x": 172.8,
+                    "y": 51.9
+                  },
+                  "name": "Common",
+                  "obj1": "5e115196f0a302b3e2",
+                  "obj1Type": "TH Pad",
+                  "net": "KEY_A",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(KEY_A): SW1_2"
+                }
+              },
+              "objs": [
+                "5e115196f0a302b3e2"
+              ],
+              "globalIndex": "err17",
+              "pos": {
+                "x": 172.8,
+                "y": 51.9
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|KEY_A"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(KEY_A): U1_22"
+              },
+              "isFree": false,
+              "net": "KEY_A",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err18",
+                  "position": {
+                    "x": 93,
+                    "y": 34
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee22",
+                  "obj1Type": "TH Pad",
+                  "net": "KEY_A",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(KEY_A): U1_22"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee22"
+              ],
+              "globalIndex": "err18",
+              "pos": {
+                "x": 93,
+                "y": 34
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|KEY_A"
+            }
+          ],
+          "doNotTranslate": true,
+          "count": 3,
+          "title": "KEY_A (3)",
+          "visible": true
+        },
+        {
+          "name": "SDA",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(SDA): J1_4"
+              },
+              "isFree": false,
+              "net": "SDA",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err19",
+                  "position": {
+                    "x": 219,
+                    "y": 181
+                  },
+                  "name": "Common",
+                  "obj1": "7710802014b5bc76e4",
+                  "obj1Type": "TH Pad",
+                  "net": "SDA",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(SDA): J1_4"
+                }
+              },
+              "objs": [
+                "7710802014b5bc76e4"
+              ],
+              "globalIndex": "err19",
+              "pos": {
+                "x": 219,
+                "y": 181
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|SDA"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(SDA): R2_1"
+              },
+              "isFree": false,
+              "net": "SDA",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err20",
+                  "position": {
+                    "x": 229,
+                    "y": 201
+                  },
+                  "name": "Common",
+                  "obj1": "252ef8f62b4cc312e1",
+                  "obj1Type": "TH Pad",
+                  "net": "SDA",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(SDA): R2_1"
+                }
+              },
+              "objs": [
+                "252ef8f62b4cc312e1"
+              ],
+              "globalIndex": "err20",
+              "pos": {
+                "x": 229,
+                "y": 201
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|SDA"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(SDA): U1_26"
+              },
+              "isFree": false,
+              "net": "SDA",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err21",
+                  "position": {
+                    "x": 93,
+                    "y": 74
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee26",
+                  "obj1Type": "TH Pad",
+                  "net": "SDA",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(SDA): U1_26"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee26"
+              ],
+              "globalIndex": "err21",
+              "pos": {
+                "x": 93,
+                "y": 74
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|SDA"
+            }
+          ],
+          "doNotTranslate": true,
+          "count": 3,
+          "title": "SDA (3)",
+          "visible": true
+        },
+        {
+          "name": "SCL",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(SCL): R1_2"
+              },
+              "isFree": false,
+              "net": "SCL",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err22",
+                  "position": {
+                    "x": 161,
+                    "y": 201
+                  },
+                  "name": "Common",
+                  "obj1": "6cac6e5e5bc2e891e2",
+                  "obj1Type": "TH Pad",
+                  "net": "SCL",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(SCL): R1_2"
+                }
+              },
+              "objs": [
+                "6cac6e5e5bc2e891e2"
+              ],
+              "globalIndex": "err22",
+              "pos": {
+                "x": 161,
+                "y": 201
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|SCL"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(SCL): J1_3"
+              },
+              "isFree": false,
+              "net": "SCL",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err23",
+                  "position": {
+                    "x": 209,
+                    "y": 181
+                  },
+                  "name": "Common",
+                  "obj1": "7710802014b5bc76e3",
+                  "obj1Type": "TH Pad",
+                  "net": "SCL",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(SCL): J1_3"
+                }
+              },
+              "objs": [
+                "7710802014b5bc76e3"
+              ],
+              "globalIndex": "err23",
+              "pos": {
+                "x": 209,
+                "y": 181
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|SCL"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(SCL): U1_27"
+              },
+              "isFree": false,
+              "net": "SCL",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err24",
+                  "position": {
+                    "x": 93,
+                    "y": 84
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee27",
+                  "obj1Type": "TH Pad",
+                  "net": "SCL",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(SCL): U1_27"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee27"
+              ],
+              "globalIndex": "err24",
+              "pos": {
+                "x": 93,
+                "y": 84
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|SCL"
+            }
+          ],
+          "doNotTranslate": true,
+          "count": 3,
+          "title": "SCL (3)",
+          "visible": true
+        },
+        {
+          "name": "3V3",
+          "list": [
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(3V3): R1_1"
+              },
+              "isFree": false,
+              "net": "3V3",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err25",
+                  "position": {
+                    "x": 131,
+                    "y": 201
+                  },
+                  "name": "Common",
+                  "obj1": "6cac6e5e5bc2e891e1",
+                  "obj1Type": "TH Pad",
+                  "net": "3V3",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(3V3): R1_1"
+                }
+              },
+              "objs": [
+                "6cac6e5e5bc2e891e1"
+              ],
+              "globalIndex": "err25",
+              "pos": {
+                "x": 131,
+                "y": 201
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|3V3"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(3V3): C1_1"
+              },
+              "isFree": false,
+              "net": "3V3",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err26",
+                  "position": {
+                    "x": 132,
+                    "y": 174
+                  },
+                  "name": "Common",
+                  "obj1": "d25aa903ab1ed416e1",
+                  "obj1Type": "TH Pad",
+                  "net": "3V3",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(3V3): C1_1"
+                }
+              },
+              "objs": [
+                "d25aa903ab1ed416e1"
+              ],
+              "globalIndex": "err26",
+              "pos": {
+                "x": 132,
+                "y": 174
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|3V3"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(3V3): U1_36"
+              },
+              "isFree": false,
+              "net": "3V3",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err27",
+                  "position": {
+                    "x": 93,
+                    "y": 174
+                  },
+                  "name": "Common",
+                  "obj1": "197c22bffe2d8b2ee36",
+                  "obj1Type": "TH Pad",
+                  "net": "3V3",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(3V3): U1_36"
+                }
+              },
+              "objs": [
+                "197c22bffe2d8b2ee36"
+              ],
+              "globalIndex": "err27",
+              "pos": {
+                "x": 93,
+                "y": 174
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|3V3"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(3V3): J1_1"
+              },
+              "isFree": false,
+              "net": "3V3",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err28",
+                  "position": {
+                    "x": 189,
+                    "y": 181
+                  },
+                  "name": "Common",
+                  "obj1": "7710802014b5bc76e1",
+                  "obj1Type": "TH Pad",
+                  "net": "3V3",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(3V3): J1_1"
+                }
+              },
+              "objs": [
+                "7710802014b5bc76e1"
+              ],
+              "globalIndex": "err28",
+              "pos": {
+                "x": 189,
+                "y": 181
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|3V3"
+            },
+            {
+              "visible": true,
+              "errorType": "Connection Error",
+              "errorObjType": "TH Pad",
+              "ruleName": "Common",
+              "obj1": {
+                "typeName": "TH Pad",
+                "suffix": "(3V3): R2_2"
+              },
+              "isFree": false,
+              "net": "3V3",
+              "explanation": {
+                "str": "{obj1} is disconnected from other objects of the same network",
+                "param": {
+                  "obj1": "Object 1",
+                  "type": "ConnectError"
+                },
+                "errData": {
+                  "globalIndex": "err29",
+                  "position": {
+                    "x": 259,
+                    "y": 201
+                  },
+                  "name": "Common",
+                  "obj1": "252ef8f62b4cc312e2",
+                  "obj1Type": "TH Pad",
+                  "net": "3V3",
+                  "isFree": false,
+                  "layerIds": [
+                    12
+                  ],
+                  "errorType": "No Connection",
+                  "obj1Suffix": "(3V3): R2_2"
+                }
+              },
+              "objs": [
+                "252ef8f62b4cc312e2"
+              ],
+              "globalIndex": "err29",
+              "pos": {
+                "x": 259,
+                "y": 201
+              },
+              "parentId": "DRCTab|_|Errors|_|Connection Error|_|3V3"
+            }
+          ],
+          "doNotTranslate": true,
+          "count": 5,
+          "title": "3V3 (5)",
+          "visible": true
+        }
+      ],
+      "visible": true,
+      "count": 30,
+      "title": [
+        "Connection Error",
+        "(30)"
+      ]
+    }
+  ],
+  "rat": {
+    "items": [
+      {
+        "primitiveId": "rate69e72b114d418e4e3e69e72b114d418e4e4",
+        "net": "GND",
+        "startId": "e69e72b114d418e4e3",
+        "endId": "e69e72b114d418e4e4",
+        "start": {
+          "x": 2412,
+          "y": 341
+        },
+        "end": {
+          "x": 2668,
+          "y": 341
+        },
+        "length": 256.0000000000002,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat5e115196f0a302b3e35e115196f0a302b3e4",
+        "net": "GND",
+        "startId": "5e115196f0a302b3e3",
+        "endId": "5e115196f0a302b3e4",
+        "start": {
+          "x": 1472,
+          "y": 341
+        },
+        "end": {
+          "x": 1728,
+          "y": 341
+        },
+        "length": 256.0000000000002,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee38d25aa903ab1ed416e2",
+        "net": "GND",
+        "startId": "197c22bffe2d8b2ee38",
+        "endId": "d25aa903ab1ed416e2",
+        "start": {
+          "x": 930,
+          "y": 1940
+        },
+        "end": {
+          "x": 1320,
+          "y": 1640
+        },
+        "length": 492.0365840057017,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee13197c22bffe2d8b2ee8",
+        "net": "GND",
+        "startId": "197c22bffe2d8b2ee13",
+        "endId": "197c22bffe2d8b2ee8",
+        "start": {
+          "x": 230,
+          "y": 940
+        },
+        "end": {
+          "x": 230,
+          "y": 1440
+        },
+        "length": 500,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee23197c22bffe2d8b2ee28",
+        "net": "GND",
+        "startId": "197c22bffe2d8b2ee23",
+        "endId": "197c22bffe2d8b2ee28",
+        "start": {
+          "x": 930,
+          "y": 440
+        },
+        "end": {
+          "x": 930,
+          "y": 940
+        },
+        "length": 500,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee18197c22bffe2d8b2ee13",
+        "net": "GND",
+        "startId": "197c22bffe2d8b2ee18",
+        "endId": "197c22bffe2d8b2ee13",
+        "start": {
+          "x": 230,
+          "y": 440
+        },
+        "end": {
+          "x": 230,
+          "y": 940
+        },
+        "length": 500,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee8197c22bffe2d8b2ee3",
+        "net": "GND",
+        "startId": "197c22bffe2d8b2ee8",
+        "endId": "197c22bffe2d8b2ee3",
+        "start": {
+          "x": 230,
+          "y": 1440
+        },
+        "end": {
+          "x": 230,
+          "y": 1940
+        },
+        "length": 500,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee235e115196f0a302b3e3",
+        "net": "GND",
+        "startId": "197c22bffe2d8b2ee23",
+        "endId": "5e115196f0a302b3e3",
+        "start": {
+          "x": 930,
+          "y": 440
+        },
+        "end": {
+          "x": 1472,
+          "y": 341
+        },
+        "length": 550.9673311549423,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat5e115196f0a302b3e4e69e72b114d418e4e3",
+        "net": "GND",
+        "startId": "5e115196f0a302b3e4",
+        "endId": "e69e72b114d418e4e3",
+        "start": {
+          "x": 1728,
+          "y": 341
+        },
+        "end": {
+          "x": 2412,
+          "y": 341
+        },
+        "length": 683.9999999999998,
+        "locked": false
+      },
+      {
+        "primitiveId": "ratd25aa903ab1ed416e27710802014b5bc76e2",
+        "net": "GND",
+        "startId": "d25aa903ab1ed416e2",
+        "endId": "7710802014b5bc76e2",
+        "start": {
+          "x": 1320,
+          "y": 1640
+        },
+        "end": {
+          "x": 1990,
+          "y": 1810
+        },
+        "length": 691.2307863514183,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee13197c22bffe2d8b2ee28",
+        "net": "GND",
+        "startId": "197c22bffe2d8b2ee13",
+        "endId": "197c22bffe2d8b2ee28",
+        "start": {
+          "x": 230,
+          "y": 940
+        },
+        "end": {
+          "x": 930,
+          "y": 940
+        },
+        "length": 700,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee3197c22bffe2d8b2ee38",
+        "net": "GND",
+        "startId": "197c22bffe2d8b2ee3",
+        "endId": "197c22bffe2d8b2ee38",
+        "start": {
+          "x": 230,
+          "y": 1940
+        },
+        "end": {
+          "x": 930,
+          "y": 1940
+        },
+        "length": 700,
+        "locked": false
+      },
+      {
+        "primitiveId": "rate69e72b114d418e4e1e69e72b114d418e4e2",
+        "net": "KEY_B",
+        "startId": "e69e72b114d418e4e1",
+        "endId": "e69e72b114d418e4e2",
+        "start": {
+          "x": 2412,
+          "y": 519
+        },
+        "end": {
+          "x": 2668,
+          "y": 519
+        },
+        "length": 256.0000000000002,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee21e69e72b114d418e4e1",
+        "net": "KEY_B",
+        "startId": "197c22bffe2d8b2ee21",
+        "endId": "e69e72b114d418e4e1",
+        "start": {
+          "x": 930,
+          "y": 240
+        },
+        "end": {
+          "x": 2412,
+          "y": 519
+        },
+        "length": 1508.0334876918348,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat5e115196f0a302b3e15e115196f0a302b3e2",
+        "net": "KEY_A",
+        "startId": "5e115196f0a302b3e1",
+        "endId": "5e115196f0a302b3e2",
+        "start": {
+          "x": 1472,
+          "y": 519
+        },
+        "end": {
+          "x": 1728,
+          "y": 519
+        },
+        "length": 256.0000000000002,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee225e115196f0a302b3e1",
+        "net": "KEY_A",
+        "startId": "197c22bffe2d8b2ee22",
+        "endId": "5e115196f0a302b3e1",
+        "start": {
+          "x": 930,
+          "y": 340
+        },
+        "end": {
+          "x": 1472,
+          "y": 519
+        },
+        "length": 570.7933075991692,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat7710802014b5bc76e4252ef8f62b4cc312e1",
+        "net": "SDA",
+        "startId": "7710802014b5bc76e4",
+        "endId": "252ef8f62b4cc312e1",
+        "start": {
+          "x": 2190,
+          "y": 1810
+        },
+        "end": {
+          "x": 2290,
+          "y": 2010
+        },
+        "length": 223.60679774997897,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee267710802014b5bc76e4",
+        "net": "SDA",
+        "startId": "197c22bffe2d8b2ee26",
+        "endId": "7710802014b5bc76e4",
+        "start": {
+          "x": 930,
+          "y": 740
+        },
+        "end": {
+          "x": 2190,
+          "y": 1810
+        },
+        "length": 1653.0275254816538,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat6cac6e5e5bc2e891e27710802014b5bc76e3",
+        "net": "SCL",
+        "startId": "6cac6e5e5bc2e891e2",
+        "endId": "7710802014b5bc76e3",
+        "start": {
+          "x": 1610,
+          "y": 2010
+        },
+        "end": {
+          "x": 2090,
+          "y": 1810
+        },
+        "length": 520,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee276cac6e5e5bc2e891e2",
+        "net": "SCL",
+        "startId": "197c22bffe2d8b2ee27",
+        "endId": "6cac6e5e5bc2e891e2",
+        "start": {
+          "x": 930,
+          "y": 840
+        },
+        "end": {
+          "x": 1610,
+          "y": 2010
+        },
+        "length": 1353.2553343696823,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat6cac6e5e5bc2e891e1d25aa903ab1ed416e1",
+        "net": "3V3",
+        "startId": "6cac6e5e5bc2e891e1",
+        "endId": "d25aa903ab1ed416e1",
+        "start": {
+          "x": 1310,
+          "y": 2010
+        },
+        "end": {
+          "x": 1320,
+          "y": 1740
+        },
+        "length": 270.1851217221259,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat197c22bffe2d8b2ee36d25aa903ab1ed416e1",
+        "net": "3V3",
+        "startId": "197c22bffe2d8b2ee36",
+        "endId": "d25aa903ab1ed416e1",
+        "start": {
+          "x": 930,
+          "y": 1740
+        },
+        "end": {
+          "x": 1320,
+          "y": 1740
+        },
+        "length": 390,
+        "locked": false
+      },
+      {
+        "primitiveId": "ratd25aa903ab1ed416e17710802014b5bc76e1",
+        "net": "3V3",
+        "startId": "d25aa903ab1ed416e1",
+        "endId": "7710802014b5bc76e1",
+        "start": {
+          "x": 1320,
+          "y": 1740
+        },
+        "end": {
+          "x": 1890,
+          "y": 1810
+        },
+        "length": 574.2821606144493,
+        "locked": false
+      },
+      {
+        "primitiveId": "rat7710802014b5bc76e1252ef8f62b4cc312e2",
+        "net": "3V3",
+        "startId": "7710802014b5bc76e1",
+        "endId": "252ef8f62b4cc312e2",
+        "start": {
+          "x": 1890,
+          "y": 1810
+        },
+        "end": {
+          "x": 2590,
+          "y": 2010
+        },
+        "length": 728.0109889280518,
+        "locked": false
+      }
+    ],
+    "hasMore": false,
+    "total": 24
+  },
+  "pours": [],
+  "copper": [],
+  "version": "4.1.140.8cc86230",
+  "mode": "OFFLINE"
+}
