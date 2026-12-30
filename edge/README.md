@@ -62,6 +62,8 @@ VG 包改传 `--order VG`。未布线布局包使用 `--order GV --layout`，应
 
 ## AI 和工程接口
 
+[模型运行记录、完整版本与可复跑命令](assistant/README.md) · [从样例 ZIP 核对 J1 和批量用料](../extension/trace/README.md)
+
 - `external.edgedesk.plan` 只整理需求。遇到未知屏幕、供电或主控，会先追问。`checkScreen` 按本人抄下的四个标记检查当前 PCB。`check` 接受已确认的 GV 或 VG。`locate` 会在定位前重读。`open` 需要已安装并激活扩展的可见客户端。
 - 配套工具目录包含 [Skill 说明](../extension/skill/SKILL.md)。可让支持 Skill 的 Agent 使用构建后的完整 `extension/out/skill` 目录。配合 [官方 easyeda-cli-skill](https://github.com/easyeda/easyeda-cli-skill) 确认正确的客户端和会话。`SID` 代表已明确核实的会话编号，不是登录凭证。下例标记仅适用 GV 教学样例。
 - 电脑可选本地模型提取原文。RP2040 运行轻量节奏分类器，四击产生三个间隔，两类各录两遍。不能据此宣称板上运行 DeepSeek。固件仅接收符合规定的数据帧。未实测 USB 数据口与实体屏幕。

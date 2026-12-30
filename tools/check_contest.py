@@ -1,0 +1,80 @@
+"""Offline evidence checks for the EdgeDesk entry. No UI, model calls, or uploads."""
+import hashlib
+import json
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+EXT = ROOT / "extension"
+PAGE = ROOT / "docs" / "edgedesk"
+TOPIC = "#嘉立创EDA AI生态热身赛"
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def text(path):
+    return path.read_text(encoding="utf-8")
+
+
+def verify_sources():
+    meta = json.loads(text(EXT / "extension.json"))
+    version = meta["version"]
+    binary = PAGE / f"EdgeDesk-{version}.eext"
+    with zipfile.ZipFile(binary) as package:
+        need(package.testzip() is None, "插件压缩包校验失败")
+        need(meta == json.loads(package.read("extension.json")), "安装包清单与源码不符")
+        need(TOPIC in package.read("README.md").decode("utf-8"), "扩展说明缺少话题")
+    for path in (ROOT / "README.md", ROOT / "目标验收表.md", ROOT / "edge/README.md",
+                 ROOT / "edge/目标验收表.md", EXT / "README.md", EXT / "trace/README.md",
+                 ROOT / "edge/assistant/README.md"):
+        doc = text(path)
+        if path.parent == ROOT or path.parent == ROOT / "edge":
+            need(TOPIC in doc, f"{path.name} 缺少完整话题")
+        for link in re.findall(r'\]\(([^)\s]+)\)', doc):
+            if link.startswith(("https:", "http:", "#", "mailto:")):
+                continue
+            target = (path.parent / link.split("#", 1)[0]).resolve()
+            need(target.is_relative_to(ROOT) and target.exists(), f"{path.name} 本地链接无效 {link}")
+    for line in text(PAGE / "SHA256SUMS.txt").splitlines():
+        expected, file = line.split("  ", 1)
+        need(Path(file).name == file and hashlib.sha256((PAGE / file).read_bytes()).hexdigest()
+             == expected, f"{file} 摘要不符")
+    print(f"EdgeDesk {version} · 插件、中文说明、验收表及本地链接一致", flush=True)
+
+
+def run():
+    verify_sources()
+    node = shutil.which("node")
+    npm = shutil.which("npm.cmd" if sys.platform == "win32" else "npm")
+    need(node and npm and (EXT / "node_modules/jszip").is_dir(),
+         "先安装 Node.js 22.14 或 24 系列，再运行 npm --prefix extension ci")
+    python = [sys.executable, "-B", "-X", "utf8"]
+    steps = [
+        ("构建本机扩展", [npm, "--prefix", "extension", "run", "build"]),
+        ("安装包结构", [npm, "--prefix", "extension", "run", "check:package"]),
+        ("插件和样例", [npm, "--prefix", "extension", "test"]),
+        ("固件与工程", [*python, "-m", "unittest", "discover", "-s", "edge/tests"]),
+        ("装配条件与工单复算", [node, "--test", "extension/trace/compare.test.mjs"]),
+        ("两组已保存模型输出", [node, "edge/assistant/evaluate.mjs"]),
+        ("页面与插件重新构建的一致性", [node, "extension/trace/publish.mjs", "--check"]),
+        ("原立项目标与回归", [*python, "tools/check_all.py"]),
+    ]
+    for i, (name, cmd) in enumerate(steps, 1):
+        print(f"\n[{i}/{len(steps)}] {name}", flush=True)
+        result = subprocess.run(cmd, cwd=ROOT, stdin=subprocess.DEVNULL)
+        need(result.returncode == 0, f"{name} 未通过，退出值 {result.returncode}")
+    print("离线复核完成。未读取当前编辑器、重新推理、验证实物或提交作品。")
+
+
+if __name__ == "__main__":
+    try:
+        run()
+    except (OSError, KeyError, ValueError, zipfile.BadZipFile) as err:
+        sys.exit("离线复核中止 · " + str(err))

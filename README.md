@@ -1,10 +1,56 @@
-# 换线尺 ReelPlan
+# EdgeDesk · 我的第一块 AI 板
+
+嘉立创 EDA 专业版扩展　·　换线尺 ReelPlan　·　工具生态赛道
+
+#嘉立创EDA AI生态热身赛
+
+**画完第一块小屏名牌，怎么知道手里的屏能不能插？** 这个工程没有飞线，PCB 设计规则检查也没有报错。把核对条件换成电源和地顺序相反的屏幕，58 个焊盘中有 2 个不相符。EdgeDesk 指到接口 J1 的第 1、2 脚。
+
+[下载 1.3.0 插件](docs/edgedesk/EdgeDesk-1.3.0.eext) · [五种装配条件在线复核](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/) · [定制自己的名牌](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/EdgeDesk.html) · [目标验收表](目标验收表.md) · [真实工程和命令](edge/README.md)
+
+[![小宇 YU-01 载板的专业版 PCB 导出。右上方 J1 的第一个焊盘为方形。](edge/acceptance/GV/pcb.png)](edge/acceptance/GV/)
+
+### 第一次使用
+
+1. 在专业版桌面客户端打开「扩展管理器」，导入上面的 `.eext` 文件并启用。可勾选“显示在顶部菜单”。实测环境为 Windows 和专业版 4.1.140。使用入口无需 API 密钥。[安装说明](extension/README.md)
+2. 在首页或 PCB 页选「EdgeDesk → 定制我的 AI 板…」。输入姓名与板号，画一个 16 × 16 点阵图案，录制两种敲击节奏。确认屏幕与布局后，可导出可编辑的嘉立创 EDA 工程和固件。只想核对样例，也能直接下载下面的工程。
+3. 完整解压，保留相邻文件夹，在专业版打开 EDA 目录下的 `.eprj3` 并进入 PCB 页。选「EdgeDesk → 新手自检 · 读取当前 PCB…」。正视屏幕、排针朝上，按独立资料抄录四个实际标记。若有差异，先定位 J1、核对实物。电压与尺寸需要另查。
+4. 未装专业版也可以打开源码包里的 [离线工程复核页](docs/edgedesk/index.html)。切换脚序和料号，观察两类问题如何分别出现。页面读取包内工程文件，飞线及 DRC 取自专业版存档。桌面插件会读取当前 PCB。
+
+### 三份可运行案例
+
+源码在仓库根目录运行。需要 Node.js 22.14 或 24 系列、npm 和 Python 3.10+。首次安装依赖需联网。下表的 Node 命令在安装依赖后即可离线执行，Python 命令另外需要专业版和匹配的 CLI。Windows 可用 `npm.cmd`。
+
+~~~console
+npm --prefix extension ci
+python -B -X utf8 tools/check_contest.py
+~~~
+
+| 工程 | 本地复核命令 | 应观察到的结果 |
+|---|---|---|
+| [小宇 · 布线版](edge/acceptance/GV/EdgeDesk-YU-01-GV-routed-3eefe8.zip) | `node extension/trace/order.mjs GV 17 ED-OLED-GV "VCC GND SCL SDA"` | 原始编号相符，脚序相反。56/58，POWER_HOLD，模拟 17 个 J1 需复查，退出 3。 |
+| [小宇 · 布局版](edge/acceptance/layout/EdgeDesk-YU-01-GV-layout-3eefe8.zip) | `node extension/trace/order.mjs layout 17 ED-OLED-GV "GND VCC SCL SDA"` | 58/58，仍然只有布局。0 段走线，存档 24 条飞线，退出 3。 |
+| [小夏 · 另一脚序](edge/acceptance/VG/EdgeDesk-SUN-2-VG-routed-a2b1ca.zip) | `node extension/trace/order.mjs VG 17 ED-OLED-VG "VCC GND SCL SDA"` | 58/58，54 段走线，存档 0 条飞线，REVIEW_ONLY，退出 0。 |
+
+退出 3 为预期拦截。退出 0 表示这项复核完成，实物仍需验证。[批量复算与错误记录](extension/trace/README.md)有整批计数、复算命令和输入限制。重新读取三份工程可运行 `python -B -X utf8 edge/acceptance/live.py --sample all`，程序只打开新建的临时副本。
+
+### 模型、适用范围和原立项目标
+
+电脑端可选 [DeepSeek 与 Qwen3 文字助手](edge/assistant/README.md)。板端固件通过四次敲击的三个间隔区分两种个人节奏。开发板不运行大语言模型。ED-01A 是 Pico H 与指定四针 SSD1306 的通孔载板。当前完成工程回读、主机端固件测试与样例复核，尚未打样、焊接、上电或取得量产结论。
+
+[原始立项](docs/goals.md)关注多板换线和错料追溯。EdgeDesk 把核对范围往前延伸到新手选屏和试制前的 J1 复核。两份布线工程的 J1 中心坐标相同，领料编号和电源脚序不同。试验板的通孔后装和下面的贴片机排程是两套不同的验证场景，模拟板数不能当作实际产量。
+
+---
+
+## 原立项与早期演示 · 换线尺 ReelPlan
+
+本节视频展示多板排程与工程核对台。EdgeDesk 的实际功能请以上方工程、安装包和本版验收表为准。
 
 **一台贴片机接连做几款板，先做哪一单？如果第三槽扫错一盘，哪些板、哪些位号要复查？**
 
 换线尺从嘉立创 EDA 专业版的 BOM 与贴片坐标出发，保留原始料号，联合安排工单顺序和供料器槽位。交付给现场的是逐槽动作单、能点回原表的中文报告，以及能脱离排程器运行的回放脚本。
 
-[免安装试算第 3 槽](https://toyeerq-glitch.github.io/reelplan-eda/desk/try.html)　·　[新版 117 秒演示](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html)　·　[原版演示视频](https://toyeerq-glitch.github.io/reelplan-eda/)　·　[目标验收表](docs/acceptance.md)　·　[两份 EDA 工程](hardware/README.md)　·　[模型实测](docs/models.md)　·　[复核 Skill](skills/reelplan/SKILL.md)
+[免安装试算第 3 槽](https://toyeerq-glitch.github.io/reelplan-eda/desk/try.html)　·　[1.1 版 117 秒演示](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html)　·　[原版演示视频](https://toyeerq-glitch.github.io/reelplan-eda/)　·　[目标验收表](docs/acceptance.md)　·　[两份 EDA 工程](hardware/README.md)　·　[模型实测](docs/models.md)　·　[复核 Skill](skills/reelplan/SKILL.md)
 
 工具生态赛道　#嘉立创EDA AI生态热身赛
 
@@ -12,11 +58,11 @@
 
 [00:11 从工程导出](https://toyeerq-glitch.github.io/reelplan-eda/?t=11) · [01:01 同封装错料](https://toyeerq-glitch.github.io/reelplan-eda/?t=61) · [01:21 只改 R1](https://toyeerq-glitch.github.io/reelplan-eda/?t=81) · [01:47 同序少装一盘](https://toyeerq-glitch.github.io/reelplan-eda/?t=107) · [02:35 独立回放](https://toyeerq-glitch.github.io/reelplan-eda/?t=155) · [视频文件](docs/media/demo.mp4) · [中文字幕](docs/media/demo.vtt)
 
-## 新版工程核对台
+## 1.1 工程核对台
 
 **第 3 槽明明已经扫对，改完 R1 为什么还要查？** 原来 R1 和 R2 共用一盘。A2 只改了 R1，坐标表和 14 个引脚的网络分组都没变。按旧单备料，10 块板就会缺 10 颗新料。核对台从工程版本追到旧工单和每次扫码，分开列出换料的 R1 和保留原料的 R2。
 
-[打开五份交互记录](https://toyeerq-glitch.github.io/reelplan-eda/desk/index.html)　·　[1 分 57 秒新版演示](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html)　·　[完整复验与模型设置](docs/desk.md)　·　[原版归档](https://github.com/toyeerq-glitch/reelplan-eda/releases/tag/v1.0.0)
+[打开五份交互记录](https://toyeerq-glitch.github.io/reelplan-eda/desk/index.html)　·　[1 分 57 秒工程核对台演示](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html)　·　[完整复验与模型设置](docs/desk.md)　·　[原版归档](https://github.com/toyeerq-glitch/reelplan-eda/releases/tag/v1.0.0)
 
 [![工程核对台，读入 555 呼吸灯并检查 Type-C 交付要求](docs/media/desk-poster.jpg)](https://toyeerq-glitch.github.io/reelplan-eda/desk/video.html)
 
