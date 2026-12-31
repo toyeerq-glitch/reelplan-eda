@@ -165,7 +165,16 @@ export function readSavedBoard(text) {
     );
     fileNets.set(point, b.padNet);
   }
-  const traces = by(pcb, 'LINE').filter((x) => [1, 2].includes(x.b.layerId)).length;
+  const enabled = by(pcb, 'LAYER')
+    .filter((x) => x.b.use === true && ['TOP', 'BOTTOM', 'SIGNAL', 'POWER'].includes(x.b.layerType))
+    .map((x) => x.b.layerId)
+    .sort((a, b) => a - b);
+  const traces = by(pcb, 'LINE').filter(
+    (x) => [1, 2].includes(x.b.layerId) || (x.b.layerId >= 15 && x.b.layerId <= 44)
+  ).length;
+  const physical = by(pcb, 'LAYER_PHYS')
+    .map((x) => [JSON.parse(x.id)[1], x.b.zIndex, x.b.thickness, x.b.material])
+    .sort((a, b) => a[1] - b[1]);
   const copper = pcb.rows.filter(
     (r) =>
       ['LINE', 'VIA', 'POUR', 'POURED', 'FILL', 'ARC', 'PAD', 'REGION', 'TRACK'].includes(r.type) ||
@@ -177,6 +186,8 @@ export function readSavedBoard(text) {
     fileNets,
     traces,
     hasFill: by(pcb, 'POURED').length > 0,
+    copperLayers: enabled.length,
+    stackPattern: digest([enabled, physical]),
     pattern: groupDigest(copper),
     id: hash(text).slice(0, 12),
   };
@@ -237,9 +248,10 @@ export function checkSavedBoard(text, reference, marks) {
   }
   if (board.refs.size !== 7 || board.pads.size !== 58 || board.fileNets.size !== 58)
     issues.push('元件、焊盘或网络记录数量与参考板不同');
-  const wiring = board.pattern === standard.pattern;
+  const wiring = board.pattern === standard.pattern && board.stackPattern === standard.stackPattern;
   const unrouted = board.traces === 0 && !board.hasFill;
-  if (!wiring) issues.push(unrouted ? '未发现参考走线和铺铜' : '走线、板框或覆铜与参考工程不同');
+  if (!wiring)
+    issues.push(unrouted ? '未发现参考走线和铺铜' : '叠层、走线、板框或覆铜与参考工程不同');
   const power = j1.slice(0, 2).some((v) => !v.exact);
   const switched = power && j1[0].net === j1[1].want && j1[1].net === j1[0].want;
   let code = 'FILE_MATCH',
@@ -248,7 +260,8 @@ export function checkSavedBoard(text, reference, marks) {
   if (j1.some((p) => !p.placementOK)) {
     code = 'PLACEMENT_HOLD';
     headline = 'J1 缺失或安装方向、位置异常';
-    next = '暂停装配。将元件面朝上，核对 J1 所在板面、方形第 1 脚和插座朝向。修正工程后重新保存并检查。';
+    next =
+      '暂停装配。将元件面朝上，核对 J1 所在板面、方形第 1 脚和插座朝向。修正工程后重新保存并检查。';
   } else if (power) {
     code = 'POWER_HOLD';
     headline = switched ? 'J1 第 1、2 脚的电源与地相反' : 'J1 电源脚不匹配';
@@ -259,18 +272,21 @@ export function checkSavedBoard(text, reference, marks) {
   } else if (j1.some((v) => !v.exact)) {
     code = 'SIGNAL_HOLD';
     headline = 'J1 的信号脚需要核对';
-    next = '对照屏幕的时钟 SCL 和数据 SDA，定位 J1 第 3、4 脚。修正原理图并同步 PCB 后重新保存检查。';
+    next =
+      '对照屏幕的时钟 SCL 和数据 SDA，定位 J1 第 3、4 脚。修正原理图并同步 PCB 后重新保存检查。';
   } else if (matched !== 58 || issues.length > (wiring ? 0 : 1)) {
     code = 'BOARD_HOLD';
     headline = '元件或焊盘和参考设计不同';
-    next = '按下方位号检查原理图、封装和位置。主动改过设计也需要重新验证，保存新副本后再选文件检查。';
+    next =
+      '按下方位号检查原理图、封装和位置。主动改过设计也需要重新验证，保存新副本后再选文件检查。';
   } else if (unrouted) {
     code = 'LAYOUT_ONLY';
     headline = '只有布局，尚未布线';
-    next = '先用原尺寸纸样核对接口、按钮和屏幕位置。确认完成后下载布线版，再选布线版的 .epcb2 文件。';
+    next =
+      '先用原尺寸纸样核对接口、按钮和屏幕位置。确认完成后下载布线版，再选布线版的 .epcb2 文件。';
   } else if (!wiring) {
     code = 'WIRING_CHANGED';
-    headline = '走线、板框或覆铜已有变动';
+    headline = '叠层、走线、板框或覆铜已有变动';
     next = '变化可能是有意改版。请在专业版复查铺铜、飞线和 DRC，并用 verify.py 复核修改后的副本。';
   }
   return {
@@ -283,6 +299,7 @@ export function checkSavedBoard(text, reference, marks) {
     misses,
     j1,
     traces: board.traces,
+    copperLayers: board.copperLayers,
     wiring,
     source: board.id,
     liveCheck: false,

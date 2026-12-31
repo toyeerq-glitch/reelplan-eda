@@ -8,6 +8,8 @@ export async function collect() {
   const files = new JSZip(),
     tracks = {},
     layouts = {},
+    six = {},
+    projection = {},
     evidence = {},
     records = {};
   const add = (name, b) =>
@@ -25,12 +27,32 @@ export async function collect() {
       report.ratlines
     )
       throw Error('Missing validated reference ' + order);
-    for (const stage of ['routed', 'layout']) {
-      const base = (stage === 'routed' ? 'templates' : 'layouts') + '/' + order + '/';
-      const filesIn = json(
-        (stage === 'routed' ? 'evidence' : 'draft-evidence') + '/' + order + '/report.json'
-      ).sourceSHA256;
+    for (const stage of ['routed', 'layout', 'six']) {
+      const base =
+        { routed: 'templates', layout: 'layouts', six: 'six' }[stage] + '/' + order + '/';
+      const kit = json(
+        { routed: 'evidence', layout: 'draft-evidence', six: 'six' }[stage] +
+          '/' +
+          order +
+          '/report.json'
+      );
+      const filesIn = kit.sourceSHA256;
       if (stage === 'layout') layouts[order] = filesIn;
+      if (stage === 'six') {
+        if (
+          kit.status !== 'SIX_LAYER_LAB_CHECKED' ||
+          kit.pads !== 58 ||
+          kit.traces !== 19 ||
+          kit.copperIds.join() !== '1,15,16,17,18,2' ||
+          kit.ratlines ||
+          kit.pcbDrcGroups ||
+          kit.schDrc
+        )
+          throw Error('Missing verified learning board');
+        six[order] = kit;
+        projection[order] = { pads: json(base + 'projection.json') };
+        if (projection[order].pads.length !== kit.pads) throw Error('Missing pad geometry');
+      }
       for (const [name, want] of Object.entries(filesIn)) {
         if (!/^[\w./-]+$/.test(name) || name.includes('..')) throw Error(name);
         const b = fs.readFileSync(at(base + name));
@@ -40,14 +62,17 @@ export async function collect() {
         if (!name.endsWith('.epcb2') || stage === 'layout') continue;
         const lines = b.toString('utf8').split(/\r?\n/).filter(Boolean);
         const last = lines.findLastIndex((s) => s.startsWith('{"type":"DOCHEAD"'));
-        tracks[order] = lines
+        const paths = lines
           .slice(last)
           .filter((s) => s.startsWith('{"type":"LINE"'))
           .map((s) => {
             const v = JSON.parse(s.split('||')[1].slice(0, -1));
-            return [v.layerId, v.startX, v.startY, v.endX, v.endY, v.width];
+            const a = [v.layerId, v.startX, v.startY, v.endX, v.endY, v.width];
+            return stage === 'six' ? [...a, v.netName] : a;
           });
-        if (tracks[order].length !== report.traces) throw Error('Layout differs from report');
+        if (paths.length !== kit.traces) throw Error('Layout differs from report');
+        if (stage === 'six') projection[order].paths = paths;
+        else tracks[order] = paths;
       }
     }
     for (const name of [
@@ -77,6 +102,8 @@ export async function collect() {
     }),
     tracks,
     layouts,
+    six,
+    projection,
     evidence,
     records,
   };

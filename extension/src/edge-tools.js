@@ -1,6 +1,7 @@
 import { plan, pins, release } from './intent.js';
 import { capture, locate } from './eda.js';
 import { digest } from './hash.js';
+import { readStack } from './stack.js';
 import { readLegends } from './self-check.js';
 import { install as assembly } from './tools.js';
 
@@ -71,7 +72,11 @@ function normalize(p, k) {
     throw Error('只接收工具定义中的参数');
   for (const f of help[k].params) {
     if (!(f.name in p) && !f.required) continue;
-    if (typeof p[f.name] !== f.type || p[f.name] == null || (f.type === 'string' && !p[f.name].trim()))
+    if (
+      typeof p[f.name] !== f.type ||
+      p[f.name] == null ||
+      (f.type === 'string' && !p[f.name].trim())
+    )
       throw Error('参数不正确 ' + f.name);
   }
   if (p.order !== undefined && !['GV', 'VG'].includes(p.order))
@@ -135,7 +140,7 @@ function padMatches(ref, n, net, p) {
 function geometry(parts) {
   return parts.map((p) => [p.ref, p.pads?.slice().sort((a, b) => Number(a.n) - Number(b.n))]);
 }
-export function compareBoard({ record, net, ratlines, groups, ground }, order) {
+export function compareBoard({ record, net, ratlines, groups, ground, stack }, order) {
   if (!['GV', 'VG'].includes(order)) throw Error('请先确认屏幕脚序');
   const issues = [],
     req = expected(order);
@@ -199,7 +204,8 @@ export function compareBoard({ record, net, ratlines, groups, ground }, order) {
   }
   if (groups !== 0) warn('', 'PCB DRC 有 ' + groups + ' 组待核查项');
   if (ratlines !== 0) warn('', '仍有 ' + ratlines + ' 条飞线。布局版不能用于生产');
-  if (!ground) warn('', '未读到底层已填充的 GND 区域');
+  for (const issue of stack?.notes || []) warn('', issue);
+  if (!ground && !stack?.lab) warn('', '未读到底层已填充的 GND 区域');
   const snapshot = digest([
     record.snapshot,
     record.outlines,
@@ -208,6 +214,7 @@ export function compareBoard({ record, net, ratlines, groups, ground }, order) {
     ratlines,
     groups,
     ground,
+    ...(stack ? [stack] : []),
     order,
   ]);
   return {
@@ -222,6 +229,7 @@ export function compareBoard({ record, net, ratlines, groups, ground }, order) {
     ratlines,
     pcbDrcGroups: groups,
     ground,
+    ...(stack ? { stack } : {}),
     issues,
     schematicChecked: false,
     hardwareTested: false,
@@ -252,14 +260,8 @@ export async function boardCheck(api, p) {
   const net = await map(api);
   const drc = await api.pcb_Drc.check(true, false, true);
   const rat = await api.pcb_Document.getRatlines();
-  const pours = await api.pcb_PrimitivePour.getAll();
-  const copper = await api.pcb_PrimitivePoured.getAll();
-  const ground =
-    pours.length === 1 &&
-    copper.length === 1 &&
-    pours[0].getState_Net() === 'GND' &&
-    pours[0].getState_Layer() === 2 &&
-    copper[0].getState_PourPrimitiveId() === pours[0].getState_PrimitiveId();
+  const stack = await readStack(api);
+  const ground = stack.ground;
   if (!Array.isArray(drc) || !Number.isInteger(rat?.total) || rat.total < 0)
     throw Error('未取得完整 DRC 或飞线');
   const after = await capture(api);
@@ -267,12 +269,13 @@ export async function boardCheck(api, p) {
     before.snapshot !== after.snapshot ||
     digest(geometry(before.parts)) !== digest(geometry(after.parts)) ||
     digest(before.outlines) !== digest(after.outlines) ||
-    digest(net) !== digest(await map(api))
+    digest(net) !== digest(await map(api)) ||
+    digest(stack) !== digest(await readStack(api))
   )
     throw Error('工程已变化，停止核对');
   return {
     summary: compareBoard(
-      { record: after, net, ratlines: rat.total, groups: drc.length, ground },
+      { record: after, net, ratlines: rat.total, groups: drc.length, ground, stack },
       p.order
     ),
     record: after,
@@ -328,6 +331,8 @@ export function guidance(r, labels) {
       '规则检查有待处理项',
       '打开专业版的 DRC 列表，查清对应位置，修正后重查。'
     );
+  if (r.stack?.notes?.length)
+    return advise('STACK_HOLD', '层叠或铺铜与样板不一致', r.stack.notes[0]);
   if (!r.ground)
     return advise(
       'GROUND_HOLD',
@@ -343,7 +348,9 @@ export function guidance(r, labels) {
   return advise(
     'PCB_MATCH',
     '本次 PCB 核对通过',
-    '再用交付包 verify.py 复核原理图和固件。打样前须核实实物脚序、电压与尺寸。'
+    r.stack?.lab
+      ? '六层教学板已核对。请继续复查原理图。未验证阻抗及实物，不可直接下单。'
+      : '再用交付包 verify.py 复核原理图和固件。打样前须核实实物脚序、电压与尺寸。'
   );
 }
 export async function checkScreen(api, p) {
@@ -409,7 +416,13 @@ export async function registerEdge(api, open) {
     if ((await api.sys_Help.help('external', ns, key))?.title !== help[key].title)
       throw Error('工具注册失败 ' + key);
   }
-  return { namespace: ns, version: release, tools: Object.keys(tools), added, designWritten: false };
+  return {
+    namespace: ns,
+    version: release,
+    tools: Object.keys(tools),
+    added,
+    designWritten: false,
+  };
 }
 export async function installAll(api, open) {
   const primary = await registerEdge(api, open);

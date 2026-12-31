@@ -1,0 +1,99 @@
+{
+  "schema": "edgedesk.six/1",
+  "version": "4.1.140.8cc86230",
+  "mode": "OFFLINE",
+  "status": "SIX_LAYER_LAB_CHECKED",
+  "order": "VG",
+  "pads": 58,
+  "parts": 7,
+  "tags": [
+    "MY-LAB"
+  ],
+  "schNetEqualsPcbNet": true,
+  "traces": 19,
+  "ratlines": 0,
+  "pcbDrcGroups": 0,
+  "schDrc": 0,
+  "copperIds": [
+    1,
+    15,
+    16,
+    17,
+    18,
+    2
+  ],
+  "physicalIds": [
+    1,
+    361,
+    15,
+    362,
+    16,
+    363,
+    17,
+    364,
+    18,
+    365,
+    2
+  ],
+  "unit": "mil",
+  "readThickness": [
+    1.378,
+    3.008,
+    0.598,
+    23.622,
+    0.598,
+    3.614,
+    0.598,
+    23.622,
+    0.598,
+    3.008,
+    1.378
+  ],
+  "mm": [
+    0.035001,
+    0.076403,
+    0.015189,
+    0.599999,
+    0.015189,
+    0.091796,
+    0.015189,
+    0.599999,
+    0.015189,
+    0.076403,
+    0.035001
+  ],
+  "totalWithMaskMm": 1.595374,
+  "fills": [
+    [
+      15,
+      "GND"
+    ],
+    [
+      17,
+      "3V3"
+    ],
+    [
+      18,
+      "GND"
+    ]
+  ],
+  "sourceSHA256": {
+    "EdgeDeskVG.eprj3": "9004bb20e1d8bf2e1447a1ba35a94e7c4b6bbebd974d1292f406dad5853ce25c",
+    "pcb/EDGE-VG-01.epcb2": "470e773ffe14680dffe67526c09e2cf307b75526d32a83f4e2ca43e4b07ab5ce",
+    "sch/Schematic1/EdgeDeskVG.esch2": "b0c9ee15ffa0cfa8a0023b901b9510682840c1e0fead58aa9e6d7337bc92a828",
+    "sch/Schematic1/Schematic1.ecfg": "9877add3fd9d419d4e6d9452f46b83785c1d1072363c5084d708c76940044c5d",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gerberSHA256": {
+    ".GTL": "b918a58d04c489228c8b4b6a6c20d4a8f88f6f52b07d4c67f3a8abcffaaca2f0",
+    ".G1": "c466434b1eacfab7b9feb1e70f00fdc1b665a4a0ec957a44d6a3289bfca3ad58",
+    ".G2": "efd5960a50c710153c1a2ed8849f763b06ad58e25c26135ba5872e2e14925647",
+    ".G3": "62bf71f6706bbdc7a3d08fad03f71630fa23d735b43b4c5c3cb3218dbc806c98",
+    ".G4": "ce15bedee77af4b325ac9070a82ad868f9c5212b2d9c1f3f6e564ba98333b13c",
+    ".GBL": "28f3ea25e34419197928b4a92e595f674a650ec1899b8f700eee7bd03dd77042",
+    ".DRL": "1ddc6746fa79fcffaa4835121a750c529d920224665b5af00959f62639181d6f"
+  },
+  "hardwareTested": false,
+  "impedanceValidated": false,
+  "releaseAuthorized": false
+}

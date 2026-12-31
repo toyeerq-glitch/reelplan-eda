@@ -20,7 +20,10 @@ function indexDocs(entries) {
   const docs = new Map();
   for (const [path, body] of Object.entries(entries)) {
     if (path.endsWith('.eprj3')) continue;
-    if (path.endsWith('.evar')) { must(!body.trim()); continue; }
+    if (path.endsWith('.evar')) {
+      must(!body.trim());
+      continue;
+    }
     for (const part of body.split(/(?=^\{"type":"DOCHEAD")/m)) {
       const rows = part.trim().split(/\r?\n/);
       const raw = rows.shift();
@@ -32,8 +35,11 @@ function indexDocs(entries) {
       const key = info.docType + ':' + info.uuid;
       const other = docs.get(key);
       if (other) {
-        must(['FOOTPRINT', 'DEVICE', 'SYMBOL'].includes(info.docType) &&
-          other.rows.join('\n') === rows.join('\n'), '板和原理图中的器件定义不一致。');
+        must(
+          ['FOOTPRINT', 'DEVICE', 'SYMBOL'].includes(info.docType) &&
+            other.rows.join('\n') === rows.join('\n'),
+          '板和原理图中的器件定义不一致。'
+        );
         continue;
       }
       docs.set(key, { head, info, rows });
@@ -51,14 +57,17 @@ function toStream(kind, rows) {
     const header = JSON.parse(raw.slice(0, n));
     const body = JSON.parse(raw.slice(n + 2, -1) || 'null');
     if (!body || body.yAxisDirection !== 'up' || header.type === 'WIRE') return raw;
-    must(['ATTR','PIN','TEXT','CANVAS','COMPONENT','POLY','LINE'].includes(header.type),
-      '原理图包含未知坐标类型，已停止转换。');
+    must(
+      ['ATTR', 'PIN', 'TEXT', 'CANVAS', 'COMPONENT', 'POLY', 'LINE'].includes(header.type),
+      '原理图包含未知坐标类型，已停止转换。'
+    );
     delete body.yAxisDirection;
-    for (const k of ['y','startY','endY']) if (Number.isFinite(body[k])) body[k] = -body[k];
-    if (body.points) for (const p of body.points) {
-      must(Number.isFinite(p.y));
-      p.y = -p.y;
-    }
+    for (const k of ['y', 'startY', 'endY']) if (Number.isFinite(body[k])) body[k] = -body[k];
+    if (body.points)
+      for (const p of body.points) {
+        must(Number.isFinite(p.y));
+        p.y = -p.y;
+      }
     return line(header, body);
   });
 }
@@ -72,9 +81,14 @@ function records(entries, entry, title) {
   const sch = only(group('SCH'));
   const page = only(group('SCH_PAGE'));
   const attrs = ({ rows }) => JSON.parse(rows[0].split('||')[1].slice(0, -1));
-  must(attrs(sch).board === board.uuid && attrs(pcb).board === board.uuid &&
-    attrs(page).schematic === sch.info.uuid && index.profile.pcbs[pcb.info.uuid] &&
-    index.profile.sheets[page.info.uuid] && index.profile.schematics[sch.info.uuid]);
+  must(
+    attrs(sch).board === board.uuid &&
+      attrs(pcb).board === board.uuid &&
+      attrs(page).schematic === sch.info.uuid &&
+      index.profile.pcbs[pcb.info.uuid] &&
+      index.profile.sheets[page.info.uuid] &&
+      index.profile.schematics[sch.info.uuid]
+  );
   must(!group('BOARD').length && !group('CONFIG').length && group('FOOTPRINT').length === 5);
   const updateTime = Math.max(...list.map((d) => d.info.updateTime));
   const client = hash('edgedesk:portable:' + title).slice(0, 16);
@@ -87,44 +101,85 @@ function records(entries, entry, title) {
   }
   add('BOARD', board.uuid, { title: board.title, zIndex: board.zIndex }, 2);
   add('CONFIG', 'CONFIG', { defaultSheet: '' }, 1);
-  return kinds.flatMap((kind) => group(kind).map(({ head, info, rows }) => {
-    const clean = { ...info, user: {}, client };
-    return [line(head, clean), ...toStream(kind, rows)].join('\n');
-  })).join('\n') + '\n';
+  return (
+    kinds
+      .flatMap((kind) =>
+        group(kind).map(({ head, info, rows }) => {
+          const clean = { ...info, user: {}, client };
+          return [line(head, clean), ...toStream(kind, rows)].join('\n');
+        })
+      )
+      .join('\n') + '\n'
+  );
 }
 
 export async function portableProject(input, assets, stage) {
   // practice has no physical confirmations; only an unrouted GV layout is possible.
   const { entries, entry, spec } = await projectSources(input, assets, stage);
-  const role = { practice: 'Learn', layout: 'Layout', routed: 'Board' }[stage];
+  const role = { practice: 'Learn', six: 'Lab6L', layout: 'Layout', routed: 'Board' }[stage];
   must(role);
   const { order, profile, id } = spec;
   const title = ['EdgeDesk', role, profile.tag, order, id.slice(0, 6)].join('-');
-  const desc = stage === 'practice' ? '教学布局 · 未布线 · 未确认实物' :
-    stage === 'layout' ? '布局版 · 未布线' : '布线候选版 · 请重新检查工程与实物';
+  const desc =
+    stage === 'six'
+      ? '六层教学 · 布线示例 · 未确认实物'
+      : stage === 'practice'
+        ? '教学布局 · 未布线 · 未确认实物'
+        : stage === 'layout'
+          ? '布局版 · 未布线'
+          : '布线候选版 · 请重新检查工程与实物';
   const project = {
-    uuid: hash('ED-01A:' + title), title, cbb_project: false, editorVersion: '4.1.140',
-    introduction: desc, description: desc + ' / 仅含原理图和 PCB，不含固件。', custom_tags: '',
+    uuid: hash('ED-01A:' + title),
+    title,
+    cbb_project: false,
+    editorVersion: '4.1.140',
+    introduction: desc,
+    description: desc + ' / 仅含原理图和 PCB，不含固件。',
+    custom_tags: '',
   };
   const stream = records(entries, entry, title);
   const pcb = only(Object.keys(entries).filter((x) => x.endsWith('.epcb2')));
-  const reference = await boardSource(assets, order);
+  const reference = await boardSource(assets, order, stage === 'six' ? 'six' : 'routed');
   const marks = order === 'GV' ? 'GND VCC SCL SDA' : 'VCC GND SCL SDA';
-  const expected = stage === 'routed' ? 'FILE_MATCH' : 'LAYOUT_ONLY';
+  const expected = ['six', 'routed'].includes(stage) ? 'FILE_MATCH' : 'LAYOUT_ONLY';
   const check = checkSavedBoard(entries[pcb], reference, marks);
   const assembled = checkSavedBoard(stream, reference, marks);
-  must(check.code === expected && assembled.code === expected && check.matched === 58 &&
-    assembled.matched === 58 && assembled.traces === check.traces, '合并后接线不一致，未保存工程。');
+  must(
+    check.code === expected &&
+      assembled.code === expected &&
+      check.matched === 58 &&
+      assembled.matched === 58 &&
+      assembled.traces === check.traces,
+    '合并后接线不一致，未保存工程。'
+  );
   const zip = new JSZip();
   const options = { createFolders: false, date: new Date('2026-01-01T00:00:00Z') };
   const name = title + '.epru';
   const description = JSON.stringify(project, null, 2);
   zip.file('project2.json', description, options);
   zip.file(name, stream, options);
-  const bytes = await zip.generateAsync({ type: 'uint8array', compression: 'DEFLATE', compressionOptions: { level: 7 } });
+  const bytes = await zip.generateAsync({
+    type: 'uint8array',
+    compression: 'DEFLATE',
+    compressionOptions: { level: 7 },
+  });
   const copy = await JSZip.loadAsync(bytes, { checkCRC32: true });
-  must(await copy.file(name).async('string') === stream &&
-    await copy.file('project2.json').async('string') === description, '工程写入校验失败。');
-  return { bytes, id, title, filename: title + '.epro2', order, stage, matched: assembled.matched,
-    traces: assembled.traces, releaseAuthorized: false, hardwareTested: false };
+  must(
+    (await copy.file(name).async('string')) === stream &&
+      (await copy.file('project2.json').async('string')) === description,
+    '工程写入校验失败。'
+  );
+  return {
+    bytes,
+    id,
+    title,
+    copperLayers: stage === 'six' ? 6 : 2,
+    filename: title + '.epro2',
+    order,
+    stage,
+    matched: assembled.matched,
+    traces: assembled.traces,
+    releaseAuthorized: false,
+    hardwareTested: false,
+  };
 }

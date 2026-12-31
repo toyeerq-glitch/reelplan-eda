@@ -1,6 +1,6 @@
 import { escape as esc } from './board.js';
 import { boardSource } from './export.js';
-import { checkSavedBoard, readLegends } from '../src/self-check.js';
+import { checkSavedBoard, readLegends, readSavedBoard } from '../src/self-check.js';
 
 const $ = (id) => document.getElementById(id);
 const disclaimer =
@@ -22,7 +22,7 @@ function report(x, origin) {
  <div class="row"><button class="txt" id="save-coach">保存本次记录</button><button class="mini" id="to-verify">去复核工程 →</button></div>`;
 }
 
-export function beginner(assets, popup, download, goCheck) {
+export function beginner(assets, popup, download, goCheck, initial = 'own') {
   popup(
     '新手自检 · 我做对了吗？',
     `
@@ -124,7 +124,11 @@ export function beginner(assets, popup, download, goCheck) {
         ? '教学练习 · ' + (demos[sample].stage === 'routed' ? '布线版' : '布局版')
         : f.name;
       const pcb = demo ? await boardSource(assets, 'GV', demos[sample].stage) : await f.text();
-      const ref = await boardSource(assets, marks.order);
+      const ref = await boardSource(
+        assets,
+        marks.order,
+        readSavedBoard(pcb).copperLayers === 6 ? 'six' : 'routed'
+      );
       if (!live()) return;
       const result = checkSavedBoard(pcb, ref, text);
       answer.innerHTML = report(result, origin);
@@ -158,5 +162,6 @@ export function beginner(assets, popup, download, goCheck) {
       if (live()) run.disabled = false;
     }
   };
-  clear();
+  if (initial === 'demo') switchMode('demo');
+  else clear();
 }

@@ -1,0 +1,72 @@
+{
+  "name": "EdgeDeskGV",
+  "owner_uuid": "b3211e13706e4ac44d6d158ebae2fde0",
+  "creator_uuid": "b3211e13706e4ac44d6d158ebae2fde0",
+  "created_at": "2026-12-30 15:37:13",
+  "updated_at": "2026-12-30 15:37:13",
+  "modifier_uuid": "b3211e13706e4ac44d6d158ebae2fde0",
+  "content": "",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "",
+  "branch_uuid": "",
+  "pcb_count": 1,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "8bb6ae45b15d6668": {
+        "uuid": "8bb6ae45b15d6668",
+        "title": "Board1",
+        "zIndex": 1
+      }
+    },
+    "schematics": {
+      "a0bfcf53076f8cea": {
+        "uuid": "a0bfcf53076f8cea",
+        "name": "Schematic1",
+        "board": "8bb6ae45b15d6668",
+        "source": "",
+        "version": "1798616233951",
+        "updateTime": 1798616233951
+      }
+    },
+    "sheets": {
+      "15f5231049ba7227": {
+        "uuid": "15f5231049ba7227",
+        "title": "EdgeDeskGV",
+        "schematic_uuid": "a0bfcf53076f8cea",
+        "zIndex": 1,
+        "source": "",
+        "version": "1798616233952",
+        "updateTime": 1798616233952
+      }
+    },
+    "pcbs": {
+      "53befd060e28bc0a": {
+        "uuid": "53befd060e28bc0a",
+        "title": "EDGE-GV-01",
+        "board": "8bb6ae45b15d6668",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1798616233948",
+        "updateTime": 1798616233948
+      }
+    },
+    "panels": {},
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "b3211e13706e4ac44d6d158ebae2fde0"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "",
+    "settings": {}
+  }
+}

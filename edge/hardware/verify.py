@@ -71,6 +71,10 @@ def sources(root):
                 candidates.extend(
                     Path(parent) / name for name in names if name.lower().endswith(ext)
                 )
+        # Single-variant Pro 4.1.140 imports may omit the empty .evar.
+        # Observe the real file set. Never synthesize a missing document.
+        if ext == ".evar" and not candidates:
+            continue
         need(
             len(candidates) == 1,
             f"需单页、单板工程，预期 1 个 {ext}，找到 {len(candidates)}",

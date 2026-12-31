@@ -1,0 +1,199 @@
+{
+  "schema": "edgedesk.six/1",
+  "version": "4.1.140.8cc86230",
+  "mode": "OFFLINE",
+  "status": "SIX_LAYER_LAB_CHECKED",
+  "order": "VG",
+  "pads": 58,
+  "parts": 7,
+  "tags": [
+    "LAB-06"
+  ],
+  "schNetEqualsPcbNet": true,
+  "traces": 19,
+  "ratlines": 0,
+  "pcbDrcGroups": 0,
+  "schDrc": 0,
+  "copperIds": [
+    1,
+    15,
+    16,
+    17,
+    18,
+    2
+  ],
+  "physicalIds": [
+    1,
+    361,
+    15,
+    362,
+    16,
+    363,
+    17,
+    364,
+    18,
+    365,
+    2
+  ],
+  "unit": "mil",
+  "readThickness": [
+    1.378,
+    3.008,
+    0.598,
+    23.622,
+    0.598,
+    3.614,
+    0.598,
+    23.622,
+    0.598,
+    3.008,
+    1.378
+  ],
+  "mm": [
+    0.035001,
+    0.076403,
+    0.015189,
+    0.599999,
+    0.015189,
+    0.091796,
+    0.015189,
+    0.599999,
+    0.015189,
+    0.076403,
+    0.035001
+  ],
+  "totalWithMaskMm": 1.595374,
+  "fills": [
+    [
+      15,
+      "GND"
+    ],
+    [
+      17,
+      "3V3"
+    ],
+    [
+      18,
+      "GND"
+    ]
+  ],
+  "sourceSHA256": {
+    "lab6vg.epro2": "23e4b3c5f2d546d2063912446cb3a7dee0590215bf3c6683c8270a45e3530145"
+  },
+  "gerberSHA256": {
+    ".GTL": "cb6db4353f06ef5a04e982d451fd26844cdd31b323bae53a3483d89bb102e672",
+    ".G1": "27c11856e75e0de4a3876c7c1c084e3019a7e1898167c5a4a58bb8671344e5fa",
+    ".G2": "bb3effd6e60893c210fcb152f53e35572cc4b3d8ab0e505df97d03d1778eab4f",
+    ".G3": "db806da099440d5078bcf4d8617387414d7b54716d2432b319109fbc71590729",
+    ".G4": "4d02ad6a443ae10e1df14b043dc80748ff215fec97762425347931cf9ac4c9a4",
+    ".GBL": "9ccf8abe4d50dd6d0f4335117dde7e1fe1f4d28d5e84afc6a1e6012b4d7f3e75",
+    ".DRL": "8286d1dd32ce2917988e71e59a0361177b86471dc1f9b58f35ec83a3297ff118"
+  },
+  "hardwareTested": false,
+  "impedanceValidated": false,
+  "releaseAuthorized": false,
+  "container": "epro2",
+  "label": "LAB-06",
+  "profile": {
+    "name": "小焊匠",
+    "tag": "LAB-06",
+    "icon": "chip",
+    "a": "专注中",
+    "b": "来聊聊"
+  },
+  "checkGerber": {
+    "verifiedPTH": 58,
+    "physicalGroups": 34,
+    "connectedPins": 30,
+    "layers": [
+      {
+        "layer": "GTL",
+        "nets": {
+          "SDA": [
+            "R2.1",
+            "U1.26",
+            "J1.4"
+          ],
+          "SCL": [
+            "R1.2",
+            "U1.27",
+            "J1.3"
+          ]
+        }
+      },
+      {
+        "layer": "G1",
+        "nets": {
+          "GND": [
+            "C1.2",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4",
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "J1.2"
+          ]
+        }
+      },
+      {
+        "layer": "G2",
+        "nets": {
+          "KEY_A": [
+            "SW1.1",
+            "SW1.2",
+            "U1.22"
+          ]
+        }
+      },
+      {
+        "layer": "G3",
+        "nets": {
+          "3V3": [
+            "C1.1",
+            "R1.1",
+            "R2.2",
+            "U1.36",
+            "J1.1"
+          ]
+        }
+      },
+      {
+        "layer": "G4",
+        "nets": {
+          "GND": [
+            "C1.2",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4",
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "J1.2"
+          ]
+        }
+      },
+      {
+        "layer": "GBL",
+        "nets": {
+          "KEY_B": [
+            "SW2.1",
+            "SW2.2",
+            "U1.21"
+          ]
+        }
+      }
+    ],
+    "hardwareTested": false
+  }
+}

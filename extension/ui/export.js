@@ -16,15 +16,20 @@ async function getAssets(assets) {
   }
   return cache;
 }
+function trusted(assets, order, stage) {
+  if (stage === 'six') return assets.six[order].sourceSHA256;
+  if (stage === 'layout') return assets.layouts[order];
+  if (stage === 'routed') return assets.evidence[order].sourceSHA256;
+  throw Error('未知底板');
+}
 export async function boardSource(assets, order, stage = 'routed') {
-  if (!['GV', 'VG'].includes(order) || !['layout', 'routed'].includes(stage))
+  if (!['GV', 'VG'].includes(order) || !['layout', 'routed', 'six'].includes(stage))
     throw Error('未支持的工程样例');
   const archive = await getAssets(assets);
   const file = 'pcb/EDGE-' + order + '-01.epcb2';
   const value = await archive.file(stage + '/' + order + '/' + file).async('string');
-  const expected = stage === 'routed' ? assets.evidence[order].sourceSHA256 : assets.layouts[order];
-  if (hash(value) !== expected[file])
-    throw Error('参考工程已变更');
+  const expected = trusted(assets, order, stage);
+  if (hash(value) !== expected[file]) throw Error('参考工程已变更');
   return value;
 }
 export async function proof(assets, order, which) {
@@ -56,7 +61,9 @@ async function designFiles(spec, assets, stage) {
   const file = (name) => source.file(prefix + name);
   const entry = 'EdgeDesk' + order + '.eprj3';
   const index = JSON.parse(await file(entry).async('string'));
-  const ids = ['boards', 'schematics', 'sheets', 'pcbs'].map((k) => Object.keys(index.profile[k])[0]);
+  const ids = ['boards', 'schematics', 'sheets', 'pcbs'].map(
+    (k) => Object.keys(index.profile[k])[0]
+  );
   if (new Set(ids).size !== 4 || ids.some((v) => !/^[a-f0-9]{16}$/.test(v)))
     throw Error('工程目录索引异常');
   const convert = (text) =>
@@ -65,9 +72,8 @@ async function designFiles(spec, assets, stage) {
   for (const key of Object.keys(source.files).filter((v) => v.startsWith(prefix))) {
     const path = key.slice(prefix.length);
     let txt = await source.file(key).async('string');
-    const expected = stage === 'routed' ? assets.evidence[order].sourceSHA256 : assets.layouts[order];
-    if (hash(txt) !== expected[path])
-      throw Error('底板文件与复核记录不符 ' + path);
+    const expected = trusted(assets, order, stage);
+    if (hash(txt) !== expected[path]) throw Error('底板文件与复核记录不符 ' + path);
     if (path === entry) {
       index.name =
         'EdgeDesk-' +
@@ -75,7 +81,7 @@ async function designFiles(spec, assets, stage) {
         '-' +
         profile.tag +
         '-' +
-        (stage === 'layout' ? 'L' : 'R') +
+        { layout: 'L', routed: 'R', six: '6L' }[stage] +
         '-' +
         id.slice(0, 5);
       txt = JSON.stringify(index, null, 2) + '\n';
@@ -95,17 +101,31 @@ async function designFiles(spec, assets, stage) {
   return { entries, entry, source };
 }
 
-// Exercise files never use a real-screen receipt and have no route or firmware.
+// Lessons are independent of the real-screen flow. Never issue confirmation or firmware.
 export async function projectSources(input, assets, stage) {
-  const spec = stage === 'practice' ? exercise(input) : permit(input, assets, stage);
-  const { entries, entry } = await designFiles(spec, assets, stage === 'practice' ? 'layout' : stage);
+  const spec = ['practice', 'six'].includes(stage)
+    ? exercise(input, stage)
+    : permit(input, assets, stage);
+  const { entries, entry } = await designFiles(
+    spec,
+    assets,
+    stage === 'practice' ? 'layout' : stage
+  );
   return { entries, entry, spec };
 }
 
-function exercise(input) {
+function exercise(input, stage) {
   const profile = validateProfile(input.profile);
   if (input.advanced || input.order != null || input.accept || input.compatible)
     throw Error('练习工程不继承选屏或实物确认，请返回练习。');
+  if (stage === 'six') {
+    if (!['GV', 'VG'].includes(input.lessonOrder)) throw Error('请选择六层教学屏幕 GV 或 VG。');
+    return {
+      profile,
+      order: input.lessonOrder,
+      id: digest(['ED-6L-v1', profile, input.lessonOrder]).slice(0, 12),
+    };
+  }
   return { profile, order: 'GV', id: digest(['lesson-v1', profile]).slice(0, 12) };
 }
 
@@ -113,7 +133,9 @@ export async function createArchive(input, assets, stage) {
   const spec = permit(input, assets, stage);
   const { id, order, profile } = spec;
   const { entries, entry, source } = await designFiles(spec, assets, stage);
-  const out = new JSZip(), manifest = {}, files = {};
+  const out = new JSZip(),
+    manifest = {},
+    files = {};
   function add(name, value) {
     const bytes = typeof value === 'string' ? utf8.encode(value) : value;
     manifest[name] = hash(bytes);
@@ -180,7 +202,8 @@ export async function createArchive(input, assets, stage) {
   });
   const copy = await JSZip.loadAsync(bytes, { checkCRC32: true });
   for (const [name, sum] of Object.entries(manifest)) {
-    if (hash(await copy.file(name).async('uint8array')) !== sum) throw Error('复核归档失败 ' + name);
+    if (hash(await copy.file(name).async('uint8array')) !== sum)
+      throw Error('复核归档失败 ' + name);
   }
   return {
     bytes,
