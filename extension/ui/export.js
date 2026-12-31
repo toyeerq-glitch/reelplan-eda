@@ -1,6 +1,6 @@
 import JSZip from 'jszip';
 import { personalize, encodeGrid, grid } from '../src/motif.js';
-import { configuration, pins } from '../src/intent.js';
+import { configuration, pins, validateProfile } from '../src/intent.js';
 import { hash, digest } from '../src/hash.js';
 import { encodeModel, renderSkin } from './display.js';
 import { guide, parts } from './manual.js';
@@ -22,7 +22,8 @@ export async function boardSource(assets, order, stage = 'routed') {
   const archive = await getAssets(assets);
   const file = 'pcb/EDGE-' + order + '-01.epcb2';
   const value = await archive.file(stage + '/' + order + '/' + file).async('string');
-  if (stage === 'routed' && hash(value) !== assets.evidence[order].sourceSHA256[file])
+  const expected = stage === 'routed' ? assets.evidence[order].sourceSHA256 : assets.layouts[order];
+  if (hash(value) !== expected[file])
     throw Error('参考工程已变更');
   return value;
 }
@@ -46,12 +47,12 @@ export function permit(input, assets, stage) {
     throw Error('请本人核对当前布局并确认。定制或脚序改变后请重新确认。');
   return spec;
 }
-export async function createArchive(input, assets, stage) {
-  const spec = permit(input, assets, stage);
+// Both exports go through the same source checks and silk personalization.
+async function designFiles(spec, assets, stage) {
   const { id, order, profile } = spec;
   const source = await getAssets(assets);
   const prefix = stage + '/' + order + '/';
-  const out = new JSZip();
+  const entries = {};
   const file = (name) => source.file(prefix + name);
   const entry = 'EdgeDesk' + order + '.eprj3';
   const index = JSON.parse(await file(entry).async('string'));
@@ -60,18 +61,12 @@ export async function createArchive(input, assets, stage) {
     throw Error('工程目录索引异常');
   const convert = (text) =>
     ids.reduce((s, v) => s.replaceAll(v, hash(v + id + stage).slice(0, 16)), text);
-  const manifest = {},
-    files = {};
-  function add(name, value) {
-    const bytes = typeof value === 'string' ? utf8.encode(value) : value;
-    manifest[name] = hash(bytes);
-    out.file(name, bytes, { createFolders: false });
-  }
   let edits = 0;
   for (const key of Object.keys(source.files).filter((v) => v.startsWith(prefix))) {
     const path = key.slice(prefix.length);
     let txt = await source.file(key).async('string');
-    if (stage === 'routed' && hash(txt) !== assets.evidence[order].sourceSHA256[path])
+    const expected = stage === 'routed' ? assets.evidence[order].sourceSHA256 : assets.layouts[order];
+    if (hash(txt) !== expected[path])
       throw Error('底板文件与复核记录不符 ' + path);
     if (path === entry) {
       index.name =
@@ -94,10 +89,40 @@ export async function createArchive(input, assets, stage) {
       if (stage === 'layout' && /"type":"(?:POUR|POURED|VIA|LINE)"/.test(txt.slice(mainDoc)))
         throw Error('布局版检测到铜线');
     }
+    entries[path] = txt;
+  }
+  if (edits !== 1 || Object.keys(entries).length !== 5) throw Error('工程结构不符，已停止导出');
+  return { entries, entry, source };
+}
+
+// Exercise files never use a real-screen receipt and have no route or firmware.
+export async function projectSources(input, assets, stage) {
+  const spec = stage === 'practice' ? exercise(input) : permit(input, assets, stage);
+  const { entries, entry } = await designFiles(spec, assets, stage === 'practice' ? 'layout' : stage);
+  return { entries, entry, spec };
+}
+
+function exercise(input) {
+  const profile = validateProfile(input.profile);
+  if (input.advanced || input.order != null || input.accept || input.compatible)
+    throw Error('练习工程不继承选屏或实物确认，请返回练习。');
+  return { profile, order: 'GV', id: digest(['lesson-v1', profile]).slice(0, 12) };
+}
+
+export async function createArchive(input, assets, stage) {
+  const spec = permit(input, assets, stage);
+  const { id, order, profile } = spec;
+  const { entries, entry, source } = await designFiles(spec, assets, stage);
+  const out = new JSZip(), manifest = {}, files = {};
+  function add(name, value) {
+    const bytes = typeof value === 'string' ? utf8.encode(value) : value;
+    manifest[name] = hash(bytes);
+    out.file(name, bytes, { createFolders: false });
+  }
+  for (const [path, txt] of Object.entries(entries)) {
     add('EDA/' + path, txt);
     files[path] = manifest['EDA/' + path];
   }
-  if (edits !== 1 || Object.keys(files).length !== 5) throw Error('工程结构不符，已停止导出');
   for (const name of Object.keys(source.files)) {
     if (
       name.startsWith('verify/') ||

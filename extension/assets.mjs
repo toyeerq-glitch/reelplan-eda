@@ -7,6 +7,7 @@ export async function collect() {
   const at = (name) => path.resolve('../edge', name);
   const files = new JSZip(),
     tracks = {},
+    layouts = {},
     evidence = {},
     records = {};
   const add = (name, b) =>
@@ -29,6 +30,7 @@ export async function collect() {
       const filesIn = json(
         (stage === 'routed' ? 'evidence' : 'draft-evidence') + '/' + order + '/report.json'
       ).sourceSHA256;
+      if (stage === 'layout') layouts[order] = filesIn;
       for (const [name, want] of Object.entries(filesIn)) {
         if (!/^[\w./-]+$/.test(name) || name.includes('..')) throw Error(name);
         const b = fs.readFileSync(at(base + name));
@@ -74,6 +76,7 @@ export async function collect() {
       compressionOptions: { level: 8 },
     }),
     tracks,
+    layouts,
     evidence,
     records,
   };
