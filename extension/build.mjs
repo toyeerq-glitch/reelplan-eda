@@ -62,7 +62,10 @@ for (const name of ['inspect', 'review', 'checkBom', 'locate', 'report', 'open']
     'skill/bin/' + name + '.js',
     'return await external.reelplan.' + name + '(__CLI__.args || {});\n'
   );
-write('skill/bin/help.js', "return await eda.sys_Help.help('external','reelplan',__CLI__.args.name);\n");
+write(
+  'skill/bin/help.js',
+  "return await eda.sys_Help.help('external','reelplan',__CLI__.args.name);\n"
+);
 for (const name of ['plan', 'check', 'locate', 'checkScreen', 'open'])
   write(
     'skill/bin/edge-' + name + '.js',
@@ -81,7 +84,7 @@ if (process.argv.includes('--cli')) {
 const assets = await collect();
 const app = await compile('ui/app.js', 'ReelPlanApp');
 const template = read('ui/index.html')
-  .replace('/*STYLE*/', () => read('ui/app.css'))
+  .replace('/*STYLE*/', () => read('ui/app.css') + '\n' + read('ui/learn.css'))
   .replace(
     '</body>',
     () =>

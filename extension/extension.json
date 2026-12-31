@@ -39,6 +39,11 @@
         "title": "EdgeDesk",
         "menuItems": [
           {
+            "id": "edStarterpcb",
+            "title": "新手起步 · 双层与六层…",
+            "registerFn": "openStarter"
+          },
+          {
             "id": "edDesignpcb",
             "title": "定制我的 AI 板…",
             "registerFn": "openDesigner"
@@ -72,6 +77,11 @@
         "title": "EdgeDesk",
         "menuItems": [
           {
+            "id": "edStarterhome",
+            "title": "新手起步 · 双层与六层…",
+            "registerFn": "openStarter"
+          },
+          {
             "id": "edDesignhome",
             "title": "定制我的 AI 板…",
             "registerFn": "openDesigner"
@@ -89,6 +99,11 @@
         "id": "EdgeDeskMenusch",
         "title": "EdgeDesk",
         "menuItems": [
+          {
+            "id": "edStartersch",
+            "title": "新手起步 · 双层与六层…",
+            "registerFn": "openStarter"
+          },
           {
             "id": "edDesignsch",
             "title": "定制我的 AI 板…",

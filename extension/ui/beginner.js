@@ -1,3 +1,4 @@
+import { fileText } from '../src/lesson-file.js';
 import { escape as esc } from './board.js';
 import { boardSource } from './export.js';
 import { checkSavedBoard, readLegends, readSavedBoard } from '../src/self-check.js';
@@ -31,8 +32,8 @@ export function beginner(assets, popup, download, goCheck, initial = 'own') {
     <div class="tabs" aria-label="检查来源"><button class="sel" aria-pressed="true" id="coach-own">检查我的板</button><button aria-pressed="false" id="coach-demo">先练一次</button></div>
     <div id="coach-pick">
     <label class="coach-step" for="coach-file">1　选已保存的 PCB 文件</label>
-    <button id="choose-pcb" class="ghost w100">选择 .epcb2 文件</button><input type="file" id="coach-file" accept=".epcb2" hidden>
-    <p class="fine">在工程包的 EDA → pcb 目录里选。只在本机读取，不改文件。</p>
+    <button id="choose-pcb" class="ghost w100">选择 .epro2 或 .epcb2</button><input type="file" id="coach-file" accept=".epro2,.epcb2" hidden>
+    <p class="fine">可直接选生成的练习工程。改过板子请选已保存的 pcb 目录内文件。全程在本机读取。</p>
     </div>
     <div id="coach-exercises" hidden>
      <div class="coach-step">1　选一份练习</div>
@@ -85,7 +86,7 @@ export function beginner(assets, popup, download, goCheck, initial = 'own') {
     $('coach-exercises').hidden = key === 'own';
     form.value = '';
     file.value = '';
-    $('choose-pcb').textContent = '选择 .epcb2 文件';
+    $('choose-pcb').textContent = '选择 .epro2 或 .epcb2';
     run.textContent = key === 'own' ? '逐脚检查' : '逐脚检查练习板';
     if (key === 'demo') chooseDemo(0);
     else clear();
@@ -96,12 +97,12 @@ export function beginner(assets, popup, download, goCheck, initial = 'own') {
     btn.onclick = () => chooseDemo(+btn.dataset.exercise);
   $('choose-pcb').onclick = () => {
     file.value = '';
-    $('choose-pcb').textContent = '选择 .epcb2 文件';
+    $('choose-pcb').textContent = '选择 .epro2 或 .epcb2';
     clear();
     file.click();
   };
   file.onchange = () => {
-    $('choose-pcb').textContent = file.files[0]?.name || '选择 .epcb2 文件';
+    $('choose-pcb').textContent = file.files[0]?.name || '选择 .epro2 或 .epcb2';
     clear();
   };
   form.oninput = clear;
@@ -118,12 +119,14 @@ export function beginner(assets, popup, download, goCheck, initial = 'own') {
       const marks = readLegends(text);
       const demo = mode === 'demo';
       const f = file.files[0];
-      if (!demo && (!f || !/[.]epcb2$/i.test(f.name) || f.size > 3000000))
-        throw Error('请先选 EDA/pcb 目录里不超过 3 MB 的 .epcb2 文件。');
+      if (!demo && (!f || !/[.](?:epcb2|epro2)$/i.test(f.name) || f.size > 3000000))
+        throw Error('请选择 EdgeDesk .epro2 或小于 3 MB 的 .epcb2 文件。');
       const origin = demo
         ? '教学练习 · ' + (demos[sample].stage === 'routed' ? '布线版' : '布局版')
         : f.name;
-      const pcb = demo ? await boardSource(assets, 'GV', demos[sample].stage) : await f.text();
+      const pcb = demo
+        ? await boardSource(assets, 'GV', demos[sample].stage)
+        : await fileText(f.name, new Uint8Array(await f.arrayBuffer()));
       const ref = await boardSource(
         assets,
         marks.order,

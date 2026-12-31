@@ -1,0 +1,213 @@
+.courses,
+.lesson-pins,
+.layer-keys {
+  display: flex;
+  gap: 8px;
+}
+.courses button,
+.layer-keys button,
+.lesson-pins button {
+  border: 1px solid #c8d9d0;
+  border-radius: 10px;
+  font-weight: 600;
+  color: #315049;
+  line-height: 1.5;
+}
+.courses button {
+  padding: 13px 10px;
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+}
+.courses svg {
+  width: 33px;
+}
+.courses small {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  color: #597269;
+}
+.courses [aria-pressed='true'],
+.lesson-pins [aria-pressed='true'] {
+  border-color: #17806a;
+  background: #e6f4ed;
+  box-shadow: inset 0 0 0 0.5px #17806a;
+  color: #085b4d;
+}
+.lesson-pins button {
+  font-size: 12px;
+  padding: 8px 12px;
+}
+.layer-keys button {
+  font-family: var(--mono);
+  font-size: 15px;
+  min-width: 43px;
+  min-height: 37px;
+}
+.layer-keys button[aria-pressed='true'] {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.study-note {
+  padding: 13px 16px;
+  background: #f4f7f5;
+  border-radius: 11px;
+  min-height: 98px;
+}
+.study-note p {
+  line-height: 1.65;
+  margin-top: 5px;
+  font-size: 13px;
+  color: #4a655b;
+}
+.study-note b {
+  color: #075c4e;
+  font-size: 14px;
+}
+.study-save {
+  margin-top: auto;
+  text-align: center;
+  display: grid;
+  gap: 9px;
+}
+.study-save .btn {
+  width: 100%;
+}
+.study-save .btn svg,
+.learn-dialog .btn svg {
+  width: 17px;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.study-row {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.learn-dialog {
+  display: grid;
+  gap: 16px;
+  overflow-wrap: anywhere;
+}
+.file-card {
+  display: grid;
+  gap: 4px;
+  border: 1px solid var(--border);
+  background: #f1f7f3;
+  border-radius: 12px;
+  padding: 16px;
+}
+.file-card b {
+  font-family: var(--mono);
+  color: #085b4d;
+}
+.file-card span {
+  font-size: 12px;
+  color: #4a655b;
+}
+.learn-dialog ol {
+  line-height: 1.8;
+  padding-left: 1.65em;
+  margin: 0;
+}
+.learn-dialog li + li {
+  margin-top: 8px;
+}
+.learn-dialog select {
+  width: 100%;
+  max-width: 100%;
+  display: block;
+  margin: 8px auto;
+}
+.learn-dialog .doclinks {
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.learn-dialog #direct-zone {
+  font-size: 13px;
+}
+.learn-dialog #direct-zone .ghost {
+  margin-top: 8px;
+}
+.learn-dialog #direct-zone:empty {
+  display: none;
+}
+@media (max-width: 960px) {
+  .layer-keys {
+    gap: 4px;
+  }
+  .layer-keys button {
+    min-width: 36px;
+  }
+  .bar .brand span {
+    display: none;
+  }
+}
+@media (max-width: 790px) {
+  #layer-controls {
+    flex-direction: row;
+  }
+  .bar nav {
+    gap: 6px;
+    overflow: auto;
+  }
+  .bar nav button {
+    white-space: nowrap;
+  }
+  .courses button {
+    gap: 6px;
+    padding: 9px 7px;
+  }
+  .courses svg {
+    width: 25px;
+  }
+  .courses small {
+    font-size: 11px;
+  }
+  .lesson-pins {
+    gap: 4px;
+  }
+  .lesson-pins button {
+    padding: 7px;
+  }
+}
+@media (max-width: 445px) {
+  .layer-keys button {
+    min-width: 32px;
+  }
+  .layer-keys {
+    gap: 3px;
+  }
+  .bar nav button {
+    font-size: 12px;
+    padding-inline: 2px;
+  }
+  .bar nav {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .product-head .subtitle b {
+    display: none;
+  }
+  .study-row .txt {
+    font-size: 12px;
+  }
+}
+@media (max-width: 365px) {
+  #layer-controls > div:first-child {
+    display: none;
+  }
+  .layer-keys {
+    flex: 1;
+    justify-content: space-between;
+  }
+  .courses svg {
+    display: none;
+  }
+  .courses button {
+    justify-content: center;
+  }
+}

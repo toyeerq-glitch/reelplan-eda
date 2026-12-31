@@ -8,17 +8,18 @@
 <body>
 <header class="top"><div class="bar">
   <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#07584e"/><path d="M27 10H16l-5 5v10l5 5h11M11 20h14" fill="none" stroke="#e2faf2" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="20" r="4" fill="#ffac61"/></svg>EdgeDesk<span>我的第一块 AI 板</span></div>
-  <nav id="nav" aria-label="工具"><button data-page="start" class="sel">做一块板</button><button id="beginner" aria-haspopup="dialog">新手自检</button><button data-page="check">复核工程</button><button data-page="flash">点亮与传屏</button></nav>
+  <nav id="nav" aria-label="工具"><button data-page="learn" class="sel">新手起步</button><button data-page="start">定制名牌</button><button id="beginner" aria-haspopup="dialog">新手自检</button><button data-page="check">复核工程</button><button data-page="flash">点亮与传屏</button></nav>
   <button class="help" id="guide"><span>?</span>使用指南</button>
 </div></header>
 <main id="studio">
  <section id="product">
   <div class="product-head"><div class="subtitle"><i class="pulse"></i><b>ED–01</b><span id="revision"></span></div>
-    <div id="views" class="tabs" aria-label="板子视角"><button class="sel" data-view="front">装配</button><button data-view="bare">裸板</button><button data-view="back">背面</button></div>
+    <div id="views" class="tabs" aria-label="板子视角"><button class="sel" data-view="front">装配</button><button data-view="bare">裸板</button><button data-view="back">背面</button><button id="stackView" data-view="stack" hidden>分层</button></div>
   </div>
   <div class="stage" id="stage"><div id="board"></div></div>
   <div class="caption"><span id="caption"></span><button class="txt" id="zoom" type="button">放大查看 <span>↗</span></button></div>
-  <div class="interaction">
+  <div class="interaction" id="layer-controls" hidden></div>
+  <div class="interaction" id="play-controls">
     <div id="play-label"><b id="beatTitle">试试板上节奏</b><small id="beats" role="status">敲 4 下，或点一个节奏示例</small></div>
     <div class="beat-controls"><button id="patA" class="example" title="三段间隔约 800、250、250 毫秒"><span class="wave">━ ━ ┃┃</span>长短短</button><button id="patB" class="example" title="三段间隔约 250、250、800 毫秒"><span class="wave">┃┃ ━ ━</span>短短长</button><button class="tap" id="tap" title="也可按键盘空格">敲一下</button></div>
   </div>

@@ -1,8 +1,17 @@
+import { layersSVG, layerBar, lessonNote, projectRoots, importNew } from './learn.js';
+import { portableProject } from './portable.js';
 import { beginner } from './beginner.js';
 import { inspectReport, pairFiles } from '../src/proof.js';
 import { grid, encodeGrid, isInk } from '../src/motif.js';
 import { boardSVG, escape as esc } from './board.js';
-import { plan, defaults, validateProfile, pins, questionsFor, configuration } from '../src/intent.js';
+import {
+  plan,
+  defaults,
+  validateProfile,
+  pins,
+  questionsFor,
+  configuration,
+} from '../src/intent.js';
 import {
   classify,
   draw,
@@ -41,13 +50,18 @@ function retryMessage(r, n) {
       : r.modelSuggestion === 'QUOTED'
         ? '已将建议与原文交叉核对。'
         : '';
-  message(source + (n ? '已预填 ' + n + ' 项，请确认文字和脚序。' : '没有识别到可填内容，请手动填写。'));
+  message(
+    source + (n ? '已预填 ' + n + ' 项，请确认文字和脚序。' : '没有识别到可填内容，请手动填写。')
+  );
 }
 const $ = (id) => document.getElementById(id),
   all = (q) => Array.from(document.querySelectorAll(q));
 const native = typeof eda !== 'undefined' && !!eda?.sys_MessageBus;
 const rpc = (topic, p) => eda.sys_MessageBus.rpcCall(topic, p, 90000);
 const state = {
+  course: 'practice',
+  example: 'GV',
+  layer: 0,
   profile: { ...defaults },
   idea: '',
   appliedIdea: '',
@@ -165,17 +179,35 @@ function display(key = 'home', dots = 0) {
 }
 function board() {
   const view = state.view;
-  $('revision').textContent = state.order || '脚序待选';
-  $('board').innerHTML = boardSVG({
-    tag: /^[A-Z0-9-]{1,8}$/.test(state.profile.tag) ? state.profile.tag : '—',
-    order: state.order,
-    icon: state.profile.icon,
-    view,
-    tracks: assets.tracks,
-    focus: (state.page === 'start' && state.step === 2) || state.page === 'check',
-  });
-  $('caption').textContent =
-    view === 'back'
+  const lesson = state.page === 'learn',
+    six = lesson && state.course === 'six';
+  const order = lesson ? (six ? state.example : 'GV') : state.order;
+  const stack = view === 'stack' && six;
+  $('revision').textContent = lesson
+    ? (six ? '6L' : '2L') + ' · ' + order + ' 练习'
+    : state.order || '脚序待选';
+  $('scope').textContent = 'RP2040　/　SSD1306　/　' + (six ? '六层教学板' : '双层通孔板');
+  $('stackView').hidden = !six;
+  $('layer-controls').hidden = !stack;
+  $('play-controls').hidden = stack;
+  if (stack) {
+    $('layer-controls').innerHTML = layerBar(state.layer);
+    all('[data-plane]').forEach((b) => (b.onclick = () => revealLayer(+b.dataset.plane)));
+  }
+  const tracks = !lesson ? assets.tracks : { [order]: six ? assets.projection[order].paths : [] };
+  $('board').innerHTML = stack
+    ? layersSVG(assets.projection[order], state.layer)
+    : boardSVG({
+        tag: /^[A-Z0-9-]{1,8}$/.test(state.profile.tag) ? state.profile.tag : '—',
+        order,
+        icon: state.profile.icon,
+        view,
+        tracks,
+        focus: (lesson && view === 'bare') || (state.page === 'start' && state.step === 2) || state.page === 'check',
+      });
+  $('caption').textContent = stack
+    ? '分层示意 · 按下方 L1 至 L6 逐层查看'
+    : view === 'back'
       ? '焊接面镜像 · 电源脚序请回正面核对'
       : view === 'bare'
         ? '元件面示意 · J1 方焊盘为第 1 脚'
@@ -422,7 +454,17 @@ function goTo(page = 'start', step = 1) {
   resetBeat();
   state.step = step;
   state.page = page;
-  state.view = page === 'check' || (page === 'start' && step > 1 && !state.advanced) ? 'bare' : 'front';
+  if (page === 'learn') {
+    state.compatible = false;
+    state.order = null;
+    resetApproval();
+  }
+  state.view =
+    page === 'learn' && state.course === 'six'
+      ? 'stack'
+      : page === 'check' || (page === 'start' && step > 1 && !state.advanced)
+        ? 'bare'
+        : 'front';
   board();
   render();
 }
@@ -631,7 +673,9 @@ async function deliver(stage) {
     $('download-result').textContent =
       (stage === 'layout' ? '布局包' : '布线包') + '已生成。请完整解压并先看「先读我.md」。';
     message(
-      stage === 'layout' ? '这是未布线布局，请先核对尺寸。' : '已完成文件校验，请打开工程做实物前复核。'
+      stage === 'layout'
+        ? '这是未布线布局，请先核对尺寸。'
+        : '已完成文件校验，请打开工程做实物前复核。'
     );
   } finally {
     btn.disabled = stage === 'routed' && !state.accept;
@@ -655,13 +699,166 @@ function bindProof(order) {
       }))
   );
 }
+function lessonInput() {
+  return {
+    profile: validateProfile(state.profile),
+    lessonOrder: state.course === 'six' ? state.example : 'GV',
+  };
+}
+function learn() {
+  const six = state.course === 'six';
+  const buttons = [
+    ['practice', '双层入门', '未布线 · 练布局'],
+    ['six', '六层拆解', '已布线 · 看分层'],
+  ];
+  $('content').innerHTML =
+    heads('做第一块小屏名牌', '不用准备零件。先在嘉立创 EDA 里打开一块能改的板。') +
+    `<div class="courses" role="group" aria-label="选择练习">${buttons
+      .map(
+        ([k, t, d], i) =>
+          `<button data-course="${k}" aria-pressed="${state.course === k}"><svg viewBox="0 0 36 36" aria-hidden="true">${Array.from(
+            { length: i ? 6 : 2 },
+            (_, j) =>
+              `<path d="m3 ${(i ? 8 : 13) + j * (i ? 4 : 7)} 15 -6 15 6 -15 6 Z" stroke-width="1.45" fill="${j === 0 ? 'currentColor' : 'none'}" stroke="currentColor"/>`
+          )
+            .reverse()
+            .join('')}</svg><span>${t}<small>${d}</small></span></button>`
+      )
+      .join('')}</div>
+ <div class="fields">${field('name', '屏幕名字', '仅预览')}${field('tag', '板上丝印', '英文 / 数字 / -')}</div>
+ <div class="row"><span class="label">${six ? '示例脚序' : '板上图案'}</span>
+ ${
+   six
+     ? `<div class="lesson-pins" aria-label="示例脚序">${['GV', 'VG'].map((id, i) => `<button data-example="${id}" aria-pressed="${id === state.example}">${i ? 'VCC 在左' : 'GND 在左'} · ${id}</button>`).join('')}</div>`
+     : `<div class="choices">${['orbit', 'chip', 'sprout'].map((k, i) => `<button data-motif="${k}" class="shape ${state.profile.icon === k ? 'sel' : ''}" aria-pressed="${state.profile.icon === k}">${icon(k)}${['星轨', '芯片', '新芽'][i]}</button>`).join('')}</div>`
+ }
+ </div>
+ <div id="study-note" class="study-note" aria-live="polite">${lessonNote(six, state.layer, state.example)}</div>
+ <div class="row study-row"><button class="txt" id="wrong">模拟电源脚接反 ↗</button><button class="txt" id="physical">已有实物，去定制 →</button></div>
+ <div class="study-save"><span class="minor">练习工程不含固件，不可直接送厂或通电。</span>
+ ${button('lesson-save', icon('down') + '生成' + (six ? '六层' : '双层') + '练习工程　.epro2')}</div>`;
+  for (const b of all('[data-course]'))
+    b.onclick = () => {
+      state.course = b.dataset.course;
+      resetBeat();
+      state.layer = 0;
+      state.view = state.course === 'six' ? 'stack' : 'front';
+      board();
+      learn();
+    };
+  for (const k of ['name', 'tag']) {
+    const el = $('f-' + k);
+    el.oninput = () => {
+      if (k === 'tag') el.value = el.value.toUpperCase();
+      state.profile[k] = el.value;
+      resetApproval();
+      resetBeat();
+      if (k === 'name' && state.view !== 'front') setView('front');
+      else board();
+    };
+  }
+  for (const b of all('[data-motif]'))
+    b.onclick = () => {
+      state.profile.icon = b.dataset.motif;
+      resetApproval();
+      resetBeat();
+      setView('front');
+      learn();
+    };
+  for (const b of all('[data-example]'))
+    b.onclick = () => {
+      state.example = b.dataset.example;
+      state.layer = 3;
+      setView('stack');
+      learn();
+    };
+  on('wrong', () => beginner(assets, popup, download, () => goTo('check'), 'demo'));
+  on('physical', () => {
+    state.order = null;
+    state.compatible = false;
+    resetApproval();
+    goTo('start');
+  });
+  on('lesson-save', () => makeSingle(state.course));
+}
+function revealLayer(i) {
+  state.layer = i;
+  board();
+  if ($('study-note')) $('study-note').innerHTML = lessonNote(true, i, state.example);
+  const btn = document.querySelector('[data-plane="' + i + '"]');
+  btn?.focus({ preventScroll: true });
+}
+async function makeSingle(stage) {
+  const training = stage === 'practice' || stage === 'six';
+  const control = $(training ? 'lesson-save' : 'single');
+  const info = training ? lessonInput() : asInput();
+  const stamp = JSON.stringify(info);
+  control.disabled = true;
+  try {
+    const pkg = await portableProject(info, assets, stage);
+    if (!control.isConnected || stamp !== JSON.stringify(training ? lessonInput() : asInput()))
+      throw Error('资料已变化，请重新生成。');
+    const six = stage === 'six';
+    const label = six ? '六层教学' : training ? '双层布局' : '双层布线候选';
+    const note = training
+      ? '教学参考 · 未确认实物。'
+      : '仅含工程，固件与点亮记录请从布线版压缩包获取。';
+    const hostInsert = native ? button('direct-dir', '新建到本地工程目录…', 'ghost') : '';
+    popup(
+      label + ' · 工程已生成',
+      `<div class="learn-dialog">
+    <div class="file-card"><b>${esc(pkg.filename)}</b><span>${pkg.order}　/　${pkg.matched} 个焊盘　/　${pkg.traces} 段走线</span></div>
+    <ol><li>保存 <b>.epro2</b> 文件，保留原后缀。</li><li>在专业版选择<b>文件 → 导入 → 嘉立创 EDA（专业版）</b>，导入为新工程。</li>
+    <li>打开 PCB，点击 <b>EdgeDesk → 新手自检</b>。${stage === 'practice' ? '这版刻意保留飞线，先练布局。' : six ? '先核对六层叠层，再找 J1 的第一脚。' : '请按实物标记逐脚检查。'}</li></ol>
+    <p class="minor">${note}文件检查不能代替专业版回读或硬件实测。</p>
+    <div class="doclinks">${button('save-single', icon('down') + '保存 .epro2')}${hostInsert}</div>
+    <div id="direct-zone" aria-live="polite"></div>
+    </div>`
+    );
+    on('save-single', async () => {
+      await download(pkg.bytes, pkg.filename, 'application/zip');
+    });
+    if (native)
+      on('direct-dir', async () => {
+        const area = $('direct-zone');
+        $('direct-dir').disabled = true;
+        const fallback = '可保存 .epro2 再从文件菜单导入，无需更改权限。';
+        try {
+          const roots = await projectRoots(eda);
+          if (!roots.length) throw Error();
+          if (!area.isConnected) return;
+          area.innerHTML = `<label>在以下本机目录新建 <b>${esc(pkg.title)}</b><select id="project-root">${roots.map((s, i) => `<option value="${i}">${esc(s)}</option>`).join('')}</select></label><p class="fine">保留当前工程。如果已有同名工程，将停止新建。</p>${button('create-local', '确认新建工程', 'ghost')}`;
+          on('create-local', async () => {
+            const target = roots[Number($('project-root').value)];
+            $('create-local').disabled = true;
+            $('project-root').disabled = true;
+            try {
+              await importNew(eda, pkg, target);
+              area.textContent =
+                '已在本地新建 ' + pkg.title + '。从本地工程列表打开 PCB 后再检查。';
+            } catch (e) {
+              area.textContent = String(e.message || '新建失败。') + ' ' + fallback;
+            }
+          });
+        } catch {
+          area.textContent = '当前环境无法访问本地工程目录。' + fallback;
+        }
+      });
+  } finally {
+    control.disabled = false;
+  }
+}
+
 function third() {
   const spec = configuration(asInput()),
     d = assets.evidence[spec.order];
   $('content').innerHTML =
-    heads('确认布局，再拿工程', '版本 ' + spec.id + '　·　实物从左起 ' + pins[spec.order].join(' / ')) +
+    heads(
+      '确认布局，再拿工程',
+      '版本 ' + spec.id + '　·　实物从左起 ' + pins[spec.order].join(' / ')
+    ) +
     `<div class="note"><b>先用纸样试放元件</b>Pico H 在左，USB 朝上。OLED 在右上，排针在上。A、B 在屏幕下方。请确认 76.20 × 55.88 mm 能放下。</div>
- <div class="doclinks">${button('print-size', '1∶1 纸样', 'ghost')}${button('layout', icon('down') + '未布线布局', 'ghost')}</div>
+ <div class="doclinks">${button('print-size', '1∶1 纸样', 'ghost')}${button('layout', icon('down') + '未布线布局', 'ghost')}${button('single', '布线 .epro2', 'ghost', state.accept)}</div>
  <div><div class="label">原版参考工程 · 专业版回读</div><p class="minor">${d.pads} 个焊盘，${d.traces} 段走线，0 飞线。定制后须重新复核。</p>
  ${proofButtons()}</div>
  <label class="check"><input type="checkbox" id="accepted" ${state.accept ? 'checked' : ''}><span>我已确认当前布局、USB 与屏幕插接方向，核对了尺寸和安装空间。生成布线版供复核。</span></label>
@@ -676,13 +873,18 @@ function third() {
   $('accepted').onchange = () => {
     state.accept = $('accepted').checked;
     $('routed').disabled = !state.accept;
+    $('single').disabled = !state.accept;
   };
+  on('single', () => makeSingle('routed'));
   on('routed', () => deliver('routed'));
 }
 function custom() {
   const questions = questionsFor(state.idea);
   $('content').innerHTML =
-    heads('先核对专用板资料', '这份需求超出了四针名牌的设计范围。可以输出待核对清单，暂不生成工程。') +
+    heads(
+      '先核对专用板资料',
+      '这份需求超出了四针名牌的设计范围。可以输出待核对清单，暂不生成工程。'
+    ) +
     `<label class="field">我想做的板子<textarea id="custom-idea" maxlength="700" rows="2" placeholder="例如 46 mm 圆屏、31 针 FPC、ESP32-S3">${esc(state.idea)}</textarea></label>
  <div class="warning">不会用四针屏替代专用屏，不推测 FPC 引脚、电压或库存。</div>
  <div class="fields">${questions.map(([k, title]) => `<button data-query="${k}" class="ghost">${state.docNotes[k] ? '已记 · ' : ''}${title}</button>`).join('')}</div>
@@ -699,7 +901,9 @@ function custom() {
   all('[data-query]').forEach(
     (btn) =>
       (btn.onclick = () => {
-        const [id, title, hint] = questionsFor(state.idea).find((row) => row[0] === btn.dataset.query);
+        const [id, title, hint] = questionsFor(state.idea).find(
+          (row) => row[0] === btn.dataset.query
+        );
         popup(
           title,
           `<p>${hint}</p><textarea id="evidence" rows="6" maxlength="900" placeholder="已知信息与来源，缺少的地方可留空">${esc(state.docNotes[id] || '')}</textarea><p class="fine">记录内容不等于已核实。</p>${button('store-note', '记下', 'btn w100')}`
@@ -783,7 +987,9 @@ function checkPanel() {
             .join('') +
           '<div class="cues linkbox">' +
           [...new Set(['J1', ...r.issues.map((x) => x.ref).filter(Boolean)])]
-            .map((ref) => `<button data-locate="${esc(ref)}" class="chip">定位 ${esc(ref)}</button>`)
+            .map(
+              (ref) => `<button data-locate="${esc(ref)}" class="chip">定位 ${esc(ref)}</button>`
+            )
             .join('') +
           '</div>';
         all('[data-locate]').forEach(
@@ -973,7 +1179,7 @@ function render() {
   if (state.page === 'start') {
     if (state.advanced) custom();
     else [null, first, second, third][state.step]();
-  } else ({ check: checkPanel, flash, assembly })[state.page]();
+  } else ({ learn, check: checkPanel, flash, assembly })[state.page]();
 }
 async function boot() {
   $('connection').textContent = native
@@ -986,11 +1192,13 @@ async function boot() {
   on('beginner', () => beginner(assets, popup, download, () => goTo('check')));
   on('zoom', () => {
     const title =
-      state.view === 'back'
-        ? '焊接面 · 左右镜像'
-        : state.view === 'bare'
-          ? '裸板 · 元件面'
-          : '装配示意 · 元件面';
+      state.view === 'stack'
+        ? '六层教学投影'
+        : state.view === 'back'
+          ? '焊接面 · 左右镜像'
+          : state.view === 'bare'
+            ? '裸板 · 元件面'
+            : '装配示意 · 元件面';
     popup(
       title,
       '<div class="stage">' +
@@ -1014,6 +1222,7 @@ async function boot() {
   document.addEventListener('keydown', (e) => {
     if (
       e.code === 'Space' &&
+      state.view !== 'stack' &&
       !e.repeat &&
       !$('dialog').open &&
       (!/^(BUTTON|TEXTAREA|INPUT|SELECT|A)$/.test(e.target.tagName) || e.target.id === 'tap')
@@ -1035,7 +1244,16 @@ async function boot() {
   }
   if (start?.request) state.request = start.request;
   if (start?.idea) applyIdea(start.idea, start.advice);
-  else goTo(['check', 'assembly', 'flash'].includes(start?.page) ? start.page : 'start');
+  else
+    goTo(
+      ['learn', 'start', 'check', 'assembly', 'flash'].includes(start?.page)
+        ? start.page
+        : location.hash === '#custom'
+          ? 'start'
+          : 'learn'
+    );
+  if (!native && location.hash === '#six' && $('lesson-save'))
+    document.querySelector('[data-course="six"]').click();
   document.body.dataset.ready = 'true';
   if (!native && location.hash === '#self-check') $('beginner').click();
 }
