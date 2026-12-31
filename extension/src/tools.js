@@ -3,7 +3,7 @@ import {inspect,review,checkDelivery,revisedBom,compare} from './review.js';
 import {digest} from './hash.js';
 
 export const NS='reelplan';
-export const version='1.3.0';
+export const version='1.4.0';
 const textParam={name:'source',type:'string',required:true,description:'用户原始工单。写清数量和位号，如 17 块，R2 不贴，J1 后焊'};
 const snapshotParam={name:'snapshot',type:'string',required:true,description:'inspect 返回的当前 PCB 快照标识，切板或改版后须重读'};
 const candidateParam={name:'candidate',type:'object',description:'可选 AI 提议 {qty,uncertain,rules:[{ref,mode,source}]}。逐项校验原句与动作 mount、hand、skip'};

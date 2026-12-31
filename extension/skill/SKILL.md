@@ -1,11 +1,47 @@
 ---
 name: edgedesk
-description: Help beginners turn a desk badge idea into an editable Pico H and four-pin OLED carrier in 嘉立创 EDA 专业版, customize silkscreen and Chinese screen text, verify a live PCB against a physical display pinout, or collect missing data for unsupported custom boards. Use for EdgeDesk, 节奏名牌, 新手端侧小屏, 四针 OLED 接反检查, and the official EDA CLI or Agent workflow.
+description: 用嘉立创 EDA 专业版帮助新手定制 Pico H 小屏、生成双层布局或六层教学副本、读回 PCB 焊盘、检查四针电源脚序、比较脚序改版、查看海鸥信息屏和 ED-02 彩屏工程。Use for EdgeDesk, the 嘉立创 EDA CLI, first PCB, .epro2 and .epcb2 checks, screen pin mismatch, work reminders and self-set model budgets.
 ---
 
 # EdgeDesk
 
-Use the bundled scripts from this skill directory. Respond in the user's language. Default to the interactive local panel, without a remote service or API key.
+在安装后的本 Skill 目录运行命令。和用户使用同一种语言，交付可点击的本地文件。Node.js 需 20.17 或更新版本。网页、教学导出和文件检查离线可运行。需要真实 EDA 复验时再使用 Python 3.11+、官方 easyeda-cli Skill 与匹配的嘉立创 EDA 专业版。没有对应环境时如实报告哪一步没做。
+
+## 每轮先决定工具
+
+- 若用户要看时钟、预算、提醒或屏幕样式，使用 DESK。若用户要生成练习文件，区分 LAYOUT 双层未布线、LAB6 六层教学、COLOR 独立 ED-02 彩屏教学板。电池、改尺寸、其他显示器、触摸与无线等不支持的工程需求用 SPECS 收集专用资料。
+- 先看完整需求。更换控制器、型号不明、非 3.3 V 逻辑、VBUS 直接供屏等情况优先 SPECS，即使同一句里还提到练习或看预算。用户若还想试时钟，可另开一个目录只运行 --desk，明确区分软件预览与硬件适配。
+- 普通想法缺实物信息就先 ASK。检查已有 .epro2 或 .epcb2 用 CHECK。不要根据型号臆测脚序。讲清楚电脑上的自设预算与手动累计用量，不能说读到了服务商余额。屏上提醒只按计时器工作。
+- 每次选择一个新输出目录。用 --idea 传用户原话。给出结构化建议时按 `node bin/agent.cjs --schema` 新建本地 UTF-8 JSON，传入 --action。tool 只填上述枚举，quote 复制一段包含相应需求的连续原文。name、tag、a、b 逐字摘自对应字段，最多八字，缺项写空字符串。严禁加入路径、命令、引脚或授权。
+- 仅在用户明确要求练习时才可生成练习工程。可直接用 --practice 指定，不要同时传矛盾的模型建议。用户要求核验实际飞线、DRC 或要求全程工程复验时，把 --verify 加在本次生成命令上。它会在新离线会话重开一次性副本，绝不向外部上传工程。文件检查本身不启动编辑器。
+- 检查 --out 下的 result.json、report.html 与 events.jsonl，按实际返回状态继续。ASK 和 SPECS 要追问或收集图纸。LAYOUT_ONLY 仍有飞线。POWER_HOLD 先停并定位脚号。FILE_MATCH 只覆盖文件比对，只有 live.ok 为 true 才可以引用本次复验数字。先读 result.json，即使 Node 的退出码为 0，也要检查 status 和 releaseAuthorized。VERIFY_FAILED 不能继续放行。不要使用已失败目录或回写原始工程。
+
+## 可选的本机模型
+
+宿主已经能选择工具时直接使用上面的流程。希望离线试用本地 GGUF 时，使用本机已有的 llama.cpp 和权重。模型仅接收需求原文。工程文件路径和实物标记只交给本地核对程序。不要替用户下载权重。模型只运行一轮，不接受模型发来的新参数或脚本。模型可能选错，核对 result.json 中的 decision 和 status。
+
+    python -B -X utf8 scripts/advise.py --server "llama-server.exe 的完整路径" --model "模型文件.gguf" --idea "帮我做一份六层教学板，名字叫海鸥。" --out lesson-ai
+
+## 从练习进入复核
+
+以下命令展示不同意图。示例参数不能填入真实用户的确认字段。
+
+    node bin/agent.cjs --idea "我想做一个四针小屏桌牌" --out questions
+    node bin/agent.cjs --practice 2 --out layout
+    node bin/agent.cjs --idea "我叫海鸥，板上印 LAB-06" --practice 6 --order GV --out lesson
+    node bin/agent.cjs --practice color --out spi
+    node bin/agent.cjs --desk --out desk
+
+有文件就用 --pcb。四针标记由用户或原厂资料提供，正面朝自己、排针在上，从左到右抄录。未知时不传标记，等待 ASK_MARKINGS。J2 八针板只做文件核对，不得把八个 J2 序号套到屏幕的 13 针排线上。四针 J1 严禁直插彩屏。
+
+    node bin/agent.cjs --pcb "已保存.epcb2" --markings "GND VCC SCL SDA" --out pins
+    node bin/agent.cjs --from lesson --markings "VCC GND SCL SDA" --out mismatch
+
+只有用 --from 对未改动的六层教学目录做对照且仅 J1 的供电与接地互换时，才可能返回 approval。先告诉用户发生了什么、拟切换到哪个参考版本、原文件将保留。等待本人明确同意此次生成副本后，再把同一轮返回的码用于 --propose。对照码只标识方案，并不证明用户同意，模型不能代替确认。用户在自己机器上改过的文件只能用 --pcb 核查。
+
+    node bin/agent.cjs --from lesson --markings "VCC GND SCL SDA" --propose 本轮对照码 --out twin
+
+复述新旧匹配数与实际 diff.changedNets，说明铜线也已切换。不给出投产许可，不能声称已经点亮实物。练习只交工程，中文名和状态文字用于交互面板及固件，板上可见内容是板号与图案。要继续做可定制的四针节奏屏，使用下面的交互面板，让用户自己核对布局。
 
 ## Translate a request
 

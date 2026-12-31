@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import {packageSkill} from './agent/package.mjs';
 import { collect } from './assets.mjs';
 import { carrierProject } from './ui/portable.js';
 import { build } from 'esbuild';
@@ -121,7 +122,13 @@ write(spiBoard.filename, spiBoard.bytes);
 screenFile('ED-02/' + spiBoard.filename, spiBoard.bytes);
 screenFile('ED-02/report.json', read('../edge/gull/board/evidence/report.json'));
 screenFile('LICENSE.txt', notice);
-screenFile('README.md', read('../edge/gull/README.md'));
+screenFile(
+  'README.md',
+  read('../edge/gull/README.md').replace(
+    '(board/README.md)',
+    '(https://github.com/toyeerq-glitch/reelplan-eda/tree/feature/edgedesk-first-board/edge/gull/board)'
+  )
+);
 for (const [kind, files] of [
   ['SPI-320x240', ['color/panel.py', 'color/transport.py', 'color/code.py']],
   ['I2C-128x64', ['gull.py', 'large.py', 'code.py']],
@@ -193,3 +200,4 @@ for (const [name, bytes] of Object.entries(files)) {
 write(manifest.name + '-v' + manifest.version + '.eext', product);
 console.log('eext', product.length, createHash('sha256').update(product).digest('hex'));
 write('demo.html', panel({ kind: 'local' }));
+await packageSkill(assets,manifest.version);

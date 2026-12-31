@@ -2,14 +2,15 @@
 // A language model may suggest text. Electrical choices are only made by the builder.
 import { digest } from './hash.js';
 import { isInk } from './motif.js';
-export const release = '1.3.0';
+export const release = '1.4.0';
 export const pins = { GV: ['GND', '3V3', 'SCL', 'SDA'], VG: ['3V3', 'GND', 'SCL', 'SDA'] };
 export const defaults = { name: '海鸥', tag: 'MY-LAB', a: '专注中', b: '来聊聊', icon: 'orbit' };
 // Only remove explicit negative lists of known features. "不确定" stays unresolved.
 export function hardwareText(idea) {
   const term =
     '(?:触控|触摸屏|触摸|FPC|排线|锂电池?|电池|充电|联网|蓝牙|Wi[ -]?Fi|音频|喇叭|麦克风|传感器|IMU|语音|摄像头|5\\s*(?:V|伏))';
-  return idea.replace(
+  // Normalize electrical units without altering quoted names.
+  return idea.normalize('NFKC').replaceAll('′′', '″').replace(
     new RegExp(
       '(?:不需要|不用|不要|无需|不带|不接|不加|没有|不包括)\\s*' +
         term +
@@ -86,6 +87,13 @@ const advanced =
   /AMOLED|FPC|FFC|排线|SPI|ESP[\s-]?32|STM32|ARDUINO|树莓派\s*[345]|圆屏|圆形|圆板|墨水屏|电子纸|e[- ]?(?:ink|paper)|锂电|电池|充电|触控|触摸|咪头|喇叭|麦克风|音频|扬声器|蓝牙|WI[\s-]?FI|联网|摄像|全彩|彩屏|TFT|LCD|IPS|ST7\d+|GC9A|ILI9|HD44780|LCD1602|PICO[\s-]*[2W]|SH110[67]|SSD1(?!306)\d{3}|(?<![\d.])(?:5|五|9|12|24|1\.8)\s*(?:V|伏)|SCK\b|灯带|GROVE|陀螺仪|IMU|传感器|语音|USB[\s-]*C|TYPE[\s-]*C|D0.*D1|MOSI|MISO|(?:只用|改用|想用)(?:裸片|裸芯)|不用(?:Pico|四针|OLED)|不要(?:Pico|四针|OLED)/iu;
 function incompatible(t) {
   if (advanced.test(t)) return true;
+  if (/(?:VBUS|VSYS|\bVIN\b|USB\s*供电给屏)|(?:另(?:外)?(?:一(?:种|款|个)?)?|不同|其他|其它|别的|未知|不明|非标|更换|换掉|换个|换用|换了|不一样的|新的|自选的).{0,10}(?:控制器|驱动(?:芯片|板|IC)|主控|模组|显示模块)|(?:控制器|主控|驱动(?:芯片|IC)?|模组|接口).{0,6}(?:不同|不一样|未知|换成|换了|不明|不清楚|没定|不确定|未定|不详)/iu.test(t))
+    return true;
+  // Explicit power and logic voltages must agree with the reference.
+  for (const m of t.matchAll(/(?<![A-Za-z0-9.])(\d+(?:\.\d+)?)\s*(?:[vV](?![A-Za-z\d])|伏)/gu))
+    if (Number(m[1]) !== 3.3) return true;
+  if (/(?:五|九|十二|二十四|一点八)(?:点零)?\s*伏|(?:5V0|1V8|2V8|5伏特)|(?:^|[^\d.])\d+(?:\.\d+)?\s*(?:[-~至到]|～)\s*\d+(?:\.\d+)?\s*(?:V|伏)/iu.test(t))
+    return true;
   const n = pinCount(t);
   if (n !== null && n !== 4) return true;
   for (const match of t.matchAll(/(\d{1,4})\s*[xX×*]\s*(\d{1,4})(?!\s*mm)/gu)) {
@@ -164,7 +172,7 @@ export function plan({ idea, candidate } = {}) {
   if (typeof idea !== 'string' || idea.length > 700 || !idea.trim())
     throw Error('请用 1 至 700 个字符描述希望做的板子');
   const text = idea.normalize('NFC').trim();
-  const tokens = Array.from(text.matchAll(orderWords), (m) => m.slice(1).map((x) => x.toUpperCase()));
+  const tokens = Array.from(text.normalize('NFKC').matchAll(orderWords), (m) => m.slice(1).map((x) => x.toUpperCase()));
   const orders = tokens.map(([a, b, c, d]) =>
     c === 'SCL' && d === 'SDA'
       ? a === 'GND' && supply.test(b)
@@ -185,7 +193,10 @@ export function plan({ idea, candidate } = {}) {
   const pieces = {
     name: first(
       text,
-      /(?:名字(?:是|叫|为)?|名牌(?:写|叫|是)|昵称(?:叫|是|为)?|叫(?:做)?|显示名字)[“「"：:\s]*([\u3400-\u9fffA-Za-z0-9·_-]{1,8}?)(?=的(?:桌面电子|桌面|工位|电子)?(?:名牌|牌子|小板|小屏|桌牌)|[\s,，。；;”」"！]|$)/u
+      /(?:用|以|取)[“「"\s]*([\u3400-\u9fffA-Za-z0-9·_-]{1,8}?)[”」"\s]*(?:的|这个)(?:名字|昵称|名称)/u
+    ) ?? first(
+      text,
+      /(?:名字(?:是|叫|为)?|署名(?:是|为)?|名牌(?:写|叫|是)|昵称(?:叫|是|为)?|叫(?:做)?|显示名字)[“「"：:\s]*([\u3400-\u9fffA-Za-z0-9·_-]{1,8}?)(?=的(?:桌面电子|桌面|工位|电子)?(?:名牌|牌子|小板|小屏|桌牌)|[\s,，。；;”」"！]|$)/u
     ),
     tag: first(
       text,

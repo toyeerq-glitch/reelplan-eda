@@ -2,8 +2,8 @@
   "name": "reelplan-edgedesk",
   "uuid": "f810fbc2bb054467a6230e4c312d25a6",
   "displayName": "EdgeDesk · 我的第一块 AI 板",
-  "description": "面向新手的 Pico H 小屏载板定制与 PCB 自检。按屏幕标记逐脚复核，检查飞线和 DRC，定位器件。可通过专业版 CLI 调用。",
-  "version": "1.3.0",
+  "description": "新手从双层布局入门，学看六层板，做海鸥桌面信息屏。Agent 可生成练习工程、按标记复验焊盘，通过专业版 CLI 检查飞线和 DRC。",
+  "version": "1.4.0",
   "publisher": "toyeerq-glitch",
   "engines": {
     "eda": "^4.1.140"

@@ -179,6 +179,8 @@ def engine(executable, model_file, alias="edgedesk", layers="auto"):
         "-ngl",
         layers,
     ]
+    if layers == "0":
+        args.extend(["--device", "none", "--threads", "6", "--threads-batch", "6"])
     server = subprocess.Popen(
         args,
         stdin=subprocess.DEVNULL,
