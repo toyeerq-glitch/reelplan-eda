@@ -29,7 +29,7 @@ class Links(HTMLParser):
 def contents():
     entry = ROOT / "start.html"
     data = {
-        "先打开我.html": entry.read_bytes(),
+        "先打开我.html": entry.read_text(encoding="utf-8").encode("utf-8"),
         "docs/media/gull-night.webp": (
             ROOT / "docs/media/gull-night.webp"
         ).read_bytes(),
