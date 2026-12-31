@@ -1,0 +1,235 @@
+{
+  "schema": "edgedesk.run/1",
+  "version": "1.4.0",
+  "status": "FILE_MATCH",
+  "decision": {
+    "tool": "COMPARE",
+    "model": "NONE",
+    "questions": [
+      "选择已有 .epro2 或保存后的 .epcb2。",
+      "四针板需从屏幕正面抄录标记。ED-02 只比对八针转接板文件。"
+    ],
+    "reasons": [],
+    "screenHint": null,
+    "personalization": {}
+  },
+  "events": [
+    {
+      "n": 1,
+      "step": "选择工具",
+      "note": "CHECK · 本地规则"
+    },
+    {
+      "n": 2,
+      "step": "重建并核对来源",
+      "note": "教学副本、入口、原理图和 PCB 摘要均匹配。"
+    },
+    {
+      "n": 3,
+      "step": "对照授权",
+      "note": "对照码与本次来源及抄录一致。只在新目录切换已复验的参考版本。"
+    },
+    {
+      "n": 4,
+      "step": "复核差异",
+      "note": "56 → 58 个匹配焊盘。网络变化只涉及 J1.1 和 J1.2。"
+    },
+    {
+      "n": 5,
+      "step": "文件核对",
+      "note": "FILE_MATCH · 58/58 个焊盘匹配，19 段走线。"
+    },
+    {
+      "n": 6,
+      "step": "专业版复验",
+      "note": "重开副本，飞线 0，PCB DRC 0 组。"
+    },
+    {
+      "n": 7,
+      "step": "原件保护",
+      "note": "结束时重新核实来源文件摘要，未变化。"
+    },
+    {
+      "n": 8,
+      "step": "交付边界",
+      "note": "未上电，未写入用户原工程，未下单。"
+    }
+  ],
+  "hardwareTested": false,
+  "orderConfirmed": false,
+  "releaseAuthorized": false,
+  "inputSHA256": "d2fbd03a5a025bfabc1141c6a6c921c611739881b48233378ac3fea73f263f87",
+  "before": {
+    "code": "POWER_HOLD",
+    "headline": "J1 第 1、2 脚的电源与地相反",
+    "next": "先别接电。重新看屏幕正面和资料。若抄录无误，请回到选屏，按实物重新选 VG 版，导出新工程后重新选文件自检。不要翻插或改答案。",
+    "order": "VG",
+    "matched": 56,
+    "issues": [
+      "J1 封装不同",
+      "叠层、走线、板框或覆铜与参考工程不同"
+    ],
+    "misses": [
+      {
+        "key": "J1.1",
+        "reason": "应为 3V3，读到 GND"
+      },
+      {
+        "key": "J1.2",
+        "reason": "应为 GND，读到 3V3"
+      }
+    ],
+    "j1": [
+      {
+        "pin": 1,
+        "label": "VCC",
+        "placementOK": true,
+        "net": "GND",
+        "want": "3V3",
+        "exact": false
+      },
+      {
+        "pin": 2,
+        "label": "GND",
+        "placementOK": true,
+        "net": "3V3",
+        "want": "GND",
+        "exact": false
+      },
+      {
+        "pin": 3,
+        "label": "SCL",
+        "placementOK": true,
+        "net": "SCL",
+        "want": "SCL",
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "label": "SDA",
+        "placementOK": true,
+        "net": "SDA",
+        "want": "SDA",
+        "exact": true
+      }
+    ],
+    "traces": 19,
+    "copperLayers": 6,
+    "wiring": false,
+    "source": "2f966e7006f8",
+    "liveCheck": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false
+  },
+  "diff": {
+    "from": "GV",
+    "to": "VG",
+    "fromPcb": "8c592bb037abb24e298d0d1ac1588b9bac09fb460609baf90f59a79984c6bb14",
+    "toPcb": "76c9fc5f38d193b05c9927bff6f17be96af6dddcfc79a24008a67ca9822b59dd",
+    "changedNets": [
+      {
+        "slot": "J1.1",
+        "from": "GND",
+        "to": "3V3"
+      },
+      {
+        "slot": "J1.2",
+        "from": "3V3",
+        "to": "GND"
+      }
+    ],
+    "changedCopper": true,
+    "unchangedGeometry": 58,
+    "unchangedPlacements": 7,
+    "referenceVariant": true,
+    "releaseAuthorized": false
+  },
+  "check": {
+    "code": "FILE_MATCH",
+    "headline": "文件中的接线与参考设计一致",
+    "next": "再用专业版打开同一工程，核对原理图、飞线和 DRC。打样前还要核实模组电压、方向与尺寸。",
+    "order": "VG",
+    "matched": 58,
+    "issues": [],
+    "misses": [],
+    "j1": [
+      {
+        "pin": 1,
+        "label": "VCC",
+        "placementOK": true,
+        "net": "3V3",
+        "want": "3V3",
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "label": "GND",
+        "placementOK": true,
+        "net": "GND",
+        "want": "GND",
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "label": "SCL",
+        "placementOK": true,
+        "net": "SCL",
+        "want": "SCL",
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "label": "SDA",
+        "placementOK": true,
+        "net": "SDA",
+        "want": "SDA",
+        "exact": true
+      }
+    ],
+    "traces": 19,
+    "copperLayers": 6,
+    "wiring": true,
+    "source": "3555780c1ca8",
+    "liveCheck": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false
+  },
+  "headline": "对照副本已生成，58 个焊盘与目标一致",
+  "next": "工程级复核完成。核对实物方向、电平、电流余量和安装空间后，再由工程师做首板验证。",
+  "lesson": {
+    "stage": "six",
+    "order": "VG",
+    "profile": {
+      "name": "海鸥",
+      "tag": "LAB-06",
+      "a": "专注中",
+      "b": "来聊聊",
+      "icon": "orbit"
+    },
+    "id": "8854ae381783",
+    "entry": "EdgeDeskVG.eprj3",
+    "filename": "EdgeDesk-Lab6L-LAB-06-VG-8854ae.epro2",
+    "archive": "a74b0d8b3c0e555d3855a673264b3fc8173749459ea037937a160b7fa316a281",
+    "sources": {
+      "EdgeDeskVG.eprj3": "d75fb899001dcd4d2733ee3a2029e0426532b3dc4a0a50756b6970199a548962",
+      "pcb/EDGE-VG-01.epcb2": "76c9fc5f38d193b05c9927bff6f17be96af6dddcfc79a24008a67ca9822b59dd",
+      "sch/Schematic1/EdgeDeskVG.esch2": "12665e0faaebda4bea5a60de5c596f431143e9ce5db03aea4b5eeda303f1a325",
+      "sch/Schematic1/Schematic1.ecfg": "a95f7d2a8f18bfb72be836e74dde838a25af14284b3c61addb0ee3d5cf232303",
+      "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "educational": true,
+    "hardwareTested": false
+  },
+  "live": {
+    "ok": true,
+    "version": "4.1.148.7025a4ca",
+    "mode": "OFFLINE",
+    "status": "SIX_LAYER_LAB_CHECKED",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "schDrc": 0,
+    "pads": 58,
+    "reportSHA256": "a0bbb45ded7095593024b58b766c14ed87ea1b2fc0ca654d8222e4daf372d4f7"
+  },
+  "id": "aedcd746a9e7"
+}

@@ -43,6 +43,9 @@ if (!html.includes('href="' + pkg + '"')) throw Error('请同步更新页面上�
 output('index.html', html);
 output(pkg, read('../out/reelplan-edgedesk-v' + release + '.eext'));
 output('EdgeDesk.html', read('../out/demo.html'));
+output('Gull.html', read('../out/Gull.html'));
+output('edgedesk-skill-' + release + '.zip', read('../out/edgedesk-skill-' + release + '.zip'));
+output('EdgeDesk-Gull-' + release + '.zip', read('../out/EdgeDesk-Gull-' + release + '.zip'));
 output('LICENSE.txt', read('../out/LICENSE.txt'));
 output('SHA256SUMS.txt', sums.join('\n') + '\n');
 console.log(check ? '逐字节复算一致' : '本地复核页已生成', release, sums.length);

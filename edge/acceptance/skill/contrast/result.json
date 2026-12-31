@@ -1,0 +1,119 @@
+{
+  "schema": "edgedesk.run/1",
+  "version": "1.4.0",
+  "status": "POWER_HOLD",
+  "decision": {
+    "tool": "CHECK",
+    "model": "NONE",
+    "questions": [
+      "选择已有 .epro2 或保存后的 .epcb2。",
+      "四针板需从屏幕正面抄录标记。ED-02 只比对八针转接板文件。"
+    ],
+    "reasons": [],
+    "screenHint": null,
+    "personalization": {}
+  },
+  "events": [
+    {
+      "n": 1,
+      "step": "选择工具",
+      "note": "CHECK · 本地规则"
+    },
+    {
+      "n": 2,
+      "step": "重建并核对来源",
+      "note": "教学副本、入口、原理图和 PCB 摘要均匹配。"
+    },
+    {
+      "n": 3,
+      "step": "给出方案",
+      "note": "若抄录正确，可另建 VG 参考副本，已保留原件。"
+    },
+    {
+      "n": 4,
+      "step": "文件核对",
+      "note": "POWER_HOLD · 56/58 个焊盘匹配，19 段走线。"
+    },
+    {
+      "n": 5,
+      "step": "原件保护",
+      "note": "结束时重新核实来源文件摘要，未变化。"
+    },
+    {
+      "n": 6,
+      "step": "交付边界",
+      "note": "未上电，未写入用户原工程，未下单。"
+    }
+  ],
+  "hardwareTested": false,
+  "orderConfirmed": false,
+  "releaseAuthorized": false,
+  "inputSHA256": "d2fbd03a5a025bfabc1141c6a6c921c611739881b48233378ac3fea73f263f87",
+  "check": {
+    "code": "POWER_HOLD",
+    "headline": "J1 第 1、2 脚的电源与地相反",
+    "next": "先别接电。重新看屏幕正面和资料。若抄录无误，请回到选屏，按实物重新选 VG 版，导出新工程后重新选文件自检。不要翻插或改答案。",
+    "order": "VG",
+    "matched": 56,
+    "issues": [
+      "J1 封装不同",
+      "叠层、走线、板框或覆铜与参考工程不同"
+    ],
+    "misses": [
+      {
+        "key": "J1.1",
+        "reason": "应为 3V3，读到 GND"
+      },
+      {
+        "key": "J1.2",
+        "reason": "应为 GND，读到 3V3"
+      }
+    ],
+    "j1": [
+      {
+        "pin": 1,
+        "label": "VCC",
+        "placementOK": true,
+        "net": "GND",
+        "want": "3V3",
+        "exact": false
+      },
+      {
+        "pin": 2,
+        "label": "GND",
+        "placementOK": true,
+        "net": "3V3",
+        "want": "GND",
+        "exact": false
+      },
+      {
+        "pin": 3,
+        "label": "SCL",
+        "placementOK": true,
+        "net": "SCL",
+        "want": "SCL",
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "label": "SDA",
+        "placementOK": true,
+        "net": "SDA",
+        "want": "SDA",
+        "exact": true
+      }
+    ],
+    "traces": 19,
+    "copperLayers": 6,
+    "wiring": false,
+    "source": "2f966e7006f8",
+    "liveCheck": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false
+  },
+  "approval": "ca2f522292d5",
+  "target": "VG",
+  "headline": "J1 第 1、2 脚的电源与地相反",
+  "next": "先别接电。核对实物与资料。若四个标记准确，可以保留原板，另建 VG 六层教学副本。",
+  "id": "96ce3b80dff7"
+}

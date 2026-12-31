@@ -114,7 +114,7 @@ async function boot() {
   if (a.bom !== b.bom || a.pnp !== b.pnp || a.pcb === b.pcb ||
       a.j1.x !== c.j1.x || a.j1.y !== c.j1.y || a.j1.sku === c.j1.sku)
     throw Error('对照样例已改变，不能套用以前的结论。');
-  txt('pair', '已核实小宇两份文件的 BOM、坐标表摘要相同，PCB 摘要不同。飞线存档为 ' +
+  txt('pair', '已核实海鸥两份文件的 BOM、坐标表摘要相同，PCB 摘要不同。飞线存档为 ' +
     b.ratlines + ' 条和 ' + a.ratlines + ' 条。');
   buttons.forEach((b,i) => { b.disabled = false; b.onclick = () => choose(i); });
   for (const k of ['qty','sku','marks']) $(k).oninput = draw;

@@ -1,0 +1,147 @@
+{
+  "schema": "edgedesk.run/1",
+  "version": "1.4.0",
+  "status": "FILE_MATCH",
+  "decision": {
+    "tool": "LAB6",
+    "model": "NONE",
+    "questions": [
+      "请确认手上是 3.3 V、128×64、I²C、四针 SSD1306 模组，触点间距 2.54 mm。",
+      "屏幕朝向自己且排针朝上，从左到右四个标记是什么？",
+      "核对 Pico H 的 USB 方向、板框、按键与结构，再由本人确认布局。"
+    ],
+    "reasons": [],
+    "screenHint": null,
+    "personalization": {
+      "name": "海鸥",
+      "tag": "LAB-06"
+    },
+    "stage": "six",
+    "profile": {
+      "name": "海鸥",
+      "tag": "LAB-06",
+      "a": "专注中",
+      "b": "来聊聊",
+      "icon": "orbit"
+    },
+    "order": "GV"
+  },
+  "events": [
+    {
+      "n": 1,
+      "step": "选择工具",
+      "note": "LAB6 · 本地规则"
+    },
+    {
+      "n": 2,
+      "step": "生成教学工程",
+      "note": "EdgeDesk-Lab6L-LAB-06-GV-f87f45.epro2"
+    },
+    {
+      "n": 3,
+      "step": "文件核对",
+      "note": "FILE_MATCH · 58/58 个焊盘匹配，19 段走线。"
+    },
+    {
+      "n": 4,
+      "step": "专业版复验",
+      "note": "重开副本，飞线 0，PCB DRC 0 组。"
+    },
+    {
+      "n": 5,
+      "step": "交付边界",
+      "note": "未上电，未写入用户原工程，未下单。"
+    }
+  ],
+  "hardwareTested": false,
+  "orderConfirmed": false,
+  "releaseAuthorized": false,
+  "check": {
+    "code": "FILE_MATCH",
+    "headline": "文件中的接线与参考设计一致",
+    "next": "再用专业版打开同一工程，核对原理图、飞线和 DRC。打样前还要核实模组电压、方向与尺寸。",
+    "order": "GV",
+    "matched": 58,
+    "issues": [],
+    "misses": [],
+    "j1": [
+      {
+        "pin": 1,
+        "label": "GND",
+        "placementOK": true,
+        "net": "GND",
+        "want": "GND",
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "label": "3V3",
+        "placementOK": true,
+        "net": "3V3",
+        "want": "3V3",
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "label": "SCL",
+        "placementOK": true,
+        "net": "SCL",
+        "want": "SCL",
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "label": "SDA",
+        "placementOK": true,
+        "net": "SDA",
+        "want": "SDA",
+        "exact": true
+      }
+    ],
+    "traces": 19,
+    "copperLayers": 6,
+    "wiring": true,
+    "source": "2f966e7006f8",
+    "liveCheck": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false
+  },
+  "headline": "文件中的接线与参考设计一致",
+  "next": "工程级复核完成。核对实物方向、电平、电流余量和安装空间后，再由工程师做首板验证。",
+  "lesson": {
+    "stage": "six",
+    "order": "GV",
+    "profile": {
+      "name": "海鸥",
+      "tag": "LAB-06",
+      "a": "专注中",
+      "b": "来聊聊",
+      "icon": "orbit"
+    },
+    "id": "f87f4535d6ef",
+    "entry": "EdgeDeskGV.eprj3",
+    "filename": "EdgeDesk-Lab6L-LAB-06-GV-f87f45.epro2",
+    "archive": "d2fbd03a5a025bfabc1141c6a6c921c611739881b48233378ac3fea73f263f87",
+    "sources": {
+      "EdgeDeskGV.eprj3": "2f9c5f648b4ec930527cc71ef8f46404d2adc1f49229f772af12de40c50bc9bb",
+      "pcb/EDGE-GV-01.epcb2": "8c592bb037abb24e298d0d1ac1588b9bac09fb460609baf90f59a79984c6bb14",
+      "sch/Schematic1/EdgeDeskGV.esch2": "434379ab87dfef65c771e28903cd2b73d1c505dc2eea3355c9a79985bed4bfd0",
+      "sch/Schematic1/Schematic1.ecfg": "4f0fb73934a976526088d35ff11417c19894523646ddd4c0dbb0351bf63c9c34",
+      "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "educational": true,
+    "hardwareTested": false
+  },
+  "live": {
+    "ok": true,
+    "version": "4.1.148.7025a4ca",
+    "mode": "OFFLINE",
+    "status": "SIX_LAYER_LAB_CHECKED",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "schDrc": 0,
+    "pads": 58,
+    "reportSHA256": "447ef086a065d98f2a70f8da9de1daee0c328dc9599f03753583cac48548442b"
+  },
+  "id": "161f87242d61"
+}

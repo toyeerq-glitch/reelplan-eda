@@ -52,12 +52,12 @@ details code{font-size:12px;overflow-wrap:anywhere}footer{padding:18px 0 30px;co
 </style>
 </head>
 <body>
-<header><nav class="wrap"><div class="brand"><img alt="" src="data:image/png;base64,LOGO_HERE">EdgeDesk <span class="tag">我的第一块 AI 板　/　1.3.0</span></div>
-<div class="row"><a href="EdgeDesk.html">定制名牌</a><a class="button primary" href="EdgeDesk-1.3.0.eext" download>下载专业版插件 ↓</a></div></nav></header>
+<header><nav class="wrap"><div class="brand"><img alt="" src="data:image/png;base64,LOGO_HERE">EdgeDesk <span class="tag">我的第一块 AI 板　/　1.4.0</span></div>
+<div class="row"><a href="EdgeDesk.html">新手起步</a><a href="EdgeDesk.html#custom">定制名牌</a><a href="Gull.html">海鸥信息屏</a><a href="edgedesk-skill-1.4.0.zip" download>Agent Skill</a><a class="button primary" href="EdgeDesk-1.4.0.eext" download>下载专业版插件 ↓</a></div></nav></header>
 <main class="wrap">
 <section class="intro"><h1>零飞线，屏幕就能直接插吗？</h1>
 <p>选一组装配条件，逐脚看 J1。页面在本机读取三份样例工程，飞线与 DRC 引用专业版存档，无需联网。</p></section>
-<div class="choices" role="group" aria-label="选择核对情形"><button data-example="0">01　脚序相反</button><button data-example="1">02　料号不符</button><button data-example="2">03　只有布局</button><button data-example="3">04　小宇布线版</button><button data-example="4">05　小夏布线版</button></div>
+<div class="choices" role="group" aria-label="选择核对情形"><button data-example="0">01　脚序相反</button><button data-example="1">02　料号不符</button><button data-example="2">03　只有布局</button><button data-example="3">04　海鸥布线版</button><button data-example="4">05　小夏布线版</button></div>
 <p id="error" role="alert">正在核对工程清单与原始文件…</p>
 <div id="results" hidden>
 <div class="grid">
@@ -82,12 +82,12 @@ details code{font-size:12px;overflow-wrap:anywhere}footer{padding:18px 0 30px;co
 <p class="subtle">按原始 BOM 逐位号相乘。ED 开头的编号为工程参考标识。此板为通孔示例，以下只供核对，不是机贴清单。</p>
 <div class="scroller"><table aria-label="整批需求"><thead><tr><th>原始编号</th><th>位号</th><th>BOM 行</th><th>坐标行</th><th>本批数量</th></tr></thead><tbody id="batch"></tbody></table></div></details>
 <details><summary>为什么核对两张表还不够？</summary><p id="pair"></p>
-<p>对应两个布线版本的 J1 中心相同，原始编号与第 1、2 脚网络不同。布局版和已布线的小宇工程则共用同一板号，物料表与坐标表也相同。须检查 PCB 原件及复核记录。</p>
+<p>对应两个布线版本的 J1 中心相同，原始编号与第 1、2 脚网络不同。布局版和已布线的海鸥工程则共用同一板号，物料表与坐标表也相同。须检查 PCB 原件及复核记录。</p>
 <p>所选工程的 SHA-256 记录如下。摘要可比对文件内容，不能证明来源。</p><div id="digests"></div></details>
 <details><summary>在嘉立创 EDA 里重新检查</summary>
 <p>在专业版扩展管理器里导入并启用 .eext。下载示例工程 ZIP 后完整解压，保留相邻目录。打开 EDA 文件夹里的 .eprj3，切到 PCB 页，选择「EdgeDesk → 新手自检 · 读取当前 PCB…」。对照屏幕原厂资料填写实际标记，核对不符时定位 J1。</p>
 <p>本页只核对固定样例。工程改动后需在专业版重查。适用范围为 ED-01A、Pico H 与两种约定脚序的四针 SSD1306。板端节奏分类已做主机测试，尚未打样、焊接或上电，不能据此批准生产。</p>
-<p><a href="https://github.com/toyeerq-glitch/reelplan-eda" target="_blank" rel="noopener">项目仓库</a> · <a href="LICENSE.txt">开源许可</a></p></details>
+<p><a href="https://github.com/toyeerq-glitch/reelplan-eda/tree/feature/edgedesk-first-board" target="_blank" rel="noopener">项目仓库</a> · <a href="LICENSE.txt">开源许可</a></p></details>
 </div></main><footer class="wrap"><span>#嘉立创EDA AI生态热身赛</span><span>EdgeDesk　·　ReelPlan 工程与装配复核</span></footer>
 <script type="application/json" id="payload">DATA_HERE</script><script>JS_HERE</script>
 </body></html>

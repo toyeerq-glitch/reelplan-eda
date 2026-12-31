@@ -14,3 +14,6 @@
 *.evar -text
 *.csv -text
 *.tsv -text
+*.eext binary
+*.epro2 binary
+*.blend binary

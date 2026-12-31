@@ -1,0 +1,146 @@
+{
+  "schema": "edgedesk.run/1",
+  "version": "1.4.0",
+  "status": "LAYOUT_ONLY",
+  "decision": {
+    "tool": "LAYOUT",
+    "model": "NONE",
+    "questions": [
+      "请确认手上是 3.3 V、128×64、I²C、四针 SSD1306 模组，触点间距 2.54 mm。",
+      "屏幕朝向自己且排针朝上，从左到右四个标记是什么？",
+      "核对 Pico H 的 USB 方向、板框、按键与结构，再由本人确认布局。"
+    ],
+    "reasons": [],
+    "screenHint": null,
+    "personalization": {},
+    "stage": "practice",
+    "profile": {
+      "name": "海鸥",
+      "tag": "LEARN",
+      "a": "专注中",
+      "b": "来聊聊",
+      "icon": "orbit"
+    },
+    "order": "GV"
+  },
+  "events": [
+    {
+      "n": 1,
+      "step": "选择工具",
+      "note": "LAYOUT · 本地规则"
+    },
+    {
+      "n": 2,
+      "step": "生成教学工程",
+      "note": "EdgeDesk-Learn-LEARN-GV-accbed.epro2"
+    },
+    {
+      "n": 3,
+      "step": "文件核对",
+      "note": "LAYOUT_ONLY · 58/58 个焊盘匹配，0 段走线。"
+    },
+    {
+      "n": 4,
+      "step": "专业版复验",
+      "note": "重开副本，飞线 24，PCB DRC 1 组。"
+    },
+    {
+      "n": 5,
+      "step": "交付边界",
+      "note": "未上电，未写入用户原工程，未下单。"
+    }
+  ],
+  "hardwareTested": false,
+  "orderConfirmed": false,
+  "releaseAuthorized": false,
+  "check": {
+    "code": "LAYOUT_ONLY",
+    "headline": "只有布局，尚未布线",
+    "next": "先用原尺寸纸样核对接口、按钮和屏幕位置。确认完成后下载布线版，再选布线版的 .epcb2 文件。",
+    "order": "GV",
+    "matched": 58,
+    "issues": [
+      "未发现参考走线和铺铜"
+    ],
+    "misses": [],
+    "j1": [
+      {
+        "pin": 1,
+        "label": "GND",
+        "placementOK": true,
+        "net": "GND",
+        "want": "GND",
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "label": "3V3",
+        "placementOK": true,
+        "net": "3V3",
+        "want": "3V3",
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "label": "SCL",
+        "placementOK": true,
+        "net": "SCL",
+        "want": "SCL",
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "label": "SDA",
+        "placementOK": true,
+        "net": "SDA",
+        "want": "SDA",
+        "exact": true
+      }
+    ],
+    "traces": 0,
+    "copperLayers": 2,
+    "wiring": false,
+    "source": "82dbb3a7c40f",
+    "liveCheck": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false
+  },
+  "headline": "只有布局，尚未布线",
+  "next": "刻意保留飞线的双层练习。打开专业版查看布局，不得拿去打样。",
+  "lesson": {
+    "stage": "practice",
+    "order": "GV",
+    "profile": {
+      "name": "海鸥",
+      "tag": "LEARN",
+      "a": "专注中",
+      "b": "来聊聊",
+      "icon": "orbit"
+    },
+    "id": "accbed4b2da5",
+    "entry": "EdgeDeskGV.eprj3",
+    "filename": "EdgeDesk-Learn-LEARN-GV-accbed.epro2",
+    "archive": "36453efb3af8e90216f5f0b34b8d5960697aed5fde3f70f7a0306e531b5be3bc",
+    "sources": {
+      "EdgeDeskGV.eprj3": "3dd72e85f57996f135c1b6d5681d2df92dcea42e1b21192a9563145859c4973e",
+      "pcb/EDGE-GV-01.epcb2": "68494a46ca5011c543ba0785e324c8a1b0e807c49733da45809c3d3a01c372ba",
+      "sch/Schematic1/EdgeDeskGV.esch2": "079908ffb2e663341c8e3942d9ee44960819f62d323ba98b2e5c1d04375b1efd",
+      "sch/Schematic1/Schematic1.ecfg": "0b6ea02f9fbe04c1cf2061e71fa7f673a10f1f3be89f8db8c7a8462f4775148a",
+      "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "educational": true,
+    "hardwareTested": false
+  },
+  "live": {
+    "ok": true,
+    "version": "4.1.148.7025a4ca",
+    "mode": "OFFLINE",
+    "status": "LAYOUT_ONLY",
+    "ratlines": 24,
+    "pcbDrcGroups": 1,
+    "schDrc": 0,
+    "pads": 58,
+    "reportSHA256": "a1967ef947bd7391a30f2c4cc72894765dee328c28098229226a1443ba92db04"
+  },
+  "id": "6f12054bef11"
+}

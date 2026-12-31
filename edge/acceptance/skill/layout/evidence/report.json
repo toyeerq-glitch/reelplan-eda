@@ -1,0 +1,61 @@
+{
+  "stage": "layout",
+  "status": "LAYOUT_ONLY",
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "order": "GV",
+  "version": "4.1.148.7025a4ca",
+  "mode": "OFFLINE",
+  "pin1To4": [
+    "GND",
+    "3V3",
+    "SCL",
+    "SDA"
+  ],
+  "pads": 58,
+  "connectedPins": 30,
+  "positions": 7,
+  "physicalPads": 58,
+  "physicalOrderTested": false,
+  "widthMm": 76.2,
+  "heightMm": 55.88,
+  "noConnect": 28,
+  "traces": 0,
+  "schDrc": 0,
+  "pcbDrcGroups": 1,
+  "ratlines": 24,
+  "bottomGndFills": 0,
+  "sourceSHA256": {
+    "EdgeDeskGV.eprj3": "3dd72e85f57996f135c1b6d5681d2df92dcea42e1b21192a9563145859c4973e",
+    "pcb/EDGE-GV-01.epcb2": "68494a46ca5011c543ba0785e324c8a1b0e807c49733da45809c3d3a01c372ba",
+    "sch/Schematic1/EdgeDeskGV.esch2": "079908ffb2e663341c8e3942d9ee44960819f62d323ba98b2e5c1d04375b1efd",
+    "sch/Schematic1/Schematic1.ecfg": "0b6ea02f9fbe04c1cf2061e71fa7f673a10f1f3be89f8db8c7a8462f4775148a",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "format": {
+    ".epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".ecfg": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  }
+}

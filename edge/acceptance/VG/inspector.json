@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.4.0",
   "sample": "VG",
   "transport": "session rpc",
   "tools": [
@@ -22,7 +22,7 @@
   },
   "mismatch": {
     "outcome": "HOLD",
-    "snapshot": "3290fbe5ef77a10646cc3de46ad09cfa107d85485c0051c53991edfaedb15719",
+    "snapshot": "da8c5fb9caaaaee55b3d903b1850a992e149f250d24e685d7c19368fb9fff67c",
     "board": "EDGE-VG-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -70,6 +70,23 @@
     "ratlines": 0,
     "pcbDrcGroups": 0,
     "ground": true,
+    "stack": {
+      "copperLayers": 2,
+      "physicalLayers": 2,
+      "order": [
+        1,
+        2
+      ],
+      "ground": true,
+      "notes": [],
+      "thicknessMm": [
+        0.035027,
+        1.510005,
+        0.035001
+      ],
+      "lab": false,
+      "impedanceValidated": false
+    },
     "issues": [
       {
         "ref": "J1",
@@ -137,12 +154,12 @@
     "selected": true,
     "selectedCount": 1,
     "zoomed": true,
-    "snapshot": "6400aae5eb5958ece9968c85fe940773f32c4f405701b44bd9011bcf8762ec01",
+    "snapshot": "6c024e0e13f02468126be903cc583e94026ce0af225685114d3c20062f65eb8a",
     "designWritten": false
   },
   "matching": {
     "outcome": "PCB_CHECKED",
-    "snapshot": "e4aebe91ed1d6f1fc98496d322f7e96fd2b0b9279b8a70dbbfed7cd4cd6f5440",
+    "snapshot": "a03c0e97e331f4b9e42931f10fc4a60bd310f4f77c88163bb599cd609855057a",
     "board": "EDGE-VG-01",
     "padsMatched": 58,
     "expectedPads": 58,
@@ -190,6 +207,23 @@
     "ratlines": 0,
     "pcbDrcGroups": 0,
     "ground": true,
+    "stack": {
+      "copperLayers": 2,
+      "physicalLayers": 2,
+      "order": [
+        1,
+        2
+      ],
+      "ground": true,
+      "notes": [],
+      "thicknessMm": [
+        0.035027,
+        1.510005,
+        0.035001
+      ],
+      "lab": false,
+      "impedanceValidated": false
+    },
     "issues": [],
     "schematicChecked": false,
     "hardwareTested": false,

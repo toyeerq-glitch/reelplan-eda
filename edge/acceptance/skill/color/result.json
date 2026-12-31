@@ -1,0 +1,153 @@
+{
+  "schema": "edgedesk.run/1",
+  "version": "1.4.0",
+  "status": "FILE_MATCH",
+  "decision": {
+    "tool": "COLOR",
+    "model": "NONE",
+    "questions": [
+      "断电检查 J2 方焊盘与 8 条信号。屏幕 13 针线束须逐线转接。",
+      "复核指定模组、逻辑电平、峰值电流、背光控制和安装空间。"
+    ],
+    "reasons": [],
+    "screenHint": null,
+    "personalization": {},
+    "stage": "color"
+  },
+  "events": [
+    {
+      "n": 1,
+      "step": "选择工具",
+      "note": "COLOR · 本地规则"
+    },
+    {
+      "n": 2,
+      "step": "生成教学工程",
+      "note": "EdgeDesk-Gull-ED-02-SPI-53e6ab.epro2"
+    },
+    {
+      "n": 3,
+      "step": "文件核对",
+      "note": "FILE_MATCH · 58/58 个焊盘匹配，47 段走线。"
+    },
+    {
+      "n": 4,
+      "step": "专业版复验",
+      "note": "重开副本，飞线 0，PCB DRC 0 组。"
+    },
+    {
+      "n": 5,
+      "step": "交付边界",
+      "note": "未上电，未写入用户原工程，未下单。"
+    }
+  ],
+  "hardwareTested": false,
+  "orderConfirmed": false,
+  "releaseAuthorized": false,
+  "check": {
+    "code": "FILE_MATCH",
+    "headline": "ED-02 接线与参考文件一致",
+    "next": "再用专业版重开，查原理图、飞线和 DRC。实物排线、电流余量、方向与显示效果仍需验证。",
+    "board": "ED-02",
+    "matched": 58,
+    "misses": [],
+    "issues": [],
+    "j2": [
+      {
+        "pin": 1,
+        "want": "3V3",
+        "via": 36,
+        "net": "3V3",
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "want": "GND",
+        "via": 13,
+        "net": "GND",
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "want": "SCLK",
+        "via": 14,
+        "net": "SCLK",
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "want": "MOSI",
+        "via": 15,
+        "net": "MOSI",
+        "exact": true
+      },
+      {
+        "pin": 5,
+        "want": "LCD_CS",
+        "via": 16,
+        "net": "LCD_CS",
+        "exact": true
+      },
+      {
+        "pin": 6,
+        "want": "LCD_DC",
+        "via": 17,
+        "net": "LCD_DC",
+        "exact": true
+      },
+      {
+        "pin": 7,
+        "want": "LCD_RST",
+        "via": 19,
+        "net": "LCD_RST",
+        "exact": true
+      },
+      {
+        "pin": 8,
+        "want": "LCD_BL",
+        "via": 20,
+        "net": "LCD_BL",
+        "exact": true
+      }
+    ],
+    "traces": 47,
+    "copperLayers": 2,
+    "wiring": true,
+    "source": "d5cd535eaada",
+    "liveCheck": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false
+  },
+  "headline": "ED-02 接线与参考文件一致",
+  "next": "工程级复核完成。核对实物方向、电平、电流余量和安装空间后，再由工程师做首板验证。",
+  "lesson": {
+    "stage": "color",
+    "order": "SPI",
+    "profile": null,
+    "id": "53e6abaf241384fa5b5ceb0e8f455fe614e3cde4d5a3d3c7dce12a1bd63e3c13",
+    "entry": "EdgeDeskSPI.eprj3",
+    "filename": "EdgeDesk-Gull-ED-02-SPI-53e6ab.epro2",
+    "archive": "6813d517cf8b662dcc4af88a2b5545b40420b561c44ec7c2bcdcd5c08290431c",
+    "sources": {
+      "EdgeDeskSPI.eprj3": "861e1cb088b3cec08bc49d750a023f958c32a8fe15f0da9414705729f0887240",
+      "pcb/GULL-ED-02.epcb2": "53e6abaf241384fa5b5ceb0e8f455fe614e3cde4d5a3d3c7dce12a1bd63e3c13",
+      "sch/Schematic1/GullDisplay.esch2": "e27e4ead8a725652e293c0572bd80b6f06c79a8f64a5457d13b82a98601bca49",
+      "sch/Schematic1/Schematic1.ecfg": "690202a6b7de5210a47b66075a58e41c291d1cce487aee0b3c161ab0b0feea02",
+      "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "educational": true,
+    "hardwareTested": false
+  },
+  "live": {
+    "ok": true,
+    "version": "4.1.148.7025a4ca",
+    "mode": "OFFLINE",
+    "status": "CHECKED_IN_EDA",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "schDrc": 0,
+    "pads": 58,
+    "reportSHA256": "644c29a55e24a7a793a5e55d7c994040ecfed86831be228036b58661f094ab95"
+  },
+  "id": "b5c119f6047d"
+}
