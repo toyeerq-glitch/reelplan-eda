@@ -78,26 +78,32 @@
     ]
   ],
   "sourceSHA256": {
-    "lab6gv.epro2": "cbf64a583771620582fceaf36be2d88683e97b73c33e44c954c4a8ac1139ad20"
+    "EdgeDesk-Lab6L-LAB-06-GV-f87f45.eprj3": "7a71262ad4149815877dc2911ef0f0e0e6509919fb362c041b3cdca637a826ea",
+    "pcb/EDGE-GV-01.epcb2": "8190d1de3026d50e0788945ef2a6a533270a19ef6f42929b8d8dfaca81f04bef",
+    "sch/Schematic1/EdgeDeskGV.esch2": "0745d414a5b91386eb7b90d29dbd9f735e7dd2563bac983ec37500a248686aaa",
+    "sch/Schematic1/Schematic1.ecfg": "1d4ce37ff694c9e3f9ba64daad7c7754995af01f3270e28dfcf514e4aec2065a"
   },
   "gerberSHA256": {
-    ".GTL": "bddeb559c06d92496ed10a67ba3a79b61afb1da444afcc9a080990411f09a0e3",
-    ".G1": "382b0d2b1cf55ca76676429cf7f777b2531eb39f38fbc28b39573814a0260917",
-    ".G2": "6938ea9eaf910c35609fa4ac5efe98f1d020bb9b0289c18e54f8d46e9047b041",
-    ".G3": "37c471a3a011781a296e0248b26291f5e4c3cff558b1d6996804f51804643b53",
-    ".G4": "d2456cc85c7cd3e4c45ee083bde704db6a8d5b75ca19fb5408d0db26839d0034",
-    ".GBL": "d1dbd9182b78a4710b2f7e93b0ef309b069c5f33e7ecd29b0a4ce44ab424c7d9",
-    ".DRL": "7086921b7a0f7567a999d7111014a1d21cc542305647f8bae6f492085709ddc2"
+    ".GTL": "e2d359203509741d7b506a3db72fc88271c9949d583b43f06c7b04402f3b6622",
+    ".G1": "93edf6897b268bd02affa4c08c8ff1189662db34ea926e059a8b138fc40cc7f7",
+    ".G2": "8f5c9ef17d219de00dbf9befc9031b13fe12f7a652fe60b9198ec6afe42945ef",
+    ".G3": "1f4fb16b049713083d9ba98b500f1d58638d75b4a734e585b38efa4752983989",
+    ".G4": "7bbbeacaba9f356ccb5f82d091c4c568ed7e7637249e24b3590cca24fa8dd09e",
+    ".GBL": "491f99531d47fb953652badc2b7487bacd9743e0fcdd4bf388e1052469f9a2da",
+    ".DRL": "fae8dac9b2a4ef460ac9242db325f710228ceb9c4444bb1c1cf8e9f534e25719"
   },
   "hardwareTested": false,
   "impedanceValidated": false,
   "releaseAuthorized": false,
   "container": "epro2",
   "label": "LAB-06",
+  "archiveSHA256": {
+    "EdgeDesk-Lab6L-LAB-06-GV-f87f45.epro2": "28aff05a129864528157d86e6b741d95082fecebe4000bc634e96a1d9bcc030f"
+  },
   "profile": {
-    "name": "小焊匠",
+    "name": "海鸥",
     "tag": "LAB-06",
-    "icon": "chip",
+    "icon": "orbit",
     "a": "专注中",
     "b": "来聊聊"
   },
