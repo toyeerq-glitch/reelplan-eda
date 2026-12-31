@@ -1,46 +1,95 @@
-# EdgeDesk · 我的第一块 AI 板
+# EdgeDesk · 海鸥
 
-嘉立创 EDA 专业版扩展　·　换线尺 ReelPlan　·　工具生态赛道
+**第一次做 PCB，怎么知道屏幕的电源和地接对了？** 先试一个反例。打开同一份六层工程，飞线和设计规则检查（DRC）都是零。把屏幕前两个标记对调，再核对时只有 56/58 个焊盘符合。点「定位 J1」，就能找到这两个孔。
+
+![海鸥夜航界面与外壳三维示意](docs/media/edgedesk-cover.jpg)
+
+嘉立创 EDA 专业版 · AI Agent 赛道 · v1.4.0
 
 #嘉立创EDA AI生态热身赛
 
-**画完第一块小屏名牌，怎么知道手里的屏能不能插？** 这个工程没有飞线，PCB 设计规则检查也没有报错。把核对条件换成电源和地顺序相反的屏幕，58 个焊盘中有 2 个不相符。EdgeDesk 指到接口 J1 的第 1、2 脚。
+[中文演示，2 分 34 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/media/edgedesk-demo.mp4)　·　[Blender 产品片，32 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/media/edgedesk-product.mp4)　·　[视频简介与章节](docs/media/edgedesk.md)　·　[目标验收表](目标验收表.md)
 
-[下载 1.3.0 插件](docs/edgedesk/EdgeDesk-1.3.0.eext) · [五种装配条件在线复核](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/) · [定制自己的名牌](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/EdgeDesk.html) · [目标验收表](目标验收表.md) · [真实工程和命令](edge/README.md)
+## 先选一个入口
 
-[![小宇 YU-01 载板的专业版 PCB 导出。右上方 J1 的第一个焊盘为方形。](edge/acceptance/GV/pcb.png)](edge/acceptance/GV/)
+| 你想做什么 | 直接下载 | 第一步 |
+| --- | --- | --- |
+| 在专业版里边画边查 | [桌面插件 .eext](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-1.4.0.eext) | 在扩展管理器导入并启用，打开 EdgeDesk → 新手起步。[安装与菜单](extension/README.md) |
+| 先玩一下，不装软件 | [新手练习页](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk.html) | 保存为 HTML 后用浏览器打开。选双层看飞线，选六层点 L3 和 L4。 |
+| 让 Agent 创建和核对工程 | [Agent Skill ZIP](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/edgedesk-skill-1.4.0.zip) | 解压后把整个 `edgedesk` 目录交给支持 Skill 的工具，或进入该目录运行下方命令。[使用说明](edge/agent/README.md) |
+| 看时间、预算和提醒 | [海鸥独立网页](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/Gull.html) | 保存并打开，选「夜航」，设置预算，点「开始工作」。点屏幕放大。 |
+| 研究外接彩屏 | [海鸥 ED-02 工程与固件包](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-Gull-1.4.0.zip) | 先看[接口图与接线表](edge/gull/README.md)。板端 J2 八针按信号名接屏侧 13 针线束。勿直插四针 J1。 |
 
-### 第一次使用
+本版在 [feature/edgedesk-first-board](https://github.com/toyeerq-glitch/reelplan-eda/tree/feature/edgedesk-first-board) 分支。使用 GitHub 的 Code → Download ZIP 时请确认分支名。浏览器若显示 HTML 源码，请另存为同名文件后打开。[分发包摘要](docs/edgedesk/SHA256SUMS.txt) · [视频摘要](docs/media/edgedesk.sha256) · [MIT 许可](LICENSE)
 
-1. 在专业版桌面客户端打开「扩展管理器」，导入上面的 `.eext` 文件并启用。可勾选“显示在顶部菜单”。实测环境为 Windows 和专业版 4.1.140。使用入口无需 API 密钥。[安装说明](extension/README.md)
-2. 在首页或 PCB 页选「EdgeDesk → 定制我的 AI 板…」。输入姓名与板号，画一个 16 × 16 点阵图案，录制两种敲击节奏。确认屏幕与布局后，可导出可编辑的嘉立创 EDA 工程和固件。只想核对样例，也能直接下载下面的工程。
-3. 完整解压，保留相邻文件夹，在专业版打开 EDA 目录下的 `.eprj3` 并进入 PCB 页。选「EdgeDesk → 新手自检 · 读取当前 PCB…」。正视屏幕、排针朝上，按独立资料抄录四个实际标记。若有差异，先定位 J1、核对实物。电压与尺寸需要另查。
-4. 未装专业版也可以打开源码包里的 [离线工程复核页](docs/edgedesk/index.html)。切换脚序和料号，观察两类问题如何分别出现。页面读取包内工程文件，飞线及 DRC 取自专业版存档。桌面插件会读取当前 PCB。
+## 用三个动作复现反例
 
-### 三份可运行案例
+1. 下载 [六层 GV 工程](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/skill/first/EdgeDesk-Lab6L-LAB-06-GV-f87f45.epro2)，在专业版中导入为新项目，切到 PCB 页。也可以在离线练习页进入「新手自检」，选这份文件。
+2. 只在练习中输入 `VCC GND SCL SDA`。第一脚应供电，板上却接地，第二脚相反。专业版自检可定位至 J1，检查不会写入走线。先保留原件。
+3. 打开 [六层 VG 工程](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/skill/second/EdgeDesk-Lab6L-LAB-06-VG-8854ae.epro2)，用同一行练习标记再查，观察 58/58。[实际差异记录](edge/acceptance/skill/second/result.json) 显示 7 个器件位置、58 个焊盘几何保持一致，脚序和相应铜线已切换。
 
-源码在仓库根目录运行。需要 Node.js 22.14 或 24 系列、npm 和 Python 3.10+。首次安装依赖需联网。下表的 Node 命令在安装依赖后即可离线执行，Python 命令另外需要专业版和匹配的 CLI。Windows 可用 `npm.cmd`。
+| 第一次，GV 对照 VG 标记 | 第二次，VG 对照同一行标记 |
+| --- | --- |
+| ![定位 J1，56 个焊盘匹配](edge/acceptance/skill/first/inspector.png) | ![复读副本，58 个焊盘匹配](edge/acceptance/skill/second/inspector.png) |
 
-~~~console
+实际模组要朝向自己，排针在上，按实物或原厂手册从左到右抄录。供电脚如标为 VCC 或 VDD，还要独立核对 3.3 V 供电和逻辑电平。文件检查只比对已保存的内容，专业版自检才读取当前文档的飞线和 DRC。
+
+## 一份需求怎样变成工程
+
+Agent 选择工具，程序对照原话检查板型和定制文字。明确要求教学副本时，可选择双层、六层或 ED-02。遇到 31 针圆屏、电池充电、更换控制器等需求，先列出所缺资料。核对已有文件时，用户掌握屏幕标记和是否另建对照副本的决定。工具不会自动打样、下单或回写用户原工程。
+
+解压 Skill 后进入 `edgedesk`，安装 Node.js 20.17+。以下命令不需要模型、密钥或联网。每次使用新的输出目录。
+
+```powershell
+node bin/agent.cjs --practice 2 --out layout
+node bin/agent.cjs --idea "我叫海鸥，板上印 LAB-06" --practice 6 --order GV --out first
+node bin/agent.cjs --from first --markings "VCC GND SCL SDA" --out contrast
+node bin/agent.cjs --practice color --out color
+node bin/agent.cjs --desk --out desk
+```
+
+先看每个目录的 `report.html`，机器可读结果在 `result.json` 和 `events.jsonl`。生成时可加 `--verify`，需要 Python 3.11+、本机专业版与匹配的 [官方 CLI](https://prodocs.lceda.cn/cn/api/guide/cli.html)。只有本次返回 `live.ok=true` 才表示完成了本次专业版重开复验。
+
+[三款本地模型的 72 条记录](edge/agent/README.md) 中，Qwen3、MiniCPM5、Ministral 分别端到端通过 22、24、23 题，各 24 题。两次误提取板号或针数，一次漏判 VBUS。三次均未生成错误工程。样例和权重固定，结果只代表本次测试。四针名牌的 RP2040 另用两类节奏分类器，电脑端模型和板端固件分开工作。
+
+## 七个可运行案例
+
+| 练习工程或完整压缩包 | 本轮实测 | 适合观察 |
+| --- | --- | --- |
+| [双层入门](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/skill/layout/EdgeDesk-Learn-LEARN-GV-accbed.epro2) | 0 段走线，24 飞线，1 组 PCB DRC | 有网络，尚待布线 |
+| [六层 GV](edge/acceptance/skill/first/) 与 [六层 VG](edge/acceptance/skill/second/) | 各 19 段走线，0 飞线，0 组 PCB DRC | L3 左键、L4 电源、J1.1 与 J1.2 |
+| [ED-02 八针彩屏](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/skill/color/EdgeDesk-Gull-ED-02-SPI-53e6ab.epro2) | 47 段走线，0 飞线，0 组 PCB DRC | 独立转接，不同于四针板 |
+| [海鸥 GV 定制布局](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/layout/EdgeDesk-GULL-01-GV-layout-be0162.zip) | 0 段走线，24 飞线 | 纸样、外形与装配 |
+| [海鸥 GV 定制布线](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/GV/EdgeDesk-GULL-01-GV-routed-be0162.zip) | 53 段走线，12 帧图案匹配 | 四针名牌、默认节奏 |
+| [小夏 VG 定制布线](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/VG/EdgeDesk-SUN-2-VG-routed-b5cdfe.zip) | 54 段走线，12 帧图案匹配 | 相反脚序、自录节奏 |
+
+[四份单文件与对照链](edge/acceptance/skill/README.md) · [六层与制板复核](edge/six/README.md) · [彩屏验收](edge/gull/board/README.md) · [工程复验与开发](edge/README.md)
+
+专业版 4.1.148.7025a4ca 的离线副本读到 6 层铜和 5 层介质。两份六层板分别按 Gerber 和钻孔文件复算 58 个通孔、34 个连接组，其中 28 个焊盘单独成组。六层用于教学。上述结果限于工程和模拟验证，尚未打样、焊接、上电、测阻抗或验证量产条件。
+
+## 海鸥信息屏
+
+![夜航 320×240 原屏传输帧](edge/gull/night.png)
+
+海湾、日落、瓷白、夜航四种 320 × 240 彩色表盘，另有 128 × 64 单色排版。电脑可显示高清预览，硬件收取原屏尺寸的像素。六种画面经模拟串口与固件重组，每种 76,800 个像素均和同次导出的 RGB565 还原图一致。[测试记录](edge/gull/frames.json)
+
+- 左右键翻页，M 换模型，Esc 返回。三个页面也能自动轮播。
+- 每个模型单独按元、次数或 tokens 设置个人预算。用量由本人手填或导入，页面不读服务商账户余额。
+- 主动开始才计时。用眼、久坐、喝水分别设置间隔，到点后可以再等五分钟。关闭网页后停止计时。
+
+## 开发复现
+
+在本分支的源码根目录运行。推荐 Node.js 22.14 或 24、Python 3.11+。首次安装依赖需联网。没有 EDA 也可完成第一组离线复核。
+
+```powershell
 npm --prefix extension ci
 python -B -X utf8 tools/check_contest.py
-~~~
+```
 
-| 工程 | 本地复核命令 | 应观察到的结果 |
-|---|---|---|
-| [小宇 · 布线版](edge/acceptance/GV/EdgeDesk-YU-01-GV-routed-3eefe8.zip) | `node extension/trace/order.mjs GV 17 ED-OLED-GV "VCC GND SCL SDA"` | 原始编号相符，脚序相反。56/58，POWER_HOLD，模拟 17 个 J1 需复查，退出 3。 |
-| [小宇 · 布局版](edge/acceptance/layout/EdgeDesk-YU-01-GV-layout-3eefe8.zip) | `node extension/trace/order.mjs layout 17 ED-OLED-GV "GND VCC SCL SDA"` | 58/58，仍然只有布局。0 段走线，存档 24 条飞线，退出 3。 |
-| [小夏 · 另一脚序](edge/acceptance/VG/EdgeDesk-SUN-2-VG-routed-a2b1ca.zip) | `node extension/trace/order.mjs VG 17 ED-OLED-VG "VCC GND SCL SDA"` | 58/58，54 段走线，存档 0 条飞线，REVIEW_ONLY，退出 0。 |
+真实专业版复跑三个定制工程可用 `python -B -X utf8 edge/acceptance/live.py --sample all`。命令在临时离线会话中执行。压缩包内需保留完整的 EDA 目录。安装说明、固件测试、装配检查分别见 [扩展](extension/README.md)、[海鸥](edge/gull/README.md) 和 [工单核对](extension/trace/README.md)。
 
-退出 3 为预期拦截。退出 0 表示这项复核完成，实物仍需验证。[批量复算与错误记录](extension/trace/README.md)有整批计数、复算命令和输入限制。重新读取三份工程可运行 `python -B -X utf8 edge/acceptance/live.py --sample all`，程序只打开新建的临时副本。
-
-### 模型、适用范围和原立项目标
-
-电脑端可选 [DeepSeek 与 Qwen3 文字助手](edge/assistant/README.md)。板端固件通过四次敲击的三个间隔区分两种个人节奏。开发板不运行大语言模型。ED-01A 是 Pico H 与指定四针 SSD1306 的通孔载板。当前完成工程回读、主机端固件测试与样例复核，尚未打样、焊接、上电或取得量产结论。
-
-[原始立项](docs/goals.md)关注多板换线和错料追溯。EdgeDesk 把核对范围往前延伸到新手选屏和试制前的 J1 复核。两份布线工程的 J1 中心坐标相同，领料编号和电源脚序不同。试验板的通孔后装和下面的贴片机排程是两套不同的验证场景，模拟板数不能当作实际产量。
-
----
+<details>
+<summary>早期项目 · 换线尺 ReelPlan 的原始目标、演示和测试</summary>
 
 ## 原立项与早期演示 · 换线尺 ReelPlan
 
@@ -182,3 +231,7 @@ python -X utf8 -B tools/check_desk.py
 - 开发使用 Codex，Claude Code 接入 DeepSeek 参与反例审查。工程工作参考嘉立创 EDA 官方 [CLI Skill](https://github.com/easyeda/easyeda-cli-skill) 和 [EPRJ3 Skill](https://github.com/easyeda/easyeda-eprj3-skill)。[立项目标原文](docs/goals.md) · [相关开源项目和差异](docs/references.md) · [开发记录](https://github.com/toyeerq-glitch/reelplan-eda/commits/main/)
 
 原创代码与示例按 [MIT](LICENSE) 授权。客户端和可选模型独立获取，分别遵循其许可。
+
+</details>
+
+<!-- END-LEGACY -->
