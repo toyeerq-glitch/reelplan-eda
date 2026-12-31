@@ -1,4 +1,5 @@
 """Offline evidence checks for the EdgeDesk entry. No UI, model calls, or uploads."""
+
 import hashlib
 import json
 import re
@@ -31,21 +32,47 @@ def verify_sources():
         need(package.testzip() is None, "插件压缩包校验失败")
         need(meta == json.loads(package.read("extension.json")), "安装包清单与源码不符")
         need(TOPIC in package.read("README.md").decode("utf-8"), "扩展说明缺少话题")
-    for path in (ROOT / "README.md", ROOT / "目标验收表.md", ROOT / "edge/README.md",
-                 ROOT / "edge/目标验收表.md", EXT / "README.md", EXT / "trace/README.md",
-                 ROOT / "edge/assistant/README.md"):
+    for path in (
+        ROOT / "README.md",
+        ROOT / "目标验收表.md",
+        ROOT / "edge/README.md",
+        ROOT / "edge/目标验收表.md",
+        EXT / "README.md",
+        EXT / "trace/README.md",
+        ROOT / "edge/assistant/README.md",
+        ROOT / "edge/agent/README.md",
+        ROOT / "edge/gull/README.md",
+        ROOT / "edge/gull/board/README.md",
+        ROOT / "edge/six/README.md",
+        ROOT / "edge/acceptance/skill/README.md",
+        ROOT / "docs/media/edgedesk.md",
+    ):
         doc = text(path)
         if path.parent == ROOT or path.parent == ROOT / "edge":
             need(TOPIC in doc, f"{path.name} 缺少完整话题")
-        for link in re.findall(r'\]\(([^)\s]+)\)', doc):
+        for link in re.findall(r"\]\(([^)\s]+)\)", doc):
             if link.startswith(("https:", "http:", "#", "mailto:")):
                 continue
             target = (path.parent / link.split("#", 1)[0]).resolve()
-            need(target.is_relative_to(ROOT) and target.exists(), f"{path.name} 本地链接无效 {link}")
+            need(
+                target.is_relative_to(ROOT) and target.exists(),
+                f"{path.name} 本地链接无效 {link}",
+            )
+    for line in text(ROOT / "docs/media/edgedesk.sha256").splitlines():
+        expected, file = line.split("  ", 1)
+        need(
+            Path(file).name == file
+            and hashlib.sha256((ROOT / "docs/media" / file).read_bytes()).hexdigest()
+            == expected,
+            f"{file} 媒体摘要不符",
+        )
     for line in text(PAGE / "SHA256SUMS.txt").splitlines():
         expected, file = line.split("  ", 1)
-        need(Path(file).name == file and hashlib.sha256((PAGE / file).read_bytes()).hexdigest()
-             == expected, f"{file} 摘要不符")
+        need(
+            Path(file).name == file
+            and hashlib.sha256((PAGE / file).read_bytes()).hexdigest() == expected,
+            f"{file} 摘要不符",
+        )
     print(f"EdgeDesk {version} · 插件、中文说明、验收表及本地链接一致", flush=True)
 
 
@@ -53,17 +80,29 @@ def run():
     verify_sources()
     node = shutil.which("node")
     npm = shutil.which("npm.cmd" if sys.platform == "win32" else "npm")
-    need(node and npm and (EXT / "node_modules/jszip").is_dir(),
-         "先安装 Node.js 22.14 或 24 系列，再运行 npm --prefix extension ci")
+    need(
+        node and npm and (EXT / "node_modules/jszip").is_dir(),
+        "先安装 Node.js 22.14 或 24 系列，再运行 npm --prefix extension ci",
+    )
     python = [sys.executable, "-B", "-X", "utf8"]
     steps = [
         ("构建本机扩展", [npm, "--prefix", "extension", "run", "build"]),
         ("安装包结构", [npm, "--prefix", "extension", "run", "check:package"]),
         ("插件和样例", [npm, "--prefix", "extension", "test"]),
         ("固件与工程", [*python, "-m", "unittest", "discover", "-s", "edge/tests"]),
+        (
+            "海鸥彩屏与单色固件",
+            [*python, "-m", "unittest", "discover", "-s", "edge/gull"],
+        ),
+        ("四份教学文件与脚序反例", [*python, "tools/check_lessons.py"]),
+        ("两次制板文件导出的实际绘图指令", [*python, "edge/six/compare_exports.py"]),
+        ("三款模型的 72 份原始建议", [*python, "edge/agent/replay.py"]),
         ("装配条件与工单复算", [node, "--test", "extension/trace/compare.test.mjs"]),
         ("两组已保存模型输出", [node, "edge/assistant/evaluate.mjs"]),
-        ("页面与插件重新构建的一致性", [node, "extension/trace/publish.mjs", "--check"]),
+        (
+            "页面与插件重新构建的一致性",
+            [node, "extension/trace/publish.mjs", "--check"],
+        ),
         ("原立项目标与回归", [*python, "tools/check_all.py"]),
     ]
     for i, (name, cmd) in enumerate(steps, 1):

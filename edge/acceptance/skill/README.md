@@ -28,3 +28,9 @@ python -B -X utf8 edge/six/validate_gerber.py edge/acceptance/skill/second/evide
 ```
 
 两种脚序各有 58 个通孔。34 组连接包括 6 个有网名的连接组和 28 个独立焊盘。这里的对应关系只适用这两块样例板。未做阻抗、可制造性、上电或长期试验。
+
+## 相同的工程，为什么两份导出文件的摘要不同
+
+两次在专业版 4.1.148 重开同一份教学板。工程单文件逐字节相同。Gerber 页头时间、未调用的光圈定义和一处等尺寸丝印光圈编号有所不同。分别核实每个实际使用的光圈及其尺寸，再逐行比对绘制指令、钻孔和附件，两种脚序的对照各 15 个成员一致。两轮连通性也独立复算一致。这里判断的是这两个样例的导出内容，未评价可制造性。
+
+复跑命令为 `python -B -X utf8 edge/six/compare_exports.py`。保留了[第一轮 GV](first/repeat.zip)、[第二轮 GV](first/evidence/ED-6L-lab.zip)、[第一轮 VG](second/repeat.zip) 与 [第二轮 VG](second/evidence/ED-6L-lab.zip)。脚本保留全部实际绘图操作，排除页头时间，用选中光圈的完整定义替换编号。普通文件仍按原始内容做摘要核对。
