@@ -1,6 +1,6 @@
 {
   "schema": "edgedesk.six/1",
-  "version": "4.1.140.8cc86230",
+  "version": "4.1.148.7025a4ca",
   "mode": "OFFLINE",
   "status": "SIX_LAYER_LAB_CHECKED",
   "order": "VG",
@@ -79,19 +79,19 @@
   ],
   "sourceSHA256": {
     "EdgeDeskVG.eprj3": "9004bb20e1d8bf2e1447a1ba35a94e7c4b6bbebd974d1292f406dad5853ce25c",
-    "pcb/EDGE-VG-01.epcb2": "470e773ffe14680dffe67526c09e2cf307b75526d32a83f4e2ca43e4b07ab5ce",
+    "pcb/EDGE-VG-01.epcb2": "93eac05e3f1a9169272fac094637445516225c7c645b83599e93616849437a36",
     "sch/Schematic1/EdgeDeskVG.esch2": "b0c9ee15ffa0cfa8a0023b901b9510682840c1e0fead58aa9e6d7337bc92a828",
     "sch/Schematic1/Schematic1.ecfg": "9877add3fd9d419d4e6d9452f46b83785c1d1072363c5084d708c76940044c5d",
     "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "gerberSHA256": {
-    ".GTL": "b918a58d04c489228c8b4b6a6c20d4a8f88f6f52b07d4c67f3a8abcffaaca2f0",
-    ".G1": "c466434b1eacfab7b9feb1e70f00fdc1b665a4a0ec957a44d6a3289bfca3ad58",
-    ".G2": "efd5960a50c710153c1a2ed8849f763b06ad58e25c26135ba5872e2e14925647",
-    ".G3": "62bf71f6706bbdc7a3d08fad03f71630fa23d735b43b4c5c3cb3218dbc806c98",
-    ".G4": "ce15bedee77af4b325ac9070a82ad868f9c5212b2d9c1f3f6e564ba98333b13c",
-    ".GBL": "28f3ea25e34419197928b4a92e595f674a650ec1899b8f700eee7bd03dd77042",
-    ".DRL": "1ddc6746fa79fcffaa4835121a750c529d920224665b5af00959f62639181d6f"
+    ".GTL": "d4e96e9d5709d99a089473c9482c5f63be77d431addc0bd62635b0cc58d415e3",
+    ".G1": "fe1d51061559cdf54105e40e299034aa1155b9efa1cb780164454b75eb6c7f70",
+    ".G2": "9699c265c1920ad0fdb9d180a7bf2cf63a39043fa68275d7863c21393c91a9da",
+    ".G3": "7affd3b0561cb712e8ea3bd9602fae9085f2492c400dd363b7ead6c84fd6b2e8",
+    ".G4": "fbc38ffd214a3c129f089e54f61e564b9c131dd281f86e6f18cb24a216ddc416",
+    ".GBL": "e749dc7bb19cf62cc2662a020ab54c8b9b02ead2ea65499ec10f1e352f61c863",
+    ".DRL": "80368533ca848881bbc731e6b53ef6b38eaa459703b55a9987e6025414b5982d"
   },
   "hardwareTested": false,
   "impedanceValidated": false,

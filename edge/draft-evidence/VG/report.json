@@ -4,7 +4,7 @@
   "hardwareTested": false,
   "releaseAuthorized": false,
   "order": "VG",
-  "version": "4.1.140.8cc86230",
+  "version": "4.1.148.7025a4ca",
   "mode": "OFFLINE",
   "pin1To4": [
     "3V3",
@@ -27,7 +27,7 @@
   "bottomGndFills": 0,
   "sourceSHA256": {
     "EdgeDeskVG.eprj3": "9004bb20e1d8bf2e1447a1ba35a94e7c4b6bbebd974d1292f406dad5853ce25c",
-    "pcb/EDGE-VG-01.epcb2": "e85430b0832e098be82846377856d83dd614e26904116f732105c6780ae5d5ed",
+    "pcb/EDGE-VG-01.epcb2": "de2ad11d0a0d905e4c064253543a016624a187481b00eee7af501ae86f032bc8",
     "sch/Schematic1/EdgeDeskVG.esch2": "b0c9ee15ffa0cfa8a0023b901b9510682840c1e0fead58aa9e6d7337bc92a828",
     "sch/Schematic1/Schematic1.ecfg": "9877add3fd9d419d4e6d9452f46b83785c1d1072363c5084d708c76940044c5d",
     "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"

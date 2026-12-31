@@ -401,6 +401,10 @@ def enrich(root, order, custom=None):
             if not b:
                 continue
             if ty == "PRIMITIVE":
+                # Pro 4.1.148 validates optional color as a string when present.
+                # Keep the native inherited color on the five aggregate display filters.
+                if h["id"].startswith('["PRIMITIVE","ALL",') and b.get("color") is None:
+                    b.pop("color", None)
                 b.setdefault("display", True)
                 if "RATLINE" in h.get("id", ""):
                     b.update(display=True, pick=True)
