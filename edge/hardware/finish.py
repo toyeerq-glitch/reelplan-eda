@@ -9,7 +9,7 @@ from docio import encode, parse, title, write
 from routes import design
 
 
-def silk(add, order):
+def silk(add, order, custom=None):
     def mark(t, x, y, size=40, w=6):
         add(
             "STRING",
@@ -59,6 +59,8 @@ def silk(add, order):
         line(x, y, x + dx, y, 8)
         line(x, y, x, y + dy, 8)
 
+    if custom:
+        return custom["silk"](mark, box, line, corner)
     for x in [230, 930]:
         box(x - 50, 184, x + 50, 2186)
     # Pin one pointer. The Pico plugs into two 1x20 sockets.
@@ -129,7 +131,7 @@ def silk(add, order):
     mark("01", 2740, 784, 76, 10)
 
 
-def notes(add, order):
+def notes(add, order, custom=None):
     def label(t, x, y, n, bold=False, c=INK, align="LEFT_MIDDLE"):
         add(
             "TEXT",
@@ -168,6 +170,8 @@ def notes(add, order):
             ),
         )
 
+    if custom:
+        return custom["notes"](label, line)
     for y in (884, 123):
         line(66, y, 1318, y)
     for y in (997, 24):
@@ -193,7 +197,7 @@ def notes(add, order):
     label("GP17 敲击，GP16 切换。", 1020, 58, 14)
 
 
-def align_symbol(doc, name):
+def align_symbol(doc, name, custom=None):
     anchors = {h["id"]: b for h, b in doc if h["type"] == "PIN"}
     for h, b in doc:
         if h["type"] != "ATTR" or not b or b["parentId"] not in anchors:
@@ -202,7 +206,7 @@ def align_symbol(doc, name):
         n = b["key"] == "Pin Number"
         if not n and b["key"] != "Pin Name":
             continue
-        if "PICO" in name or "OLED_" in name:
+        if "PICO" in name or "OLED_" in name or "SPI_EXT" in name:
             sign = 1 if p["x"] > 0 else -1
             x = sign * (abs(p["x"]) - 18) if n else sign * (abs(p["x"]) - 78)
             b.update(
@@ -212,7 +216,12 @@ def align_symbol(doc, name):
                 y=p["y"] + (8 if n else 0),
                 fontSize=(10 if n else 13),
                 fontWeight=not n
-                and b["value"] in ("GP20", "GP21", "GP16", "GP17", "3V3_OUT"),
+                and b["value"]
+                in (
+                    custom["activePins"]
+                    if custom
+                    else ("GP20", "GP21", "GP16", "GP17", "3V3_OUT")
+                ),
             )
         elif "B3F" in name:
             b.update(
@@ -226,7 +235,7 @@ def align_symbol(doc, name):
             b.update(valueVisible=False)
 
 
-def group_wires(rows):
+def group_wires(rows, custom=None):
     names = {
         b["parentId"]: b["value"]
         for h, b in rows
@@ -250,6 +259,8 @@ def group_wires(rows):
         "KEY_B": (620, 204),
         "3V3": (780, 705),
     }
+    if custom:
+        labels = custom["nets"]
     out = []
     for h, b in rows:
         if not b:
@@ -279,8 +290,8 @@ def group_wires(rows):
     return out
 
 
-def enrich(root, order):
-    d = design(order)
+def enrich(root, order, custom=None):
+    d = custom["design"] if custom else design(order)
     parts = {p["name"]: p for p in d["parts"]}
     byRef = {p["id"]: p for p in d["parts"]}
     canonical = {}
@@ -319,7 +330,7 @@ def enrich(root, order):
                     canonical[name] = doc
                 doc = canonical[name]
             if ty == "SYMBOL" and name.startswith("ED_"):
-                align_symbol(doc, name)
+                align_symbol(doc, name, custom)
                 if sheet and "PICO_H" in name:
                     anchors = {h["id"]: b for h, b in doc if h["type"] == "PIN"}
                     for h, b in doc:
@@ -330,7 +341,9 @@ def enrich(root, order):
                             and byRef["U1"]["pins"][b["value"]] == "NC"
                         ):
                             nc.append((b["parentId"], anchors[b["parentId"]]))
-            if ty == "FOOTPRINT" and ("OLED" in name or "PICO_H" in name):
+            if ty == "FOOTPRINT" and (
+                "OLED" in name or "PICO_H" in name or "SPI_EXT" in name
+            ):
                 for h, b in doc:
                     if h["type"] == "PAD" and b and str(b["num"]) == "1":
                         b["defaultPad"].update(padType="RECT", radius=4)
@@ -381,6 +394,8 @@ def enrich(root, order):
             "SW1": (800, 303, 216),
             "SW2": (1140, 233, 147),
         }
+        if custom:
+            labels, silkpos = custom["labels"], custom["silkpos"]
         for h, b in main:
             ty = h["type"]
             if not b:
@@ -456,8 +471,8 @@ def enrich(root, order):
                 append(
                     "ATTR",
                     {
-                        "x": 350 + p["x"],
-                        "y": 520 + p["y"],
+                        "x": d["sch"]["place"]["U1"][0] + p["x"],
+                        "y": d["sch"]["place"]["U1"][1] + p["y"],
                         "rotation": 0,
                         "color": None,
                         "fontFamily": None,
@@ -478,10 +493,10 @@ def enrich(root, order):
                         "yAxisDirection": "up",
                     },
                 )
-            notes(append, order)
-            main = group_wires(main)
+            notes(append, order, custom)
+            main = group_wires(main, custom)
         else:
-            silk(append, order)
+            silk(append, order, custom)
         write(file, lib + [main])
 
 

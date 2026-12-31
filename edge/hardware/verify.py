@@ -245,8 +245,8 @@ def pad_contract(ref, n):
     return x, y, pad, ["ROUND", drill]
 
 
-def check_pads(rows, order):
-    parts = contract(order)
+def check_pads(rows, order, *, parts=None, coords=pad_contract):
+    parts = parts or contract(order)
     need(set(rows) == set(parts), "焊盘所属器件不符")
     total = 0
     for ref, (nets, *_) in parts.items():
@@ -259,7 +259,7 @@ def check_pads(rows, order):
                 label + " 焊盘编号错误",
             )
             seen.add(n)
-            px, py, sh, hole = pad_contract(ref, n)
+            px, py, sh, hole = coords(ref, n)
             need((x, y) == (px, py), label + " 焊盘实际位置不符")
             need(net == nets[n - 1], label + " 物理焊盘网络不符")
             need(
@@ -272,11 +272,11 @@ def check_pads(rows, order):
     return total
 
 
-def check_connectivity(data, order, layout):
-    entries = contract(order)
+def check_connectivity(data, order, layout, *, parts=None, expected_values=None):
+    entries = parts or contract(order)
     need(data["schNet"] == data["pcbNet"], "原理图和 PCB 网表不同")
     need(set(data["pcbNet"]) == set(entries), "位号增减")
-    values = {
+    values = expected_values or {
         "U1": "PICO H",
         "J1": "SSD1306 / " + order,
         "C1": "100nF",
@@ -321,8 +321,8 @@ def check_connectivity(data, order, layout):
     return connected
 
 
-def check_tables(raw_bom, raw_positions, order):
-    parts = contract(order)
+def check_tables(raw_bom, raw_positions, order, *, parts=None):
+    parts = parts or contract(order)
     bom = {}
     for row in read_table(raw_bom):
         refs = row["Designator"].split(",")

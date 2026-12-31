@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import { collect } from './assets.mjs';
+import { carrierProject } from './ui/portable.js';
 import { build } from 'esbuild';
 import JSZip from 'jszip';
 import { createHash } from 'node:crypto';
@@ -97,6 +98,7 @@ const assets = await collect();
 const app = await compile('ui/app.js', 'ReelPlanApp');
 const desk = await compile('ui/desk-standalone.js', 'GullApp');
 const desktop = read('ui/desk.html')
+  .replace('/*CARRIER*/', () => JSON.stringify(assets.carrier).replaceAll('<', '\\u003c'))
   .replace('/*STYLE*/', () => read('ui/app.css') + '\n' + deskStyle)
   .replace('/*APP*/', () => desk.replaceAll(/<\/script/gi, '<\\/script'))
   .replace(
@@ -114,6 +116,10 @@ const screenFile = (name, b) =>
     date: new Date('2026-01-01T00:00:00Z'),
   });
 screenFile('Gull.html', desktop);
+const spiBoard = await carrierProject(assets.carrier);
+write(spiBoard.filename, spiBoard.bytes);
+screenFile('ED-02/' + spiBoard.filename, spiBoard.bytes);
+screenFile('ED-02/report.json', read('../edge/gull/board/evidence/report.json'));
 screenFile('LICENSE.txt', notice);
 screenFile('README.md', read('../edge/gull/README.md'));
 for (const [kind, files] of [

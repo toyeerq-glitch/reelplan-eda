@@ -1,0 +1,65 @@
+{
+  "board": "ED-02",
+  "pads": 58,
+  "connectedPins": 34,
+  "noConnect": 24,
+  "pin1To8": [
+    "3V3",
+    "GND",
+    "SCLK",
+    "MOSI",
+    "LCD_CS",
+    "LCD_DC",
+    "LCD_RST",
+    "LCD_BL"
+  ],
+  "widthMm": 76.2,
+  "heightMm": 55.88,
+  "traces": 47,
+  "ratlines": 0,
+  "pcbDrcGroups": 0,
+  "schDrc": 0,
+  "bottomGndFills": 1,
+  "mode": "OFFLINE",
+  "version": "4.1.140.8cc86230",
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "status": "CHECKED_IN_EDA",
+  "sourceSHA256": {
+    "EdgeDesk-Gull-ED-02-SPI-237144.eprj3": "4ab67c383fdd74dfb49927e070e149d1dd65c8e4f33cc7f7656ace4c8b1393bb",
+    "pcb/GULL-ED-02.epcb2": "2ab915255be7e61bb7d67f3bf424abd9e6272290a60422de34c9e50f77017173",
+    "sch/Schematic1/GullDisplay.esch2": "97fd996678db5ada8d82e5863ed31c12419da82320512e0c77a2ed50b09a0c4f",
+    "sch/Schematic1/Schematic1.ecfg": "6effd2392387f314a7c6503f6aaefd2c894e5fb7c78afba567ce95a18377a083"
+  },
+  "positions": 5,
+  "format": {
+    ".epcb2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".esch2": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    },
+    ".ecfg": {
+      "error": 0,
+      "warning": 0,
+      "info": 1,
+      "byCode": {
+        "REF_UNVERIFIABLE": 1
+      }
+    }
+  },
+  "archiveSHA256": {
+    "EdgeDesk-Gull-ED-02-SPI-237144.epro2": "c4eec1066093cad3e1103047e34d32fb8a7a38565f02cecd97c2e0194cb469f9"
+  },
+  "container": "epro2"
+}

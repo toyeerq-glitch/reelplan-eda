@@ -1,11 +1,13 @@
 # 海鸥 · 桌面信息屏
 
-海湾和日落是横向 320 × 240 的彩色主题。单色是 128 × 64 的独立排版。时钟、预算、休息提醒三页都可单独显示或轮播。电脑本地渲染，板端只收像素、发按键事件。无网络服务，不需要 API Key。
+海湾、日落、瓷白是横向 320 × 240 的彩色主题。瓷白用同一页显示指针表、当地时间、今日工作时间、当前模型的自设预算和下一次提醒。单色是 128 × 64 的独立排版。时钟、预算、休息提醒三页都可单独显示或轮播。电脑本地渲染，板端只收像素、发按键事件。无网络服务，不需要 API Key。
 
 ## 先在电脑试
 
 打开 `Gull.html`，或在专业版的 EdgeDesk 菜单打开「海鸥 · 桌面信息屏」。没有硬件也能设置预算和计时。网页高清图只作预览。彩色发送前缩至 320 × 240 并转为 RGB565，单色按原生 128 × 64 排版。两种硬件接口不同，严禁将彩屏直接接到四针座上。
 
+- **彩屏工程**　在窗口底部保存独立的 ED-02 工程，或选择自己的文件自检。[开发与复验记录](board/README.md)附原理图、板面图、复验命令与适用边界。
+- **原屏像素**　按传输前的字节还原当前画面并保存原尺寸 PNG。彩色用静态有序抖动减少渐变色带，单色预览按 128 × 64 还原。只对比数字像素，面板色差和亮度需要实测。
 - **工作计时**　点「开始工作」后才累计时长，暂停期间不计。跨本地零点重新累计。连续两次更新相隔超过 90 秒或系统时间倒退时自动暂停，关闭页面停止计时。保持页面运行，浏览器冻结时提醒可能延后。
 - **休息提醒**　用眼、久坐、喝水分别设置间隔，0 表示关闭。默认值只是可改的计时示例。到点后可选「已完成」或「再等 5 分钟」。设备没有医学或人体状态检测功能。
 - **模型用量**　最多八个模型，各自选择次数、元或 tokens。初始均未配置。按自己设置的总量减去累计使用量，超过预算会显示超出值。小屏缩写 k、M、B、T 代表千、百万、十亿、万亿。以电脑右侧完整数值为准。每次可记增量，也可在管理中更正绝对值。预算周期由你选择，换周期时把累计值调回零。
@@ -21,7 +23,7 @@
 
 | 画面 | 教学目标与接法 | 状态 |
 | --- | --- | --- |
-| 海湾、日落 | ED-02，原版 Pico H，Waveshare 2.8inch Capacitive Touch LCD 的 13 针线束，ST7789 横屏，SPI，3.3 V 电源及逻辑。只接显示相关线。 | 固件候选。未测实物显示、功耗、背光或方向。 |
+| 海湾、日落、瓷白 | ED-02，原版 Pico H，Waveshare 2.8inch Capacitive Touch LCD 的 13 针线束，ST7789 横屏，SPI，3.3 V 电源及逻辑。只接显示相关线。 | 固件候选。未测实物显示、功耗、背光或方向。 |
 | 单色外屏 | ED-01A 的 J1 通过逐线核对的外置线束接 2.42 英寸四线 I²C SSD1309，128 × 64，有独立复位及电源电路的成品模组。 | 外置支架方案。未测实物，不是 0.96 英寸模块的原位替换件。 |
 | 原小屏 | 原工程仅支持清单所列四针 SSD1306。可接收单色画面，保留原来的节奏按键。 | 使用原双层定制包固件。不要混装外屏固件。 |
 
@@ -59,4 +61,4 @@ node --test extension/tests/desk.test.mjs
 
 ## 界面设计参考
 
-[ThingPulse 的 OLED 示例](https://github.com/ThingPulse/esp8266-oled-ssd1306/blob/master/examples/SSD1306UiDemo/SSD1306UiDemo.ino)启发了分屏与统一页码指示，[WouoUI](https://github.com/RQNG/WouoUI)启发了短过渡和双键交互，[LVGL Widgets](https://github.com/lvgl/lvgl/blob/master/demos/widgets/lv_demo_widgets.c)用来对照嵌入式图表的信息层次。海湾、日落、图标与布局均由本项目绘制。简体点阵使用 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)，许可随包提供。
+[ThingPulse 的 OLED 示例](https://github.com/ThingPulse/esp8266-oled-ssd1306/blob/master/examples/SSD1306UiDemo/SSD1306UiDemo.ino)启发了分屏与统一页码指示，[WouoUI](https://github.com/RQNG/WouoUI)启发了短过渡和双键交互，[LVGL Widgets](https://github.com/lvgl/lvgl/blob/master/demos/widgets/lv_demo_widgets.c)用来对照嵌入式图表的信息层次。[ESP32 圆形表盘](https://github.com/supercrossed/esp32-gc9a01-clock/blob/main/README.md)提供了观察指针可读性的参考。图标、风景和瓷白表盘均由本项目绘制。简体点阵使用 [Fusion Pixel Font](https://github.com/TakWolf/fusion-pixel-font)，许可随包提供。

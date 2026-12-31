@@ -94,7 +94,38 @@ export async function collect() {
   for (const name of ['indicator', 'alt', 'sensor'])
     records[name] = JSON.parse(fs.readFileSync('./fixtures/' + name + '.json', 'utf8'));
   add('LICENSE.txt', fs.readFileSync('../LICENSE'));
+  const carrierFiles = new JSZip();
+  const base = 'gull/board/';
+  const report = json(base + 'evidence/report.json');
+  if (
+    report.status !== 'CHECKED_IN_EDA' ||
+    report.board !== 'ED-02' ||
+    report.pads !== 58 ||
+    report.traces !== 47 ||
+    report.pcbDrcGroups ||
+    report.schDrc ||
+    report.ratlines ||
+    report.hardwareTested ||
+    report.releaseAuthorized
+  )
+    throw Error('Missing verified ED-02');
+  for (const [name, want] of Object.entries(report.sourceSHA256)) {
+    if (!/^[\w./-]+$/.test(name) || name.includes('..')) throw Error(name);
+    const b = fs.readFileSync(at(base + 'ED-02/' + name));
+    if (createHash('sha256').update(b).digest('hex') !== want)
+      throw Error('ED-02 reference changed ' + name);
+    carrierFiles.file(name, b, { createFolders: false, date: new Date('2026-01-01T00:00:00Z') });
+  }
+  const carrier = {
+    report,
+    packed: await carrierFiles.generateAsync({
+      type: 'base64',
+      compression: 'DEFLATE',
+      compressionOptions: { level: 8 },
+    }),
+  };
   return {
+    carrier,
     packed: await files.generateAsync({
       type: 'base64',
       compression: 'DEFLATE',

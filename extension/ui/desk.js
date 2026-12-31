@@ -23,9 +23,11 @@ import {
 } from '../src/desk.js';
 import { escape as escapeText } from './board.js';
 import { pixelURL } from './display.js';
-import { colorDesk, rgb565 } from './desk-color.js';
+import { colorDesk, rgb565, panel565 } from './desk-color.js';
 import { renderDesk } from './desk-frame.js';
 import { connectDesk } from './desk-usb.js';
+
+import { carrierDialog } from './carrier-dialog.js';
 
 const storageKey = 'edgedesk.gull.v1';
 const modes = [
@@ -48,15 +50,21 @@ const number = (element) => {
   if (!element.value.trim()) throw Error('请填写数值。');
   return Number(element.value);
 };
-let volatileState = null;
+let volatileState = null,
+  volatileTheme = null;
+const styles = ['coast', 'dawn', 'porcelain', 'mono'];
+const lookKey = storageKey + '.look';
 
-export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) {
+export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null } = {}) {
   const start = Date.now();
+  let theme = volatileTheme || 'coast';
   let state = initial(start),
     remember = false,
     notice = '';
   try {
     const text = localStorage.getItem(storageKey);
+    const savedTheme = localStorage.getItem(lookKey);
+    if (!volatileTheme && text && styles.includes(savedTheme)) theme = savedTheme;
     if (volatileState || text) {
       state = restore(volatileState || JSON.parse(text), start);
       remember = !!text;
@@ -68,10 +76,10 @@ export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) 
   <div class="desk-top">
    <section class="display-card">
     <div class="desk-row desk-lead"><span id="desk-kind">2.8″ · 320 × 240</span>
-    <div class="gull-looks" aria-label="选择主题与屏幕分辨率"><button id="desk-coast" aria-pressed="true">海湾</button><button id="desk-dawn" aria-pressed="false">日落</button><button id="desk-mono" aria-pressed="false">单色</button></div></div>
+    <div class="gull-looks" aria-label="选择主题与屏幕分辨率"><button id="desk-coast" aria-pressed="true">海湾</button><button id="desk-dawn" aria-pressed="false">日落</button><button id="desk-porcelain" aria-pressed="false">瓷白</button><button id="desk-mono" aria-pressed="false">单色</button></div></div>
     <div class="bezel" id="desk-glass"><div class="display-well"><img id="desk-frame" width="960" height="720" alt="屏幕预览"></div></div>
     <div id="desk-modes" class="gull-tabs">${modes.map(([k, t]) => btn(k, t)).join('')}</div>
-    <div class="desk-row display-tools"><label><input id="desk-cycle" type="checkbox"> 每 12 秒轮播</label>${btn('connect', '连接信息屏', 'usb-connect')}</div>
+    <div class="desk-row display-tools"><label><input id="desk-cycle" type="checkbox"> 每 12 秒轮播</label>${btn('pixels', '原屏像素', 'pixel-view')}${btn('connect', '连接信息屏', 'usb-connect')}</div>
    </section>
    <div class="desk-col">
     <section class="gull-card work-card">
@@ -89,7 +97,7 @@ export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) 
   <div id="desk-alert" role="status" hidden></div>
   <div class="desk-row desk-bottom">
    <div class="desk-setting"><span id="desk-source">本机预览</span><label><input type="checkbox" id="desk-store" ${remember ? 'checked' : ''}> 仅在本机记住</label><span id="desk-notice" role="status"></span></div>
-   <div class="desk-row">${btn('load', '导入预算', 'desk-link')}<input id="desk-file" hidden type="file" accept=".json,application/json">${btn('export', '导出', 'desk-link')}${btn('tips', '使用说明', 'desk-link')}</div>
+   <div class="desk-row">${btn('spi', '彩屏工程', 'desk-link')}${btn('load', '导入预算', 'desk-link')}<input id="desk-file" hidden type="file" accept=".json,application/json">${btn('export', '导出', 'desk-link')}${btn('tips', '使用说明', 'desk-link')}</div>
   </div></div>`;
   const $ = (key) => root.querySelector('#desk-' + key);
   const speak = (text) => {
@@ -136,9 +144,11 @@ export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) 
   }
   function write() {
     volatileState = { ...state, running: false };
+    volatileTheme = theme;
     if (!remember) return;
     try {
       localStorage.setItem(storageKey, JSON.stringify(volatileState));
+      localStorage.setItem(lookKey, theme);
     } catch {
       remember = false;
       $('store').checked = false;
@@ -253,9 +263,8 @@ export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) 
       }
     );
   }
-  let theme = 'coast',
-    lastPage = '';
-  const styles = ['coast', 'dawn', 'mono'];
+  let lastPage = '';
+  let lastNative = null;
   for (const style of styles)
     on(style, () => {
       if (link && link.color === (style === 'mono')) {
@@ -263,6 +272,7 @@ export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) 
         return;
       }
       theme = style;
+      write();
       lastPixels = '';
       lastWrite = 0;
       refresh();
@@ -407,7 +417,8 @@ export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) 
     if (!redraw && (!link || t - lastWrite < 8000)) return;
     const color = theme !== 'mono';
     const skin = color ? colorDesk(state, page, t, name, theme) : null;
-    const bytes = color ? (link ? rgb565(skin) : null) : renderDesk(state, page, t, name);
+    const bytes = color ? rgb565(skin) : renderDesk(state, page, t, name);
+    lastNative = { bytes, color, page };
     if (redraw) {
       const changedPage = lastPage && lastPage !== theme + page;
       $('glass').classList.toggle('mono', !color);
@@ -447,6 +458,43 @@ export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) 
     toggle(state, Date.now());
     changed();
   });
+  on('pixels', () => {
+    const { bytes, color, page } = lastNative;
+    let buffer;
+    if (color) buffer = panel565(bytes);
+    else {
+      buffer = document.createElement('canvas');
+      buffer.width = 128;
+      buffer.height = 64;
+      const g = buffer.getContext('2d');
+      g.fillStyle = '#061425';
+      g.fillRect(0, 0, 128, 64);
+      g.fillStyle = '#a1f2ff';
+      for (let y = 0; y < 64; y++)
+        for (let x = 0; x < 128; x++)
+          if (bytes[x + 128 * (y >> 3)] & (1 << y % 8)) g.fillRect(x, y, 1, 1);
+    }
+    const size = buffer.width + ' × ' + buffer.height;
+    const url = buffer.toDataURL('image/png');
+    menu(
+      '原屏像素',
+      `<div class="desk-help"><p>${size}　·　${color ? 'RGB565' : '单色 1 bit'}　·　${bytes.length.toLocaleString('zh-CN')} 字节</p>
+     <div class="native-pixel"><img width="${color ? 320 : 256}" alt="按发送格式还原的像素" src="${url}"></div>
+     <p>按传输格式还原的当前画面。${color ? '小于 320 像素的窗口会缩小显示。' : '预览放大两倍，保存时使用原尺寸。'}实际亮度和色彩要看面板。</p>
+    </div>`,
+      () => {
+        const data = Uint8Array.from(atob(url.split(',')[1]), (a) => a.charCodeAt(0));
+        Promise.resolve(
+          save(
+            data,
+            'Gull-' + theme + '-' + page + '-' + buffer.width + 'x' + buffer.height + '.png',
+            'image/png'
+          )
+        ).catch((e) => speak(e.message));
+      },
+      '保存原尺寸 PNG'
+    );
+  });
   on('periods', changeTimers);
   on('tips', () =>
     menu(
@@ -454,11 +502,12 @@ export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) 
       `<div class="desk-help">
  <p><b>时钟与提醒</b>　使用电脑的当地时间。主动开始后累计工作时长，当地零点归零，休眠超过 90 秒将暂停。保持此页面运行。只提供个人计时提醒。</p>
  <p><b>模型用量</b>　剩余量按个人预算减去已录入用量计算。可以切换模型、手动记账或导入同格式 JSON。仅代表个人记录，不代表平台余额。不要输入密钥。</p>
- <p><b>连接显示器</b>　独立网页用桌面 Chrome 或 Edge 选择专用 CDC DATA 口。先核对板型、接口和固件。海湾和日落按 2.8 英寸 ST7789 彩屏横向设计，使用专用 SPI 接口和固件。单色按 2.42 英寸 SSD1309 外置屏设计。彩屏不能插入原四针座。未接设备可看电脑渲染预览，实物颜色以面板为准。</p>
+ <p><b>连接显示器</b>　独立网页用桌面 Chrome 或 Edge 选择专用 CDC DATA 口。先核对板型、接口和固件。海湾、日落、瓷白按 2.8 英寸 ST7789 彩屏横向设计，使用专用 SPI 接口和固件。单色按 2.42 英寸 SSD1309 外置屏设计。彩屏不能插入原四针座。未接设备可看电脑渲染预览，实物颜色以面板为准。</p>
  <p><b>数据</b>　仅在本地运算。勾选记住时保存在当前浏览器，取消会删除本信息屏保存的记录。请只打开一个计时窗口。</p>
  </div>`
     )
   );
+  on('spi', () => carrierDialog({ carrier, menu, save, modal, q }));
   on('load', () => {
     $('file').value = '';
     $('file').click();
@@ -504,6 +553,7 @@ export function mountDesk(root, { name = '海鸥', save, closeOn = null } = {}) 
     } else {
       try {
         localStorage.removeItem(storageKey);
+        localStorage.removeItem(lookKey);
         speak('已清除本机存档。本次设置保留至页面关闭。');
       } catch {
         speak('无法操作存储，请检查浏览器站点设置。');

@@ -9,5 +9,8 @@ function save(raw, name, type) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 9000);
 }
-mountDesk(document.getElementById('infoDesk'), { save });
+mountDesk(document.getElementById('infoDesk'), {
+  save,
+  carrier: JSON.parse(document.getElementById('carrier-kit').textContent),
+});
 document.body.dataset.ready = 'true';

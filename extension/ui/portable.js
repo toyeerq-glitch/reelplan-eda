@@ -1,7 +1,8 @@
-// Offline adapter for the single-board, single-sheet ED-01A samples. The bundle
+// Offline adapter for the single-board, single-sheet ED-01A and ED-02 samples. The bundle
 // uses the unencrypted project2.json + .epru container exported by Pro 4.1.140.
 // Only trusted, hash-checked bundled sources reach this file.
 import JSZip from 'jszip';
+import { compareCarrier } from '../src/carrier.js';
 import { hash } from '../src/hash.js';
 import { checkSavedBoard } from '../src/self-check.js';
 import { boardSource, projectSources } from './export.js';
@@ -71,7 +72,7 @@ function toStream(kind, rows) {
     return line(header, body);
   });
 }
-function records(entries, entry, title) {
+function records(entries, entry, title, count = 5) {
   const index = JSON.parse(entries[entry]);
   const board = only(Object.values(index.profile.boards));
   const docs = indexDocs(entries);
@@ -89,7 +90,7 @@ function records(entries, entry, title) {
       index.profile.sheets[page.info.uuid] &&
       index.profile.schematics[sch.info.uuid]
   );
-  must(!group('BOARD').length && !group('CONFIG').length && group('FOOTPRINT').length === 5);
+  must(!group('BOARD').length && !group('CONFIG').length && group('FOOTPRINT').length === count);
   const updateTime = Math.max(...list.map((d) => d.info.updateTime));
   const client = hash('edgedesk:portable:' + title).slice(0, 16);
   function add(docType, uuid, body, ticket) {
@@ -113,7 +114,37 @@ function records(entries, entry, title) {
   );
 }
 
+export async function carrierSources(carrier) {
+  must(carrier?.report?.status === 'CHECKED_IN_EDA' && carrier.report.board === 'ED-02');
+  const zip = await JSZip.loadAsync(carrier.packed, { base64: true, checkCRC32: true });
+  const entries = {};
+  for (const [path, want] of Object.entries(carrier.report.sourceSHA256)) {
+    must(/^[\w./-]+$/.test(path) && !path.includes('..'));
+    const raw = await zip.file(path).async('uint8array');
+    must(hash(raw) === want, 'ED-02 来源变动。');
+    entries[path] = new TextDecoder('utf-8', { fatal: true }).decode(raw);
+  }
+  const entry = only(Object.keys(entries).filter((k) => k.endsWith('.eprj3')));
+  const pcb = entries[only(Object.keys(entries).filter((k) => k.endsWith('.epcb2')))];
+  const id = hash(pcb);
+  return { entry, entries, pcb, id };
+}
+export async function carrierProject(carrier) {
+  const { entry, entries, pcb, id } = await carrierSources(carrier);
+  const title = 'EdgeDesk-Gull-ED-02-SPI-' + id.slice(0, 6);
+  const stream = records(entries, entry, title, 4);
+  const assembled = compareCarrier(stream, pcb);
+  must(
+    assembled.code === 'FILE_MATCH' &&
+      assembled.matched === 58 &&
+      assembled.j2.every((x) => x.exact),
+    '彩屏工程打包后复核失败。'
+  );
+  return wrap(title, stream, '八针彩屏教学 · 未确认实物，不可直插', 'color', 'SPI', id, assembled);
+}
+
 export async function portableProject(input, assets, stage) {
+  if (stage === 'color') return carrierProject(assets.carrier);
   // practice has no physical confirmations; only an unrouted GV layout is possible.
   const { entries, entry, spec } = await projectSources(input, assets, stage);
   const role = { practice: 'Learn', six: 'Lab6L', layout: 'Layout', routed: 'Board' }[stage];
@@ -128,15 +159,6 @@ export async function portableProject(input, assets, stage) {
         : stage === 'layout'
           ? '布局版 · 未布线'
           : '布线候选版 · 请重新检查工程与实物';
-  const project = {
-    uuid: hash('ED-01A:' + title),
-    title,
-    cbb_project: false,
-    editorVersion: '4.1.140',
-    introduction: desc,
-    description: desc + ' / 仅含原理图和 PCB，不含固件。',
-    custom_tags: '',
-  };
   const stream = records(entries, entry, title);
   const pcb = only(Object.keys(entries).filter((x) => x.endsWith('.epcb2')));
   const reference = await boardSource(assets, order, stage === 'six' ? 'six' : 'routed');
@@ -152,6 +174,19 @@ export async function portableProject(input, assets, stage) {
       assembled.traces === check.traces,
     '合并后接线不一致，未保存工程。'
   );
+  return wrap(title, stream, desc, stage, order, id, assembled);
+}
+
+async function wrap(title, stream, desc, stage, order, id, assembled) {
+  const project = {
+    uuid: hash((stage === 'color' ? 'ED-02:' : 'ED-01A:') + title),
+    title,
+    cbb_project: false,
+    editorVersion: '4.1.140',
+    introduction: desc,
+    description: desc + ' / 仅含原理图和 PCB，不含固件。',
+    custom_tags: '',
+  };
   const zip = new JSZip();
   const options = { createFolders: false, date: new Date('2026-01-01T00:00:00Z') };
   const name = title + '.epru';

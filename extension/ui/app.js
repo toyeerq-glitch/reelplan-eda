@@ -1196,6 +1196,7 @@ async function boot() {
   on('dashboard', () => {
     popup('海鸥 · 桌面信息屏', '<div id="infoDesk"></div>', true);
     mountDesk($('infoDesk'), {
+      carrier:assets.carrier,
       name: state.profile.name.trim() || '海鸥',
       save: download,
       closeOn: $('dialog'),
