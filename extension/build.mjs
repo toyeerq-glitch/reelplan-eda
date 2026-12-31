@@ -48,7 +48,7 @@ const deskStyle =
   font.toString('base64') +
   ') format("woff2");font-style:normal;font-weight:400;font-display:swap}';
 const notice =
-  [read('../LICENSE').trim(), ...notices, read('fonts/LICENSES.txt')].join('\n\n') + '\n';
+  [read('../LICENSE').trim(), ...notices, read('fonts/LICENSES.txt').trimEnd()].join('\n\n') + '\n';
 write('LICENSE.txt', notice);
 async function compile(file, globalName) {
   const r = await build({
@@ -97,7 +97,8 @@ if (process.argv.includes('--cli')) {
 }
 const assets = await collect();
 const app = await compile('ui/app.js', 'ReelPlanApp');
-const desk = await compile('ui/desk-standalone.js', 'GullApp');
+// esbuild indents empty lines within the JSZip license banner.
+const desk = (await compile('ui/desk-standalone.js', 'GullApp')).replace(/^[ \t]+$/gm, '');
 const desktop = read('ui/desk.html')
   .replace('/*CARRIER*/', () => JSON.stringify(assets.carrier).replaceAll('<', '\\u003c'))
   .replace('/*STYLE*/', () => read('ui/app.css') + '\n' + deskStyle)
