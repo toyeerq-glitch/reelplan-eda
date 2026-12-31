@@ -44,6 +44,11 @@
             "registerFn": "openStarter"
           },
           {
+            "id": "edDeskpcb",
+            "title": "海鸥 · 桌面信息屏…",
+            "registerFn": "openDesk"
+          },
+          {
             "id": "edDesignpcb",
             "title": "定制我的 AI 板…",
             "registerFn": "openDesigner"
@@ -82,6 +87,11 @@
             "registerFn": "openStarter"
           },
           {
+            "id": "edDeskhome",
+            "title": "海鸥 · 桌面信息屏…",
+            "registerFn": "openDesk"
+          },
+          {
             "id": "edDesignhome",
             "title": "定制我的 AI 板…",
             "registerFn": "openDesigner"
@@ -103,6 +113,11 @@
             "id": "edStartersch",
             "title": "新手起步 · 双层与六层…",
             "registerFn": "openStarter"
+          },
+          {
+            "id": "edDesksch",
+            "title": "海鸥 · 桌面信息屏…",
+            "registerFn": "openDesk"
           },
           {
             "id": "edDesignsch",

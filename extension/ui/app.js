@@ -1,5 +1,6 @@
 import { layersSVG, layerBar, lessonNote, projectRoots, importNew } from './learn.js';
 import { portableProject } from './portable.js';
+import { mountDesk } from './desk.js';
 import { beginner } from './beginner.js';
 import { inspectReport, pairFiles } from '../src/proof.js';
 import { grid, encodeGrid, isInk } from '../src/motif.js';
@@ -203,7 +204,10 @@ function board() {
         icon: state.profile.icon,
         view,
         tracks,
-        focus: (lesson && view === 'bare') || (state.page === 'start' && state.step === 2) || state.page === 'check',
+        focus:
+          (lesson && view === 'bare') ||
+          (state.page === 'start' && state.step === 2) ||
+          state.page === 'check',
       });
   $('caption').textContent = stack
     ? '分层示意 · 按下方 L1 至 L6 逐层查看'
@@ -1189,6 +1193,14 @@ async function boot() {
       : '独立版 · 文件在本机生成';
   on('dismiss', () => $('dialog').close());
   on('guide', guidePanel);
+  on('dashboard', () => {
+    popup('海鸥 · 桌面信息屏', '<div id="infoDesk"></div>', true);
+    mountDesk($('infoDesk'), {
+      name: state.profile.name.trim() || '海鸥',
+      save: download,
+      closeOn: $('dialog'),
+    });
+  });
   on('beginner', () => beginner(assets, popup, download, () => goTo('check')));
   on('zoom', () => {
     const title =
@@ -1255,6 +1267,7 @@ async function boot() {
   if (!native && location.hash === '#six' && $('lesson-save'))
     document.querySelector('[data-course="six"]').click();
   document.body.dataset.ready = 'true';
+  if (start?.page === 'desk' || (!native && location.hash === '#desk')) $('dashboard').click();
   if (!native && location.hash === '#self-check') $('beginner').click();
 }
 boot().catch(failure);

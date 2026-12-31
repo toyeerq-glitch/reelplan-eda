@@ -41,7 +41,7 @@ function canvas(w, h) {
   c.height = h;
   return c;
 }
-function pixelData(c) {
+export function pixelData(c) {
   const bytes = new Uint8Array(1024);
   const pixels = c.getContext('2d').getImageData(0, 0, 128, 64).data;
   for (let y = 0; y < 64; y++)

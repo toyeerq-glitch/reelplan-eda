@@ -34,7 +34,19 @@ const notices = Object.entries(bundled).map(([name, file]) => {
     text = text.split('## License').at(-1).replaceAll('&lt;', '<').replaceAll('&gt;', '>').trim();
   return name + ' ' + JSON.parse(read(pkg + 'package.json')).version + '\n' + text;
 });
-const notice = [read('../LICENSE').trim(), ...notices].join('\n\n') + '\n';
+const font = fs.readFileSync('fonts/fusion-pixel-12px-monospaced-zh_hans.otf.woff2');
+if (
+  createHash('sha256').update(font).digest('hex') !==
+  '0e49529cca455fb1a2c3d7095a3e4f0478a9d43a52591d7d43c91658ae3ae5fd'
+)
+  throw Error('Unexpected local CJK font');
+const deskStyle =
+  read('ui/desk.css') +
+  '\n@font-face{font-family:"FusionPixel12";src:url(data:font/woff2;base64,' +
+  font.toString('base64') +
+  ') format("woff2");font-style:normal;font-weight:400;font-display:swap}';
+const notice =
+  [read('../LICENSE').trim(), ...notices, read('fonts/LICENSES.txt')].join('\n\n') + '\n';
 write('LICENSE.txt', notice);
 async function compile(file, globalName) {
   const r = await build({
@@ -83,8 +95,52 @@ if (process.argv.includes('--cli')) {
 }
 const assets = await collect();
 const app = await compile('ui/app.js', 'ReelPlanApp');
+const desk = await compile('ui/desk-standalone.js', 'GullApp');
+const desktop = read('ui/desk.html')
+  .replace('/*STYLE*/', () => read('ui/app.css') + '\n' + deskStyle)
+  .replace('/*APP*/', () => desk.replaceAll(/<\/script/gi, '<\\/script'))
+  .replace(
+    '</body>',
+    () =>
+      '<pre hidden id="licenses">' +
+      notice.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;') +
+      '</pre></body>'
+  );
+write('Gull.html', desktop);
+const screenKit = new JSZip();
+const screenFile = (name, b) =>
+  screenKit.file('EdgeDesk-Gull/' + name, b, {
+    createFolders: false,
+    date: new Date('2026-01-01T00:00:00Z'),
+  });
+screenFile('Gull.html', desktop);
+screenFile('LICENSE.txt', notice);
+screenFile('README.md', read('../edge/gull/README.md'));
+for (const [kind, files] of [
+  ['SPI-320x240', ['color/panel.py', 'color/transport.py', 'color/code.py']],
+  ['I2C-128x64', ['gull.py', 'large.py', 'code.py']],
+]) {
+  for (const name of files)
+    screenFile(kind + '/' + name.split('/').at(-1), read('../edge/gull/' + name));
+  for (const name of [
+    'boot.py',
+    'device.py',
+    'packets.py',
+    'rhythm.py',
+    ...(kind.startsWith('I2C') ? ['oled.py'] : []),
+  ])
+    screenFile(kind + '/' + name, read('../edge/firmware/' + name));
+}
+const screenZip = await screenKit.generateAsync({
+  type: 'nodebuffer',
+  compression: 'DEFLATE',
+  compressionOptions: { level: 8 },
+});
+await JSZip.loadAsync(screenZip, { checkCRC32: true });
+write('EdgeDesk-Gull-' + manifest.version + '.zip', screenZip);
+write('skill/bin/Gull.html', desktop);
 const template = read('ui/index.html')
-  .replace('/*STYLE*/', () => read('ui/app.css') + '\n' + read('ui/learn.css'))
+  .replace('/*STYLE*/', () => read('ui/app.css') + '\n' + read('ui/learn.css') + '\n' + deskStyle)
   .replace(
     '</body>',
     () =>

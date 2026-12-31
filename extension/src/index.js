@@ -63,6 +63,7 @@ export async function openInspector() {
     return false;
   }
 }
+export const openDesk = () => launch('desk');
 export const openStarter = () => launch('learn');
 export const openDesigner = () => launch('start');
 export const openReview = () => launch('assembly');
