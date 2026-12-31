@@ -86,6 +86,7 @@ def run():
     )
     python = [sys.executable, "-B", "-X", "utf8"]
     steps = [
+        ("新手包与离线入口", [*python, "tools/package_start.py", "--check"]),
         ("构建本机扩展", [npm, "--prefix", "extension", "run", "build"]),
         ("安装包结构", [npm, "--prefix", "extension", "run", "check:package"]),
         ("插件和样例", [npm, "--prefix", "extension", "test"]),

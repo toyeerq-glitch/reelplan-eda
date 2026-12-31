@@ -8,25 +8,31 @@
 
 #嘉立创EDA AI生态热身赛
 
-[中文演示，2 分 34 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/media/edgedesk-demo.mp4)　·　[Blender 产品片，32 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/media/edgedesk-product.mp4)　·　[视频简介与章节](docs/media/edgedesk.md)　·　[目标验收表](目标验收表.md)
+[中文演示，2 分 34 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/media/edgedesk-demo.mp4)　·　[Blender 产品片，32 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/media/edgedesk-product.mp4)　·　[视频简介与章节](docs/media/edgedesk.md)　·　[目标验收表](目标验收表.md)
+
+## 第一次用，先打开这一页
+
+**[下载新手包（约 14 MB）](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/downloads/EdgeDesk-Start-1.4.0.zip)**，完整解压后双击 `先打开我.html`。先切换 GV 教学板的两行屏幕标记，观察 J1 的前两个孔。无需安装专业版即可练习。随后可以保存四份 .epro2、打开个人信息屏、取出插件或 Skill。
+
+**[下载整个 EdgeDesk 分支（含源码和两支视频）](https://codeload.github.com/toyeerq-glitch/reelplan-eda/zip/refs/heads/feature/edgedesk-first-board)**。如果单文件地址连接不畅，用这个入口。完整解压后双击根目录的 `start.html`。直接进入 [docs/edgedesk](docs/edgedesk/) 也能找到插件、网页和两套 ZIP。所有工程均为本地教学副本。
 
 ## 先选一个入口
 
 | 你想做什么 | 直接下载 | 第一步 |
 | --- | --- | --- |
-| 在专业版里边画边查 | [桌面插件 .eext](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-1.4.0.eext) | 在扩展管理器导入并启用，打开 EdgeDesk → 新手起步。[安装与菜单](extension/README.md) |
-| 先玩一下，不装软件 | [新手练习页](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk.html) | 保存为 HTML 后用浏览器打开。选双层看飞线，选六层点 L3 和 L4。 |
-| 让 Agent 创建和核对工程 | [Agent Skill ZIP](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/edgedesk-skill-1.4.0.zip) | 解压后把整个 `edgedesk` 目录交给支持 Skill 的工具，或进入该目录运行下方命令。[使用说明](edge/agent/README.md) |
-| 看时间、预算和提醒 | [海鸥独立网页](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/Gull.html) | 保存并打开，选「夜航」，设置预算，点「开始工作」。点屏幕放大。 |
-| 研究外接彩屏 | [海鸥 ED-02 工程与固件包](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-Gull-1.4.0.zip) | 先看[接口图与接线表](edge/gull/README.md)。板端 J2 八针按信号名接屏侧 13 针线束。勿直插四针 J1。 |
+| 在专业版里边画边查 | [桌面插件 .eext](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-1.4.0.eext) | 在扩展管理器导入并启用，打开 EdgeDesk → 新手起步。[安装与菜单](extension/README.md) |
+| 先玩一下，不装软件 | [新手练习页](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk.html) | 保存为 HTML 后用浏览器打开。选双层看飞线，选六层点 L3 和 L4。 |
+| 让 Agent 创建和核对工程 | [Agent Skill ZIP](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/edgedesk-skill-1.4.0.zip) | 解压后把整个 `edgedesk` 目录交给支持 Skill 的工具，或进入该目录运行下方命令。[使用说明](edge/agent/README.md) |
+| 看时间、预算和提醒 | [海鸥独立网页](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/Gull.html) | 保存并打开，选「夜航」，设置预算，点「开始工作」。点屏幕放大。 |
+| 研究外接彩屏 | [海鸥 ED-02 工程与固件包](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-Gull-1.4.0.zip) | 先看[接口图与接线表](edge/gull/README.md)。板端 J2 八针按信号名接屏侧 13 针线束。勿直插四针 J1。 |
 
 本版在 [feature/edgedesk-first-board](https://github.com/toyeerq-glitch/reelplan-eda/tree/feature/edgedesk-first-board) 分支。使用 GitHub 的 Code → Download ZIP 时请确认分支名。浏览器若显示 HTML 源码，请另存为同名文件后打开。[分发包摘要](docs/edgedesk/SHA256SUMS.txt) · [视频摘要](docs/media/edgedesk.sha256) · [MIT 许可](LICENSE)
 
 ## 用三个动作复现反例
 
-1. 下载 [六层 GV 工程](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/skill/first/EdgeDesk-Lab6L-LAB-06-GV-f87f45.epro2)，在专业版中导入为新项目，切到 PCB 页。也可以在离线练习页进入「新手自检」，选这份文件。
+1. 下载 [六层 GV 工程](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/edge/acceptance/skill/first/EdgeDesk-Lab6L-LAB-06-GV-f87f45.epro2)，在专业版中导入为新项目，切到 PCB 页。也可以在离线练习页进入「新手自检」，选这份文件。
 2. 只在练习中输入 `VCC GND SCL SDA`。第一脚应供电，板上却接地，第二脚相反。专业版自检可定位至 J1，检查不会写入走线。先保留原件。
-3. 打开 [六层 VG 工程](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/skill/second/EdgeDesk-Lab6L-LAB-06-VG-8854ae.epro2)，用同一行练习标记再查，观察 58/58。[实际差异记录](edge/acceptance/skill/second/result.json) 显示 7 个器件位置、58 个焊盘几何保持一致，脚序和相应铜线已切换。
+3. 打开 [六层 VG 工程](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/edge/acceptance/skill/second/EdgeDesk-Lab6L-LAB-06-VG-8854ae.epro2)，用同一行练习标记再查，观察 58/58。[实际差异记录](edge/acceptance/skill/second/result.json) 显示 7 个器件位置、58 个焊盘几何保持一致，脚序和相应铜线已切换。
 
 | 第一次，GV 对照 VG 标记 | 第二次，VG 对照同一行标记 |
 | --- | --- |
@@ -56,12 +62,12 @@ node bin/agent.cjs --desk --out desk
 
 | 练习工程或完整压缩包 | 本轮实测 | 适合观察 |
 | --- | --- | --- |
-| [双层入门](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/skill/layout/EdgeDesk-Learn-LEARN-GV-accbed.epro2) | 0 段走线，24 飞线，1 组 PCB DRC | 有网络，尚待布线 |
+| [双层入门](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/edge/acceptance/skill/layout/EdgeDesk-Learn-LEARN-GV-accbed.epro2) | 0 段走线，24 飞线，1 组 PCB DRC | 有网络，尚待布线 |
 | [六层 GV](edge/acceptance/skill/first/) 与 [六层 VG](edge/acceptance/skill/second/) | 各 19 段走线，0 飞线，0 组 PCB DRC | L3 左键、L4 电源、J1.1 与 J1.2 |
-| [ED-02 八针彩屏](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/skill/color/EdgeDesk-Gull-ED-02-SPI-53e6ab.epro2) | 47 段走线，0 飞线，0 组 PCB DRC | 独立转接，不同于四针板 |
-| [海鸥 GV 定制布局](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/layout/EdgeDesk-GULL-01-GV-layout-be0162.zip) | 0 段走线，24 飞线 | 纸样、外形与装配 |
-| [海鸥 GV 定制布线](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/GV/EdgeDesk-GULL-01-GV-routed-be0162.zip) | 53 段走线，12 帧图案匹配 | 四针名牌、默认节奏 |
-| [小夏 VG 定制布线](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/feature/edgedesk-first-board/edge/acceptance/VG/EdgeDesk-SUN-2-VG-routed-b5cdfe.zip) | 54 段走线，12 帧图案匹配 | 相反脚序、自录节奏 |
+| [ED-02 八针彩屏](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/edge/acceptance/skill/color/EdgeDesk-Gull-ED-02-SPI-53e6ab.epro2) | 47 段走线，0 飞线，0 组 PCB DRC | 独立转接，不同于四针板 |
+| [海鸥 GV 定制布局](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/edge/acceptance/layout/EdgeDesk-GULL-01-GV-layout-be0162.zip) | 0 段走线，24 飞线 | 纸样、外形与装配 |
+| [海鸥 GV 定制布线](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/edge/acceptance/GV/EdgeDesk-GULL-01-GV-routed-be0162.zip) | 53 段走线，12 帧图案匹配 | 四针名牌、默认节奏 |
+| [小夏 VG 定制布线](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/edge/acceptance/VG/EdgeDesk-SUN-2-VG-routed-b5cdfe.zip) | 54 段走线，12 帧图案匹配 | 相反脚序、自录节奏 |
 
 [四份单文件与对照链](edge/acceptance/skill/README.md) · [六层与制板复核](edge/six/README.md) · [彩屏验收](edge/gull/board/README.md) · [工程复验与开发](edge/README.md)
 

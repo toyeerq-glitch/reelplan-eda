@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>EdgeDesk · 海鸥 | 先从这两个孔开始</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#122831;--sub:#49616b;--edge:#d2dfdf;--sea:#036555;--aqua:#82f2d5}
+body{margin:0;font:16px/1.7 'Segoe UI','Microsoft YaHei UI','PingFang SC',sans-serif;color:var(--ink);background:#f3f6f5}
+a{color:var(--sea);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:4px}
+a:focus-visible,button:focus-visible{outline:3px solid #e98829;outline-offset:4px}
+main,footer,nav{max-width:1160px;width:92%;margin:auto}
+nav,header,.actions,.row{display:flex;align-items:center;gap:18px}
+nav{min-height:76px;justify-content:space-between}nav b{font-size:23px;letter-spacing:-.8px}nav .row{gap:12px}nav a{font-weight:600;font-size:15px}nav small{color:var(--sub);font:14px 'Segoe UI',sans-serif}
+header{isolation:isolate;position:relative;overflow:hidden;min-height:442px;padding:49px 5.3%;background:#040608;color:#fff;border-radius:22px}
+header img{position:absolute;right:0;top:0;z-index:-2;width:51%;height:100%;object-fit:cover;object-position:center 49%}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#040608 0 43%,transparent 59%)}
+header article{max-width:51%}.overline{font-size:14px;letter-spacing:2px;color:var(--aqua);font-weight:600}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(34px,4.3vw,59px);line-height:1.24;margin:18px 0;letter-spacing:-1.2px}
+header p{color:#c9d9e1;max-width:29em;line-height:1.8}
+header small{color:#a8bdcb;position:absolute;right:3%;bottom:3.4%;font-size:12px}
+.actions{flex-wrap:wrap;gap:12px;margin-top:23px}
+.button,button{font:inherit;font-size:15px;cursor:pointer;min-height:45px;padding:9px 19px;background:var(--sea);border:1px solid transparent;color:white;border-radius:9px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
+.button:hover{background:#074a43;text-decoration:none}header .button{background:var(--aqua);color:#083d35}header .button:hover{background:#b6fbe9}
+.outline,.outline:hover{background:transparent;color:#fff;border-color:#839497}.outline:hover{border-color:var(--aqua);color:var(--aqua)}
+section{margin:46px 0}.caption{display:block;letter-spacing:1.2px;font-size:13px;font-weight:650;color:var(--sea);margin-bottom:6px}
+h2{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.5px;line-height:1.3;margin-bottom:21px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:18px;overflow:hidden;background:white;box-shadow:0 2px 5px #1231}
+.grid>div{padding:clamp(24px,3vw,39px)}.grid p,.note{color:var(--sub)}
+#pinboard{background:#0f2b35;color:white}
+#pinboard p{color:#c4dadf}
+select,code{font:16px Consolas,'Courier New',monospace}
+h3{font-size:20px}.pins{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 17px;gap:8px}
+.pin{text-align:center;font-size:13px;color:#b2c7ca}
+.pin em{background:#89d1cc;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;margin:8px auto 10px}.pin:first-child em{border-radius:4px}
+.pin em:after{content:"";width:24px;height:24px;background:#0f2b35;border-radius:50%}.pin.mismatch em{background:#ffc281}
+.pin strong{color:#fff;display:block;font:700 18px/1.6 Consolas,monospace}
+.pick{display:flex;flex-wrap:wrap;gap:10px;margin:17px 0}button{color:var(--sea);background:#eef6f4;border:1px solid #cde1dc;font-size:14px;min-height:40px;padding:8px 14px}button[aria-pressed=true]{color:white;background:var(--sea);border-color:var(--sea)}#answer{font-weight:650;display:block;color:#8e450f;font-size:20px;margin:10px 0}
+#answer[data-good=true]{color:var(--sea)}
+#hint{min-height:56px}.textlink{display:inline-block;margin-top:14px;font-weight:650}
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.case{background:#fff;border:1px solid var(--edge);border-radius:13px;padding:23px 26px}
+.case p{color:var(--sub);font-size:15px;margin-top:6px}
+.case a{font-size:15px;font-weight:600;margin-right:20px;display:inline-block;margin-top:15px}
+.note{margin-top:18px;font-size:15px}
+.install{border-top:1px solid var(--edge);padding-top:36px}
+.install .actions a:not(.button){margin-left:8px;font-weight:600}
+.details{padding:18px 0;margin:16px 0 0;border-top:1px solid var(--edge)}summary{cursor:pointer;font-weight:650;color:var(--ink)}
+code{display:block;overflow-wrap:anywhere;background:#e7eeee;padding:13px 15px;border-radius:8px;margin-top:10px;font-size:14px}
+footer{border-top:1px solid var(--edge);padding:29px 0 41px;font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+@media(max-width:880px){header{padding:35px 4%;min-height:376px}header article{max-width:55%}header img{width:49%;object-fit:contain}header:before{background:linear-gradient(90deg,#040608 0 49%,transparent 62%)}nav{min-height:67px}h1{font-size:37px}header p{font-size:15px}.grid>div{padding:25px}.pin em{width:42px;height:42px}}
+@media(max-width:700px){.grid,.cases{grid-template-columns:1fr}header{display:flex;flex-direction:column;align-items:stretch;padding:29px 25px 5px;gap:0}header img{position:static;width:100%;height:auto;max-height:312px;object-fit:contain}header:before{display:none}header article{max-width:none}header p{max-width:none}header small{bottom:8px;right:16px;font-size:11px;background:#06101bb5;border-radius:5px;padding:1px 6px}nav .row{gap:7px}nav b{font-size:20px}nav a{font-size:14px}nav small,nav .extra{display:none}.button{padding:9px 14px;font-size:14px}section{margin:32px 0}h1{font-size:34px}.pin em{width:38px;height:38px}.pin em:after{width:18px;height:18px}.pin strong{font-size:16px}.grid>div{padding:22px}.case{padding:19px 22px}h3{font-size:18px}}
+</style>
+<nav>
+ <div class="row"><svg width="33" height="25" viewBox="0 0 68 33" aria-hidden="true"><path fill="#006958" d="M0 5Q16 2 29 18Q45 0 68 0Q44 9 31 30H27Q16 11 0 5Z"/></svg><b>EdgeDesk</b><small>1.4.0</small></div>
+ <div class="row"><a href="#test">脚序练习</a><a class="extra" href="#files">工程文件</a><a href="#setup">安装</a></div>
+</nav>
+<main>
+<header>
+ <article><span class="overline">海鸥　/　我的第一块 AI 板</span>
+ <h1>从两个孔开始，<br>做一块桌面信息屏。</h1>
+ <p>先用教学板认出电源和地，再试试六层读图。手边没有硬件，也可以在电脑上看时间、记预算、设休息提醒。</p>
+ <div class="actions"><a class="button" href="docs/edgedesk/EdgeDesk.html">打开新手练习　→</a><a class="button outline" href="docs/edgedesk/Gull.html">试用海鸥信息屏</a></div>
+ </article>
+ <img src="docs/media/gull-night.webp" width="1152" height="1024" alt="海鸥桌面屏的夜航表盘，显示时间、今日时长、提醒和个人预算"><small>外观示意 · 示例数据</small>
+</header>
+<section id="test"><span class="caption">01　/　先猜一次</span><h2>飞线为零，屏幕就能直接插吗？</h2>
+ <div class="grid">
+  <div id="pinboard"><h3>教学板 GV　·　插座 J1</h3><p>板上的四个焊盘，从方形的第 1 脚看起。</p>
+    <div class="pins"><div class="pin mismatch">J1.1<em></em><strong>GND</strong>地</div><div class="pin mismatch">J1.2<em></em><strong>3V3</strong>电源</div><div class="pin">J1.3<em></em><strong>SCL</strong>时钟</div><div class="pin">J1.4<em></em><strong>SDA</strong>数据</div></div>
+    <p>教学样例实读　·　0 条飞线，0 组 PCB DRC</p>
+  </div>
+  <div><h3>选择屏幕上印的标记</h3><p>屏幕正面朝向自己，排针在上。</p>
+   <div class="pick"><button aria-pressed="true" id="rev">VCC GND SCL SDA</button><button aria-pressed="false" id="ok">GND VCC SCL SDA</button></div>
+   <div aria-live="polite"><output id="answer">56 / 58　前两个脚接反了</output><p id="hint">先别通电。屏幕第一脚要接电源，板上的第一脚却接了地。试试另一行标记。</p></div>
+   <a class="textlink" href="edge/acceptance/skill/contrast/report.html" id="proof">查看本次教学报告　→</a>
+  </div>
+ </div><p class="note">以上两种情况来自同一份 GV 工程的存档。实际检查请打开<a href="docs/edgedesk/EdgeDesk.html#self-check">文件自检</a>，或者在专业版的 PCB 页面使用「新手自检」。实物请按原厂资料核对电压、脚序和外形。</p>
+</section>
+<section id="files"><span class="caption">02　/　四份工程</span><h2>下载练习板，自己动手查一遍。</h2>
+ <div class="cases">
+  <article class="case"><h3>双层入门　·　留给你布线</h3><p>有 24 条飞线。对着原理图，找到板上尚未接通的地方。</p><a href="edge/acceptance/skill/layout/EdgeDesk-Learn-LEARN-GV-accbed.epro2" download>保存 .epro2 ↓</a><a href="edge/acceptance/skill/layout/report.html">看报告</a></article>
+  <article class="case"><h3>六层 GV　·　第一脚接地</h3><p>点第三层，沿着铜线找到左边的按键。再点第四层看电源。</p><a href="edge/acceptance/skill/first/EdgeDesk-Lab6L-LAB-06-GV-f87f45.epro2" download>保存 .epro2 ↓</a><a href="docs/edgedesk/EdgeDesk.html#six">逐层看</a><a href="edge/acceptance/skill/first/report.html">看报告</a></article>
+  <article class="case"><h3>六层 VG　·　第一脚供电</h3><p>保留前一个工程，用相同的 VCC 在前标记检查这份副本。</p><a href="edge/acceptance/skill/second/EdgeDesk-Lab6L-LAB-06-VG-8854ae.epro2" download>保存 .epro2 ↓</a><a href="edge/acceptance/skill/second/report.html">看报告</a></article>
+  <article class="case"><h3>ED-02　·　独立彩屏转接</h3><p>J2 是板端八针，屏幕端是十三针线束。按线名转接，勿插四针座。</p><a href="edge/acceptance/skill/color/EdgeDesk-Gull-ED-02-SPI-53e6ab.epro2" download>保存 .epro2 ↓</a><a href="edge/acceptance/skill/color/report.html">看报告</a></article>
+ </div>
+ <p class="note">导入专业版时新建工程，保留原文件。还可以<a href="docs/edgedesk/EdgeDesk.html#custom">定制四针节奏名牌</a>，或用<a href="docs/edgedesk/index.html">三套完整案例练习装配核对</a>。</p>
+</section>
+<section id="setup" class="install"><span class="caption">03　/　专业版与 Agent</span>
+ <h2>把练习带进嘉立创 EDA 专业版。</h2>
+ <p>在桌面客户端的扩展管理器中导入 .eext 并启用。选择 EdgeDesk → 新手起步。切到 PCB 页之后，可以用「新手自检」读取当前工程并定位 J1。以下三个包按需选择。</p>
+ <div class="actions"><a class="button" href="docs/edgedesk/EdgeDesk-1.4.0.eext" download>专业版插件 ↓</a><a href="docs/edgedesk/edgedesk-skill-1.4.0.zip" download>Agent Skill ↓</a><a href="docs/edgedesk/EdgeDesk-Gull-1.4.0.zip" download>信息屏与固件 ↓</a></div>
+ <details class="details"><summary>我想让 Agent 试做一块六层教学板</summary>
+ <p class="note">解压 Skill，进入 edgedesk 文件夹。使用支持 Skill 的工具读取 SKILL.md，或安装 Node.js 20.17 以上版本后手动运行。每次使用新的输出目录，打开 contrast/report.html 看差异。</p>
+ <code>node bin/agent.cjs --practice 6 --order GV --out first<br>node bin/agent.cjs --from first --markings "VCC GND SCL SDA" --out contrast</code></details>
+ <p class="note">网页无需联网，个人预算由本人录入或导入。实体屏、供电和长期稳定性仍待打样验证。教学报告仅用于复核。</p>
+</section>
+</main>
+<footer><span>#嘉立创EDA AI生态热身赛</span><a href="docs/edgedesk/LICENSE.txt">许可</a><a href="docs/edgedesk/SHA256SUMS.txt">文件摘要</a><a href="https://github.com/toyeerq-glitch/reelplan-eda/tree/feature/edgedesk-first-board" target="_blank" rel="noopener">GitHub 仓库 ↗</a></footer>
+<script>
+const id = key => document.getElementById(key);
+function flip(same) {
+  id('ok').setAttribute('aria-pressed',String(same));
+  id('rev').setAttribute('aria-pressed',String(!same));
+  for (const el of [...document.querySelectorAll('.pin')].slice(0,2)) el.classList.toggle('mismatch', !same);
+  id('answer').dataset.good = same;
+  id('answer').textContent = same ? '58 / 58　教学标记与接线相符' : '56 / 58　前两个脚接反了';
+  id('hint').textContent = same ? '四个标记都对上了。接真实屏幕之前，还要确认模块支持 3.3 V 供电和逻辑电平。' : '先别通电。屏幕第一脚要接电源，板上的第一脚却接了地。试试另一行标记。';
+  id('proof').href = 'edge/acceptance/skill/' + (same ? 'first' : 'contrast') + '/report.html';
+}
+id('ok').addEventListener('click',()=>flip(true));
+id('rev').addEventListener('click',()=>flip(false));
+</script>
+</html>
