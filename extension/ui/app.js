@@ -425,7 +425,7 @@ function guidePanel() {
  <h3>各自在哪里运行</h3><p>板上学节奏，四下产生三段间隔，两种节奏各练两遍。电脑端的一句话整理默认用本地规则，可通过官方 CLI 交给 AI Agent 预填，也可与本机模型联动。AI 不会替你确认电源脚。</p>
  <p>工程基于 ED–01A 两个实测回读的参考版本。定制覆盖电源脚序、板上英文丝印、中文显示内容和个性节奏。其他板型先做资料核对。</p>
  <div class="doclinks">${button('otherProject', '其他板型', 'ghost')}${button('learn-now', '模拟训练', 'ghost')}</div>
- <p class="fine">EdgeDesk 1.3.0　·　#嘉立创EDA AI生态热身赛</p>`
+ <p class="fine">EdgeDesk 1.4.0　·　#嘉立创EDA AI生态热身赛</p>`
   );
   on('otherProject', () => {
     $('dialog').close();

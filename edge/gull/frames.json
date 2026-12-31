@@ -1,0 +1,60 @@
+{
+  "transport": "simulated",
+  "hardwareTested": false,
+  "frames": [
+    {
+      "page": "clock",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "rgb565SHA256": "4e0fd917a876024fa6fe6be39197de610e6389217ad8cb0379fbc1a68d03967f"
+    },
+    {
+      "page": "dawn",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "rgb565SHA256": "2870d590cdf0fb8f14b6d1f088d944cb6d22958e5412acb76a8ab53d9132dbd0"
+    },
+    {
+      "page": "models",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "rgb565SHA256": "402cc20c69170eef43deb9e5a6070c72d4b0d10efcec4fb0f27faaadedc9ea98"
+    },
+    {
+      "page": "wellness",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "rgb565SHA256": "f9c41a029e36ee29dfe8633f9540aae8e1cbb7c7f9621cf263d6f1ac59ea9979"
+    },
+    {
+      "page": "porcelain",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "rgb565SHA256": "6dec0b89a120588d24c888597e5507ca39ce5245b79fa1f5b65c33ae054cf774"
+    },
+    {
+      "page": "night",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "rgb565SHA256": "1a19cf7ae01cc641a12ad785d5de9e6252b21aab700d80c98aef1e8e81466059"
+    }
+  ]
+}

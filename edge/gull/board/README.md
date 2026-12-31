@@ -11,7 +11,7 @@
 ## 可复核的工程
 
 - [工程入口](ED-02/EdgeDeskSPI.eprj3) 依赖旁边的 pcb、sch 子目录。不要只下载该入口文件。
-- [原理图](evidence/schematic.png)、[PCB 图](evidence/pcb.png)和[板面预览](evidence/preview.png)由专业版 4.1.140.8cc86230 导出。[原始读取值](evidence/readback.json)包含逐焊盘位置、形状、钻孔和网络信息。
+- [原理图](evidence/schematic.png)、[PCB 图](evidence/pcb.png)和[板面预览](evidence/preview.png)由专业版 4.1.148.7025a4ca 导出。[原始读取值](evidence/readback.json)包含逐焊盘位置、形状、钻孔和网络信息。
 - [独立检查](independent.json)覆盖结构、网表、ERC、封装与走线。[专业版原工程复验](evidence/report.json)和[网页导出再导入复验](evidence/imported.json)分别记录源文件摘要与检查结果。单文件经导入会重建本地文档，字节级摘要可以不同。
 - 本次两次结果均为 5 个器件，58 个焊盘，34 个接入网络，24 个留空，47 段走线，0 过孔，1 区底层 GND 铺铜。原理图和 PCB DRC 均未报问题，0 条飞线。本地格式验证中 REF_UNVERIFIABLE 属于跨文档参考信息，详见 JSON，仍需用专业版复验网络。
 - 原理图库和封装是教学定义，ED 开头的料号是本地标识。板载器件表不含外屏、转接线和支架，BOM 不能直接下单。尚未做实体配合、压降、信号完整性、量产工艺和常温实测。

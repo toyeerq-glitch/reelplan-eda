@@ -52,7 +52,7 @@ const number = (element) => {
 };
 let volatileState = null,
   volatileTheme = null;
-const styles = ['coast', 'dawn', 'porcelain', 'mono'];
+const styles = ['coast', 'dawn', 'porcelain', 'night', 'mono'];
 const lookKey = storageKey + '.look';
 
 export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null } = {}) {
@@ -76,7 +76,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
   <div class="desk-top">
    <section class="display-card">
     <div class="desk-row desk-lead"><span id="desk-kind">2.8″ · 320 × 240</span>
-    <div class="gull-looks" aria-label="选择主题与屏幕分辨率"><button id="desk-coast" aria-pressed="true">海湾</button><button id="desk-dawn" aria-pressed="false">日落</button><button id="desk-porcelain" aria-pressed="false">瓷白</button><button id="desk-mono" aria-pressed="false">单色</button></div></div>
+    <div class="gull-looks" aria-label="选择主题与屏幕分辨率"><button id="desk-coast" aria-pressed="true">海湾</button><button id="desk-dawn" aria-pressed="false">日落</button><button id="desk-porcelain" aria-pressed="false">瓷白</button><button id="desk-night" aria-pressed="false">夜航</button><button id="desk-mono" aria-pressed="false">单色</button></div></div>
     <div class="bezel" id="desk-glass"><div class="display-well"><img id="desk-frame" width="960" height="720" alt="屏幕预览"></div></div>
     <div id="desk-modes" class="gull-tabs">${modes.map(([k, t]) => btn(k, t)).join('')}</div>
     <div class="desk-row display-tools"><label><input id="desk-cycle" type="checkbox"> 每 12 秒轮播</label>${btn('pixels', '原屏像素', 'pixel-view')}${btn('connect', '连接信息屏', 'usb-connect')}</div>
@@ -97,7 +97,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
   <div id="desk-alert" role="status" hidden></div>
   <div class="desk-row desk-bottom">
    <div class="desk-setting"><span id="desk-source">本机预览</span><label><input type="checkbox" id="desk-store" ${remember ? 'checked' : ''}> 仅在本机记住</label><span id="desk-notice" role="status"></span></div>
-   <div class="desk-row">${btn('spi', '彩屏工程', 'desk-link')}${btn('load', '导入预算', 'desk-link')}<input id="desk-file" hidden type="file" accept=".json,application/json">${btn('export', '导出', 'desk-link')}${btn('tips', '使用说明', 'desk-link')}</div>
+   <div class="desk-row">${btn('expand', '大屏查看', 'desk-link')}${btn('spi', '彩屏工程', 'desk-link')}${btn('load', '导入预算', 'desk-link')}<input id="desk-file" hidden type="file" accept=".json,application/json">${btn('export', '导出', 'desk-link')}${btn('tips', '使用说明', 'desk-link')}</div>
   </div></div>`;
   const $ = (key) => root.querySelector('#desk-' + key);
   const speak = (text) => {
@@ -123,6 +123,72 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
     lastAlert = '',
     muting = false;
   const modal = document.createElement('dialog');
+  const theater = document.createElement('dialog');
+  theater.className = 'gull-theater';
+  theater.setAttribute('aria-label', '海鸥大屏预览');
+  theater.innerHTML =
+    '<img alt="海鸥桌面屏"><nav aria-label="大屏操作">' +
+    '<button data-action="prev" title="上一页（←）">上一页</button>' +
+    '<button data-action="next" title="下一页（→）">下一页</button>' +
+    '<button data-action="model" title="切换模型（M）">切换模型</button>' +
+    '<button data-action="work">开始工作</button>' +
+    '<button data-action="ack" hidden>已完成</button>' +
+    '<button data-action="later" hidden>再等 5 分钟</button>' +
+    '<button data-action="close" title="返回（Esc）" autofocus>返回</button></nav>';
+  document.body.appendChild(theater);
+  const theaterButton = (key) => theater.querySelector('[data-action="' + key + '"]');
+  function showFrame() {
+    if (!theater.open) return;
+    const pic = theater.querySelector('img');
+    if (pic.src !== $('frame').src) pic.src = $('frame').src;
+    theater.classList.toggle('mono', theme === 'mono');
+    pic.alt = $('frame').alt;
+    theaterButton('work').textContent = $('timer').textContent;
+    theaterButton('ack').hidden = theaterButton('later').hidden = !due(state).length;
+    theaterButton('ack').textContent = due(state).length
+      ? due(state)[0].label + '已完成'
+      : '已完成';
+  }
+  function openTheater() {
+    if (ended || theater.open || modal.open) return;
+    theater.showModal();
+    showFrame();
+  }
+  on('expand', openTheater);
+  $('glass').onclick = openTheater;
+  $('glass').title = '点按放大屏幕';
+  $('glass').style.cursor = 'zoom-in';
+  function theaterKey(command) {
+    if (command === 'close') theater.close();
+    else if (command === 'model') controls('MODEL');
+    else if (command === 'work') controls('TOGGLE');
+    else if (command === 'ack') controls('ACK');
+    else if (command === 'later' && due(state).length) {
+      acknowledge(state, due(state)[0].i, true);
+      changed();
+    } else if (command === 'prev' || command === 'next') {
+      const pos = modes.findIndex((item) => item[0] === mode);
+      choose(modes[(pos + (command === 'prev' ? -1 : 1) + modes.length) % modes.length][0]);
+    }
+    showFrame();
+  }
+  theater.addEventListener('click', (e) => {
+    const command = e.target.closest('button')?.dataset.action;
+    if (command) theaterKey(command);
+    else if (e.target.tagName === 'IMG') theaterKey('next');
+  });
+  theater.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey) return;
+    const key = { ArrowRight: 'next', ArrowLeft: 'prev', m: 'model', M: 'model' }[e.key];
+    if (key) {
+      e.preventDefault();
+      if (!e.repeat) theaterKey(key);
+    }
+  });
+  theater.addEventListener('close', () => {
+    if (!ended) $('expand').focus();
+  });
+
   modal.className = 'gull-form';
   document.body.appendChild(modal);
   const q = (sel) => modal.querySelector(sel);
@@ -230,7 +296,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
     const amount = b?.over || b?.remaining || 0;
     $('budget').innerHTML = b
       ? `<div class="desk-row quota-number ${b.over ? 'exceeded' : ''}"><span>${b.label} <b>${format(amount)}</b> ${m.unit}</span>${btn('add-use', '＋ 记用量', 'desk-outline')}</div>
-   <div class="budget-bar" aria-label="已使用比例"><span style="width:${b.consumed * 100}%"></span></div>
+   <div class="budget-bar" role="meter" aria-label="预算剩余比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${b.percent}" aria-valuetext="${b.over ? '已超出预算' : '剩余 ' + b.percent + '%'}"><span style="width:${100 * (1 - b.consumed)}%"></span></div>
    <div class="desk-row numbers"><span>已用 ${format(m.used)} / ${format(m.limit)} ${m.unit}</span><span>${stamp(m.updated)} 录入</span></div>`
       : `<div class="blank-quota"><b>还没有预算</b><span>按次、金额或 tokens 记录用量。</span>${btn('set', '设置预算', 'desk-outline')}</div>`;
     on('manage', () => edit(state.selected));
@@ -353,7 +419,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
       if (conn.color === (theme === 'mono')) {
         await conn.close();
         speak(
-          '板端与预览屏幕类型不同，请切换到' + (conn.color ? '海湾或日落' : '单色') + '后再连接。'
+          '板端与预览屏幕类型不同，请切换到' + (conn.color ? '任一彩色主题' : '单色') + '后再连接。'
         );
         return;
       }
@@ -401,6 +467,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
       el.classList.toggle('alarm', v === 0);
     }
     alerts();
+    if (theater.open && !lastPixels) showFrame();
     for (const [k] of modes) $(k).setAttribute('aria-pressed', String(mode === k));
     const page = lastAlert && !muting ? 'alert' : mode;
     const id = JSON.stringify([
@@ -440,6 +507,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
         ' · ' +
         hm(t);
       lastPixels = id;
+      showFrame();
     }
     if (link) {
       const handle = link;
@@ -502,7 +570,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
       `<div class="desk-help">
  <p><b>时钟与提醒</b>　使用电脑的当地时间。主动开始后累计工作时长，当地零点归零，休眠超过 90 秒将暂停。保持此页面运行。只提供个人计时提醒。</p>
  <p><b>模型用量</b>　剩余量按个人预算减去已录入用量计算。可以切换模型、手动记账或导入同格式 JSON。仅代表个人记录，不代表平台余额。不要输入密钥。</p>
- <p><b>连接显示器</b>　独立网页用桌面 Chrome 或 Edge 选择专用 CDC DATA 口。先核对板型、接口和固件。海湾、日落、瓷白按 2.8 英寸 ST7789 彩屏横向设计，使用专用 SPI 接口和固件。单色按 2.42 英寸 SSD1309 外置屏设计。彩屏不能插入原四针座。未接设备可看电脑渲染预览，实物颜色以面板为准。</p>
+ <p><b>连接显示器</b>　独立网页用桌面 Chrome 或 Edge 选择专用 CDC DATA 口。先核对板型、接口和固件。海湾、日落、瓷白、夜航按 2.8 英寸 ST7789 彩屏横向设计，使用专用 SPI 接口和固件。单色按 2.42 英寸 SSD1309 外置屏设计。彩屏不能插入原四针座。未接设备可看电脑渲染预览，实物颜色以面板为准。</p>
  <p><b>数据</b>　仅在本地运算。勾选记住时保存在当前浏览器，取消会删除本信息屏保存的记录。请只打开一个计时窗口。</p>
  </div>`
     )
@@ -586,6 +654,8 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
     clearInterval(timer);
     unplug('');
     modal.remove();
+    if (theater.open) theater.close();
+    theater.remove();
     window.removeEventListener('pagehide', dispose);
     closeOn?.removeEventListener('close', dispose);
   }

@@ -249,8 +249,7 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
       112
     );
     box(189, 189, 112, 4, 2, '#cfdad6');
-    if (b && (b.over || b.consumed < 1))
-      box(189, 189, Math.max(2, 112 * (b.over ? 1 : 1 - b.consumed)), 4, 2, color);
+    if (b?.remaining) box(189, 189, Math.max(2, 112 * (1 - b.consumed)), 4, 2, color);
     caption(Array.from(name).slice(0, 6).join(''), 21, 211, 13, 650, light, 'left', 115);
     const alarm = nextDue();
     if (alarm) {
@@ -267,6 +266,149 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
       );
     }
   }
+  // Night sailing. Keep critical words above 12 panel pixels and align the
+  // four digits to fixed centers so 11:11 and 20:08 occupy the same width.
+  function nightWatch() {
+    const accent = '#75f0d2',
+      ice = '#d8eafa',
+      smoke = '#a1bccf';
+    fill(
+      shade([
+        [0, '#070e20'],
+        [0.41, '#0c243b'],
+        [0.54, '#125066'],
+        [0.65, '#0a2136'],
+        [1, '#080e1d'],
+      ])
+    );
+    radial(255, 87, 111, '#3291b136');
+    radial(266, 88, 39, '#fce9b821');
+    for (let i = 0; i < 82; i++) {
+      const a = (i * 83.176 + 22) % 319;
+      const b = 3 + ((i * i * 5.517 + 3) % 98);
+      if ((a < 213 && b > 30) || (b < 36 && (a < 104 || a > 180)) || (a > 232 && a < 291 && b > 54))
+        continue;
+      ball(a, b, i % 7 === 0 ? 0.9 : 0.5, i % 8 ? '#def6ff80' : '#ecfffc');
+    }
+    // A thin moon above a distant headland. All contours are original vectors.
+    g.save();
+    g.translate(262, 77);
+    g.rotate(-0.48);
+    g.fillStyle = '#ffeec3';
+    g.fill(new Path2D('M6 -19 A20 20 0 1 0 17 11 A22 22 0 0 1 6 -19Z'));
+    g.restore();
+    for (const [x, y, k] of [
+      [292, 64, 2.1],
+      [234, 49, 1.55],
+      [222, 85, 1.1],
+    ]) {
+      line(x - k, y, x + k, y, 0.8, ice);
+      line(x, y - k * 1.55, x, y + k * 1.55, 0.8, ice);
+    }
+    fill(
+      shade(
+        [
+          [0, '#1e5869'],
+          [0.32, '#10334b'],
+          [1, '#0b1d32'],
+        ],
+        117,
+        150
+      ),
+      0,
+      117,
+      320,
+      42
+    );
+    for (let i = 0; i < 37; i++) {
+      const x = 259 + Math.sin(3.11 * i) * 5 + Math.cos(1.61 * i) * (3 + i * 0.22);
+      const y = 117 + i * 0.45;
+      line(x, y, x + 1 + (i % 5), y, 0.6, i % 4 ? '#bce5db5a' : '#ffe2aebe');
+    }
+    for (const [color, path] of [
+      ['#12394b', 'M320 92L312 96L309 96L289 111L278 112L268 117L320 120Z'],
+      ['#0b2a40', 'M320 95L309 100L298 111L288 114L276 120L320 125Z'],
+      ['#071a2c', 'M320 104L305 110L302 115L284 120L277 125L252 130L320 136Z'],
+      ['#0b283d', 'M0 106L17 110L28 112L45 117L58 120L0 122Z'],
+      ['#091b2e', 'M0 112L50 121L72 124L124 132L0 135Z'],
+    ]) {
+      g.fillStyle = color;
+      g.fill(new Path2D(path));
+    }
+    fill(
+      shade(
+        [
+          [0, '#0a172900'],
+          [1, '#091626'],
+        ],
+        119,
+        146
+      ),
+      0,
+      119,
+      320,
+      27
+    );
+    fill('#091626', 0, 146, 320, 94);
+    gull(17, 18, 0.87, accent);
+    caption(Array.from(name).slice(0, 8).join(''), 46, 23, 14, 560, ice, 'left', 120);
+    caption(
+      d.getMonth() + 1 + '月' + d.getDate() + '日  周' + '日一二三四五六'[d.getDay()],
+      302,
+      23,
+      13,
+      490,
+      ice,
+      'right',
+      125
+    );
+    const time = hm(now);
+    for (const [i, x] of [
+      [0, 38],
+      [1, 83],
+      [3, 146],
+      [4, 191],
+    ])
+      caption(time[i], x, 75, 79, 500, '#f6fbff', 'center', 46);
+    ball(114.5, 64, 4.4, accent);
+    ball(114.5, 91, 4.4, accent);
+    const alarm = nextDue();
+    ball(21, 150, 3.4, s.running ? accent : smoke);
+    caption(s.running ? '工作中' : '已暂停', 31, 150, 13, 540, ice);
+    caption(hours(s.elapsed), 81, 149.5, 18, 560, light);
+    if (alarm) {
+      const item = reminders[alarm.i];
+      emblem(item.id, 202, 150, 0.78, accent);
+      caption(
+        item.label + ' ' + (alarm.mins ? alarm.mins + ' 分钟' : '到点'),
+        302,
+        150,
+        13,
+        570,
+        ice,
+        'right',
+        86
+      );
+    } else caption('提醒已关闭', 302, 150, 12, 490, smoke, 'right');
+    line(18, 171, 302, 171, 1, '#24364a');
+    const m = s.models[s.selected],
+      b = balance(m);
+    const ink = b && b.consumed >= 0.85 ? '#ffc58e' : accent;
+    const amount = b && (b.over || b.remaining);
+    const unit = m.unit === 'tokens' ? ' tokens' : ' ' + m.unit;
+    const value = b
+      ? (b.over ? '超出 ' : b.remaining ? '剩余 ' : '已用完') +
+        (amount ? compact(amount) + unit : '')
+      : '未设预算';
+    emblem('layers', 26, 190, 0.78, smoke);
+    const rawName = Array.from(m.name);
+    const model = rawName.length > 13 ? rawName.slice(0, 12).join('') + '…' : m.name;
+    caption(model, 42, 190, 14, 580, ice, 'left', 127);
+    caption(value, 302, 190, 14, 600, b ? ink : smoke, 'right', 129);
+    box(18, 207, 284, 4, 2, '#263b4c');
+    if (b?.remaining) box(18, 207, Math.max(3, 284 * (1 - b.consumed)), 4, 2, ink);
+  }
+
   function nextDue() {
     return s.timers
       .map((_, i) => ({ i, mins: nextAlarm(s, i) }))
@@ -283,7 +425,8 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
   }
   const pending = due(s);
   fill(navy);
-  if (page === 'clock' && bright) timepiece();
+  if (page === 'clock' && theme === 'night') nightWatch();
+  else if (page === 'clock' && bright) timepiece();
   else if (page === 'clock') {
     horizon();
     gull(20, 21, 0.93, '#d9fffb', -0.06);
@@ -345,7 +488,7 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
       );
       const [x, y, r] = [241, 112, 50];
       arc(x, y, r, 10, 1, bright ? '#d4deda' : '#2a3948');
-      arc(x, y, r, 10, b.over ? 1 : clamp(1 - b.consumed), hue);
+      arc(x, y, r, 10, clamp(1 - b.consumed), hue);
       caption(b.over ? '已超' : b.percent + '%', x, y - 5, 23, 600, light, 'center');
       caption(b.over ? '预算' : '剩余', x, y + 17, 11, 500, soft, 'center');
       line(21, 177, 299, 177, 0.7, '#425365');

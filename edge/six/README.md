@@ -19,7 +19,7 @@
 
 ## 在专业版重跑
 
-在仓库根目录运行。使用 Python 3.11+、已启用 CLI 的嘉立创 EDA 专业版，实测 Windows 版 4.1.140。可以给前两条命令加 `--eda "完整的 lceda-pro.exe 路径"`。输出需指定尚不存在的新目录。只检查随附样例时可跳过第一条并将第二条中的 `work-6gv` 换成 `edge/six/GV`。
+在仓库根目录运行。使用 Python 3.11+、已启用 CLI 的嘉立创 EDA 专业版，本轮实测 Windows 版 4.1.148。可以给前两条命令加 `--eda "完整的 lceda-pro.exe 路径"`。输出需指定尚不存在的新目录。只检查随附样例时可跳过第一条并将第二条中的 `work-6gv` 换成 `edge/six/GV`。
 
 ```powershell
 python -B edge/six/build_lesson.py --order GV --out work-6gv
