@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "sample": "VG",
   "transport": "session rpc",
   "tools": [
@@ -22,7 +22,7 @@
   },
   "mismatch": {
     "outcome": "HOLD",
-    "snapshot": "02f7201f892c0fcb0e1f6e63c8b4d247a5c341fc87e490e55358afe4afe55069",
+    "snapshot": "27d2d03c2ab1bfcdb167499d2337182361ed5038ac1ce6047c3b58547ec34aeb",
     "board": "EDGE-VG-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -166,12 +166,12 @@
     "selected": true,
     "selectedCount": 1,
     "zoomed": true,
-    "snapshot": "0a1115f3fd0c4f3816973baa6ddc7456e6928b79a4a9125ea10fc9e894f4bf34",
+    "snapshot": "05006eb2ad7f53ba2ccbe57a6cc152bf9cf8ce8c5fd1af8eaf44d3daf7e0623f",
     "designWritten": false
   },
   "matching": {
     "outcome": "PCB_CHECKED",
-    "snapshot": "a7e07fd7c76f4e235c21ca5dee4f19ba6c0456edea0fd246b078b96e0b5ce7db",
+    "snapshot": "867302c861efbc67ad85333fd5ceac70a85fe4f52576635717f53bc44e7937fe",
     "board": "EDGE-VG-01",
     "padsMatched": 58,
     "expectedPads": 58,

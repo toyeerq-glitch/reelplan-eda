@@ -21,15 +21,15 @@
   "schDrc": 0,
   "bottomGndFills": 1,
   "mode": "OFFLINE",
-  "version": "4.1.140.8cc86230",
+  "version": "4.1.148.7025a4ca",
   "hardwareTested": false,
   "releaseAuthorized": false,
   "status": "CHECKED_IN_EDA",
   "sourceSHA256": {
-    "EdgeDesk-Gull-ED-02-SPI-237144.eprj3": "4ab67c383fdd74dfb49927e070e149d1dd65c8e4f33cc7f7656ace4c8b1393bb",
-    "pcb/GULL-ED-02.epcb2": "2ab915255be7e61bb7d67f3bf424abd9e6272290a60422de34c9e50f77017173",
-    "sch/Schematic1/GullDisplay.esch2": "97fd996678db5ada8d82e5863ed31c12419da82320512e0c77a2ed50b09a0c4f",
-    "sch/Schematic1/Schematic1.ecfg": "6effd2392387f314a7c6503f6aaefd2c894e5fb7c78afba567ce95a18377a083"
+    "EdgeDesk-Gull-ED-02-SPI-53e6ab.eprj3": "2ed43969428d6a9e6a9861d08b269f09c7a2d03e437db07c14aa48334ad379bd",
+    "pcb/GULL-ED-02.epcb2": "a307f3e905f5bcda567ab196bb67b8074ffe1f348af1f7cb204ae971539fcadf",
+    "sch/Schematic1/GullDisplay.esch2": "673d585f6f277fd2228b195f9d15844bb910b811e288a3b5629cd1e30a230b4e",
+    "sch/Schematic1/Schematic1.ecfg": "49f64c8b89b6778504fce0fa150a031ff697cb82bd6e5ce069e15abd7a55d962"
   },
   "positions": 5,
   "format": {
@@ -59,7 +59,7 @@
     }
   },
   "archiveSHA256": {
-    "EdgeDesk-Gull-ED-02-SPI-237144.epro2": "c4eec1066093cad3e1103047e34d32fb8a7a38565f02cecd97c2e0194cb469f9"
+    "EdgeDesk-Gull-ED-02-SPI-53e6ab.epro2": "6813d517cf8b662dcc4af88a2b5545b40420b561c44ec7c2bcdcd5c08290431c"
   },
   "container": "epro2"
 }

@@ -1,12 +1,12 @@
 """Repeat local file checks on the four published lessons and cross-check live records."""
 
-from pathlib import Path
 import hashlib
 import json
 import subprocess
 import sys
 import tempfile
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LESSONS = ROOT / "edge/acceptance/skill"
@@ -200,18 +200,77 @@ def main():
             and diff["to"] == second["order"] == "VG",
             "对照记录错误",
         )
+        installation = read(ROOT / "edge/acceptance/installed.json")
+        package = CHECKS / f"EdgeDesk-{VERSION}.eext"
+        cases = installation["cases"]
+        require(
+            installation["version"] == VERSION
+            and installation["packageSHA256"] == sha(package)
+            and installation["fileSize"] == package.stat().st_size
+            and installation["installedEntry"] is True
+            and installation["injectedEntry"] is False
+            and installation["sourceUnchanged"] is True
+            and installation["hardwareTested"] is False
+            and [(c["reason"], c["padsMatched"], c["mismatchedJ1"]) for c in cases]
+            == [("PCB_MATCH", 58, []), ("POWER_HOLD", 56, [1, 2])]
+            and all(
+                c["liveCheck"] and c["ratlines"] == c["pcbDrcGroups"] == 0
+                for c in cases
+            )
+            and cases[1]["selected"] == "J1",
+            "安装入口实测记录与发布包或两个脚序结果不匹配",
+        )
         frames = read(ROOT / "edge/gull/frames.json")
+        expected_pages = {
+            "unconfigured",
+            "harbor-auto",
+            "harbor-day",
+            "harbor-dawn",
+            "harbor-dark",
+            "harbor-sunset",
+            "harbor-models",
+            "harbor-wellness",
+            "harbor-low",
+            "harbor-empty",
+            "harbor-over",
+            "alarm-eye",
+            "alarm-stand",
+            "alarm-water",
+            "mono-alarm",
+        }
+        expected_pages.update(
+            f"{theme}-{mode}"
+            for theme in ("coast", "dawn", "night", "porcelain", "mono")
+            for mode in ("clock", "models", "wellness")
+        )
         require(
             frames["transport"] == "simulated"
-            and not frames["hardwareTested"]
-            and len(frames["frames"]) == 6
-            and all(
-                f["pixels"] == 76800
-                and f["packets"] == 24
+            and frames["hardwareTested"] is False
+            and len(frames["frames"]) == len(expected_pages)
+            and {f["page"] for f in frames["frames"]} == expected_pages,
+            "模拟传输页数或场景不匹配",
+        )
+        digests = {}
+        for f in frames["frames"]:
+            mono = f["page"].startswith("mono-")
+            require(
+                f["format"] == ("mono1" if mono else "RGB565")
+                and f["pixels"] == (8192 if mono else 76800)
+                and f["packets"] == (1 if mono else 24)
+                and f["payloadBytes"] == (1024 if mono else 153600)
+                and f["wireBytes"] == (1032 if mono else 153888)
                 and f["differentPixels"] == 0
-                for f in frames["frames"]
-            ),
-            "彩屏模拟传输记录不一致",
+                and len(f["payloadSHA256"]) == 64
+                and all(c in "0123456789abcdef" for c in f["payloadSHA256"]),
+                "帧格式或像素差异检查失败 " + f["page"],
+            )
+            digests[f["page"]] = f["payloadSHA256"]
+        require(
+            digests["harbor-auto"] == digests["harbor-day"]
+            and len({digests[f"harbor-{k}"] for k in ("dawn", "day", "sunset", "dark")})
+            == 4
+            and len({digests[f"harbor-{k}"] for k in ("low", "empty", "over")}) == 3,
+            "灯塔自动时段或预算状态不能区分",
         )
         print("四份单文件与反例已重读。真实 EDA、制板连接及像素传输使用已有存档。")
 

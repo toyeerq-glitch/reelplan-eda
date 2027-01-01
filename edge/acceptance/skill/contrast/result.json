@@ -1,6 +1,6 @@
 {
   "schema": "edgedesk.run/1",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "status": "POWER_HOLD",
   "decision": {
     "tool": "CHECK",
@@ -111,9 +111,9 @@
     "hardwareTested": false,
     "releaseAuthorized": false
   },
-  "approval": "ca2f522292d5",
+  "approval": "3f0e18a8b00d",
   "target": "VG",
   "headline": "J1 第 1、2 脚的电源与地相反",
   "next": "先别接电。核对实物与资料。若四个标记准确，可以保留原板，另建 VG 六层教学副本。",
-  "id": "96ce3b80dff7"
+  "id": "8f221995cd06"
 }

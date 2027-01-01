@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "sample": "layout",
   "transport": "session rpc",
   "tools": [
@@ -22,7 +22,7 @@
   },
   "mismatch": {
     "outcome": "HOLD",
-    "snapshot": "15be546da79cc78b41b6fe7cdf4e3e4f903738e118790c282ea2b937212495c4",
+    "snapshot": "fbee87ae14ff7645a718c4c16405e1d9e666430f931bedb6c5de28b68a1822cc",
     "board": "EDGE-GV-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -166,12 +166,12 @@
     "selected": true,
     "selectedCount": 1,
     "zoomed": true,
-    "snapshot": "f1d4a18871a7ce56a476c0381c40c8ad362ab662342d32adc1e39d59aee312bd",
+    "snapshot": "f0f86570ff7c0ace490306f60f28ae158fbcf30f1c7d43424eee4b185becb88e",
     "designWritten": false
   },
   "matching": {
     "outcome": "HOLD",
-    "snapshot": "ae53290d83459913614777d3e04184f3c10f6b9dae18979598e805019f2d7aa2",
+    "snapshot": "ebf9cc47b8bb6580943aa659193cd4c1012235468dc43c8aa1cb0548aa6f744d",
     "board": "EDGE-GV-01",
     "padsMatched": 58,
     "expectedPads": 58,

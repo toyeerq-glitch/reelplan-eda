@@ -1,6 +1,6 @@
 {
   "schema": "edgedesk.six/1",
-  "version": "4.1.140.8cc86230",
+  "version": "4.1.148.7025a4ca",
   "mode": "OFFLINE",
   "status": "SIX_LAYER_LAB_CHECKED",
   "order": "VG",
@@ -78,19 +78,19 @@
     ]
   ],
   "sourceSHA256": {
-    "EdgeDesk-Lab6L-LAB-06-VG-8854ae.eprj3": "c3dd0e54069fd09a85baf5013ec1d7a86d86ddb76fa2966ce0e59a52e66d39b9",
-    "pcb/EDGE-VG-01.epcb2": "f3d0fa566f0b95837ac85193df16f4c68cdb26c977f02f6301526dd962109fe5",
+    "EdgeDesk-Lab6L-LAB-06-VG-8854ae.eprj3": "7e41d18f9ff86164c55573ad0acd0d2033e89913fa744e37b0e24b3b7c13cb1f",
+    "pcb/EDGE-VG-01.epcb2": "736cfdd4a21f1e02eb55eeeb64c499240d9fd5ff4f597e5a486f54a9255625a9",
     "sch/Schematic1/EdgeDeskVG.esch2": "ad42ac6636199cc08f5cdda680d74be49e016af4068ec01f9942b53d85a13816",
     "sch/Schematic1/Schematic1.ecfg": "887cd2e1217c280c0fe2bcbd1465aac95f456bba4be4ca60cf4b2b1e74a78c15"
   },
   "gerberSHA256": {
-    ".GTL": "dac35713a3d6a7a269fa8c3189c195e7931a788af50827e8ab32c9125ef3863a",
-    ".G1": "dd2869ee0128d28bbd477ccaa0b29bca907e8ab9f310a9efe48ced7c9de0491e",
-    ".G2": "8b74e0fcad182920cef3ba6235a6ebf26d9549d23d7116601ebb8919707120e8",
-    ".G3": "07df791c9ca1a53c2e778698dcfc11334d18cbd90de69e0ec434aab39e20ec87",
-    ".G4": "02fd472c8ae3a10fdb97af45107fa076b4759d027699c56fc83bae3b1de25836",
-    ".GBL": "4419a800ac58a9859895a06a10fa262451af5e71616fd7fd516077f0a7cd6abf",
-    ".DRL": "0a22a8dc17864c0e8f5d474adba70cb16a9fc96c363e59e8a5b1146ce7c84395"
+    ".GTL": "f4b2b3c552893f23e60314bdd6b998d7cc9b4abb88efd89e2d50e5c4f0556608",
+    ".G1": "b9018c2f769e9fd4d7b5a617b52d8127d386e74c5b87710edec63c4b93c00b65",
+    ".G2": "db3cb5107c914c45edae71f9a5ddb831db7e4122d367954b0fc27c0a761e3f96",
+    ".G3": "bb8a1991ff2efaa9dfb9fe1978484871aa7d3bd0605493f2d29307bd276353a4",
+    ".G4": "04c08c04f5b6006ce0fe9a51cf2c1cee0099b09c758832a60e4cc21dcc5e143a",
+    ".GBL": "341cb5bc3f53a0f4a304f733e06a5bb8dc2cdd215ea9968657bc6a57fb03c8ca",
+    ".DRL": "b92cebd6d2103f1bf8aa2d26ec3c191f9828fc24a7d1b11c107b9c5cb4357508"
   },
   "hardwareTested": false,
   "impedanceValidated": false,
@@ -98,7 +98,7 @@
   "container": "epro2",
   "label": "LAB-06",
   "archiveSHA256": {
-    "EdgeDesk-Lab6L-LAB-06-VG-8854ae.epro2": "28cf35ad0cfee9d8d60177ef5033d75d2a2394cf050dc87cc8f40e0ed7b314a4"
+    "EdgeDesk-Lab6L-LAB-06-VG-8854ae.epro2": "a74b0d8b3c0e555d3855a673264b3fc8173749459ea037937a160b7fa316a281"
   },
   "profile": {
     "name": "海鸥",

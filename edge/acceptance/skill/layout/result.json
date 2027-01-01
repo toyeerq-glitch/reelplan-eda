@@ -1,6 +1,6 @@
 {
   "schema": "edgedesk.run/1",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "status": "LAYOUT_ONLY",
   "decision": {
     "tool": "LAYOUT",
@@ -142,5 +142,5 @@
     "pads": 58,
     "reportSHA256": "a1967ef947bd7391a30f2c4cc72894765dee328c28098229226a1443ba92db04"
   },
-  "id": "6f12054bef11"
+  "id": "e707f23916bd"
 }

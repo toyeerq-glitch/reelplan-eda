@@ -1,4 +1,28 @@
-# 海鸥 1.4.0 下载包复验
+# 海鸥 1.4.1 安装后复验
+
+Windows 版嘉立创 EDA 专业版 4.1.148.7025a4ca。扩展管理器里启用本地 1.4.1 版本并打开顶部菜单后，在单独的全离线可见窗口打开六层 GV 教学副本。选择「高级」右侧下拉箭头里的「EdgeDesk → 海鸥 · 桌面信息屏」，首次点击即进入灯塔表盘。菜单使用[扩展私有消息](https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_messagebus.push.html)把目标页传给内嵌窗口。
+
+[已安装接口结果](installed.json)来自另一全新离线会话。脚本只核对已安装扩展的 UUID、版本、发布者、入口、文件大小和帮助标题。分发包按 SHA-256 核对，安装后的文件不作同等摘要声明。未向会话注入扩展脚本。直接调用 `external.edgedesk.checkScreen` 和 `external.edgedesk.locate`，GV 正确标记匹配 58/58。只交换前两项标记，结果为 56/58，返回 `POWER_HOLD` 并定位到 J1。两次均零飞线、零组 PCB DRC。输入工程摘要不变。没有接实物或上电。
+
+## 重做 1.4.1 验收
+
+先在全离线专业版安装并启用 [1.4.1 插件](../../docs/edgedesk/EdgeDesk-1.4.1.eext)。本命令不会代装插件或改全局运行模式。在仓库根目录运行，命令要求已安装 Node.js、Python 和专业版 CLI。
+
+~~~powershell
+$run = Join-Path $env:TEMP ("gull-" + [guid]::NewGuid())
+Expand-Archive docs/edgedesk/edgedesk-skill-1.4.1.zip $run
+Push-Location "$run/edgedesk"
+try {
+    node bin/agent.cjs --idea "我叫海鸥，板上印 LAB-06" --practice 6 --order GV --verify --out first
+} finally {
+    Pop-Location
+}
+python -B edge/acceptance/package_rpc.py "$run/edgedesk/first" --installed --record "$run/installed.json"
+~~~
+
+## 1.4.0 下载包复验归档
+
+以下只描述旧版的安装排查。新版的已安装入口结果见上方。
 
 本次在 Windows、Node.js 24.15.0、Python 3.14.4 与嘉立创 EDA 专业版 4.1.148.7025a4ca 离线会话中复测。只使用新生成的工程和临时副本。原始版本为 [b025138](https://github.com/toyeerq-glitch/reelplan-eda/tree/b025138b5c0f87d65483c65cdbae563d4b380c1e)。
 
@@ -8,7 +32,7 @@
 | edgedesk-skill-1.4.0.zip | 5f4319c7c1f1caa367f98a147d7130e7276a87120183e956595664752a85fb65 |
 | 生成的六层 GV .epro2 | d2fbd03a5a025bfabc1141c6a6c921c611739881b48233378ac3fea73f263f87 |
 
-## 复现方法
+### 旧版复现方法
 
 在包含本页和同目录 package_rpc.py 的工程根目录打开 PowerShell。需要本机可运行 lceda-pro。每次生成都用新的目录。
 
@@ -32,7 +56,7 @@ python -B edge/acceptance/package_rpc.py "$run/edgedesk/first"
 
 最后两行由同一条 Python 命令依次执行。它核对工程摘要后从 .eext 读取 dist/index.js，追加 activate() 调用，通过专业版 invoke --code-file 运行并调用自检面板使用的 edgedesk.screen.v1 和 edgedesk.pick.v1。反例只改输入标记，板上走线未改，故 DRC 仍为零。没有接入实物或通电。
 
-## 安装排查结果
+### 旧版安装排查结果
 
 1. 发行包未改动。8 个 ZIP 条目通过 CRC 校验。根目录 extension.json 与工程一致，版本 1.4.0，要求 ^4.1.140，入口 ./dist/index 对应 dist/index.js。该写法与[官方示例](https://prodocs.lceda.cn/cn/api/guide/extension-json.html)一致。
 2. 从仓库路径传给 extension install 时，离线、半离线会话均返回 false。编辑器日志记载 readFileSync denied 和 outside-allowed-roots。使用 SYS_FileSystem.getProjectsPaths() 返回的本地 projects 目录下的新临时子目录，复制同一 SHA-256 文件后，离线会话返回 true。

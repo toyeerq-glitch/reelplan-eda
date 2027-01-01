@@ -1,5 +1,5 @@
 {
-  "version": "1.4.0",
+  "version": "1.4.1",
   "sample": "GV",
   "transport": "session rpc",
   "tools": [
@@ -22,7 +22,7 @@
   },
   "mismatch": {
     "outcome": "HOLD",
-    "snapshot": "b5b534c719b7a2176f29b4b0e85085ba10bf2521e56ff3c93a2ca401737dcedc",
+    "snapshot": "5c7c25c1508c7723492e868e0d331b6ca2810f774c14889ed33a189e52f88f61",
     "board": "EDGE-GV-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -166,12 +166,12 @@
     "selected": true,
     "selectedCount": 1,
     "zoomed": true,
-    "snapshot": "d8cc5b50010a75d754580400951f2c6e5e42a3e576cda7f86319cdd6153a7e0b",
+    "snapshot": "e80969012f47b5390706b993191b7154e93899a7c67e9f3ebd302eb007c24fbf",
     "designWritten": false
   },
   "matching": {
     "outcome": "PCB_CHECKED",
-    "snapshot": "f997188afeaaaafadac3925fe477fa880a1d8ebba5be47bb7c83ddc8ba031fef",
+    "snapshot": "10fb16f189f31375f8b198f66876c160e58b2e7b2c7f89a7ad939a1b99428e7b",
     "board": "EDGE-GV-01",
     "padsMatched": 58,
     "expectedPads": 58,
@@ -310,7 +310,7 @@
   },
   "cli-swapped": {
     "outcome": "HOLD",
-    "snapshot": "b5b534c719b7a2176f29b4b0e85085ba10bf2521e56ff3c93a2ca401737dcedc",
+    "snapshot": "5c7c25c1508c7723492e868e0d331b6ca2810f774c14889ed33a189e52f88f61",
     "board": "EDGE-GV-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -451,7 +451,7 @@
   },
   "cli-correct": {
     "outcome": "PCB_CHECKED",
-    "snapshot": "f997188afeaaaafadac3925fe477fa880a1d8ebba5be47bb7c83ddc8ba031fef",
+    "snapshot": "10fb16f189f31375f8b198f66876c160e58b2e7b2c7f89a7ad939a1b99428e7b",
     "board": "EDGE-GV-01",
     "padsMatched": 58,
     "expectedPads": 58,
