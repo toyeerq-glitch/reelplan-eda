@@ -207,6 +207,9 @@ class Handler(BaseHTTPRequestHandler):
                 {"error": "本次课堂已经关闭，或页面与服务不匹配。请从启动器重新打开。"},
             )
         app = self.server.app
+        if self.headers.get("X-EdgeDesk-Closing") == "yes":
+            app.closing = True
+            return self.reply(200, {"stopped": True})
         if not app.lock.acquire(False):
             return self.reply(409, {"error": "上一轮还在处理，请稍候。"})
         try:
@@ -306,7 +309,7 @@ def main():
                 flush=True,
             )
             while not app.closing and (
-                app.lock.locked() or time.monotonic() - app.last < 5400
+                app.lock.locked() or time.monotonic() - app.last < 1800
             ):
                 server.handle_request()
             with app.lock:

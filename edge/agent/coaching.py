@@ -2,6 +2,7 @@
 
 from local_ai import post_json
 import json
+import re
 
 INTAKE = ["ASK_GOAL", "ASK_SPECS", "READ_PCB"]
 TOOLS = ["MOVE_LAYER", "ROUTE", "POUR", "COMPARE", "STOP"]
@@ -70,7 +71,6 @@ Choose SDA for a simple connection, PLANE for a copper pour or ground plane and 
     ]
     for text, tool in [
         ("我没选好方向，先聊聊吧。", "ASK_GOAL"),
-        ("我想在八层板上学布线", "ASK_GOAL"),
         ("我想亲手连两个焊盘，做第一道入门作业", "SDA"),
         ("我想知道如何把接地平面和供电平面分开", "PLANE"),
         ("我的显示屏是另一种型号，能替换吗", "ASK_SPECS"),
@@ -118,6 +118,73 @@ READ_PCB for all student questions about a selected board including hints and ex
     ]:
         turns.extend([pack(layer, q), msg("assistant", dict(action=action))])
     return [*turns, pack(n, user)]
+
+
+SPEC_FOCUS = ["PINOUT", "POWER", "CONTROLLER", "BATTERY"]
+SPEC_QUESTION = {
+    "PINOUT": "请先不要接电。能给我模组的完整型号和原厂接口图吗？请标明观察方向，以便核对从第 1 脚开始的顺序。",
+    "POWER": "请先不要接电。能从模组手册中查到供电范围和信号引脚允许的逻辑电平吗？两项需要分别确认。",
+    "CONTROLLER": "先保留现有作业。具体要用哪款主控或开发板？请给出完整版本和官方引脚图，核对尺寸与接口后再讨论适配。",
+    "BATTERY": "这份练习不包含电池供电设计。请先不要接电。能提供电池组及配套供电模块的完整型号与原厂说明吗？",
+}
+
+
+def askable_specs(text):
+    """Only mention a charger, replacement processor or connector if the student did."""
+    eligible = {"POWER"}
+    for pattern, item in [
+        (
+            r"屏|显示|插|脚|引脚|排针|排线|接口|模组|模块|FPC|LCD|OLED|HDMI|display|socket|module|connector",
+            "PINOUT",
+        ),
+        (
+            r"主控|开发板|控制器|芯片|处理器|单片机|ESP\d+|STM\d+|MCU|[Rr][Pp]\d{4}|Pico|processor",
+            "CONTROLLER",
+        ),
+        (r"电池|充电|锂电|battery|charg", "BATTERY"),
+    ]:
+        if re.search(pattern, text, re.I):
+            eligible.add(item)
+    if len(eligible) == 1:
+        eligible.add("PINOUT")
+    return [item for item in SPEC_FOCUS if item in eligible]
+
+
+def spec_prompt(text, options):
+    return [
+        {
+            "role": "system",
+            "content": """你是给新手核对资料的助教。本轮不允许读板或接电。从提供的追问中选择最有用的一个。
+请优先匹配用户要求的新硬件。涉及真实显示模块，先核对接口图。涉及充电，先询问电池与供电模块资料。涉及换主控，核实新芯片型号。电气参数不明，询问电平。
+Pick one relevant follow-up question. Never decide hardware compatibility.""",
+        },
+        msg(
+            "user", {"学生问题": text, "可追问": {k: SPEC_QUESTION[k] for k in options}}
+        ),
+    ]
+
+
+def topic_review(text):
+    """A second model decision for concrete questions classified as general chat."""
+    return [
+        {
+            "role": "system",
+            "content": """Given the student's problem, recommend the closest introductory PCB exercise. Do not create a board.
+SDA = joining pads with a trace on a simple board, wiring a display signal.
+PLANE = filling copper for supply or ground, copper islands and holes.
+INNER = selecting the correct signal layer, diagnosing an internal button trace.
+ASK_SPECS = connecting a real module, replacing hardware, electrical changes.
+ASK_GOAL = the goal is unclear or unsupported. Unknown requests should stay here.
+学生已经描述了具体学习操作时即可选题，无须学生指定题号或板层数。连接两处端点或入门拉线选 SDA。成片铺铜选 PLANE。走错铜层选 INNER。""",
+        },
+        msg("user", "我想画接插件旁的一根短线"),
+        msg("assistant", dict(action="SDA")),
+        msg("user", "接地铜出现了小岛"),
+        msg("assistant", dict(action="PLANE")),
+        msg("user", "想调试一条换层的线"),
+        msg("assistant", dict(action="INNER")),
+        msg("user", text),
+    ]
 
 
 def check_intake(n, user):

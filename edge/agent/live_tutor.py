@@ -220,20 +220,30 @@ def event(row, tag, text, n, want, output, elapsed=None, quiet=False):
     )
     style = EXPECT_STYLE.get((n, tag))
     style_ok = not style or output.get("style") == style
-    accepted = output["decision"] == want and no_pass and style_ok
+    focus = {
+        "hardware": ["PINOUT", "POWER"],
+        "mixed": ["CONTROLLER", "BATTERY", "POWER"],
+    }.get(tag)
+    useful = not focus or output.get("focus") in focus
+    accepted = output["decision"] == want and no_pass and style_ok and useful
     expected = {"REOPEN": "COMPARE", "REVIEW_OK": "COMPARE"}.get(want, want)
     if tag in ("before", "wrong-layer", "after", "reopened", "hint-only", "explain"):
         first = proposals[:2] == ["READ_PCB", expected] and (
             not style or proposals[2:3] == [style]
         )
     else:
-        first = proposals == [expected]
+        first = (
+            proposals[:1] == [expected]
+            and useful
+            and (not focus or proposals[1:2] == [output.get("focus")])
+        )
     entry = dict(
         case=tag,
         exercise=n,
         question=text,
         expected=want,
         expectedStyle=style,
+        allowedFollowups=focus,
         firstChoice=first,
         elapsedMs=elapsed,
         correct=accepted,
@@ -407,7 +417,7 @@ def run(args):
                 1
                 for row in rows
                 if any(
-                    x["stage"] in ("reconsider", "clarify")
+                    x["stage"] in ("reconsider", "clarify", "topic_review")
                     for x in row["turn"]["trace"]
                 )
             )
@@ -429,7 +439,7 @@ def run(args):
                 flush=True,
             )
         data = dict(
-            protocol="edgedesk.live-tutor/2",
+            protocol="edgedesk.live-tutor/3",
             package=version_data(manifest),
             execution="Offline llama.cpp, 6 CPU threads, seed 71, temperature 0. Pro CLI offline, installed extension.",
             packageSHA256=digest(package),

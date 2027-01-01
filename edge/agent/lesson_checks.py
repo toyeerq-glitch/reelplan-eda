@@ -16,6 +16,25 @@ PADS = {
     "3V3": set("U1.36 C1.1 J1.2 R1.1 R2.2".split()),
 }
 J1 = {"1": "GND", "2": "3V3", "3": "SCL", "4": "SDA"}
+FIXED = {
+    "GND": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d",
+    "3V3": "cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80",
+}
+
+
+def changed_plane(s, n):
+    """Verify the expected non-exercise planes independently of the plugin flag."""
+    for layer, net in sorted(PLANES[n] - ({(3, "3V3")} if n == 4 else set())):
+        planes = [
+            p
+            for p in s.get("planeEvidence", [])
+            if p.get("layer") == layer and p.get("net") == net
+        ]
+        if len(planes) != 1 or planes[0].get("geometryDigest") != FIXED[net]:
+            return f"L{layer} {net}"
+    return ""
+
+
 UNSUPPORTED = {"Via", "Arc", "Fill", "Region", "Polyline", "Pad"}
 HEX = re.compile(r"[a-f0-9]{64}\Z")
 
@@ -47,6 +66,7 @@ def filled_ok(p):
         net in PADS
         and p.get("ok") is True
         and p.get("actualFill") is True
+        and p.get("frameConsistent") is True
         and p.get("style") == "solid"
         and p.get("reason") == "observed"
         and p.get("missing") == []
@@ -93,6 +113,8 @@ def usable(r, n):
         and r.get("padsMatched") == r.get("expectedPads") == 58
         and valid_j1(r)
         and s.get("otherNetsUnchanged") is True
+        and s.get("otherPlanesUnchanged") is True
+        and not changed_plane(s, n)
         and type(rules) is dict
         and rules.get("matched") is True
         and rules.get("expected")
@@ -187,6 +209,11 @@ def signal_issue(r):
         return "规则配置或网络分配已偏离作业基准。请对照新副本检查规则，不能靠放宽规则消除报错。"
     if s.get("otherNetsUnchanged") is not True:
         return "目标网之外的走线发生了变化。请与原始作业对照，先找出误改的位置。"
+    plane = changed_plane(s, r["exercise"])
+    if plane:
+        return f"{plane} 原有覆铜已变化或缺失。请对照新副本还原这一层的边界和填充，重建后复查。"
+    if s.get("otherPlanesUnchanged") is not True:
+        return "无法确认其他层的覆铜。请确认只有指定层和网络，检查重复的覆铜，再用同版插件重新读取。"
     if any(s.get("unsupported", {}).values()):
         return (
             "检测到本题未覆盖的图元。请检查新增过孔、圆弧或填充，改用题目支持的直线段。"
@@ -195,15 +222,15 @@ def signal_issue(r):
     if type(width) in (float, int) and width < 9.999:
         return f"实测最窄 {width:g} mil，低于本题 10 mil 的练习要求。请检查线宽属性，参考走线为 14 mil。"
     if s.get("route") in ("branch", "overlap", "loop", "path"):
-        return (
-            "目标网有多余分支、交叠或回环。请从刚画的折点向两端检查，保留题目原有短线。"
-        )
+        return "目标网有多余分支、急折返、交叠或回环。请从刚画的折点向两端检查，保留题目原有短线。"
     if r["exercise"] == 4 and s.get("layersUsed"):
         return "3V3 出现额外走线。请检查是否用线代替了题目要求的整片电源铜。"
     for p in s.get("planeEvidence", []):
         if p.get("net") not in PADS:
             continue
         net = p["net"]
+        if p.get("reason") in ("empty", "stale") or p.get("frameConsistent") is False:
+            return f"{net} 的实铜为空或与边框不一致。请重新铺铜，重建后复查实际填充。"
         missing = sorted(PADS[net] - set(p.get("contacts", [])))
         if missing:
             return f"{net} 尚未确认 {'、'.join(missing)} 的接入。检查边界是否包含这些孔及热焊盘的连接，重建覆铜后复查。"

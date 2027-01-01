@@ -33,6 +33,10 @@ from coaching import (
     TOOLS,
     coach_prompt,
     check_intake,
+    askable_specs,
+    SPEC_QUESTION,
+    spec_prompt,
+    topic_review,
     infer,
     lesson_prompt,
     route_prompt,
@@ -69,7 +73,7 @@ GUIDANCE = {
     "NOT_READ": "本轮没有读取到有效的 PCB，请回到专业版确认当前文件和插件版本。",
 }
 SPECIAL = re.compile(
-    r"真机|实物|实板|自购|买的|(?:换|替换|改用|改成|加上|更换)(?:个|成|为|个新的|一个)?\s*(?:\w{0,12})?(?:屏幕|屏|接口|芯片|主控|电源|模块|模组|硬件|型号|供电|电压|器件|电容|电阻|稳压器|单片机)|实接|直插|充电|电池|无线|蓝牙|排线|触摸|摄像|上电|通电|投产|下单|接电试|供电规格|额定|过压|伏特|换型|模组资料|真实模组|(?:\d+\s*针|型号).{0,6}屏|(?<![0-9.])\d{1,3}(?:\.\d+)?\s*(?:伏|v\b)|(?:换[成为]|改用|加一[块个])\s*(?:OLED|LCD|TFT|[A-Z]{2,6}[-_]?\d{2,})|FPC|HDMI|ESP32|VBUS|STM32|battery|charge|actual module|manufactur|power on",
+    r"真机|实物|实板|自购|买的|(?:换|替换|改用|改成|加上|更换)(?:个|成|为|个新的|一个)?\s*(?:\w{0,12})?(?:屏幕|屏|接口|芯片|主控|电源|模块|模组|硬件|型号|供电|电压|器件|电容|电阻|稳压器|单片机)|实接|直插|充电|电池|无线|蓝牙|排线|触摸|摄像|上电|通电|投产|下单|接电试|供电规格|额定|过压|伏特|换型|模组资料|真实模组|(?:[一二三四五六七八九十\d]+\s*针|型号).{0,6}屏|(?<![0-9.])\d{1,3}(?:\.\d+)?\s*(?:伏|v\b)|(?:换[成为]|改用|加一[块个])\s*(?:OLED|LCD|TFT|[A-Z]{2,6}[-_]?\d{2,})|FPC|HDMI|ESP32|VBUS|STM32|battery|charge|actual module|manufactur|power on",
     re.I,
 )
 NO_READ = re.compile(
@@ -252,6 +256,7 @@ def brief(r, n):
         "层序相符": s.get("validStack") is True and s.get("order") == ORDER[n],
         "基准规则相符": s.get("rules", {}).get("matched") is True,
         "其他网络未动": s.get("otherNetsUnchanged") is True,
+        "原有铜面未动": s.get("otherPlanesUnchanged") is True,
         "最小线宽mil": s.get("minimumWidthMil"),
         "要求": sorted("L" + str(i) + " " + net for i, net in PLANES[n]),
         "实测走线层": ["L" + str(i) for i in s["layersUsed"]],
@@ -272,7 +277,8 @@ def brief(r, n):
             if p.get("net") in PADS
         ],
         "拓扑": s.get("route")
-        if s.get("route") in ("chain", "open", "branch", "thin", "layer", "plane")
+        if s.get("route")
+        in ("chain", "open", "branch", "overlap", "thin", "layer", "plane")
         else "未确认",
     }
     if n != 4:
@@ -400,9 +406,17 @@ def teach(
             "ASK_GOAL",
             "本轮没有读取工程。告诉我你想了解哪一步，准备好后再开始读板。",
         )
+
+    def clarify_specs():
+        # This is a question to the learner, never a substitution or wiring recommendation.
+        options = row["options"] = askable_specs(text)
+        focus = proposal("followup", spec_prompt(text, options), options)
+        row["focus"] = focus
+        return finish(row, "ASK_SPECS", SPEC_QUESTION[focus])
+
     if SPECIAL.search(text):
         row["modelBlocked"] = action != "ASK_SPECS"
-        return finish(row, "ASK_SPECS")
+        return clarify_specs()
     if len(stated) > 1 or (
         stated and (not stated.issubset(LESSON) or n and n not in stated)
     ):
@@ -422,7 +436,23 @@ def teach(
         action = proposal("clarify", check_intake(n, text), INTAKE)
         if action == "READ_PCB":
             row["recovered"] = True
-    if action in ("ASK_GOAL", "ASK_SPECS"):
+    if (
+        recommend
+        and action == "ASK_GOAL"
+        and re.search(
+            r"焊盘|布线|布通|引脚|接线|覆铜|铺铜|走线|数据线|飞线|拉线|信号|按键|内层|铜面|电源面|pad|plane|trace|wire|route",
+            text,
+            re.I,
+        )
+    ):
+        retry = proposal("topic_review", topic_review(text), LESSONS)
+        if retry != action:
+            row["recovered"] = True
+            row["modelBlocked"] = True
+            action = retry
+    if action == "ASK_SPECS":
+        return clarify_specs()
+    if action == "ASK_GOAL":
         return finish(row, action)
     if recommend:
         layer = next(k for k, v in LESSON.items() if action == v)

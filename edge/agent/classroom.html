@@ -549,7 +549,9 @@
               </select>
               <button id="refresh">刷新窗口</button>
             </div>
-            <p class="quiet">请切到 PCB 标签。保存并重开工程后，再刷新并选中窗口。</p>
+            <p class="quiet">
+              请切到 PCB 标签。复核时先保存，关闭这份练习的工程窗口，再重开同一工程并刷新选择。
+            </p>
           </div>
           <div class="block">
             <div class="row section-title">
@@ -882,17 +884,21 @@
                 p.层 +
                 ' ' +
                 p.网 +
-                ' · 采样命中 ' +
-                p.命中 +
-                '/' +
-                p.总数 +
-                (p.未接.length ? ' · 未接入 ' + p.未接.join('、') : '')
+                (p.总数
+                  ? ' · 采样命中 ' +
+                    p.命中 +
+                    '/' +
+                    p.总数 +
+                    (p.未接.length ? ' · 未确认接入 ' + p.未接.join('、') : '')
+                  : ' · 未取得有效填充采样')
             );
           detail(
             '规则基准' +
               (o.基准规则相符 ? '相符' : '待核对') +
               '，目标网之外的原走线' +
-              (o.其他网络未动 ? '一致。' : '发生变化。')
+              (o.其他网络未动 ? '一致，' : '发生变化，') +
+              '原有覆铜' +
+              (o.原有铜面未动 ? '与基准相符。' : '待复核。')
           );
         }
         const picks = live.trace
@@ -993,6 +999,21 @@
           live = null;
           return '可以关闭页面了。本机模型正在退出，未修改你的工程。';
         });
+      window.addEventListener('pagehide', (event) => {
+        if (!event.persisted && !stopped && key) {
+          // Close only this loopback classroom. The server waits for a read already in flight.
+          fetch('/classroom', {
+            method: 'POST',
+            keepalive: true,
+            headers: {
+              'Content-Type': 'application/json',
+              'X-EdgeDesk': key,
+              'X-EdgeDesk-Closing': 'yes',
+            },
+            body: '{}',
+          }).catch(() => {});
+        }
+      });
       change(2);
       run('正在连接本机助教…', async () => {
         const data = await request('about');

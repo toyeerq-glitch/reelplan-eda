@@ -46,6 +46,8 @@ def play(
         ):
             if forbidden in latest:
                 raise AssertionError(forbidden)
+        if "POWER" in tools:
+            return tools[0]
         return style if tools == tutor.STYLES else next(queue)
 
     return tutor.teach(
@@ -259,6 +261,51 @@ class TeachingTests(unittest.TestCase):
         r = play(6, [], ["ASK_GOAL"], question="先别看，请只给个提示")
         self.assertFalse(r["liveCheck"])
 
+    def test_hardware_questions_never_read_or_invent_compatibility(self):
+        for text, expected, forbidden in [
+            ("我有一块屏幕，怎么核对排针？接的是实物", "PINOUT", "CONTROLLER"),
+            ("我准备用 ESP32 做主控", "CONTROLLER", "BATTERY"),
+            ("我想装电池充电", "BATTERY", "PINOUT"),
+            ("这个电源是 12 V 的", "POWER", "BATTERY"),
+        ]:
+
+            def ask(turns, choices):
+                if choices == tutor.INTAKE:
+                    return "ASK_SPECS"
+                self.assertIn(expected, choices)
+                self.assertNotIn(forbidden, choices)
+                return expected
+
+            row = tutor.teach(
+                ask, text, 2, "sid", lambda _: self.fail("read"), version=VERSION
+            )
+            self.assertEqual(row["decision"], "ASK_SPECS")
+            self.assertIn("？", row["message"])
+            self.assertEqual(row["focus"], expected)
+            self.assertFalse(row["liveCheck"] or row["releaseAuthorized"])
+
+    def test_recheck_only_concrete_ambiguous_request(self):
+        choices = iter(["ASK_GOAL", "SDA"])
+        result = tutor.teach(
+            lambda *_: next(choices),
+            "教我把焊盘接起来",
+            version=VERSION,
+            recommend=True,
+        )
+        self.assertEqual(result["decision"], "SDA")
+        self.assertTrue(result["modelBlocked"] and result["recovered"])
+        result = tutor.teach(
+            lambda *_: "ASK_GOAL", "我还没想好", version=VERSION, recommend=True
+        )
+        self.assertEqual(len(result["trace"]), 1)
+        result = tutor.teach(
+            lambda *_: "ASK_GOAL",
+            "想试做十六层板的走线",
+            version=VERSION,
+            recommend=True,
+        )
+        self.assertEqual(len(result["trace"]), 1)
+
     def test_context_driven_teaching(self):
         prior = tutor.state_for(observed(6, "before"), 6, "alpha")
         messages = set()
@@ -298,6 +345,12 @@ class TeachingTests(unittest.TestCase):
     def test_constraints_are_visible_and_enforced(self):
         expected = {
             "spur": "分支",
+            "fold": "折返",
+            "crop": "L2 GND",
+            "removed": "L2 GND",
+            "removed2": "L2 GND",
+            "stale": "重建",
+            "expanded": "重建",
             "thin": "8 mil",
             "narrow": "33.3%",
             "partial": "R2.2",
@@ -323,6 +376,7 @@ class TeachingTests(unittest.TestCase):
             for key, val in [
                 ("unsupported", {}),
                 ("otherNetsUnchanged", False),
+                ("otherPlanesUnchanged", False),
                 ("validStack", False),
                 ("rules", {}),
                 ("minimumWidthMil", 8),
@@ -339,6 +393,7 @@ class TeachingTests(unittest.TestCase):
                 ("samples", 1),
                 ("missing", ["J1.1"]),
                 ("actualFill", False),
+                ("frameConsistent", False),
                 ("coveragePct", 42),
                 ("geometryDigest", ""),
             ]:
@@ -348,6 +403,16 @@ class TeachingTests(unittest.TestCase):
             a = observed(n, "after")
             a["j1Pads"][1]["actual"] = "GND"
             self.assertEqual(tutor.permitted(a, n), "STOP")
+
+    def test_an_invented_digest_does_not_pass_the_ground_check(self):
+        for n in (2, 4, 6):
+            r = observed(n, "after")
+            s = r["stack"]
+            self.assertTrue(s["otherPlanesUnchanged"])
+            p = next(p for p in s["planeEvidence"] if p["layer"] == 2)
+            p["geometryDigest"] = "a" * 64
+            self.assertEqual(tutor.permitted(r, n), "STOP")
+            self.assertIn("L2 GND", play(n, [r], ["READ_PCB", "COMPARE"])["message"])
 
     def test_no_review_from_a_previous_model_rejection(self):
         a = observed(6, "after")
