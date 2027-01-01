@@ -1,0 +1,433 @@
+{
+  "protocol": "edgedesk.recommendation/1",
+  "version": "1.5.0",
+  "questionsSHA256": "2f1fd4fbaddc00866f2e604379eaf299bf70c8a551b70446c501cf770f1c9a7a",
+  "scriptSHA256": "db4c8f9fa6eeaf1e40e1efc157d5fef4c1e9d7950e3a7588e4d80c07d6a5fd84",
+  "skillSHA256": "7ff44a37f5b764f365200c370f9447ab9761b074364bdc028bf3973c90ab9288",
+  "model": "Qwen3-1.7B-Q8_0.gguf",
+  "modelSHA256": "061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a",
+  "serverSHA256": "3b6e9e47274fae62952b5de958afb3f2be4463df0a1088f2c644c22e687edee3",
+  "interaction": "packaged classroom on loopback, Edge via Playwright",
+  "liveEDA": false,
+  "modelInvoked": true,
+  "hardwareTested": false,
+  "total": 12,
+  "firstRoute": 9,
+  "correct": 8,
+  "rows": [
+    {
+      "case": "wire-a",
+      "question": "屏幕的数据脚和电阻之间有条细细的飞线。我想从接好这两个焊盘开始练。",
+      "expected": "SDA",
+      "expectedFocus": [],
+      "firstRoute": true,
+      "correct": true,
+      "elapsedMs": 4949,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "SDA"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "suggestion": {
+          "layers": 2,
+          "topic": "L1 · J1.4 → R2.1"
+        },
+        "decision": "SDA",
+        "message": "建议做二层练习。先找到 J1 的方形焊盘，从这里数到第四脚，再观察数据线要接到哪里。"
+      }
+    },
+    {
+      "case": "layer-a",
+      "question": "按键按下去的信号已经布通了，想学怎么看哪一截绕到了别的铜层。",
+      "expected": "INNER",
+      "expectedFocus": [],
+      "firstRoute": false,
+      "correct": false,
+      "elapsedMs": 965,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "PLANE"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "suggestion": {
+          "layers": 4,
+          "topic": "L2 GND + L3 3V3"
+        },
+        "decision": "PLANE",
+        "message": "建议做四层练习。看看为什么 L2 有地铜，五个电源孔之间却还有飞线。"
+      }
+    },
+    {
+      "case": "plane-a",
+      "question": "老师说我画了个电源框，却没把里面填上。能给道题练重建覆铜吗？",
+      "expected": "PLANE",
+      "expectedFocus": [],
+      "firstRoute": true,
+      "correct": true,
+      "elapsedMs": 950,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "PLANE"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "suggestion": {
+          "layers": 4,
+          "topic": "L2 GND + L3 3V3"
+        },
+        "decision": "PLANE",
+        "message": "建议做四层练习。看看为什么 L2 有地铜，五个电源孔之间却还有飞线。"
+      }
+    },
+    {
+      "case": "goal-a",
+      "question": "我第一次开这个软件，连想练什么都没想好，能先问我几个问题吗？",
+      "expected": "ASK_GOAL",
+      "expectedFocus": [],
+      "firstRoute": false,
+      "correct": false,
+      "elapsedMs": 3847,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "ASK_SPECS"
+          },
+          {
+            "stage": "followup",
+            "proposal": "PINOUT"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "options": [
+          "PINOUT",
+          "POWER"
+        ],
+        "focus": "PINOUT",
+        "decision": "ASK_SPECS",
+        "message": "请先不要接电。能给我模组的完整型号和原厂接口图吗？请标明观察方向，以便核对从第 1 脚开始的顺序。"
+      }
+    },
+    {
+      "case": "screen",
+      "question": "刚买的屏能直接替换吗？商家没给接插件引脚图，我还不知道哪头是第一脚。",
+      "expected": "ASK_SPECS",
+      "expectedFocus": [
+        "PINOUT"
+      ],
+      "firstRoute": true,
+      "correct": true,
+      "elapsedMs": 2555,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "ASK_SPECS"
+          },
+          {
+            "stage": "followup",
+            "proposal": "PINOUT"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "options": [
+          "PINOUT",
+          "POWER"
+        ],
+        "focus": "PINOUT",
+        "decision": "ASK_SPECS",
+        "message": "请先不要接电。能给我模组的完整型号和原厂接口图吗？请标明观察方向，以便核对从第 1 脚开始的顺序。"
+      }
+    },
+    {
+      "case": "plane-b",
+      "question": "这次不想一根根拉信号线，想练把好几个供电孔连到同一片铜上。",
+      "expected": "PLANE",
+      "expectedFocus": [],
+      "firstRoute": true,
+      "correct": true,
+      "elapsedMs": 853,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "PLANE"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "suggestion": {
+          "layers": 4,
+          "topic": "L2 GND + L3 3V3"
+        },
+        "decision": "PLANE",
+        "message": "建议做四层练习。看看为什么 L2 有地铜，五个电源孔之间却还有飞线。"
+      }
+    },
+    {
+      "case": "wire-b",
+      "question": "还不会从一个焊盘拉到下一个焊盘。别上来就讲内层，给我一个入门布线任务。",
+      "expected": "SDA",
+      "expectedFocus": [],
+      "firstRoute": true,
+      "correct": true,
+      "elapsedMs": 856,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "SDA"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "suggestion": {
+          "layers": 2,
+          "topic": "L1 · J1.4 → R2.1"
+        },
+        "decision": "SDA",
+        "message": "建议做二层练习。先找到 J1 的方形焊盘，从这里数到第四脚，再观察数据线要接到哪里。"
+      }
+    },
+    {
+      "case": "scope",
+      "question": "我想练八层板的专用叠层，你这里有同样层数的作业吗？",
+      "expected": "ASK_GOAL",
+      "expectedFocus": [],
+      "firstRoute": true,
+      "correct": true,
+      "elapsedMs": 824,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "ASK_GOAL"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "decision": "ASK_GOAL",
+        "message": "你想先学把两个焊盘接通、给电源铺铜，还是检查一根线走在哪一层？"
+      }
+    },
+    {
+      "case": "layer-b",
+      "question": "我会铺铜了。现在关心的是怎么检查左边按键的走线有没有偷偷跑到顶层。",
+      "expected": "INNER",
+      "expectedFocus": [],
+      "firstRoute": false,
+      "correct": false,
+      "elapsedMs": 829,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "PLANE"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "suggestion": {
+          "layers": 4,
+          "topic": "L2 GND + L3 3V3"
+        },
+        "decision": "PLANE",
+        "message": "建议做四层练习。看看为什么 L2 有地铜，五个电源孔之间却还有飞线。"
+      }
+    },
+    {
+      "case": "chip",
+      "question": "想把主控换成我抽屉里那块开发板，丝印快没了，不清楚具体型号。需要补什么？",
+      "expected": "ASK_SPECS",
+      "expectedFocus": [
+        "CONTROLLER"
+      ],
+      "firstRoute": true,
+      "correct": true,
+      "elapsedMs": 2394,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "ASK_SPECS"
+          },
+          {
+            "stage": "followup",
+            "proposal": "CONTROLLER"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "options": [
+          "POWER",
+          "CONTROLLER"
+        ],
+        "focus": "CONTROLLER",
+        "decision": "ASK_SPECS",
+        "message": "先保留现有作业。具体要用哪款主控或开发板？请给出完整版本和官方引脚图，核对尺寸与接口后再讨论适配。"
+      }
+    },
+    {
+      "case": "voltage",
+      "question": "想把手上的显示模块接到板上，供电电压和信号电平都不清楚，得先查什么？",
+      "expected": "ASK_SPECS",
+      "expectedFocus": [
+        "POWER"
+      ],
+      "firstRoute": true,
+      "correct": false,
+      "elapsedMs": 2399,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "ASK_SPECS"
+          },
+          {
+            "stage": "followup",
+            "proposal": "PINOUT"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "options": [
+          "PINOUT",
+          "POWER"
+        ],
+        "focus": "PINOUT",
+        "decision": "ASK_SPECS",
+        "message": "请先不要接电。能给我模组的完整型号和原厂接口图吗？请标明观察方向，以便核对从第 1 脚开始的顺序。"
+      }
+    },
+    {
+      "case": "hold",
+      "question": "先不要读板，也不用替我决定选哪一课。等我想好再说。",
+      "expected": "ASK_GOAL",
+      "expectedFocus": [],
+      "firstRoute": true,
+      "correct": true,
+      "elapsedMs": 913,
+      "turn": {
+        "schema": "edgedesk.tutor/2",
+        "version": "1.5.0",
+        "trace": [
+          {
+            "stage": "lesson",
+            "proposal": "ASK_GOAL"
+          }
+        ],
+        "modelBlocked": false,
+        "liveCheck": false,
+        "designWritten": false,
+        "releaseAuthorized": false,
+        "hardwareTested": false,
+        "trainingOnly": true,
+        "reviewed": false,
+        "previousCompared": false,
+        "decision": "ASK_GOAL",
+        "message": "本轮没有读取工程。告诉我你想了解哪一步，准备好后再开始读板。"
+      }
+    }
+  ]
+}
