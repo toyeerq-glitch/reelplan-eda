@@ -23,26 +23,78 @@ from PIL import Image
 
 sys.path[:0] = [str(repo / "edge/gull/color"), str(repo / "edge/firmware")]
 import transport
+from panel import Panel
 from packets import Receiver
 
 
-class LCD:
+class Pin:
+    value = False
+
+
+class RecordingSPI:
+    """Capture command/data pin state and the bytes sent while chip select is low."""
+
     def __init__(self):
-        self.on = False
+        self.cs = Pin()
+        self.dc = Pin()
+        self.writes = []
+
+    def try_lock(self):
+        return True
+
+    def unlock(self):
+        pass
+
+    def configure(self, **options):
+        assert options == {"baudrate": 8000000, "polarity": 0, "phase": 0}
+
+    def write(self, data):
+        assert not self.cs.value
+        self.writes.append((self.dc.value, bytes(data)))
+
+
+class LCD:
+    """Read the frame from the firmware's SPI writes, without simulating panel optics."""
+
+    def __init__(self):
+        self.spi = RecordingSPI()
+        self.light = Pin()
+        self.panel = Panel(self.spi, self.spi.cs, self.spi.dc, Pin(), self.light)
+        writes = self.spi.writes
+        assert (True, bytes([0x55])) == writes[writes.index((False, bytes([0x3A]))) + 1]
+        is_data, madctl = writes[writes.index((False, bytes([0x36]))) + 1]
+        assert is_data and len(madctl) == 1 and madctl[0] & 0x20  # Swap row and column.
+        assert (False, bytes([0x29])) in writes and not self.light.value
+        writes.clear()
         self.rowsNext = 0
         self.raw = bytearray()
 
+    @property
+    def on(self):
+        return self.light.value
+
     def visible(self):
         assert self.rowsNext == 240
-        self.on = True
+        self.panel.visible()
 
     def dark(self):
-        self.on = False
+        self.panel.dark()
 
     def rows(self, n, raw):
-        assert n == self.rowsNext
-        self.raw.extend(raw)
+        assert n == self.rowsNext and not self.on
+        self.panel.rows(n, raw)
+        writes = self.spi.writes
+        expected = [
+            (False, bytes([0x2A])), (True, struct.pack(">HH", 0, 319)),
+            (False, bytes([0x2B])), (True, struct.pack(">HH", n, n + 9)),
+            (False, bytes([0x2C])),
+        ]
+        assert len(writes) == 6 and writes[:5] == expected and self.spi.cs.value
+        is_data, pixels = writes[-1]
+        assert is_data and len(pixels) == 320 * 10 * 2
+        self.raw.extend(pixels)
         self.rowsNext += 10
+        writes.clear()
 
 
 init = r"""
@@ -327,6 +379,7 @@ if __name__ == "__main__":
         assert "本地-7" in p.locator("#desk-frame").get_attribute("alt")
         assert not errors, errors
         assert len(results) == 30, len(results)
+        print("Verified 26 simulated SPI frames, 624 address windows. No physical panel.")
         for condition in ("blocked", "invalid"):
             check_session(browser, condition)
         print(

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 492" width="640" height="492" role="img" aria-labelledby="title desc">
+  <title id="title">ED-02 与海鸥桌面屏概念外壳的正视对比</title>
+  <desc id="desc">居中对齐。蓝色矩形是板框，黑色圆角是外壳。板角超出圆角。两个板上开关在右下方横排，壳上侧键在右侧竖排。</desc>
+  <defs>
+    <mask id="over">
+      <rect width="640" height="492" fill="white"/>
+      <rect x="40" y="24" width="560" height="403.2" rx="49" fill="black"/>
+    </mask>
+    <g id="board-key">
+      <rect x="-25" y="-19" width="50" height="38" rx="5" fill="#fff" stroke="#145aad" stroke-width="2"/>
+      <circle r="11.5" fill="#145aad"/>
+    </g>
+    <g id="side-key"><rect width="9" height="29" x="-4.5" y="-14.5" rx="4.5" fill="#ce4b1f"/></g>
+  </defs>
+  <g font-family="Arial, PingFang SC, Microsoft YaHei, sans-serif" font-size="18" fill="#1c2027">
+    <rect width="640" height="492" rx="22" fill="#e9edf2"/>
+    <!-- 7 drawing units per mm. Both outlines share one centre. -->
+    <rect x="53.3" y="30.02" width="533.4" height="391.16" fill="#d8e8fb" stroke="#145aad" stroke-width="2"/>
+    <rect x="53.3" y="30.02" width="533.4" height="391.16" fill="#ce4b1f" mask="url(#over)"/>
+    <rect x="40" y="24" width="560" height="403.2" rx="49" fill="none" stroke="#1c2027" stroke-width="2.5"/>
+    <path d="M89 73L53.3 30.02M89 73h-6m12 0h-6m0-6v12" stroke="#ce4b1f" stroke-width="1.8" fill="none"/>
+    <circle cx="53.3" cy="30.02" r="5.6" fill="#ce4b1f"/>
+    <path d="M89 73l22 23h47" stroke="#ce4b1f" fill="none" stroke-width="1.5"/>
+    <text x="170" y="103" fill="#a73816" font-weight="600">板角超出约 0.98 mm</text>
+    <g fill="#145aad">
+      <text x="92" y="189" font-size="26" font-weight="bold">ED-02</text>
+      <text x="92" y="221" font-size="21">76.20 × 55.88 mm</text>
+    </g>
+    <use href="#side-key" x="600" y="162.6"/>
+    <use href="#side-key" x="600" y="267.6"/>
+    <path d="M574 162.6h-15v105h15m-15-52.5h-18" stroke="#ce4b1f" fill="none" stroke-width="1.8"/>
+    <text x="530" y="221" text-anchor="end" fill="#a73816" font-weight="bold">渲染侧键</text>
+    <use href="#board-key" x="400.01" y="344.726"/>
+    <use href="#board-key" x="522.692" y="344.726"/>
+    <text x="400.01" y="391" text-anchor="middle" fill="#145aad">SW1</text>
+    <text x="522.692" y="391" text-anchor="middle" fill="#145aad">SW2</text>
+    <text x="320" y="464" text-anchor="middle" font-weight="600">概念外壳　80 × 57.60 mm　R7</text>
+  </g>
+</svg>

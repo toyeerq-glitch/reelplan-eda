@@ -41,6 +41,11 @@ def outputs():
     require(sha256(archive).hexdigest() == digest, "archive hash")
     with ZipFile(SITE / "edgedesk/EdgeDesk-Gull-1.5.0.zip") as bundle:
         require(bundle.read("EdgeDesk-Gull/ED-02/" + name) == archive, "kit mismatch")
+        require(bundle.read("EdgeDesk-Gull/Gull.html") == (SITE / "edgedesk/Gull.html").read_bytes(),
+                "kit web page")
+        for file in ("code.py", "panel.py", "transport.py"):
+            require(bundle.read("EdgeDesk-Gull/SPI-320x240/" + file) ==
+                    (BOARD.parent / "color" / file).read_bytes(), "kit firmware: " + file)
     yield SITE / "downloads" / name, archive
 
     # All coordinates are in mils. Flip the vertical axis for the SVG top view.
@@ -76,6 +81,19 @@ def outputs():
         "const ed02Nets = {\n" + data + "\n};\n"
     ).encode("utf8")
     yield SITE / "media/harbor/ed-02.png", (EVIDENCE / "preview.png").read_bytes()
+
+    # Only publish the three unscaled firmware-decoded captures. These are
+    # software evidence, not photographs or measurements of the display.
+    report = json.loads((BOARD.parent / "frames.json").read_bytes())
+    require(report["transport"] == "simulated" and not report["hardwareTested"], "loopback")
+    colors = [frame for frame in report["frames"] if frame["format"] == "RGB565"]
+    require(len(colors) == 26 and all(f["differentPixels"] == 0 and f["packets"] == 24
+            and f["payloadBytes"] == 153600 for f in colors), "RGB565 coverage")
+    for name in ("harbor-day", "harbor-models", "harbor-wellness"):
+        require(any(f["page"] == name for f in colors), "missing " + name)
+        image = (BOARD.parent / (name + ".png")).read_bytes()
+        require(image[16:24] == bytes.fromhex("00000140000000f0"), "native size")
+        yield SITE / "media/harbor" / (name + ".png"), image
 
 
 def main():
