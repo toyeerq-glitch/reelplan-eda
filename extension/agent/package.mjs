@@ -61,6 +61,10 @@ export async function packageSkill(assets, version) {
     ['agent/advise.py', 'scripts/advise.py'],
     ['agent/coaching.py', 'scripts/coaching.py'],
     ['agent/tutor.py', 'scripts/tutor.py'],
+    ['agent/lesson_checks.py', 'scripts/lesson_checks.py'],
+    ['agent/teaching.py', 'scripts/teaching.py'],
+    ['agent/classroom.py', 'scripts/classroom.py'],
+    ['agent/classroom.html', 'scripts/classroom.html'],
     ['assistant/local_ai.py', 'scripts/local_ai.py'],
   ]) {
     fs.copyFileSync('../edge/' + src, root + '/' + dest);

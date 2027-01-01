@@ -1,0 +1,1005 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>EdgeDesk · PCB 设计助教</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #102e3b;
+        --bg: #f1f5f5;
+        --sub: #52686f;
+        --teal: #006551;
+        --mint: #dff3ed;
+        --line: #dce5e5;
+        --dark: #0f2a38;
+        --amber: #91450a;
+        --warn: #fff3e1;
+        --blue: #24648d;
+        font:
+          15px/1.65 'Segoe UI',
+          'Microsoft YaHei UI',
+          'PingFang SC',
+          sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+      }
+      main,
+      header > div {
+        width: min(1110px, 94%);
+        margin: auto;
+      }
+      header {
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      header > div,
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      header > div {
+        min-height: 65px;
+        padding: 10px 0;
+      }
+      .logo {
+        width: 34px;
+        display: block;
+      }
+      .title {
+        font-weight: 700;
+        letter-spacing: -0.6px;
+        font-size: 20px;
+      }
+      .pale {
+        color: var(--sub);
+      }
+      .dot {
+        width: 8px;
+        height: 8px;
+        background: #148366;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 6px;
+      }
+      .tag {
+        display: inline-block;
+        color: var(--teal);
+        background: var(--mint);
+        padding: 4px 10px;
+        border-radius: 50px;
+        font-size: 12px;
+        font-weight: 600;
+      }
+      .tag.warn {
+        background: var(--warn);
+        color: var(--amber);
+      }
+      .fill {
+        flex: 1;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.93fr) minmax(0, 1.07fr);
+        gap: 18px;
+        align-items: start;
+      }
+      .card {
+        background: white;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 23px 25px;
+        box-shadow: 0 3px 5px #163f4c03;
+      }
+      button,
+      select,
+      textarea {
+        color: inherit;
+        font: inherit;
+        border: 1px solid #cbd8d9;
+        background: white;
+        border-radius: 9px;
+        padding: 8px 12px;
+        transition:
+          background 0.15s,
+          border-color 0.15s;
+      }
+      button,
+      summary,
+      select {
+        cursor: pointer;
+      }
+      button {
+        font-weight: 600;
+        font-size: 14px;
+      }
+      button:hover,
+      select:hover {
+        border-color: #549382;
+        background: #f4faf8;
+      }
+      button:disabled {
+        opacity: 0.53;
+        cursor: wait;
+      }
+      button:focus-visible,
+      textarea:focus,
+      select:focus,
+      summary:focus-visible {
+        outline: 3px solid #58c6af;
+        outline-offset: 2px;
+      }
+      .primary {
+        background: var(--teal);
+        color: white;
+        border-color: var(--teal);
+      }
+      .primary:hover {
+        background: #004f41;
+      }
+      .link {
+        background: none;
+        border-color: transparent;
+        color: var(--teal);
+        padding: 4px 0;
+      }
+      .quiet {
+        color: var(--sub);
+        font-size: 13px;
+      }
+      .mono {
+        font:
+          12px/1.6 Consolas,
+          'SFMono-Regular',
+          monospace;
+        letter-spacing: 0.05em;
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+      }
+      h1 {
+        font-size: clamp(23px, 3vw, 30px);
+        font-weight: 650;
+        line-height: 1.42;
+        letter-spacing: -0.035em;
+      }
+      h2 {
+        font-size: 17px;
+      }
+      h3 {
+        font-size: 15px;
+      }
+      .lead {
+        margin: 25px 0 18px;
+        align-items: end;
+      }
+      .lead p {
+        margin-top: 5px;
+      }
+      .courses {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+        margin-bottom: 17px;
+      }
+      .course {
+        transition: none;
+        text-align: left;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        border-radius: 13px;
+        padding: 12px 18px;
+        background: white;
+      }
+      .course strong,
+      .course small {
+        display: block;
+      }
+      .course strong {
+        font-size: 16px;
+      }
+      .course small {
+        font-size: 13px;
+        color: var(--sub);
+        font-weight: 400;
+      }
+      .course[aria-pressed='true'] {
+        background: var(--dark);
+        color: #fff;
+        border-color: var(--dark);
+      }
+      .course[aria-pressed='true'] small {
+        color: #d1e0e5;
+      }
+      .chip {
+        width: 42px;
+        display: grid;
+        align-content: center;
+        gap: 3px;
+      }
+      .chip i {
+        height: 3px;
+        background: #9fb5bc;
+        border-radius: 2px;
+        transform: skew(-25deg);
+      }
+      .chip i.active {
+        background: #00ab88;
+      }
+      .course[aria-pressed='true'] .chip i.active {
+        background: #71f9ce;
+      }
+      .step {
+        font:
+          bold 12px Consolas,
+          monospace;
+        color: var(--teal);
+        background: var(--mint);
+        border-radius: 7px;
+        padding: 5px 7px;
+      }
+      .block + .block {
+        margin-top: 19px;
+        border-top: 1px solid var(--line);
+        padding-top: 17px;
+      }
+      .block p {
+        margin: 7px 0 11px;
+      }
+      .fields {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+      }
+      select {
+        min-width: 100px;
+        max-width: 100%;
+        flex: 1;
+        font-size: 14px;
+      }
+      textarea {
+        width: 100%;
+        resize: vertical;
+        min-height: 78px;
+        display: block;
+        margin: 10px 0;
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      #go {
+        flex: 1;
+        padding-block: 11px;
+      }
+      .mini {
+        gap: 6px;
+      }
+      .mini button {
+        font-size: 12px;
+        font-weight: 550;
+        padding: 5px 8px;
+        border-radius: 8px;
+      }
+      .mini button.chosen {
+        border-color: #428f81;
+        background: #ebf7f4;
+        color: var(--teal);
+      }
+      .section-title {
+        margin-bottom: 12px;
+      }
+      .foot {
+        margin: 16px 0 29px;
+        align-items: start;
+        gap: 6px 18px;
+      }
+      .board {
+        padding: 23px;
+        background: var(--dark);
+        border-radius: 13px;
+        color: #ecf7f9;
+        margin-top: 18px;
+      }
+      .board p {
+        color: #ccdcdf;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+      .board h2 {
+        font-size: 20px;
+        margin-bottom: 7px;
+      }
+      .board svg {
+        width: 100%;
+        height: 145px;
+        display: block;
+        margin: 0 auto 10px;
+      }
+      .board .mono {
+        color: #85e3c9;
+      }
+      .muted {
+        display: block;
+        margin: 13px 0 0;
+        color: var(--sub);
+        font-size: 14px;
+      }
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        margin: 15px 0;
+      }
+      .stat {
+        background: #f2f6f7;
+        padding: 11px;
+        border-radius: 10px;
+      }
+      .stat strong {
+        display: block;
+        font:
+          600 24px/1.4 Consolas,
+          monospace;
+        letter-spacing: -0.025em;
+      }
+      .say {
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+        margin-top: 10px;
+      }
+      .self {
+        padding: 10px 13px;
+        background: #f2f6f7;
+        border-radius: 11px;
+        overflow-wrap: anywhere;
+        margin: 14px 0;
+        color: var(--sub);
+        font-size: 14px;
+      }
+      .notice {
+        background: var(--warn);
+        border-radius: 9px;
+        color: var(--amber);
+        padding: 9px 13px;
+        margin-bottom: 13px;
+        overflow-wrap: anywhere;
+      }
+      .running {
+        color: var(--teal);
+        background: var(--mint);
+      }
+      .evidence {
+        padding: 8px 0;
+        border-top: 1px solid var(--line);
+        margin-top: 14px;
+      }
+      .evidence p {
+        padding: 5px 0;
+      }
+      .evidence summary {
+        color: var(--teal);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      #model {
+        max-width: min(100%, 350px);
+        overflow-wrap: anywhere;
+      }
+      #history {
+        max-height: 210px;
+        overflow: auto;
+      }
+      #history p {
+        font-size: 13px;
+        color: var(--sub);
+        padding: 10px 0;
+        border-top: 1px solid var(--line);
+        overflow-wrap: anywhere;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 850px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+        .course {
+          transition: none;
+          padding: 10px;
+          gap: 6px;
+        }
+        .chip {
+          width: 20px;
+        }
+        .course small {
+          font-size: 12px;
+        }
+        .card {
+          padding: 18px;
+        }
+        .lead {
+          margin: 16px 0;
+        }
+        .badge {
+          display: none;
+        }
+      }
+      @media (max-width: 570px) {
+        .chip,
+        header .pale {
+          display: none;
+        }
+        .courses {
+          gap: 6px;
+        }
+        .course {
+          transition: none;
+          text-align: center;
+          justify-content: center;
+          padding: 9px 2px;
+        }
+        .course strong {
+          font-size: 15px;
+        }
+        .course small {
+          font-size: 11px;
+        }
+        .grid {
+          gap: 13px;
+        }
+        .mini button {
+          padding: 6px;
+          font-size: 12px;
+        }
+        .stat {
+          padding: 8px;
+        }
+        .stat strong {
+          font-size: 20px;
+        }
+        .lead {
+          gap: 6px;
+        }
+        .tag {
+          font-size: 11px;
+        }
+        .board {
+          padding: 15px;
+        }
+        header > div {
+          gap: 8px;
+        }
+        main,
+        header > div {
+          width: 94%;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <svg class="logo" viewBox="0 0 36 36" aria-hidden="true">
+          <rect width="36" height="36" rx="10" fill="#0b3542" />
+          <path
+            d="M9 10h18M9 18h13M9 26h18M11 10v16"
+            fill="none"
+            stroke="#80f3ca"
+            stroke-width="2.5"
+          />
+          <g fill="#fff">
+            <circle cx="26" cy="10" r="2.5" />
+            <circle cx="21" cy="18" r="2.5" />
+            <circle cx="26" cy="26" r="2.5" />
+          </g>
+        </svg>
+        <span class="title">EdgeDesk</span><span class="pale">PCB 设计助教</span
+        ><span class="fill"></span> <span class="tag" id="local">连接中</span
+        ><button class="link quiet" id="stop">结束本次练习</button>
+      </div>
+    </header>
+    <main>
+      <div class="row lead">
+        <div>
+          <h1>今天想练哪一步？</h1>
+          <p class="quiet">在嘉立创 EDA 专业版动手练习。助教只读取你选中的作业，等你改好再对比。</p>
+        </div>
+        <span class="fill"></span><span id="model" class="quiet"></span>
+      </div>
+      <div id="courses" class="courses" role="group" aria-label="选择练习"></div>
+      <div id="notice" class="notice" role="status" hidden></div>
+      <div class="grid">
+        <section class="card">
+          <div class="block">
+            <div class="row">
+              <span class="step">01</span>
+              <h2>打开练习副本</h2>
+              <span class="fill"></span><button id="get" class="link">下载练习</button>
+            </div>
+            <p class="quiet" id="instruction"></p>
+          </div>
+          <div class="block">
+            <div class="row section-title">
+              <span class="step">02</span>
+              <h2>选中正在练习的窗口</h2>
+            </div>
+            <div class="fields">
+              <select aria-label="嘉立创 EDA 窗口" id="session">
+                <option value="">请先刷新窗口列表</option>
+              </select>
+              <button id="refresh">刷新窗口</button>
+            </div>
+            <p class="quiet">请切到 PCB 标签。保存并重开工程后，再刷新并选中窗口。</p>
+          </div>
+          <div class="block">
+            <div class="row section-title">
+              <span class="step">03</span>
+              <h2>把卡住的地方告诉助教</h2>
+            </div>
+            <div class="row mini" id="prompts">
+              <button data-mode="HINT">只给提示</button>
+              <button data-mode="WHY">解释原因</button>
+              <button data-mode="NEXT">带我做一步</button>
+              <button data-mode="CHANGE">对比上次</button>
+            </div>
+            <textarea
+              rows="2"
+              maxlength="480"
+              id="question"
+              aria-label="想问的问题"
+              placeholder="例如，刚改了一下，飞线消失了就算过关吗？"
+            ></textarea>
+            <div class="fields">
+              <button class="primary" id="go">读板并提问</button
+              ><button id="choose" title="根据你的问题选题，不读取工程">只帮我选题</button>
+            </div>
+            <p class="quiet">选题时可以不打开 EDA。问题交给本机模型处理，请勿输入账号和密钥。</p>
+          </div>
+        </section>
+        <section class="card" aria-live="polite" id="report">
+          <div class="row">
+            <h2>助教反馈</h2>
+            <span class="fill"></span><span class="tag" id="stage">等你开始</span>
+          </div>
+          <div id="empty">
+            <div class="board">
+              <div id="concept" class="mono"></div>
+              <svg viewBox="0 0 390 146" aria-hidden="true">
+                <defs>
+                  <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse">
+                    <circle r="1" cx="1" cy="1" fill="#4e737e" />
+                  </pattern>
+                </defs>
+                <rect width="390" height="146" fill="url(#dots)" opacity=".65" />
+                <g id="draw"></g>
+              </svg>
+              <h2 id="scenario"></h2>
+              <p id="intro"></p>
+            </div>
+            <p class="muted">
+              上图是原理示意。实际读板后，这里会显示你的飞线、DRC 组数、焊盘和修改前后的变化。
+            </p>
+          </div>
+          <div id="answer" hidden>
+            <p id="my" class="self"></p>
+            <p id="say" class="say"></p>
+            <div class="stats" id="stats"></div>
+            <p id="note" class="quiet"></p>
+            <details class="evidence" id="evidence">
+              <summary>查看工程依据和模型选择</summary>
+              <div id="facts" class="quiet"></div>
+            </details>
+            <div class="row">
+              <button class="link" id="export">保存本轮 JSON</button><span class="fill"></span
+              ><button id="reset" class="quiet">换一份作业</button>
+            </div>
+          </div>
+          <details class="evidence" id="old" hidden>
+            <summary>本次练习的对话</summary>
+            <div id="history"></div>
+          </details>
+        </section>
+      </div>
+      <div class="row foot quiet">
+        <span id="version"></span
+        ><span>只用于 ED‑01A 教学副本。练习通过不代表已验证阻抗、回流、实物接线或生产条件。</span>
+      </div>
+    </main>
+    <script>
+      'use strict';
+      const $ = (id) => document.getElementById(id),
+        key = location.hash.slice(1);
+      history.replaceState(null, '', '/');
+      const courses = {
+        2: [
+          '双层板',
+          '补一段信号线',
+          '两端都是 SDA，为什么还显示一根细线？',
+          '这根细线是飞线。它提示你两个位置应该相连，真正的铜线需要你在板上画出来。',
+          'SDA',
+        ],
+        4: [
+          '四层板',
+          '铺一片电源铜',
+          '画了覆铜边框，五个孔就通了吗？',
+          '边框决定铜可以出现在什么地方。重建之后，还要检查实际填充、孔的接入和孔之间的覆盖。',
+          '3V3',
+        ],
+        6: [
+          '六层板',
+          '检查按键信号层',
+          '飞线和 DRC 都是 0，可以交作业吗？',
+          '电气连接和课程要求是两件事。选中按键网络的每段走线，看看它们是否都留在题目要求的铜层。',
+          'KEY_A',
+        ],
+      };
+      const prompts = {
+        HINT: '请检查当前作业。只给我一个观察提示，不要说出完整走法或目标层。',
+        WHY: '请读一下这道题的实际情况。我想知道为什么会这样，留一个我能自己验证的问题。',
+        NEXT: '帮我检查现在这一步，接下来该怎么做？请只带我做一步。',
+        CHANGE: '我刚改了一下，帮我对比上一次的读数，讲讲哪里变了。',
+      };
+      const stageNames = {
+        ASK_GOAL: '还需确认',
+        ASK_SPECS: '需要硬件资料',
+        SDA: '建议双层板',
+        PLANE: '建议四层板',
+        INNER: '建议六层板',
+        REOPEN: '请保存并重开',
+        REVIEW_OK: '跨会话复核一致',
+        MOVE_LAYER: '检查走线层',
+        ROUTE: '继续布线',
+        POUR: '请检查覆铜',
+        MODEL_HOLD: '建议已拦截',
+        STOP: '暂停复核',
+        CHANGED: '检测到变化',
+        SWITCHED: '工程已切换',
+        WRONG_COPY: '请核对副本',
+        NEED_SESSION: '请选择窗口',
+      };
+      const styles = { HINT: '给个提示', WHY: '解释原因', CHANGE: '对比变化', NEXT: '下一步' };
+      const historyByN = { 2: [], 4: [], 6: [] };
+      let n = 2,
+        busy = false,
+        stopped = false,
+        live = null;
+      function make(tag, text, cls = '') {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        el.className = cls;
+        return el;
+      }
+      function notify(text = '', ok = false) {
+        $('notice').hidden = !text;
+        $('notice').className = 'notice' + (ok ? ' running' : '');
+        $('notice').textContent = text;
+      }
+      function disable(on) {
+        busy = on;
+        document
+          .querySelectorAll('button,select,textarea')
+          .forEach((b) => (b.disabled = on || stopped));
+      }
+      async function request(action, attrs = {}) {
+        if (!key) throw new Error('请用本机启动器重新打开课堂。');
+        let res;
+        try {
+          res = await fetch('/classroom', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-EdgeDesk': key },
+            body: JSON.stringify({ action, layers: n, ...attrs }),
+          });
+        } catch {
+          throw new Error('本机课堂已结束，请重新启动。');
+        }
+        if (res.ok && action === 'task') return res.blob();
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error || '未能完成，请检查本机环境。');
+        return data;
+      }
+      async function run(label, fn) {
+        if (busy || stopped) return;
+        disable(true);
+        notify(label, true);
+        try {
+          const text = await fn();
+          notify(text || '', true);
+        } catch (e) {
+          notify(e.message);
+          $('notice').scrollIntoView({ block: 'nearest' });
+        } finally {
+          disable(false);
+        }
+      }
+      function save(blob, name) {
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(blob);
+        link.download = name;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(link.href), 4000);
+      }
+      function board(num) {
+        const y = (i) => 72 + (i - (num + 1) / 2) * (num === 2 ? 39 : 19);
+        let picture = '';
+        for (let i = 1; i <= num; i++) {
+          const t = y(i);
+          picture +=
+            '<path d="M45 ' +
+            t +
+            'H340" stroke="#517887" stroke-width="4" stroke-linecap="round"/><text y="' +
+            (t + 4) +
+            '" x="12" font-family="monospace" font-size="12" fill="#c3d8e0">L' +
+            i +
+            '</text>';
+        }
+        if (num === 4) {
+          for (const x of [95, 145, 195, 245, 295])
+            picture +=
+              '<path d="M' +
+              x +
+              ' 22V122" stroke="#e2b16d" stroke-width="7"/><circle cx="' +
+              x +
+              '" cy="82" r="5" fill="#16404a" stroke="#9cf5db" stroke-width="2"/>';
+          picture +=
+            '<rect x="71" y="71" width="249" height="21" rx="3" fill="#76e7c3" fill-opacity=".28" stroke="#76e7c3" stroke-dasharray="5 5"/>';
+        } else {
+          const a = y(1);
+          if (num === 6) {
+            picture +=
+              '<path d="M76 12V132 M194 12V132 M310 12V132" stroke="#e1b778" fill="none" stroke-width="6"/>';
+            picture +=
+              '<path d="M76 ' +
+              a +
+              'H194 M194 ' +
+              y(3) +
+              'H310" stroke="#70eaca" fill="none" stroke-width="6" stroke-linecap="round"/>';
+          } else {
+            picture +=
+              '<path d="M69 ' +
+              a +
+              'H308" stroke="#89f2d0" fill="none" stroke-width="3" stroke-dasharray="7 5"/>';
+            for (const x of [69, 308])
+              picture +=
+                '<circle cx="' +
+                x +
+                '" cy="' +
+                a +
+                '" r="10" fill="#0f2a38" stroke="#feb763" stroke-width="5"/>';
+          }
+        }
+        $('draw').innerHTML = picture;
+      }
+      function setPrompt(mode) {
+        $('question').value = prompts[mode] || '';
+        for (const b of $('prompts').children) {
+          b.classList.toggle('chosen', b.dataset.mode === mode);
+          b.setAttribute('aria-pressed', String(b.dataset.mode === mode));
+        }
+      }
+      function change(num) {
+        n = num;
+        const [name, skill, scenario, intro, net] = courses[n];
+        for (const b of $('courses').children)
+          b.setAttribute('aria-pressed', String(Number(b.dataset.n) === n));
+        $('instruction').textContent =
+          '首次下载后导入新工程，确认板上有 EDU-0' + n + '。已有这道作业可直接继续。';
+        $('get').textContent = '下载 ' + n + ' 层练习';
+        $('concept').textContent = 'EDU-0' + n + '  /  ' + net + '  /  示意图';
+        $('scenario').textContent = scenario;
+        $('intro').textContent = intro;
+        board(n);
+        setPrompt('NEXT');
+        notify('');
+        $('session').value = '';
+        render();
+      }
+      for (const num of [2, 4, 6]) {
+        const b = make('button', '', 'course');
+        b.dataset.n = num;
+        b.onclick = () => change(num);
+        const stack = make('span', '', 'chip');
+        for (let i = 1; i <= num; i++)
+          stack.append(make('i', '', i === (num === 2 ? 1 : 3) ? 'active' : ''));
+        const copy = make('span', '');
+        copy.append(make('strong', courses[num][0]), make('small', courses[num][1]));
+        b.append(stack, copy);
+        $('courses').append(b);
+      }
+      function render() {
+        const rows = historyByN[n],
+          line = rows.at(-1);
+        live = line?.result || null;
+        $('empty').hidden = !!line;
+        $('answer').hidden = !line;
+        $('old').hidden = rows.length < 2;
+        $('history').replaceChildren();
+        $('stage').textContent = line ? stageNames[live.decision] || '本次结果' : '等你开始';
+        $('stage').className =
+          'tag' +
+          (line &&
+          [
+            'MODEL_HOLD',
+            'STOP',
+            'WRONG_COPY',
+            'SWITCHED',
+            'CHANGED',
+            'MOVE_LAYER',
+            'ASK_SPECS',
+          ].includes(live.decision)
+            ? ' warn'
+            : '');
+        if (!line) return;
+        $('my').textContent = line.question;
+        $('say').textContent = live.message;
+        $('stats').replaceChildren();
+        const o = live.observed;
+        $('stats').hidden = !o;
+        $('facts').replaceChildren();
+        $('evidence').open = false;
+        const detail = (s) => $('facts').append(make('p', s));
+        if (o) {
+          for (const [label, value] of [
+            ['飞线 · 条', o.飞线],
+            ['DRC · 组', o.DRC组],
+            ['焊盘匹配', o.匹配焊盘 + '/' + o.总焊盘],
+          ]) {
+            const a = make('div', '', 'stat');
+            a.append(make('strong', String(value)), make('small', label, 'pale'));
+            $('stats').append(a);
+          }
+          detail(
+            o.目标 +
+              ' · 实测走线层 ' +
+              (o.实测走线层.join('、') || '无') +
+              ' · 最窄 ' +
+              (o.最小线宽mil ?? '未知') +
+              ' mil'
+          );
+          detail('已读到的填充  ' + (o.实测填充.join('、') || '无'));
+          for (const p of o.孔间采样)
+            detail(
+              'L' +
+                p.层 +
+                ' ' +
+                p.网 +
+                ' · 采样命中 ' +
+                p.命中 +
+                '/' +
+                p.总数 +
+                (p.未接.length ? ' · 未接入 ' + p.未接.join('、') : '')
+            );
+          detail(
+            '规则基准' +
+              (o.基准规则相符 ? '相符' : '待核对') +
+              '，目标网之外的原走线' +
+              (o.其他网络未动 ? '一致。' : '发生变化。')
+          );
+        }
+        const picks = live.trace
+          .filter((t) => t.proposal)
+          .map((t) => t.proposal)
+          .join(' → ');
+        detail('模型选择  ' + picks);
+        if (live.pluginReason) detail('插件判定  ' + live.pluginReason);
+        if (live.modelBlocked) detail('有建议未被采纳，按工程证据和工具权限复核。');
+        if (live.styleFiltered) detail('根据你明确说出的偏好调整了教学方式。');
+        $('note').textContent =
+          (live.liveCheck ? '专业版实读' : '本轮未读取工程') +
+          (live.style ? '  ·  ' + styles[live.style] : '') +
+          (live.recovered ? '  ·  首次建议未通过，复问后采纳' : '') +
+          '  ·  ' +
+          line.elapsed +
+          ' 秒';
+        for (const r of [...rows].reverse())
+          $('history').append(make('p', r.question + '  /  ' + r.result.message));
+      }
+      for (const b of $('prompts').children) b.onclick = () => setPrompt(b.dataset.mode);
+      $('question').oninput = () => {
+        for (const b of $('prompts').children) {
+          b.classList.remove('chosen');
+          b.setAttribute('aria-pressed', 'false');
+        }
+      };
+      $('get').onclick = () =>
+        run('正在为你准备独立的教学副本…', async () => {
+          const blob = await request('task');
+          save(blob, 'EdgeDesk-EDU-0' + n + '.epro2');
+          return '已请求下载。在专业版导入新工程，打开 PCB 后刷新窗口。';
+        });
+      $('refresh').onclick = () =>
+        run('正在列出可见的专业版窗口…', async () => {
+          $('session').replaceChildren(new Option('请核对并选择窗口', ''));
+          const { sessions } = await request('sessions');
+          for (const { label, key } of sessions) $('session').add(new Option(label, key));
+          if (!sessions.length)
+            throw new Error('没找到可见的专业版窗口。请打开作业，切到 PCB 标签后再刷新。');
+          return '已找到 ' + sessions.length + ' 个窗口。请手动选中这道作业。';
+        });
+      function ask(choose) {
+        const question = $('question').value.trim(),
+          selection = $('session').value;
+        if (!question) {
+          $('question').focus();
+          return notify('先写下你想学的操作，或点击上方提问按钮。');
+        }
+        if (!selection && !choose) {
+          $('session').focus();
+          return notify('还没选窗口。请先点「刷新窗口」再选中作业。');
+        }
+        run(
+          choose
+            ? '正在根据你的描述挑选练习…'
+            : '助教正在判断问题并核实这份练习，请暂时不要改动 PCB…',
+          async () => {
+            const start = performance.now(),
+              result = await request(choose ? 'recommend' : 'read', { selection, question });
+            const rows = historyByN[n];
+            rows.push({
+              question,
+              result,
+              elapsed: ((performance.now() - start) / 1000).toFixed(1),
+            });
+            if (rows.length > 40) rows.shift();
+            render();
+            if (innerWidth <= 850) $('report').scrollIntoView({ block: 'start' });
+          }
+        );
+      }
+      $('go').onclick = () => ask(false);
+      $('choose').onclick = () => ask(true);
+      $('export').onclick = () => {
+        if (live)
+          save(
+            new Blob([JSON.stringify(live, null, 2) + '\n'], { type: 'application/json' }),
+            'EdgeDesk-读数-' + Date.now() + '.json'
+          );
+      };
+      $('reset').onclick = () =>
+        run('正在清除本题的对比记录…', async () => {
+          await request('restart');
+          historyByN[n] = [];
+          change(n);
+          return '本题从新记录开始，原工程未改动。';
+        });
+      $('stop').onclick = () =>
+        run('正在退出…', async () => {
+          await request('finish');
+          stopped = true;
+          $('local').textContent = '已结束';
+          for (const group of Object.values(historyByN)) group.length = 0;
+          $('session').replaceChildren();
+          $('question').value = '';
+          $('report').replaceChildren(make('h2', '本次练习已结束'));
+          live = null;
+          return '可以关闭页面了。本机模型正在退出，未修改你的工程。';
+        });
+      change(2);
+      run('正在连接本机助教…', async () => {
+        const data = await request('about');
+        $('local').textContent = '本机推理';
+        $('model').textContent = data.model.replace(/\.gguf$/i, '');
+        $('version').textContent = 'EdgeDesk ' + data.version;
+      });
+    </script>
+  </body>
+</html>
