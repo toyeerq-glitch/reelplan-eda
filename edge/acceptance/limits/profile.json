@@ -9,9 +9,9 @@
   "hardwareTested": false,
   "sourceUnchanged": true,
   "student": "isolated test script",
-  "scriptSHA256": "e8e12c2f41452046112b1e31d7dd1c52ee9167b0c55159f8d7622b4bd32c961c",
-  "runnerSHA256": "e90f6fa7069503ce2f501722339335ec24427c968f9c9c965bf04d8304d78960",
-  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
+  "scriptSHA256": "bdd5461b6b6993802c38d4c433643071bd94f31fde645b8fba59d43b06f2539b",
+  "runnerSHA256": "9545d4cea12d5acd7565e13cdd9a631b926fb4d762c02e83d86c6bcc0a5db6b4",
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
   "sourceSHA256": {
     "EdgeDeskGV.eprj3": "0657708a5ddbc83a176faff171fb6a70c1adb0fa460bda98f88458be9e2e7f64",
     "pcb/EDGE-GV-01.epcb2": "34fb81709918000de7aebbc7d708f09b514504d5ae6499237810564346ad0b71",
@@ -20,16 +20,16 @@
     "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "updatedSHA256": {
-    "EdgeDeskGV.eprj3": "91e743784fba50c0bb2a2fc7472aae460d7e99014036833956b12be1f07880ee",
-    "pcb/EDGE-GV-01.epcb2": "832b72f5b033e36218a48db1a35f20aba26e4d8afccd63ddde687a1e295868a7",
+    "EdgeDeskGV.eprj3": "42fd48cd4497f3f95171e7cc698acd96425192da0dbc2c3d2c8042f0fd3a5739",
+    "pcb/EDGE-GV-01.epcb2": "1b974cf5ab082545a337593b768c435b5bddd41b25606d3048e2f0cf2e579d25",
     "sch/Schematic1/EdgeDeskGV.esch2": "e554e3f37dde5c0cf6e9c638bc68f6ba6e7324f36bc16f2bb4bb09359d7d3172",
     "sch/Schematic1/Schematic1.ecfg": "3b0d56ed221427faa1f6ca75e4321a134f76ce51ef99b6133522fca94ec0c73a",
     "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "first": "d1a443e88262e29bfa31e1e43676f34ed03fc4a36f4a44e27aeea7d7d8fa73e8",
+  "first": "0b9166dd8cf8c9b53b8053d82ce36c9c3ab0b6fc86d7306dfda02710f37eb4ef",
   "observed": {
     "outcome": "HOLD",
-    "snapshot": "ab6ba8cd09ab22a854bea817d9b57fdecb4c044ae19d076bf3e843eaa64e1dcf",
+    "snapshot": "0db5a9dd590fede8ea4bd63428f5c35b087a449aea901b29399541ef2f57eca5",
     "board": "EDGE-GV-01",
     "padsMatched": 58,
     "expectedPads": 58,
@@ -102,6 +102,7 @@
       "widthMil": 14,
       "minimumWidthMil": 14,
       "otherNetsUnchanged": true,
+      "otherPlanesUnchanged": true,
       "validStack": true,
       "rules": {
         "configuration": "e477943a7efec67d58f218215b0209f2e4a18de46d49e92c75d733a5713051f7",
@@ -153,12 +154,13 @@
           "copperHits": 150,
           "coveragePct": 98,
           "ok": true,
+          "frameConsistent": true,
           "reason": "observed",
           "actualFill": true,
           "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
         }
       ],
-      "geometryDigest": "b95d66f62bc38679be3d911b3ca3fd131a683bc46dcffe6d85d65ccdd12a869e",
+      "geometryDigest": "400a40e9496a2f0dfa86847ebe132205a3df6e16ecde317d531fa5f2670246d0",
       "impedanceValidated": false
     },
     "issues": [
@@ -218,7 +220,7 @@
     "exercise": 2,
     "exercisePassed": false,
     "trainingOnly": true,
-    "document": "df095885cbdca814e8e512bf6f1f45644d9b438cd3192786dd369c0693cc4888",
+    "document": "f812bccfdd591e3128e661c446d37b5a4c085951ba24fc8a3124773c8b545b19",
     "target": "SDA",
     "focus": "J1"
   },

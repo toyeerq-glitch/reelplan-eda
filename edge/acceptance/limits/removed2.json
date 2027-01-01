@@ -1,0 +1,200 @@
+{
+  "case": "removed2",
+  "expected": "POUR_HOLD",
+  "exercise": 2,
+  "editor": "4.1.148.7025a4ca",
+  "version": "1.5.0",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "hardwareTested": false,
+  "sourceUnchanged": true,
+  "student": "isolated test script",
+  "scriptSHA256": "bdd5461b6b6993802c38d4c433643071bd94f31fde645b8fba59d43b06f2539b",
+  "runnerSHA256": "9545d4cea12d5acd7565e13cdd9a631b926fb4d762c02e83d86c6bcc0a5db6b4",
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
+  "sourceSHA256": {
+    "EdgeDeskGV.eprj3": "0657708a5ddbc83a176faff171fb6a70c1adb0fa460bda98f88458be9e2e7f64",
+    "pcb/EDGE-GV-01.epcb2": "34fb81709918000de7aebbc7d708f09b514504d5ae6499237810564346ad0b71",
+    "sch/Schematic1/EdgeDeskGV.esch2": "e554e3f37dde5c0cf6e9c638bc68f6ba6e7324f36bc16f2bb4bb09359d7d3172",
+    "sch/Schematic1/Schematic1.ecfg": "3b0d56ed221427faa1f6ca75e4321a134f76ce51ef99b6133522fca94ec0c73a",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "updatedSHA256": {
+    "EdgeDeskGV.eprj3": "929172b74f79be50899c62fe9816cb4d3f3320acb5f36cbca3831d41d97898f3",
+    "pcb/EDGE-GV-01.epcb2": "25ef19db19d3f5ed824e0a6d43f69312552bcee37b93f6dcf81a848a2a427f75",
+    "sch/Schematic1/EdgeDeskGV.esch2": "e554e3f37dde5c0cf6e9c638bc68f6ba6e7324f36bc16f2bb4bb09359d7d3172",
+    "sch/Schematic1/Schematic1.ecfg": "3b0d56ed221427faa1f6ca75e4321a134f76ce51ef99b6133522fca94ec0c73a",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "first": "285e7520cf20a37426885d1ec3cf0a86f7f388fc719c35589b228da1e8d3ba01",
+  "observed": {
+    "outcome": "HOLD",
+    "snapshot": "5d8338017a83bb9ba4fb6b8f14b1d8c17e9a4117dd5ebcefcbdb4bc0db2a8106",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "j1Pads": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true
+      }
+    ],
+    "order": "GV",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "ground": false,
+    "stack": {
+      "copperLayers": 2,
+      "physicalLayers": 2,
+      "order": [
+        1,
+        2
+      ],
+      "ground": false,
+      "notes": [
+        "L2 GND 原有覆铜缺失或重复。请对照新副本复原该层，再完成本题。",
+        "请核查 L2 原有 GND 的边界和实际填充。"
+      ],
+      "thicknessMm": [
+        0.035027,
+        1.510005,
+        0.035001
+      ],
+      "lab": false,
+      "exercise": 2,
+      "rightCopy": true,
+      "hint": "L2 GND 原有覆铜缺失或重复。请对照新副本复原该层，再完成本题。",
+      "traceCount": 53,
+      "route": "chain",
+      "widthMil": 14,
+      "minimumWidthMil": 14,
+      "otherNetsUnchanged": true,
+      "otherPlanesUnchanged": false,
+      "validStack": true,
+      "rules": {
+        "configuration": "e712f9990c655ccc5975f2578a8e8d869f86bb299a90670c1a6eb76ecfbe5acf",
+        "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+        "expected": "Two Layers Board",
+        "matched": true
+      },
+      "unsupported": {
+        "Via": 0,
+        "Arc": 0,
+        "Fill": 0,
+        "Region": 0,
+        "Polyline": 0,
+        "Pad": 0
+      },
+      "layersUsed": [
+        1
+      ],
+      "planes": [],
+      "planeEvidence": [],
+      "geometryDigest": "8f9a28cfbab4dd75c0df20b6e995c01f195b2504115f1e418055d1ddf97c2e9e",
+      "impedanceValidated": false
+    },
+    "issues": [
+      {
+        "ref": "",
+        "reason": "L2 GND 原有覆铜缺失或重复。请对照新副本复原该层，再完成本题。"
+      },
+      {
+        "ref": "",
+        "reason": "请核查 L2 原有 GND 的边界和实际填充。"
+      },
+      {
+        "ref": "",
+        "reason": "未读到底层已填充的 GND 区域"
+      }
+    ],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false,
+    "links": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true,
+        "mark": "GND"
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true,
+        "mark": "3V3"
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SCL"
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SDA"
+      }
+    ],
+    "liveCheck": true,
+    "physicalOrderTested": false,
+    "reason": "POUR_HOLD",
+    "headline": "覆铜还需要复核",
+    "next": "L2 GND 原有覆铜缺失或重复。请对照新副本复原该层，再完成本题。",
+    "version": "1.5.0",
+    "exercise": 2,
+    "exercisePassed": false,
+    "trainingOnly": true,
+    "document": "3d9f1ebcf626c84a8d2d33c5b0f5cdc60f033e4da380d0961b4fd10436d3f57d",
+    "target": "SDA",
+    "focus": "J1"
+  },
+  "imageSHA256": "a945f4572b5a72006697515e9c349c4fd0115163b275242af7a070a2465e0968"
+}

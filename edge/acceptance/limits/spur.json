@@ -9,9 +9,9 @@
   "hardwareTested": false,
   "sourceUnchanged": true,
   "student": "isolated test script",
-  "scriptSHA256": "e8e12c2f41452046112b1e31d7dd1c52ee9167b0c55159f8d7622b4bd32c961c",
-  "runnerSHA256": "e90f6fa7069503ce2f501722339335ec24427c968f9c9c965bf04d8304d78960",
-  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
+  "scriptSHA256": "bdd5461b6b6993802c38d4c433643071bd94f31fde645b8fba59d43b06f2539b",
+  "runnerSHA256": "9545d4cea12d5acd7565e13cdd9a631b926fb4d762c02e83d86c6bcc0a5db6b4",
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
   "sourceSHA256": {
     "EdgeDeskGV.eprj3": "746dc5642fbf86b80b0ac452b2657d7c83b4ca90e4f0ad54ce09d34bb1655896",
     "pcb/EDGE-GV-01.epcb2": "aaacc95f8f270b5d2b4169bd727727e778dea5935a565eeb7d2f7c02d9924261",
@@ -20,16 +20,16 @@
     "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
   "updatedSHA256": {
-    "EdgeDeskGV.eprj3": "4027bc5d5dfd71ad3167584cd81a4be665a86169a526043f14842d5ef04a574d",
-    "pcb/EDGE-GV-01.epcb2": "5f5e56684aaf87669c8564b402efe7f305bc07557e60c5292d5b8a9047b668f3",
+    "EdgeDeskGV.eprj3": "6fbadb009c3009cafd4a56b4853ccb773ca2dc50181bcafa90d55cae980b5c75",
+    "pcb/EDGE-GV-01.epcb2": "3ad3e12173b9fbcc67a45713793ed03a3cccb075a4d5147eb2fdc156fd7c4254",
     "sch/Schematic1/EdgeDeskGV.esch2": "de53aaf3336ba2c9a2521c215758b438a32fa86a58f11c8dc10aedb299e009c8",
     "sch/Schematic1/Schematic1.ecfg": "d19b4ec8619b3363a828db45eb829b210ec72d618ac71b9211ffcb5a1cc8f56f",
     "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
   },
-  "first": "faa04c9000701b7b730704fd8bcfbeab6fde44426843488801439e2e1ce02baf",
+  "first": "49fb4000a19dd604d8dd0114460915dd3ceea499f5e01663ad498cf4f70b2faa",
   "observed": {
     "outcome": "HOLD",
-    "snapshot": "3690c24d4001b1ab8c32072dfc40ccab5fc3a3fc23ee878fa2bf6e4debb009a8",
+    "snapshot": "b4130e790f1cbcfa261d37e70e244c1fb8c309bbd45cb40ce29b9bc51d7da954",
     "board": "EDGE-GV-01",
     "padsMatched": 58,
     "expectedPads": 58,
@@ -90,7 +90,7 @@
       ],
       "ground": true,
       "notes": [
-        "KEY_A 出现额外支线、回环或交叠。保留原有连接，检查最近添加的折点和线尾。"
+        "KEY_A 出现额外支线、回环、急折返或线宽范围内的交叠。保留原有连接，检查最近添加的折点和线尾。"
       ],
       "thicknessMm": [
         0.035001,
@@ -108,12 +108,13 @@
       "lab": true,
       "exercise": 6,
       "rightCopy": true,
-      "hint": "KEY_A 出现额外支线、回环或交叠。保留原有连接，检查最近添加的折点和线尾。",
+      "hint": "KEY_A 出现额外支线、回环、急折返或线宽范围内的交叠。保留原有连接，检查最近添加的折点和线尾。",
       "traceCount": 20,
       "route": "branch",
       "widthMil": 14,
       "minimumWidthMil": 14,
       "otherNetsUnchanged": true,
+      "otherPlanesUnchanged": true,
       "validStack": true,
       "rules": {
         "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
@@ -175,6 +176,7 @@
           "copperHits": 150,
           "coveragePct": 98,
           "ok": true,
+          "frameConsistent": true,
           "reason": "observed",
           "actualFill": true,
           "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
@@ -196,6 +198,7 @@
           "copperHits": 142,
           "coveragePct": 92.8,
           "ok": true,
+          "frameConsistent": true,
           "reason": "observed",
           "actualFill": true,
           "geometryDigest": "cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80"
@@ -225,18 +228,19 @@
           "copperHits": 150,
           "coveragePct": 98,
           "ok": true,
+          "frameConsistent": true,
           "reason": "observed",
           "actualFill": true,
           "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
         }
       ],
-      "geometryDigest": "2cf9137cafdaf963605acc126d7f2ab8fbef18d55e179391fef4bd3212a6bd4d",
+      "geometryDigest": "224ce71d00e6a70f92fb18ee982f3c657933808a4829bac3b6f5fc792ef24f62",
       "impedanceValidated": false
     },
     "issues": [
       {
         "ref": "",
-        "reason": "KEY_A 出现额外支线、回环或交叠。保留原有连接，检查最近添加的折点和线尾。"
+        "reason": "KEY_A 出现额外支线、回环、急折返或线宽范围内的交叠。保留原有连接，检查最近添加的折点和线尾。"
       }
     ],
     "schematicChecked": false,
@@ -285,12 +289,12 @@
     "physicalOrderTested": false,
     "reason": "PATH_HOLD",
     "headline": "检查 KEY_A 的连接路径",
-    "next": "KEY_A 出现额外支线、回环或交叠。保留原有连接，检查最近添加的折点和线尾。",
+    "next": "KEY_A 出现额外支线、回环、急折返或线宽范围内的交叠。保留原有连接，检查最近添加的折点和线尾。",
     "version": "1.5.0",
     "exercise": 6,
     "exercisePassed": false,
     "trainingOnly": true,
-    "document": "b09c835a04b8f877f88769d48552f3c472b02e0d01013b6bf3ba2e88541e61f0",
+    "document": "764bb4f5ec4bb29963a06034017aa9c82f366f06c0897e57fc5ff557eddfb83d",
     "target": "KEY_A",
     "focus": "SW1"
   },

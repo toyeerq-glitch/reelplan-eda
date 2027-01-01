@@ -1,0 +1,271 @@
+{
+  "case": "expanded",
+  "expected": "POUR_HOLD",
+  "exercise": 4,
+  "editor": "4.1.148.7025a4ca",
+  "version": "1.5.0",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "hardwareTested": false,
+  "sourceUnchanged": true,
+  "student": "isolated test script",
+  "scriptSHA256": "bdd5461b6b6993802c38d4c433643071bd94f31fde645b8fba59d43b06f2539b",
+  "runnerSHA256": "9545d4cea12d5acd7565e13cdd9a631b926fb4d762c02e83d86c6bcc0a5db6b4",
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
+  "sourceSHA256": {
+    "EdgeDeskGV.eprj3": "c3903f467eab6e7f762d44d329c91e9484db0548e33b803db396b9e71c7a2288",
+    "pcb/EDGE-GV-01.epcb2": "e5dc90be9ef9c9bb24e60aa3fc9383f49675ae6ac94df8dd6a08f68eb38273d5",
+    "sch/Schematic1/EdgeDeskGV.esch2": "b19ee2709f42ac2d4545cf3459049142c529692056c5feb6f298b00196c2d1b2",
+    "sch/Schematic1/Schematic1.ecfg": "87b28feae106ab5ff708f935503ba2077656447a049e804a66c5be81a987a874",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "updatedSHA256": {
+    "EdgeDeskGV.eprj3": "c09aea5288947b10454e0a4b392d4db37f8fbca27f660a04ddc0b0611d773bf9",
+    "pcb/EDGE-GV-01.epcb2": "716ccc71b08b6c638e102f54308e29eec9097c3895d4c018e163effd2d708341",
+    "sch/Schematic1/EdgeDeskGV.esch2": "b19ee2709f42ac2d4545cf3459049142c529692056c5feb6f298b00196c2d1b2",
+    "sch/Schematic1/Schematic1.ecfg": "87b28feae106ab5ff708f935503ba2077656447a049e804a66c5be81a987a874",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "first": "122050989fbe6aad7f753b13b16cbd010bb209292bba62d2705294792429f43f",
+  "observed": {
+    "outcome": "HOLD",
+    "snapshot": "1053c965f7b1c4dd69807f0aaa57ea4f2b6fefef2ba0d19527b17507c3ce24c9",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "j1Pads": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true
+      }
+    ],
+    "order": "GV",
+    "ratlines": 4,
+    "pcbDrcGroups": 1,
+    "ground": false,
+    "stack": {
+      "copperLayers": 4,
+      "physicalLayers": 4,
+      "order": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "ground": false,
+      "notes": [
+        "已有覆铜边框，但没有可用填充。请重建覆铜再查。",
+        "请核查 L2 的 GND 和 L3 的 3V3 是否有正确的覆铜网络和填充。"
+      ],
+      "thicknessMm": [
+        0.035001,
+        0.210388,
+        0.015189,
+        1.064997,
+        0.015189,
+        0.210388,
+        0.035001
+      ],
+      "lab": true,
+      "exercise": 4,
+      "rightCopy": true,
+      "hint": "已有覆铜边框，但没有可用填充。请重建覆铜再查。",
+      "traceCount": 19,
+      "route": "plane",
+      "widthMil": null,
+      "minimumWidthMil": 14,
+      "otherNetsUnchanged": true,
+      "otherPlanesUnchanged": true,
+      "validStack": true,
+      "rules": {
+        "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+        "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+        "expected": "Multiple Layers Board",
+        "matched": true
+      },
+      "unsupported": {
+        "Via": 0,
+        "Arc": 0,
+        "Fill": 0,
+        "Region": 0,
+        "Polyline": 0,
+        "Pad": 0
+      },
+      "layersUsed": [],
+      "planes": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "filled": true
+        },
+        {
+          "layer": 3,
+          "net": "3V3",
+          "filled": false
+        }
+      ],
+      "planeEvidence": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "style": "solid",
+          "contacts": [
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "C1.2",
+            "J1.1",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4"
+          ],
+          "missing": [],
+          "count": 13,
+          "samples": 153,
+          "copperHits": 150,
+          "coveragePct": 98,
+          "ok": true,
+          "frameConsistent": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+        },
+        {
+          "layer": 3,
+          "net": "3V3",
+          "style": "solid",
+          "contacts": [],
+          "missing": [
+            "U1.36",
+            "C1.1",
+            "J1.2",
+            "R1.1",
+            "R2.2"
+          ],
+          "count": 5,
+          "samples": 0,
+          "copperHits": 0,
+          "coveragePct": 0,
+          "ok": false,
+          "reason": "empty",
+          "actualFill": false,
+          "geometryDigest": "b13a5b0c7650b61c901450be571242759c57b5aff3e102bf25f0f42d4b4c99da"
+        }
+      ],
+      "geometryDigest": "084a71da6d85230e7ecf96703cdc0f4300d43988439585f78c83a7c06a648158",
+      "impedanceValidated": false
+    },
+    "issues": [
+      {
+        "ref": "",
+        "reason": "PCB DRC 有 1 组待核查项"
+      },
+      {
+        "ref": "",
+        "reason": "仍有 4 条飞线。布局版不能用于生产"
+      },
+      {
+        "ref": "",
+        "reason": "已有覆铜边框，但没有可用填充。请重建覆铜再查。"
+      },
+      {
+        "ref": "",
+        "reason": "请核查 L2 的 GND 和 L3 的 3V3 是否有正确的覆铜网络和填充。"
+      }
+    ],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false,
+    "links": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true,
+        "mark": "GND"
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true,
+        "mark": "3V3"
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SCL"
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SDA"
+      }
+    ],
+    "liveCheck": true,
+    "physicalOrderTested": false,
+    "reason": "POUR_HOLD",
+    "headline": "覆铜还需要复核",
+    "next": "已有覆铜边框，但没有可用填充。请重建覆铜再查。",
+    "version": "1.5.0",
+    "exercise": 4,
+    "exercisePassed": false,
+    "trainingOnly": true,
+    "document": "b78f222860471a2b2076507b70dae11267993aed3476b799e4078d3e760f0ba9",
+    "target": "3V3",
+    "focus": "J1"
+  },
+  "imageSHA256": "41f3af07a74e810c8d105ee437eb6f4bbdf502bc2ff77affecd467706f491967"
+}
