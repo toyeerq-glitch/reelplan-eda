@@ -58,6 +58,7 @@ def verify_sources():
         ROOT / "edge/acceptance/same-question/README.md",
         ROOT / "edge/acceptance/before_guard/README.md",
         ROOT / "docs/media/edgedesk.md",
+        ROOT / "docs/reelplan-history.md",
     ):
         doc = text(path)
         if path.parent == ROOT or path.parent == ROOT / "edge":
@@ -70,6 +71,10 @@ def verify_sources():
                 target.is_relative_to(ROOT) and target.exists(),
                 f"{path.name} 本地链接无效 {link}",
             )
+    subprocess.run(
+        [sys.executable, "-B", "-X", "utf8", "tools/site_lessons.py", "--check"],
+        cwd=ROOT, check=True,
+    )
     for line in text(ROOT / "docs/media/edgedesk.sha256").splitlines():
         expected, file = line.split("  ", 1)
         need(

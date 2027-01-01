@@ -34,7 +34,7 @@
 
 工具生态赛道 · #嘉立创EDA AI生态热身赛 · 2026 年 12 月 28 日 · v1.0.0 · [核心提交 ff7c0a7](https://github.com/toyeerq-glitch/reelplan-eda/commit/ff7c0a7903760cbd9696b0e95d645cdac8e618a2)
 
-[立项目标](goals.md) · [开发前验收基线](baseline.md) · [演示与复验](https://toyeerq-glitch.github.io/reelplan-eda/) · [模型记录](models.md)
+[立项目标](goals.md) · [开发前验收基线](baseline.md) · [演示与复验](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html) · [模型记录](models.md)
 
 **自测结论**　G1–G4 在下列输入与约束下均达到预期。两份自绘工程的 BOM 和贴片坐标由嘉立创 EDA 专业版实际导出。批量、机台、盘码和扫码记录均为模拟输入。其余案例为手工构造或程序生成，未在产线上测量工时、费用或良率。
 
@@ -42,11 +42,11 @@
 
 | 目标 | 实操片段 | 直接体验 |
 |---|---|---|
-| G1 | [00:11 两份工程与 CLI 导出](https://toyeerq-glitch.github.io/reelplan-eda/?t=11) · [01:21 单改 R1](https://toyeerq-glitch.github.io/reelplan-eda/?t=81) | [改料后重新排程](https://toyeerq-glitch.github.io/reelplan-eda/demo/changed.html) |
-| G2 | [00:46 预装盘复用](https://toyeerq-glitch.github.io/reelplan-eda/?t=46) · [01:33 四单](https://toyeerq-glitch.github.io/reelplan-eda/?t=93) · [01:47 同序少装一盘](https://toyeerq-glitch.github.io/reelplan-eda/?t=107) | [宽盘](https://toyeerq-glitch.github.io/reelplan-eda/demo/gap.html) · [锁中槽](https://toyeerq-glitch.github.io/reelplan-eda/demo/middle.html) · [锁边槽](https://toyeerq-glitch.github.io/reelplan-eda/demo/edge.html) |
-| G3 | [01:01 盘码回查](https://toyeerq-glitch.github.io/reelplan-eda/?t=61) · [02:21 交接复查](https://toyeerq-glitch.github.io/reelplan-eda/?t=141) | [双板](https://toyeerq-glitch.github.io/reelplan-eda/demo/boards.html) · [四工单](https://toyeerq-glitch.github.io/reelplan-eda/demo/four.html) |
-| G4 | [02:35 独立回放与删项反例](https://toyeerq-glitch.github.io/reelplan-eda/?t=155) | [命令和输出](../evidence/terminal.json#L763-L788) |
-| 可选 | [02:56 手册建议的采纳与拒绝](https://toyeerq-glitch.github.io/reelplan-eda/?t=176) | [三次查询实录](../evidence/guide.json) |
+| G1 | [00:11 两份工程与 CLI 导出](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html?t=11) · [01:21 单改 R1](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html?t=81) | [改料后重新排程](https://toyeerq-glitch.github.io/reelplan-eda/demo/changed.html) |
+| G2 | [00:46 预装盘复用](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html?t=46) · [01:33 四单](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html?t=93) · [01:47 同序少装一盘](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html?t=107) | [宽盘](https://toyeerq-glitch.github.io/reelplan-eda/demo/gap.html) · [锁中槽](https://toyeerq-glitch.github.io/reelplan-eda/demo/middle.html) · [锁边槽](https://toyeerq-glitch.github.io/reelplan-eda/demo/edge.html) |
+| G3 | [01:01 盘码回查](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html?t=61) · [02:21 交接复查](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html?t=141) | [双板](https://toyeerq-glitch.github.io/reelplan-eda/demo/boards.html) · [四工单](https://toyeerq-glitch.github.io/reelplan-eda/demo/four.html) |
+| G4 | [02:35 独立回放与删项反例](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html?t=155) | [命令和输出](../evidence/terminal.json#L763-L788) |
+| 可选 | [02:56 手册建议的采纳与拒绝](https://toyeerq-glitch.github.io/reelplan-eda/reelplan.html?t=176) | [三次查询实录](../evidence/guide.json) |
 
 ## 快速复验
 

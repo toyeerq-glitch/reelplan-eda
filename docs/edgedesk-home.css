@@ -1,0 +1,95 @@
+*{box-sizing:border-box}
+:root{--base:#080f15;--box:#0e1922;--line:#263743;--text:#f1f8f9;--sub:#a9bdc9;--mint:#75e4c7;--dim:#8ea5b3;--amber:#ffc285;color-scheme:dark}
+body{margin:0;font:16px/1.75 system-ui,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--text);background:var(--base)}
+a{color:inherit;text-decoration:none}
+a:hover{color:var(--mint)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
+img{display:block;max-width:100%;height:auto}
+figure,h1,h2,h3,dl,dd,p{margin:0}
+.frame{width:min(1180px,91%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,nav,.brand,.actions,.section-title,figcaption,.footlinks,footer,footer div{display:flex;align-items:center;gap:20px}
+.bar,figcaption,.section-title,footer{justify-content:space-between}
+.bar{min-height:78px}
+.brand{font-weight:690;font-size:23px;letter-spacing:-.7px;gap:10px}
+.brand svg,.more,.lessons b,figcaption a{color:var(--mint)}
+nav,footer{color:var(--sub);font-size:14px}
+nav{gap:34px}
+nav .git{color:var(--text);font-weight:600}
+.hero{display:grid;grid-template-columns:43fr 57fr;gap:12px;align-items:center;padding:clamp(46px,5.6vw,78px) 0}
+.intro{z-index:1}
+.eyebrow,.lessons span{font-size:14px;letter-spacing:.06em;color:var(--mint);font-weight:600}
+.light{display:inline-block;margin:0 10px 2px 0;width:7px;height:7px;border-radius:50%;background:currentColor}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.04em;line-height:1.25}
+h1{font-size:clamp(44px,5.5vw,75px);margin:18px 0 20px}
+h1 span{color:var(--mint)}
+.intro p{font-size:clamp(16px,1.37vw,19px);max-width:23em;line-height:1.85;color:#c6d7dd}
+.actions{gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+.button{display:inline-flex;align-items:center;gap:14px;padding:12px 20px;background:#101e29;border-radius:9px;border:1px solid #364a5a;color:var(--text);font-size:15px;font-weight:600}
+.button:hover{border-color:var(--mint)}
+.primary{background:var(--mint);color:#06251f;border-color:transparent}
+.primary:hover{color:#061d19;background:#a3f1dd}
+small{display:block;color:var(--dim);font-size:13px}
+figure{overflow:hidden;border-radius:16px;background:#0d171f;border:1px solid #22313e}
+figcaption{font-size:13px;color:var(--sub);padding:13px 20px;flex-wrap:wrap;gap:6px 12px}
+figure a{display:block}
+.band{padding:56px 0 62px;border-top:1px solid var(--line)}
+h2{font-size:clamp(27px,3vw,40px);margin:12px 0 0}
+.more{font-size:14px;font-weight:550}
+.more:hover,figcaption a:hover,.lessons a:hover b{text-decoration:underline;text-underline-offset:4px}
+.lead,.lessons p{color:var(--sub);margin-top:14px}
+.section-title{align-items:end;flex-wrap:wrap;gap:10px}
+.lessons,.proof,.gallery{display:grid;gap:20px;margin-top:28px}
+.lessons{grid-template-columns:repeat(3,1fr)}
+.lessons a{background:var(--box);padding:25px;display:flex;flex-direction:column;align-items:flex-start;border:1px solid var(--line);border-radius:14px}
+.lessons a:hover{border-color:#508d87;background:#0f2029}
+.lessons span{font:14px/1.7 Consolas,"Microsoft YaHei",monospace}
+.lessons h3{font-size:23px;margin-top:20px;letter-spacing:-.015em}
+.lessons p{font-size:15px;margin:10px 0 26px}
+.lessons b{font-size:14px;font-weight:500;margin-top:auto}
+.proof{grid-template-columns:1.06fr 1fr;align-items:center;gap:5%;margin-bottom:18px}
+.proof-copy{min-width:0}
+.switcher{display:grid;grid-template-columns:repeat(4,1fr);border-radius:10px;padding:4px;background:#0e1a23;border:1px solid var(--line);gap:3px}
+button{font:inherit;font-size:14px;background:transparent;border:0;color:var(--sub);cursor:pointer;padding:10px 3px;border-radius:7px}
+button:hover{background:#1b303c;color:white}
+button[aria-pressed="true"]{background:#204741;color:#a2ffe2;font-weight:600}
+dl{display:grid;grid-template-columns:.7fr .9fr 1.12fr 1.35fr;gap:12px;margin:28px 0;padding:0 0 25px;border-bottom:1px solid var(--line)}
+dt{font-size:13px;color:var(--sub)}
+dd{font:600 clamp(21px,2.15vw,31px)/1.35 Consolas,monospace;margin-top:4px;white-space:nowrap}
+#layers,.code{color:var(--amber)}
+.proof-copy[data-ok=true] #layers,.proof-copy[data-ok=true] .code{color:var(--mint)}
+.code{font:15px/1.5 Consolas,monospace}
+#finding{font-size:18px;min-height:3.6em;margin:8px 0 18px}
+.proof-img{max-width:480px;justify-self:center}
+.proof-img img{width:100%;aspect-ratio:737/608;object-fit:contain;background:#151d20}
+.gallery{grid-template-columns:1fr 1fr;margin-bottom:18px}
+.start ol{padding:0;list-style-position:inside;color:#d7e3e9}
+.start li{margin:5px 0}
+.start li::marker{color:var(--mint);font-weight:600}
+footer{padding:26px 0 36px;border-top:1px solid var(--line);gap:14px;flex-wrap:wrap}
+footer div{flex-wrap:wrap;gap:10px 20px}
+@media(max-width:1030px){
+ .hero{grid-template-columns:1fr 1.25fr;gap:23px}.button{padding:11px 15px;gap:7px}.actions{gap:8px}
+ .proof{gap:3%}.lessons a{padding:19px}figcaption{padding:10px 14px}
+}
+@media(max-width:840px){
+ .hero,.proof{grid-template-columns:1fr;gap:24px}
+ .intro p{max-width:32em}.hero{padding:35px 0 42px}
+ h1{font-size:clamp(42px,8vw,60px);margin:12px 0 14px}
+ .proof-img{justify-self:start;width:100%}.lessons{grid-template-columns:1fr}.lessons p{margin-bottom:12px}
+ .lessons h3{margin-top:7px}.band{padding:38px 0 44px}
+ .lessons,.proof,.gallery{margin-top:20px}.lessons,.gallery{gap:12px}
+ .bar{min-height:68px}nav{gap:18px}.start li{line-height:1.8}.brand{font-size:20px}
+}
+@media(max-width:600px){
+ .gallery{grid-template-columns:1fr}nav{gap:14px;font-size:13px}
+ nav a:first-child{display:none}.brand svg{width:29px;height:29px}.brand{gap:6px}
+ .bar{gap:8px;min-height:61px}.actions{margin-top:21px}
+ .button{font-size:14px;padding:10px 12px;gap:7px}
+ figcaption{font-size:12px}.switcher button{font-size:13px}dl{gap:10px;grid-template-columns:1fr 1fr;margin:18px 0;padding:0 0 17px}
+ dd{font-size:24px}#finding{font-size:16px;min-height:0}.eyebrow{font-size:13px}.lead{font-size:15px}
+}
+@media(max-width:380px){
+ .actions .button{font-size:13px;padding:10px 8px}
+ .switcher{grid-template-columns:1fr 1fr}nav{gap:8px}nav .git{font-size:12px}
+}

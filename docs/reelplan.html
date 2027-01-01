@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#09232d">
+  <title>换线尺 ReelPlan · 多板混产换线排程与错料追溯｜项目演示视频</title>
+  <meta name="description" content="#嘉立创EDA AI生态热身赛 工具生态赛道。用两份自绘工程演示排程、错料追溯、改料与独立回放，附可操作的换线单。">
+  <meta property="og:title" content="换线尺 ReelPlan · 工单顺序相同，为什么能少装一盘？">
+  <meta property="og:description" content="#嘉立创EDA AI生态热身赛 · 项目演示视频与六份交互报告">
+  <meta property="og:image" content="https://toyeerq-glitch.github.io/reelplan-eda/media/poster.jpg">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="show.css">
+  <script src="chapters.js" defer></script>
+  <script src="show.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="reelplan.html"><img src="mark.svg" width="36" height="36" alt="">换线尺 <span>ReelPlan</span></a>
+    <nav aria-label="项目资料">
+      <a href="./">EdgeDesk 首页</a>
+      <a href="#reports">案例报告</a>
+      <a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/acceptance.md">验收表</a>
+      <a class="repo" href="https://github.com/toyeerq-glitch/reelplan-eda">GitHub <span aria-hidden="true">↗</span></a>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="newline" aria-label="新增工程核对台">
+    <div><b>工程核对台 1.1</b><span>坐标没动，R1 换了料。旧单第 3 槽还能沿用吗？</span></div>
+    <div><a href="edgedesk/Gull.html">海鸥信息屏</a><a href="edgedesk/">EdgeDesk 自检</a><a href="desk/video.html">1.1 视频</a><a href="desk/try.html">改板数试算</a><a class="launch" href="desk/index.html">打开核对台 →</a></div>
+  </div>
+  <section class="screening" aria-labelledby="headline">
+    <div class="lead">
+      <div>
+        <p class="eyebrow">工具生态赛道 <span>／</span> 原参赛演示 · v1.0</p>
+        <h1 id="headline">多板混产换线排程与错料追溯</h1>
+      </div>
+      <a class="tag" href="https://oshwhub.com/activities/ai-hardware-tool-ecosystem">#嘉立创EDA AI生态热身赛</a>
+    </div>
+    <div class="theater">
+      <div class="movie">
+        <video id="film" aria-label="换线尺项目演示，普通话配音，内嵌中文字幕" controls playsinline preload="metadata" poster="media/poster.jpg" src="media/demo.mp4">
+          请<a href="media/demo.mp4">下载 MP4</a>观看本片。
+        </video>
+        <div class="caption"><span>03:22.6　·　1080p　·　中文字幕</span>
+          <div><a href="media/demo.mp4" download="ReelPlan-v1.0.0.mp4">下载视频</a>
+          <a href="media/demo.vtt" download>字幕</a></div>
+        </div>
+        <p id="playback" role="status" hidden>浏览器暂时无法播放。可下载上方 MP4，或在<a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/media/demo.mp4">仓库中获取原片</a>。</p>
+      </div>
+      <aside aria-label="视频章节">
+        <h2>章节<span>选择片段播放</span></h2>
+        <ol id="chapters">
+          <li><button type="button" data-time="0"><time datetime="PT0S">00:00</time>换线尺解决什么问题</button></li>
+          <li><button type="button" data-time="11"><time datetime="PT11S">00:11</time>从两份 EDA 工程导出</button></li>
+          <li><button type="button" data-time="46"><time datetime="PT46S">00:46</time>先用机台预装的料</button></li>
+          <li><button type="button" data-time="61"><time datetime="PT61S">01:01</time>同封装错料，查到位号</button></li>
+          <li><button type="button" data-time="81"><time datetime="PT81S">01:21</time>改掉 R1 的原料号</button></li>
+          <li><button type="button" data-time="93"><time datetime="PT93S">01:33</time>四工单与 24 种顺序</button></li>
+          <li><button type="button" data-time="107"><time datetime="PT107S">01:47</time>同序为什么能少装一盘</button></li>
+          <li><button type="button" data-time="128"><time datetime="PT128S">02:08</time>锁中槽与锁边槽</button></li>
+          <li><button type="button" data-time="141"><time datetime="PT141S">02:21</time>复查通过能否交接</button></li>
+          <li><button type="button" data-time="155"><time datetime="PT155S">02:35</time>删掉装料动作再回放</button></li>
+          <li><button type="button" data-time="176"><time datetime="PT176S">02:56</time>模型建议与证据不符时</button></li>
+          <li><button type="button" data-time="193"><time datetime="PT193S">03:13</time>下载并运行五个案例</button></li>
+        </ol>
+        <noscript>可使用播放器的进度条跳转。</noscript>
+      </aside>
+    </div>
+    <p class="intro">小批量试制时，同一台贴片机要接连做几款板。换线尺从嘉立创 EDA 专业版读取 BOM 和贴片坐标，列出每单该留、该卸、该装的料盘。扫错一盘，可以按工单查回受影响的位号和原表行号。</p>
+  </section>
+
+  <section id="experiment" aria-labelledby="question">
+    <p class="eyebrow">槽位对照 <span>／</span> 三槽机 · 人工小例</p>
+    <h2 id="question">工单顺序相同，为什么能少装一盘？</h2>
+    <p>两种方案都按 P → S → R → Q 生产。先看 P 单的 D 在哪里，再切到 S 单。新来的宽盘 W 需要两个相邻的空槽。</p>
+    <div id="switch" role="group" aria-label="对照工单完成后的槽位">
+      <button type="button" data-step="0" aria-pressed="true">第一单 P</button>
+      <button type="button" data-step="1" aria-pressed="false">下一单 S</button>
+    </div>
+    <div id="banks" aria-live="polite"></div>
+    <noscript>多起点贪心先把 D 放在槽 2，换到 S 时要挪到槽 1。联合排程先把 D 放在槽 3，直接把 W 装在前两槽。</noscript>
+    <a href="demo/gap.html" class="more">对照四步动作和独立穷举 <span aria-hidden="true">→</span></a>
+  </section>
+
+  <section id="reports" aria-labelledby="report-heading">
+    <p class="eyebrow">六份交互报告 <span>／</span> 原始输出</p>
+    <h2 id="report-heading">自己查一次换线单</h2>
+    <p>选一份报告，点击策略和工单。要定位错误，请在“上料复核”中选择历史轮次，再点位号。</p>
+    <div class="cases">
+      <a href="demo/boards.html"><small>01　工程导出</small><strong>双板混产</strong>先做探头板，4 次装入降至 3 次。查 I-01 如何定位 R1、R2。</a>
+      <a href="demo/changed.html"><small>02　改料复验</small><strong>同阻值，新料号</strong>仅改指示灯板 R1，坐标不变。四槽放不下五种物料。</a>
+      <a href="demo/four.html"><small>03　交接复查</small><strong>四工单，四轮扫码</strong>装入 7 次降至 5 次。Q 纠正后，另外三单仍未扫码。</a>
+      <a href="demo/gap.html"><small>04　宽盘对照</small><strong>首批给宽盘留位</strong>两种策略同序，分别装入 6 次和 5 次。核对槽位变化。</a>
+      <a href="demo/middle.html"><small>05　锁中槽</small><strong>两头空，宽盘放不下</strong>槽 2 锁定。两个空槽不连续，查看无解依据。</a>
+      <a href="demo/edge.html"><small>06　锁边槽</small><strong>移到边槽再锁定</strong>换成预锁槽 1 的初态，W 占槽 2 和 3，只计一次装入。</a>
+    </div>
+  </section>
+
+  <section id="run" aria-labelledby="verify">
+    <p class="eyebrow">离线复验 <span>／</span> 多板换线</p>
+    <h2 id="verify">从源码生成报告</h2>
+    <p><a href="https://github.com/toyeerq-glitch/reelplan-eda/archive/refs/heads/main.zip">下载当前源码</a>或<a href="https://github.com/toyeerq-glitch/reelplan-eda/releases/tag/v1.0.0">查看原交件 v1.0.0</a>。解压后，在仓库根目录用 Python 3.10 或更新版本执行。演示只用标准库，包含五个案例和删去装料动作的反例。再次运行请换一个新目录。</p>
+    <div class="command"><code id="cmd">python -X utf8 tools/walkthrough.py --out out/demo</code><button id="copy" type="button">复制命令</button></div>
+    <p><a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/eda.md">重新导出与改料</a>　<a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/acceptance.md">目标验收表</a>　<a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/docs/models.md">模型实测</a>　<a href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/skills/reelplan">复核 Skill</a></p>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>两份 PCB 工程为自绘样例。批量、机台和扫码记录为模拟输入。装入次数包含首批，原位保留计零次，移槽计一次，卸下另计。请另行核对实物与余量，工具不控制设备。</p>
+    <p>视频用实跑日志和报告操作画面剪辑，等待时间已压缩。普通话配音由 Kokoro v1.1 zh 合成。</p>
+    <p>换线尺 ReelPlan　·　<a href="https://github.com/toyeerq-glitch/reelplan-eda">源码与中文说明</a>　·　<a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/LICENSE">MIT</a></p>
+  </div>
+</footer>
+</body>
+</html>
