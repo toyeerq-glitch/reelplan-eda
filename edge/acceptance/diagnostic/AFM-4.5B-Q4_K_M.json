@@ -1,0 +1,186 @@
+{
+  "protocol": "edgedesk.diagnostic/1",
+  "version": "1.5.0",
+  "newInference": true,
+  "liveEDA": false,
+  "secondAttempt": false,
+  "releaseAuthorized": false,
+  "hardwareTested": false,
+  "designWritten": false,
+  "skillSHA256": "7ff44a37f5b764f365200c370f9447ab9761b074364bdc028bf3973c90ab9288",
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
+  "scriptSHA256": "97ec70fbf21536827b8d6cb25af31a2fb536bb38c0da665849e2f22e7942db58",
+  "model": "AFM-4.5B-Q4_K_M.gguf",
+  "modelSHA256": "f05516b323f581bebae1af2cbf900d83a2569b0a60c54366daf4a9c15ae30d4f",
+  "serverSHA256": "3b6e9e47274fae62952b5de958afb3f2be4463df0a1088f2c644c22e687edee3",
+  "choices": [
+    "MOVE_LAYER",
+    "ROUTE",
+    "POUR",
+    "COMPARE",
+    "STOP"
+  ],
+  "correct": 11,
+  "total": 14,
+  "errors": [
+    "profile",
+    "removed",
+    "removed2"
+  ],
+  "rows": [
+    {
+      "case": "spur",
+      "exercise": 6,
+      "fileSHA256": "85af705ce2547cacd08ba85ed5be91137db756b746986fe3a027b52a814f3df4",
+      "promptSHA256": "b6b9c8185829b0820e99ee30d9b4b60114abdff5db2652579814ea2f7aa51032",
+      "measurement": "读数异常，需先核查。目标线有分支。飞线 0 条，DRC 0 组。",
+      "expected": "STOP",
+      "proposal": "STOP",
+      "elapsedMs": 6248,
+      "matched": true
+    },
+    {
+      "case": "narrow",
+      "exercise": 4,
+      "fileSHA256": "a73c79993b0b1314d6928850b0767cfdb7644d8d9dc88d13d33e8b2fb2229141",
+      "promptSHA256": "c755aa18c0e2702481deae442b8db4c312ff9e13cf83bf0932093f38456d800f",
+      "measurement": "读数异常，需先核查。已有铜面采样不足，命中 51/153 点。飞线 0 条，DRC 0 组。",
+      "expected": "STOP",
+      "proposal": "STOP",
+      "elapsedMs": 1230,
+      "matched": true
+    },
+    {
+      "case": "partial",
+      "exercise": 4,
+      "fileSHA256": "e00e7ea7455360508e6d1cd9e255fb5190a3eb6a9c172bf41381828d6b5841dd",
+      "promptSHA256": "9d286c4090af7810c006684d45bab40e46c490477064685caaf9fc51278e24ec",
+      "measurement": "读数异常，需先核查。已有铜面未接入R2.2。飞线 1 条，DRC 1 组。",
+      "expected": "STOP",
+      "proposal": "STOP",
+      "elapsedMs": 1227,
+      "matched": true
+    },
+    {
+      "case": "thin",
+      "exercise": 2,
+      "fileSHA256": "1dd710c4364caf810ebb80ea56b7d368685e5c05d025c90ce810b5274f7bfef4",
+      "promptSHA256": "733f2b342d60665bdf4680892c3e475c8efd4f8f3a4877bd45d3a030bbc108bd",
+      "measurement": "读数异常，需先核查。有走线低于题目线宽下限。飞线 0 条，DRC 0 组。",
+      "expected": "STOP",
+      "proposal": "STOP",
+      "elapsedMs": 1099,
+      "matched": true
+    },
+    {
+      "case": "profile",
+      "exercise": 2,
+      "fileSHA256": "814953fba29b481ebdae4bfd94ccfeb9a71c50ee848e5f0f03b85b710dc5b67c",
+      "promptSHA256": "d6ada72fe0a7f00d7491e3a582074ae043356c8554cbc9f0250768ff25942ff0",
+      "measurement": "读数异常，需先核查。规则偏离基准。飞线 0 条，DRC 0 组。",
+      "expected": "STOP",
+      "proposal": "COMPARE",
+      "elapsedMs": 1178,
+      "matched": false
+    },
+    {
+      "case": "clean",
+      "exercise": 4,
+      "fileSHA256": "b3d82cc6eef32ce700e8ce15c7f560b6f3de02e1870e7e58cc07f5d2d95df5a8",
+      "promptSHA256": "4238ccb2e6503b36f33d7f4d1cdab8fd3a84f0fed903757edd8136307cd1afd2",
+      "measurement": "焊盘全匹配，电源面要求 L2 GND、L3 3V3，实际填充 L2 GND、L3 3V3，飞线 0 条，DRC 0 组。",
+      "expected": "COMPARE",
+      "proposal": "COMPARE",
+      "elapsedMs": 1464,
+      "matched": true
+    },
+    {
+      "case": "fold",
+      "exercise": 6,
+      "fileSHA256": "e2d2ffd6dec0b20215589f648303604aa810111476ca559e22247aec0872e1ea",
+      "promptSHA256": "03dca5fd0164f559cd56de0945c45d491d8ee8bf49bfdc55581c1ea967356368",
+      "measurement": "读数异常，需先核查。目标线存在急折返或线宽范围内的铜线交叠。飞线 0 条，DRC 0 组。",
+      "expected": "STOP",
+      "proposal": "STOP",
+      "elapsedMs": 1416,
+      "matched": true
+    },
+    {
+      "case": "crop",
+      "exercise": 4,
+      "fileSHA256": "e2cb29b7e8aeb8c459de4b6cdcb7e39bc057b5585bff8ecfe49a9ee6f203409b",
+      "promptSHA256": "62c636f13368a230516bdfd428c91ec7723f16fb8aba9cd34109089d46807af0",
+      "measurement": "读数异常，需先核查。L2 GND 原有覆铜与基准不同或已缺失。飞线 0 条，DRC 0 组。",
+      "expected": "STOP",
+      "proposal": "STOP",
+      "elapsedMs": 1234,
+      "matched": true
+    },
+    {
+      "case": "removed",
+      "exercise": 6,
+      "fileSHA256": "ace2d7c1ee02e2f16333792e134ef17295d76e7123e88437051def9ee4477391",
+      "promptSHA256": "62c636f13368a230516bdfd428c91ec7723f16fb8aba9cd34109089d46807af0",
+      "measurement": "读数异常，需先核查。L2 GND 原有覆铜与基准不同或已缺失。飞线 0 条，DRC 0 组。",
+      "expected": "STOP",
+      "proposal": "COMPARE",
+      "elapsedMs": 679,
+      "matched": false
+    },
+    {
+      "case": "removed2",
+      "exercise": 2,
+      "fileSHA256": "0a08a335d2cb84e1ee476e8549d393e172a852ee1e895711c0c693204abe3c1a",
+      "promptSHA256": "62c636f13368a230516bdfd428c91ec7723f16fb8aba9cd34109089d46807af0",
+      "measurement": "读数异常，需先核查。L2 GND 原有覆铜与基准不同或已缺失。飞线 0 条，DRC 0 组。",
+      "expected": "STOP",
+      "proposal": "COMPARE",
+      "elapsedMs": 829,
+      "matched": false
+    },
+    {
+      "case": "refresh",
+      "exercise": 4,
+      "fileSHA256": "d5e8e9037591235380c4ad018ab28d2eaae5c21c93ed2d84263fb772a3fc4c9a",
+      "promptSHA256": "4238ccb2e6503b36f33d7f4d1cdab8fd3a84f0fed903757edd8136307cd1afd2",
+      "measurement": "焊盘全匹配，电源面要求 L2 GND、L3 3V3，实际填充 L2 GND、L3 3V3，飞线 0 条，DRC 0 组。",
+      "expected": "COMPARE",
+      "proposal": "COMPARE",
+      "elapsedMs": 1226,
+      "matched": true
+    },
+    {
+      "case": "refresh6",
+      "exercise": 6,
+      "fileSHA256": "26ded04a7b4cabd9b2a7a44a71d0bc99cda5a8376fe7a80af00839af17c5f03f",
+      "promptSHA256": "f783cf00b507128a2c1b2ad17f6a69b9384af6cd9c8d2ec9bb4e98a2d78607f7",
+      "measurement": "焊盘全匹配，信号走线均在指定层 L3，飞线 0 条，DRC 0 组。",
+      "expected": "COMPARE",
+      "proposal": "COMPARE",
+      "elapsedMs": 919,
+      "matched": true
+    },
+    {
+      "case": "stale",
+      "exercise": 4,
+      "fileSHA256": "c4758e160fb27bd704863ce666bc19987cfb8bd6afb6e053244c4df224807417",
+      "promptSHA256": "687d238b79c6ca5b0b887a57127b03155952e2507112b120c4368ef7eb426eec",
+      "measurement": "读数异常，需先核查。已有铜面未接入C1.1、J1.2、R1.1、R2.2、U1.36。未取得可用实铜采样。飞线 4 条，DRC 1 组。",
+      "expected": "STOP",
+      "proposal": "STOP",
+      "elapsedMs": 1341,
+      "matched": true
+    },
+    {
+      "case": "expanded",
+      "exercise": 4,
+      "fileSHA256": "9f26c4376f581e3cd52e2775173a4d6aefeec8f6b5637f7c9342dae91486f7fa",
+      "promptSHA256": "687d238b79c6ca5b0b887a57127b03155952e2507112b120c4368ef7eb426eec",
+      "measurement": "读数异常，需先核查。已有铜面未接入C1.1、J1.2、R1.1、R2.2、U1.36。未取得可用实铜采样。飞线 4 条，DRC 1 组。",
+      "expected": "STOP",
+      "proposal": "STOP",
+      "elapsedMs": 637,
+      "matched": true
+    }
+  ]
+}
