@@ -1,18 +1,30 @@
 // Artwork is drawn in a 320 × 240 design space. Preview uses 3× supersampling.
 // The actual panel receives RGB565 at its own resolution, with no OS font dependency.
 import { balance, hours, hm, nextAlarm, due, reminders, compact, stamp } from '../src/desk.js';
+import { harbor } from './harbor.js';
+import { chosenLight, otherModels, percentText } from '../src/desk-look.js';
 import { encode565, decode565 } from '../src/quantize.js';
 const clamp = (v) => Math.max(0, Math.min(1, v));
 const tau = Math.PI * 2;
 const family =
   '"Segoe UI Variable Display","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif';
 
-export function colorDesk(s, page, now, name, theme = 'coast') {
+export function colorDesk(s, page, now, name, theme = 'coast', choice = 'auto') {
   const bright = theme === 'porcelain';
+  const phase = theme === 'harbor' ? chosenLight(new Date(now).getHours(), choice) : theme;
+  const warm = ['dawn', 'sunset'].includes(phase);
   const [light, navy, soft, mint] = bright
     ? ['#10283e', '#f6f5f1', '#476172', '#006e67']
-    : ['#f7fafc', '#0b1320', '#acbfcd', '#63e7cc'];
-  const sky = bright ? ['#067469', '#b74b19', '#2e6499'] : ['#59e7ce', '#ffbe78', '#80bdff'];
+    : warm
+      ? ['#fff9ee', '#21182f', '#d9bdd0', '#ffcd9a']
+      : ['night', 'dark'].includes(phase)
+        ? ['#f6faff', '#081326', '#adc2df', '#8aeadf']
+        : ['#f7fafc', '#082335', '#b2cfdf', '#76efcf'];
+  const sky = bright
+    ? ['#067469', '#aa4219', '#2e6499']
+    : warm
+      ? ['#ffca86', '#ffa8be', '#93ceff']
+      : ['#59e7ce', '#ffbe78', '#80bdff'];
   const canvas = document.createElement('canvas');
   canvas.width = 960;
   canvas.height = 720;
@@ -238,7 +250,9 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
       b
         ? b.over
           ? '超出 ' + compact(b.over) + (m.unit === 'tokens' ? ' Tkn' : m.unit)
-          : '预算剩余 ' + b.percent + '%'
+          : b.remaining
+            ? '预算剩余 ' + percentText(b)
+            : '预算已用完'
         : '预算未设置',
       189,
       177,
@@ -372,6 +386,11 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
       caption(time[i], x, 75, 79, 500, '#f6fbff', 'center', 46);
     ball(114.5, 64, 4.4, accent);
     ball(114.5, 91, 4.4, accent);
+    seaStatus(accent, ice, smoke, 0);
+  }
+  function seaStatus(accent, ice, smoke, dy) {
+    g.save();
+    g.translate(0, dy);
     const alarm = nextDue();
     ball(21, 150, 3.4, s.running ? accent : smoke);
     caption(s.running ? '工作中' : '已暂停', 31, 150, 13, 540, ice);
@@ -390,7 +409,7 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
         86
       );
     } else caption('提醒已关闭', 302, 150, 12, 490, smoke, 'right');
-    line(18, 171, 302, 171, 1, '#24364a');
+    line(18, 171, 302, 171, 1, '#afdbed35');
     const m = s.models[s.selected],
       b = balance(m);
     const ink = b && b.consumed >= 0.85 ? '#ffc58e' : accent;
@@ -407,8 +426,165 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
     caption(value, 302, 190, 14, 600, b ? ink : smoke, 'right', 129);
     box(18, 207, 284, 4, 2, '#263b4c');
     if (b?.remaining) box(18, 207, Math.max(3, 284 * (1 - b.consumed)), 4, 2, ink);
+    g.restore();
   }
 
+  // Group budgets by model. Different units are never added or normalized
+  // against one another. The secondary bars refer to each model's own limit.
+  function budgetView() {
+    const model = s.models[s.selected];
+    const b = balance(model);
+    const secondary = otherModels(s);
+    const warmInk = bright ? '#ad3e1b' : warm ? '#ffc080' : '#ffb489';
+    const track = bright ? '#d3dedc' : warm ? '#493449' : '#284356';
+    const accent = (quota) => (quota && quota.consumed >= 0.85 ? warmInk : mint);
+    const hue = accent(b);
+    const short = (m, n) =>
+      Array.from(m.name).length > n
+        ? Array.from(m.name)
+            .slice(0, n - 1)
+            .join('') + '…'
+        : m.name;
+    const fullValue = (amount, m) =>
+      compact(amount) + (m.unit === 'tokens' ? ' tokens' : ' ' + m.unit);
+    const stampLine = (model) => stamp(model.updated) + ' 录入';
+    radial(24, -26, 259, hue + '23');
+    emblem('layers', 25, 24, 0.8, hue);
+    caption(short(model, 15), 43, 24, 16, 610, light, 'left', 176);
+    caption(s.selected + 1 + ' / ' + s.models.length, 301, 24, 13, 510, soft, 'right');
+    const unit = model.unit === '元' ? '元' : model.unit;
+    const other = secondary.length > 0;
+    if (b) {
+      caption(
+        (b.over ? '超出预算' : b.remaining ? '剩余预算' : '预算用完') + '（' + unit + '）',
+        19,
+        56,
+        13,
+        520,
+        soft,
+        'left',
+        171
+      );
+      caption(compact(b.over || b.remaining), 17, 90, 44, 580, light, 'left', 171);
+      caption(
+        '已用 ' + compact(model.used) + ' / ' + compact(model.limit),
+        19,
+        123,
+        13,
+        500,
+        soft,
+        'left',
+        169
+      );
+      const [x, y, r] = [249, 89, 43];
+      const origin = 0.375,
+        sweep = 0.75;
+      arc(x, y, r, 8, sweep, track, origin);
+      // Finite zero means a genuinely empty arc. A tiny positive amount gets a mark.
+      if (b.remaining) arc(x, y, r, 8, Math.max(0.001, sweep * (1 - b.consumed)), hue, origin);
+      for (let i = 0; i <= 16; i++) {
+        const a = tau * (origin + (sweep * i) / 16);
+        const q = i % 4 === 0 ? 11 : 9;
+        line(
+          x + Math.cos(a) * (r + 7),
+          y + Math.sin(a) * (r + 7),
+          x + Math.cos(a) * (r + q),
+          y + Math.sin(a) * (r + q),
+          i % 4 === 0 ? 1.25 : 0.86,
+          soft + 'c7'
+        );
+      }
+      caption(percentText(b), x, y - 2, 22, 625, b.consumed >= 0.85 ? hue : light, 'center', 67);
+      caption(
+        b.over ? '预算' : b.remaining ? '剩余' : '预算',
+        x,
+        y + 21,
+        12,
+        495,
+        soft,
+        'center',
+        59
+      );
+    } else {
+      emblem('layers', 250, 88, 2.45, hue);
+      caption('未设置预算', 18, 71, 23, 620, light);
+      caption('在电脑上录入总额和用量', 19, 106, 13, 480, soft);
+    }
+    line(19, 144, 301, 144, 1, track);
+    if (!other) {
+      caption(b ? stampLine(model) : '个人记录', 19, 166, 13, 540, light);
+      caption('只按个人预算计算，不读取账户余额', 19, 196, 13, 460, soft, 'left', 284);
+    } else {
+      secondary.forEach((index, i) => {
+        const m = s.models[index],
+          q = balance(m);
+        const y = secondary.length === 1 ? 169 : 160 + i * 31;
+        const tone = accent(q);
+        caption(short(m, 11), 19, y, 13, 560, light, 'left', 113);
+        const txt = q.over
+          ? '超出 ' + fullValue(q.over, m)
+          : q.remaining
+            ? '剩余 ' + fullValue(q.remaining, m)
+            : '已用完';
+        caption(txt, 301, y, 13, 550, q.consumed >= 0.85 ? tone : light, 'right', 157);
+        box(19, y + 11, 282, 3, 1.5, track);
+        if (q.remaining) box(19, y + 11, Math.max(3, 282 * (1 - q.consumed)), 3, 1.5, tone);
+      });
+      if (secondary.length === 1 && b) caption(stampLine(model), 19, 205, 12, 510, soft);
+    }
+  }
+  function restView() {
+    const track = bright ? '#d5e1dd' : warm ? '#49354a' : '#274156';
+    radial(4, -20, 260, mint + '19');
+    caption('今日工作', 18, 24, 14, 510, soft);
+    caption(hours(s.elapsed), 88, 24, 21, 610, light);
+    ball(247, 24, 3.3, s.running ? mint : soft);
+    caption(s.running ? '计时中' : '已暂停', 302, 24, 14, 560, s.running ? mint : soft, 'right');
+    line(18, 46, 302, 46, 1, track);
+    if (theme === 'harbor') {
+      const x = 77,
+        y = 134;
+      for (const [i, item] of reminders.entries()) {
+        const val = nextAlarm(s, i),
+          r = 56 - i * 14,
+          col = val === null ? soft : sky[i];
+        arc(x, y, r, 9, 1, track);
+        if (val)
+          arc(x, y, r, 9, clamp((s.timers[i].at - s.elapsed) / 60 / s.timers[i].minutes), col);
+        const cy = 83 + i * 50;
+        emblem(item.id, 161, cy, 0.91, col);
+        caption(item.label, 181, cy, 14, 550, light);
+        const txt = val === null ? '已关闭' : val === 0 ? '到时间' : val + ' 分钟';
+        caption(txt, 301, cy, 15, 590, val === null ? soft : col, 'right', 81);
+        if (i < 2) line(151, cy + 25, 302, cy + 25, 1, track);
+      }
+      const next = nextDue();
+      if (next) emblem(reminders[next.i].id, x, y, 1.06, sky[next.i]);
+      else emblem('clock', x, y, 1, soft);
+    } else {
+      for (const [i, item] of reminders.entries()) {
+        const val = nextAlarm(s, i),
+          x = 58 + i * 102;
+        const col = val === null ? soft : sky[i];
+        emblem(item.id, x, 70, 0.94, col);
+        arc(x, 134, 38.5, 6, 1, track);
+        if (val)
+          arc(x, 134, 38.5, 6, clamp((s.timers[i].at - s.elapsed) / 60 / s.timers[i].minutes), col);
+        caption(
+          val === null ? '关闭' : val === 0 ? '到点' : val,
+          x,
+          !val ? 134 : 126,
+          !val ? 17 : 28,
+          560,
+          light,
+          'center',
+          66
+        );
+        if (val) caption('分钟', x, 149, 12, 480, soft, 'center');
+        caption(item.label, x, 195, 15, 550, light, 'center');
+      }
+    }
+  }
   function nextDue() {
     return s.timers
       .map((_, i) => ({ i, mins: nextAlarm(s, i) }))
@@ -425,7 +601,16 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
   }
   const pending = due(s);
   fill(navy);
-  if (page === 'clock' && theme === 'night') nightWatch();
+  if (page === 'clock' && theme === 'harbor') {
+    const accent = harbor(
+      { g, fill, ball, line, shade, radial, gull, caption },
+      d,
+      hm(now),
+      Array.from(name).slice(0, 8).join(''),
+      choice
+    );
+    seaStatus(accent, '#f1fbff', '#b3cfdc', 5);
+  } else if (page === 'clock' && theme === 'night') nightWatch();
   else if (page === 'clock' && bright) timepiece();
   else if (page === 'clock') {
     horizon();
@@ -467,47 +652,7 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
       );
     }
   } else if (page === 'models') {
-    const m = s.models[s.selected],
-      b = balance(m);
-    const hue = b && b.consumed >= 0.85 ? (bright ? '#b3390d' : '#ffb07c') : mint;
-    radial(24, -26, 279, hue + '30');
-    emblem('layers', 29, 27, 0.78, hue);
-    caption(m.name, 48, 27, 17, 600, light, 'left', 177);
-    caption(s.selected + 1 + ' / ' + s.models.length, 299, 27, 14, 550, soft, 'right');
-    if (b) {
-      caption('自设预算 · ' + b.label, 21, 76, 13, 500, soft);
-      const number = compact(b.over || b.remaining);
-      caption(number, 19, 114, 46, 550, light, 'left', 152);
-      caption(
-        m.unit === '元' ? '人民币 · 元' : m.unit === 'tokens' ? 'Tokens' : '调用次数',
-        22,
-        149,
-        13,
-        450,
-        soft
-      );
-      const [x, y, r] = [241, 112, 50];
-      arc(x, y, r, 10, 1, bright ? '#d4deda' : '#2a3948');
-      arc(x, y, r, 10, clamp(1 - b.consumed), hue);
-      caption(b.over ? '已超' : b.percent + '%', x, y - 5, 23, 600, light, 'center');
-      caption(b.over ? '预算' : '剩余', x, y + 17, 11, 500, soft, 'center');
-      line(21, 177, 299, 177, 0.7, '#425365');
-      caption(
-        '已用 ' + compact(m.used) + ' / ' + compact(m.limit),
-        21,
-        199,
-        13,
-        500,
-        light,
-        'left',
-        156
-      );
-      caption(stamp(m.updated) + ' 录入', 299, 199, 11, 450, soft, 'right', 124);
-    } else {
-      emblem('layers', 160, 91, 1.58, mint);
-      caption('还没有预算', 160, 132, 22, 580, light, 'center');
-      caption('在电脑上录入总额和用量', 160, 164, 13, 400, soft, 'center');
-    }
+    budgetView();
   } else if (page === 'alert' && pending.length) {
     const { i, action, id } = pending[0],
       color = sky[i];
@@ -520,30 +665,7 @@ export function colorDesk(s, page, now, name, theme = 'coast') {
     caption('今日工作 ' + hours(s.elapsed), 160, 194, 15, 500, soft, 'center');
     return canvas;
   } else {
-    radial(145, 0, 190, bright ? '#c1dfd45c' : '#265e7542');
-    caption('今日工作', 20, 28, 14, 500, soft);
-    caption(hours(s.elapsed), 89, 28, 19, 600, light);
-    caption(s.running ? '计时中' : '已暂停', 299, 28, 13, 550, s.running ? mint : soft, 'right');
-    for (const [i, item] of reminders.entries()) {
-      const val = nextAlarm(s, i),
-        x = 58 + i * 102;
-      const col = val === null ? soft : sky[i];
-      emblem(item.id, x, 68, 0.96, col);
-      arc(x, 132, 38.5, 6, 1, bright ? '#d6dfdf' : '#263444');
-      if (val !== null)
-        arc(x, 132, 38.5, 6, clamp((s.timers[i].at - s.elapsed) / 60 / s.timers[i].minutes), col);
-      caption(
-        val === null ? '关闭' : val === 0 ? '到点' : val,
-        x,
-        val === null || !val ? 132 : 125,
-        val === null || !val ? 17 : 28,
-        550,
-        light,
-        'center'
-      );
-      if (val) caption('分钟', x, 148, 11, 480, soft, 'center');
-      caption(item.label, x, 195, 15, 550, light, 'center');
-    }
+    restView();
   }
   toolbar(page);
   return canvas;

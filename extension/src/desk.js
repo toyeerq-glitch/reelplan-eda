@@ -44,9 +44,7 @@ function whole(n, max) {
 }
 function money(n, unit) {
   if (unit !== '元') return whole(n, 1e12);
-  return (
-    typeof n === 'number' && n >= 0 && n <= 1e9 && Math.abs(n * 100 - Math.round(n * 100)) < 0.0001
-  );
+  return typeof n === 'number' && n >= 0 && n <= 1e9 && n === Math.round(n * 100) / 100;
 }
 function labelOkay(name) {
   return (
@@ -134,9 +132,9 @@ export function tick(s, now) {
   return 'running';
 }
 export function toggle(s, now) {
-  tick(s, now);
+  if (tick(s, now) === 'interrupted') return 'interrupted';
   s.running = !s.running;
-  s.last = now;
+  return s.running ? 'running' : 'idle';
 }
 export function interval(s, i, value) {
   need(whole(i, reminders.length - 1) && whole(value, 480), '间隔填 0 到 480 的整数分钟，0 关闭。');
@@ -190,11 +188,14 @@ export function use(s, i, value, now = Date.now()) {
 export function balance(m) {
   modelOkay(m);
   if (m.limit === null) return null;
-  const diff = m.unit === '元' ? Math.round((m.limit - m.used) * 100) / 100 : m.limit - m.used;
+  const scale = m.unit === '元' ? 100 : 1;
+  const maximum = Math.round(m.limit * scale);
+  const available = maximum - Math.round(m.used * scale);
+  const diff = available / scale;
   return {
     remaining: Math.max(0, diff),
     over: Math.max(0, -diff),
-    percent: Math.floor((100 * Math.max(0, diff)) / m.limit + 1e-9),
+    percent: Math.floor((100 * Math.max(0, available)) / maximum),
     consumed: Math.min(1, m.used / m.limit),
     label: diff < 0 ? '超出' : diff === 0 ? '用完' : '剩余',
   };
@@ -211,12 +212,25 @@ export function readBudget(s, raw, now = Date.now()) {
       data.models.length <= maxModels
   );
   const seen = new Set();
-  const copy = { models: s.models.slice(), selected: s.selected };
   for (const model of data.models) {
     fields(model, ['name', 'unit', 'limit', 'used']);
-    const { name, unit, limit, used } = model;
+    const { name } = model;
     need(labelOkay(name) && !seen.has(name.toLowerCase()), '模型名无效或重复。');
     seen.add(name.toLowerCase());
+  }
+  // Reclaim only as many unused placeholders as needed. Never discard a real budget.
+  const names = new Set([...seen, ...s.models.map((m) => m.name.toLowerCase())]);
+  let extra = names.size - maxModels;
+  const copy = { models: s.models.slice(), selected: s.selected };
+  for (let i = copy.models.length - 1; i >= 0 && extra > 0; i--) {
+    const m = copy.models[i];
+    if (m.limit === null && !seen.has(m.name.toLowerCase())) {
+      copy.models.splice(i, 1);
+      extra--;
+    }
+  }
+  need(extra <= 0, '合并后超过八个已设预算的模型，请先导出备份并整理已有记录。');
+  for (const { name, unit, limit, used } of data.models) {
     const idx = copy.models.findIndex((m) => m.name.toLowerCase() === name.toLowerCase());
     updateModel(copy, idx === -1 ? copy.models.length : idx, name, unit, limit, used, now);
   }

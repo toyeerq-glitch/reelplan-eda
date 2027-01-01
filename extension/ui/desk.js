@@ -21,6 +21,7 @@ import {
   balance,
   restore,
 } from '../src/desk.js';
+import { lightLabels, chosenLight, percentText } from '../src/desk-look.js';
 import { escape as escapeText } from './board.js';
 import { pixelURL } from './display.js';
 import { colorDesk, rgb565, panel565 } from './desk-color.js';
@@ -51,33 +52,49 @@ const number = (element) => {
   return Number(element.value);
 };
 let volatileState = null,
-  volatileTheme = null;
-const styles = ['coast', 'dawn', 'porcelain', 'night', 'mono'];
+  volatileTheme = null,
+  volatileLight = null;
+const styles = ['harbor', 'coast', 'dawn', 'porcelain', 'night', 'mono'];
 const lookKey = storageKey + '.look';
+const lightKey = storageKey + '.light';
+const lightOptions = Object.entries(lightLabels)
+  .map(([key, label]) => `<option value="${key}">${label}</option>`)
+  .join('');
 
 export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null } = {}) {
   const start = Date.now();
-  let theme = volatileTheme || 'coast';
+  let theme = volatileTheme || 'harbor';
+  let light = volatileLight || 'auto';
   let state = initial(start),
     remember = false,
     notice = '';
+  let saved = null;
   try {
-    const text = localStorage.getItem(storageKey);
-    const savedTheme = localStorage.getItem(lookKey);
-    if (!volatileTheme && text && styles.includes(savedTheme)) theme = savedTheme;
-    if (volatileState || text) {
-      state = restore(volatileState || JSON.parse(text), start);
-      remember = !!text;
-    }
+    saved = localStorage.getItem(storageKey);
   } catch {
-    notice = '无法使用之前的本地记录，本次从空白开始。';
+    notice = '此环境无法访问本机存档，设置仅在本页保留。';
   }
+  if (saved) {
+    try {
+      const restored = restore(JSON.parse(saved), start);
+      const savedTheme = localStorage.getItem(lookKey);
+      const savedLight = localStorage.getItem(lightKey);
+      if (!volatileLight && Object.hasOwn(lightLabels, savedLight)) light = savedLight;
+      if (!volatileTheme && styles.includes(savedTheme)) theme = savedTheme;
+      state = restored;
+      remember = true;
+    } catch {
+      notice = '之前的本机存档无效。重新勾选「仅在本机记住」可以覆盖它。';
+    }
+  }
+  if (volatileState) state = restore(volatileState, start);
   root.innerHTML = `<div class="gull">
   <div class="desk-top">
    <section class="display-card">
-    <div class="desk-row desk-lead"><span id="desk-kind">2.8″ · 320 × 240</span>
-    <div class="gull-looks" aria-label="选择主题与屏幕分辨率"><button id="desk-coast" aria-pressed="true">海湾</button><button id="desk-dawn" aria-pressed="false">日落</button><button id="desk-porcelain" aria-pressed="false">瓷白</button><button id="desk-night" aria-pressed="false">夜航</button><button id="desk-mono" aria-pressed="false">单色</button></div></div>
-    <div class="bezel" id="desk-glass"><div class="display-well"><img id="desk-frame" width="960" height="720" alt="屏幕预览"></div></div>
+    <div class="desk-row desk-lead">
+    <div class="gull-looks" aria-label="选择主题与屏幕分辨率"><button id="desk-harbor" aria-pressed="true" title="随电脑当地时间切换晨曦、白昼、晚霞和星夜">灯塔</button><button id="desk-coast" aria-pressed="false">海湾</button><button id="desk-dawn" aria-pressed="false">日落</button><button id="desk-porcelain" aria-pressed="false">瓷白</button><button id="desk-night" aria-pressed="false">夜航</button><button id="desk-mono" aria-pressed="false">单色</button></div></div>
+    <div class="desk-row glass-data"><span id="desk-kind">2.8″ · 320 × 240 SPI</span><label for="desk-light" class="desk-light">灯塔光线<select id="desk-light" aria-label="灯塔光线">${lightOptions}</select></label><span id="desk-dim-hint" hidden>点屏幕放大</span></div>
+    <button type="button" class="bezel" id="desk-glass" aria-haspopup="dialog" aria-label="放大查看海鸥屏幕"><span class="display-well"><img id="desk-frame" width="960" height="720" alt="屏幕预览"></span></button>
     <div id="desk-modes" class="gull-tabs">${modes.map(([k, t]) => btn(k, t)).join('')}</div>
     <div class="desk-row display-tools"><label><input id="desk-cycle" type="checkbox"> 每 12 秒轮播</label>${btn('pixels', '原屏像素', 'pixel-view')}${btn('connect', '连接信息屏', 'usb-connect')}</div>
    </section>
@@ -85,7 +102,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
     <section class="gull-card work-card">
      <div class="desk-row"><span class="desk-eyebrow" id="desk-date"></span>${btn('periods', '设置间隔', 'desk-link')}</div>
      <div class="desk-row time-row"><div class="work-clock" id="desk-work"></div>${btn('timer', '开始工作', 'desk-primary')}</div>
-     <div id="desk-reminders">${reminders.map((r, i) => `<div>${symbol(r.id)}<span>${r.label}</span><b id="desk-r${i}"></b></div>`).join('')}</div>
+     <div id="desk-reminders">${reminders.map((r, i) => `<button type="button" title="调整${r.label}间隔" id="desk-reminder${i}">${symbol(r.id)}<span>${r.label}</span><b id="desk-r${i}"></b><i><span id="desk-line${i}"></span></i></button>`).join('')}</div>
     </section>
     <section class="gull-card budget-card">
      <div class="desk-row"><b>我的模型预算</b>${btn('manage', '管理模型', 'desk-link')}</div>
@@ -100,6 +117,11 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
    <div class="desk-row">${btn('expand', '大屏查看', 'desk-link')}${btn('spi', '彩屏工程', 'desk-link')}${btn('load', '导入预算', 'desk-link')}<input id="desk-file" hidden type="file" accept=".json,application/json">${btn('export', '导出', 'desk-link')}${btn('tips', '使用说明', 'desk-link')}</div>
   </div></div>`;
   const $ = (key) => root.querySelector('#desk-' + key);
+  $('light').value = light;
+  $('light').onchange = () => {
+    light = $('light').value;
+    changed();
+  };
   const speak = (text) => {
     $('notice').textContent = text;
   };
@@ -136,6 +158,38 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
     '<button data-action="later" hidden>再等 5 分钟</button>' +
     '<button data-action="close" title="返回（Esc）" autofocus>返回</button></nav>';
   document.body.appendChild(theater);
+  const theaterScreen = theater.querySelector('img');
+  let touchStart = null,
+    swiped = false;
+  theaterScreen.addEventListener(
+    'touchstart',
+    (e) => {
+      touchStart = e.touches.length === 1 ? e.touches[0] : null;
+      swiped = false;
+    },
+    { passive: true }
+  );
+  theaterScreen.addEventListener(
+    'touchend',
+    (e) => {
+      if (!touchStart || e.touches.length) return;
+      const p = e.changedTouches[0],
+        dx = p.clientX - touchStart.clientX,
+        dy = p.clientY - touchStart.clientY;
+      touchStart = null;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+        swiped = true;
+        theaterKey(dx > 0 ? 'prev' : 'next');
+        setTimeout(() => {
+          swiped = false;
+        }, 430);
+      }
+    },
+    { passive: true }
+  );
+  theaterScreen.addEventListener('touchcancel', () => {
+    touchStart = null;
+  });
   const theaterButton = (key) => theater.querySelector('[data-action="' + key + '"]');
   function showFrame() {
     if (!theater.open) return;
@@ -175,7 +229,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
   theater.addEventListener('click', (e) => {
     const command = e.target.closest('button')?.dataset.action;
     if (command) theaterKey(command);
-    else if (e.target.tagName === 'IMG') theaterKey('next');
+    else if (e.target.tagName === 'IMG' && !swiped) theaterKey('next');
   });
   theater.addEventListener('keydown', (e) => {
     if (e.ctrlKey || e.altKey || e.metaKey) return;
@@ -211,10 +265,12 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
   function write() {
     volatileState = { ...state, running: false };
     volatileTheme = theme;
+    volatileLight = light;
     if (!remember) return;
     try {
       localStorage.setItem(storageKey, JSON.stringify(volatileState));
       localStorage.setItem(lookKey, theme);
+      localStorage.setItem(lightKey, light);
     } catch {
       remember = false;
       $('store').checked = false;
@@ -228,10 +284,13 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
     lastWrite = 0;
     refresh();
   }
-  function choose(p) {
+  function selectPage(p) {
     mode = p;
     lastAuto = Date.now();
     muting = true;
+  }
+  function choose(p) {
+    selectPage(p);
     lastPixels = '';
     lastWrite = 0;
     refresh();
@@ -255,8 +314,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
           number(q('#budget-limit')),
           number(q('#budget-used'))
         );
-        mode = 'models';
-        lastAuto = Date.now();
+        selectPage('models');
         speak('已按你的记录更新。');
       }
     );
@@ -276,18 +334,25 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
   function drawBudget() {
     $('chooser').innerHTML =
       state.models
-        .map(
-          (m, i) =>
-            `<button aria-pressed="${i === state.selected}" data-midx="${i}">${escapeText(m.name)}</button>`
-        )
+        .map((m, i) => {
+          const b = balance(m);
+          const tip = b
+            ? b.remaining
+              ? '剩余 ' + percentText(b)
+              : b.over
+                ? '已超支'
+                : '已用完'
+            : '未设预算';
+          const percent = b ? Math.max(0, 100 * (1 - b.consumed)) : 0;
+          return `<button title="${escapeText(m.name + ' · ' + tip)}" aria-label="${escapeText(m.name + '，' + tip)}" aria-pressed="${i === state.selected}" data-midx="${i}"><span>${escapeText(m.name)}</span><small aria-hidden="true" class="${b && b.consumed >= 0.85 ? 'near-limit' : ''}"><i style="--pct:${percent}%"></i>${escapeText(tip)}</small></button>`;
+        })
         .join('') +
       (state.models.length < maxModels ? btn('add', symbol('more') + '<span>添加</span>') : '');
     if ($('add')) on('add', () => edit(state.models.length));
     for (const el of $('chooser').querySelectorAll('[data-midx]')) {
       el.onclick = () => {
         state.selected = Number(el.dataset.midx);
-        mode = 'models';
-        lastAuto = Date.now();
+        selectPage('models');
         changed();
       };
     }
@@ -296,8 +361,8 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
     const amount = b?.over || b?.remaining || 0;
     $('budget').innerHTML = b
       ? `<div class="desk-row quota-number ${b.over ? 'exceeded' : ''}"><span>${b.label} <b>${format(amount)}</b> ${m.unit}</span>${btn('add-use', '＋ 记用量', 'desk-outline')}</div>
-   <div class="budget-bar" role="meter" aria-label="预算剩余比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${b.percent}" aria-valuetext="${b.over ? '已超出预算' : '剩余 ' + b.percent + '%'}"><span style="width:${100 * (1 - b.consumed)}%"></span></div>
-   <div class="desk-row numbers"><span>已用 ${format(m.used)} / ${format(m.limit)} ${m.unit}</span><span>${stamp(m.updated)} 录入</span></div>`
+   <div class="budget-bar" role="meter" aria-label="预算剩余比例" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${b.percent}" aria-valuetext="${b.over ? '已超出预算' : b.remaining ? '剩余 ' + escapeText(percentText(b)) : '已用完'}"><span style="width:${100 * (1 - b.consumed)}%"></span></div>
+   <div class="desk-row numbers"><span>已用 ${format(m.used)} / ${format(m.limit)} ${m.unit}　·　${b.remaining ? '剩余 ' : ''}${escapeText(percentText(b))}</span><span>${stamp(m.updated)} 录入</span></div>`
       : `<div class="blank-quota"><b>还没有预算</b><span>按次、金额或 tokens 记录用量。</span>${btn('set', '设置预算', 'desk-outline')}</div>`;
     on('manage', () => edit(state.selected));
     if (b)
@@ -307,8 +372,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
           `<div class="desk-help">${escapeText(m.name)}　已用 ${format(m.used)} / ${format(m.limit)} ${m.unit}</div><label>本次新增（${m.unit}）<input type="number" step="any" min="0.01" required id="amount" value="${m.unit === '次' ? 1 : ''}"></label>`,
           () => {
             use(state, state.models.indexOf(m), number(q('#amount')));
-            mode = 'models';
-            lastAuto = Date.now();
+            selectPage('models');
           },
           '计入本次用量'
         );
@@ -370,24 +434,25 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
       });
     }
   }
+  const interruptedNotice = '时钟变化或长时间休眠，已暂停计时。';
+  function switchWork() {
+    if (toggle(state, Date.now()) === 'interrupted') speak(interruptedNotice);
+    changed();
+  }
   function controls(control) {
     if (ended || modal.open) return;
     if (control === 'PAGE')
       choose(modes[(modes.findIndex((x) => x[0] === mode) + 1) % modes.length][0]);
     if (control === 'MODEL') {
       state.selected = (state.selected + 1) % state.models.length;
-      mode = 'models';
-      lastAuto = Date.now();
+      selectPage('models');
       changed();
     }
     if (control === 'ACK' && due(state).length) {
       acknowledge(state, due(state)[0].i);
       changed();
     }
-    if (control === 'TOGGLE') {
-      toggle(state, Date.now());
-      changed();
-    }
+    if (control === 'TOGGLE') switchWork();
   }
   async function unplug(msg) {
     epoch++;
@@ -438,7 +503,13 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
   function refresh() {
     if (ended) return;
     const t = Date.now();
-    if (tick(state, t) === 'interrupted') speak('时钟变化或长时间休眠，已暂停计时。');
+    const oldDay = state.day;
+    const interrupted = tick(state, t) === 'interrupted';
+    if (interrupted) speak(interruptedNotice);
+    if (oldDay !== state.day || interrupted) write();
+    if (lastAuto > t) lastAuto = t;
+    if (lastSave > t) lastSave = t;
+    if (lastWrite > t) lastWrite = 0;
     if (t - lastSave > 12000 && state.running) {
       write();
       lastSave = t;
@@ -465,6 +536,9 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
         el = $('r' + i);
       el.textContent = v === null ? '已关闭' : v === 0 ? '到时间' : v + ' 分钟';
       el.classList.toggle('alarm', v === 0);
+      const span = state.timers[i];
+      $('line' + i).style.width =
+        100 * (v ? Math.min(1, (span.at - state.elapsed) / (60 * span.minutes)) : 0) + '%';
     }
     alerts();
     if (theater.open && !lastPixels) showFrame();
@@ -476,17 +550,24 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
       Math.floor(t / 60000),
       state.running,
       state.selected,
-      state.models[state.selected],
+      state.models,
+      light,
       state.timers.map((_, i) => nextAlarm(state, i)),
       hours(state.elapsed),
     ]);
     const redraw = id !== lastPixels;
     if (!redraw && (!link || t - lastWrite < 8000)) return;
     const color = theme !== 'mono';
-    const skin = color ? colorDesk(state, page, t, name, theme) : null;
-    const bytes = color ? rgb565(skin) : renderDesk(state, page, t, name);
-    lastNative = { bytes, color, page };
     if (redraw) {
+      const skin = color ? colorDesk(state, page, t, name, theme, light) : null;
+      const bytes = color ? rgb565(skin) : renderDesk(state, page, t, name);
+      lastNative = { bytes, color, page };
+      $('light').parentElement.hidden = theme !== 'harbor';
+      $('dim-hint').hidden = theme === 'harbor';
+      const phase = chosenLight(new Date(t).getHours(), light);
+      $('light').options[0].textContent =
+        '自动 · ' + lightLabels[chosenLight(new Date(t).getHours(), 'auto')];
+      root.querySelector('.gull').dataset.look = theme === 'harbor' ? phase : theme;
       const changedPage = lastPage && lastPage !== theme + page;
       $('glass').classList.toggle('mono', !color);
       for (const v of styles) $(v).setAttribute('aria-pressed', String(v === theme));
@@ -505,7 +586,13 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
         '海鸥信息屏 · ' +
         (page === 'alert' ? '提醒' : modes.find((m) => m[0] === mode)[1]) +
         ' · ' +
-        hm(t);
+        hm(t) +
+        ' · ' +
+        (page === 'alert'
+          ? due(state)[0].action
+          : page === 'models'
+            ? state.models[state.selected].name + ' ' + $('budget').innerText.replace(/\s+/g, ' ')
+            : '今日工作 ' + hours(state.elapsed));
       lastPixels = id;
       showFrame();
     }
@@ -513,7 +600,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
       const handle = link;
       lastWrite = t;
       handle
-        .paint(bytes)
+        .paint(lastNative.bytes)
         .then((ok) => {
           if (!ok && handle === link) lastWrite = t - 6500;
         })
@@ -522,10 +609,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
         });
     }
   }
-  on('timer', () => {
-    toggle(state, Date.now());
-    changed();
-  });
+  on('timer', switchWork);
   on('pixels', () => {
     const { bytes, color, page } = lastNative;
     let buffer;
@@ -564,13 +648,20 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
     );
   });
   on('periods', changeTimers);
+  for (const [i] of reminders.entries())
+    on('reminder' + i, () => {
+      changeTimers();
+      q('#period-' + i).focus();
+      q('#period-' + i).select();
+    });
   on('tips', () =>
     menu(
       '海鸥信息屏',
       `<div class="desk-help">
+ <p><b>灯塔</b>　画面按本地时钟变化。05 点晨曦，08 点白昼，17 点晚霞，20 点星夜。也可在「灯塔光线」选择固定配色。切换配色不改时间，不需定位，日月为插画。</p>
  <p><b>时钟与提醒</b>　使用电脑的当地时间。主动开始后累计工作时长，当地零点归零，休眠超过 90 秒将暂停。保持此页面运行。只提供个人计时提醒。</p>
  <p><b>模型用量</b>　剩余量按个人预算减去已录入用量计算。可以切换模型、手动记账或导入同格式 JSON。仅代表个人记录，不代表平台余额。不要输入密钥。</p>
- <p><b>连接显示器</b>　独立网页用桌面 Chrome 或 Edge 选择专用 CDC DATA 口。先核对板型、接口和固件。海湾、日落、瓷白、夜航按 2.8 英寸 ST7789 彩屏横向设计，使用专用 SPI 接口和固件。单色按 2.42 英寸 SSD1309 外置屏设计。彩屏不能插入原四针座。未接设备可看电脑渲染预览，实物颜色以面板为准。</p>
+ <p><b>连接显示器</b>　独立网页用桌面 Chrome 或 Edge 选择专用 CDC DATA 口。先核对板型、接口和固件。灯塔、海湾、日落、瓷白、夜航按 2.8 英寸 ST7789 彩屏横向设计，使用专用 SPI 接口和固件。单色按 2.42 英寸 SSD1309 外置屏设计。彩屏不能插入原四针座。未接设备可看电脑渲染预览，实物颜色以面板为准。</p>
  <p><b>数据</b>　仅在本地运算。勾选记住时保存在当前浏览器，取消会删除本信息屏保存的记录。请只打开一个计时窗口。</p>
  </div>`
     )
@@ -589,21 +680,25 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
       const draft = readBudget(state, raw);
       if (ended) return;
       const names = draft.models
-        .filter((x, i) => x !== state.models[i])
+        .filter((x) => !state.models.includes(x))
         .map((m) => escapeText(m.name))
         .join('、');
       menu(
         '导入个人预算',
-        `<div class="desk-help">将更新 ${names}。同名记录会被替换，其他模型保留。时间标注为本次录入时刻。</div>`,
+        `<div class="desk-help">将更新 ${names}。同名记录会被替换，其他已设预算保留。空间不足时会移除空白占位。时间标注为本次录入时刻。</div>`,
         () => {
           Object.assign(state, readBudget(state, raw));
-          mode = 'models';
+          selectPage('models');
           speak('已按文件更新。');
         },
         '确认导入'
       );
-    } catch {
-      speak('文件未导入。请选 8 KB 内的合规预算 JSON。');
+    } catch (e) {
+      speak(
+        e.message?.startsWith('合并后超过')
+          ? e.message
+          : '文件未导入。请选 8 KB 内的合规预算 JSON。'
+      );
     }
   };
   on('export', async () => {
@@ -622,6 +717,7 @@ export function mountDesk(root, { name = '海鸥', save, carrier, closeOn = null
       try {
         localStorage.removeItem(storageKey);
         localStorage.removeItem(lookKey);
+        localStorage.removeItem(lightKey);
         speak('已清除本机存档。本次设置保留至页面关闭。');
       } catch {
         speak('无法操作存储，请检查浏览器站点设置。');

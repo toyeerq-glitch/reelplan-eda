@@ -1,4 +1,10 @@
 /* 海鸥 desktop controller. All OLED previews are actual 1024-byte frames. */
+dialog.large:has(#infoDesk) {
+  max-height: calc(100vh - 24px);
+}
+dialog.large:has(#infoDesk) #dlg-body {
+  padding-block: 16px;
+}
 .gull,
 .gull-form {
   font-size: 14px;
@@ -205,7 +211,7 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 7px;
 }
-#desk-reminders > div {
+#desk-reminders > button {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
@@ -502,7 +508,7 @@
 .gull-standalone .gull .time-row {
   margin: 20px 0;
 }
-.gull-standalone .gull #desk-reminders > div {
+.gull-standalone .gull #desk-reminders > button {
   padding: 13px;
 }
 .gull-standalone .gull .desk-bottom {
@@ -620,8 +626,8 @@
   .gull-standalone .gull .work-clock {
     font-size: 36px;
   }
-  #desk-reminders > div,
-  .gull-standalone .gull #desk-reminders > div {
+  #desk-reminders > button,
+  .gull-standalone .gull #desk-reminders > button {
     padding: 8px;
   }
 }
@@ -689,33 +695,533 @@
 }
 
 /* An in-window view also works in extension iframes without fullscreen access. */
-.gull .gull-looks button { padding: 5px 8px; white-space: nowrap; }
-.gull .desk-lead { gap: 5px; }
-.gull .display-card { min-width: 0; }
-.gull .desk-bottom > .desk-row { gap: 12px; }
-.gull #desk-expand { color:#006c61; font-weight:650; }
+.gull .gull-looks button {
+  padding: 5px 8px;
+  white-space: nowrap;
+}
+.gull .desk-lead {
+  gap: 5px;
+}
+.gull .display-card {
+  min-width: 0;
+}
+.gull .desk-bottom > .desk-row {
+  gap: 12px;
+}
+.gull #desk-expand {
+  color: #006c61;
+  font-weight: 650;
+}
 .gull-theater[open] {
-  position:fixed; inset:0; box-sizing:border-box; margin:0; width:100vw;
-  max-width:100vw; height:100vh; height:100dvh; max-height:100dvh;
-  padding:clamp(10px,2.1vh,26px) 2vw; border:0; border-radius:0;
-  color:#e8f6fb; background:radial-gradient(ellipse at 50% 15%,#173448,#07121e 60%,#040c14 100%);
-  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:16px;
-  overflow:auto;
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  margin: 0;
+  width: 100vw;
+  max-width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: clamp(10px, 2.1vh, 26px) 2vw;
+  border: 0;
+  border-radius: 0;
+  color: #e8f6fb;
+  background: radial-gradient(ellipse at 50% 15%, #173448, #07121e 60%, #040c14 100%);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  overflow: auto;
 }
-.gull-theater::backdrop { background:#040c14; }
-.gull-theater img { display:block; width:min(95vw,calc((100dvh - 108px)*4/3)); max-width:none; height:auto;
-  aspect-ratio:4/3; border-radius:clamp(10px,2vh,24px); box-shadow:0 0 0 1px #b6e4ff24,0 8px 50px #02081180; cursor:pointer; }
-.gull-theater.mono img { width:min(95vw,calc((100dvh - 108px)*2)); aspect-ratio:2; image-rendering:pixelated; }
-.gull-theater nav { display:flex; gap:6px; justify-content:center; flex-wrap:wrap; width:auto; min-height:0;
-  padding:0; border:0; margin:0; background:transparent; }
-.gull-theater button { font:500 14px/1.4 "Microsoft YaHei UI","PingFang SC",sans-serif; color:#ebf4fc;
-  border:1px solid #5c7b8d65; border-radius:30px; background:#10202f; padding:8px 16px; cursor:pointer; }
-.gull-theater button:hover,.gull-theater button:focus-visible { color:white; background:#1b4651; outline:1px solid #90e5d3; }
-.gull-theater button[data-action=ack] { color:#022e2a; background:#8debd3; }
-.gull-theater button[hidden] { display:none; }
-@media (max-width:640px) {
- .gull-theater button { font-size:13px; padding:6px 10px; }
- .gull-theater img { max-width:calc((100dvh - 155px)*4/3); }
- .gull-theater.mono img { max-width:calc((100dvh - 155px)*2); }
+.gull-theater::backdrop {
+  background: #040c14;
 }
-@media (max-width:365px) { .gull .gull-looks button { padding-inline:5px; } }
+.gull-theater img {
+  display: block;
+  width: min(95vw, calc((100dvh - 108px) * 4 / 3));
+  max-width: none;
+  height: auto;
+  aspect-ratio: 4/3;
+  border-radius: clamp(10px, 2vh, 24px);
+  box-shadow:
+    0 0 0 1px #b6e4ff24,
+    0 8px 50px #02081180;
+  cursor: pointer;
+}
+.gull-theater.mono img {
+  width: min(95vw, calc((100dvh - 108px) * 2));
+  aspect-ratio: 2;
+  image-rendering: pixelated;
+}
+.gull-theater nav {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: auto;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  margin: 0;
+  background: transparent;
+}
+.gull-theater button {
+  font:
+    500 14px/1.4 'Microsoft YaHei UI',
+    'PingFang SC',
+    sans-serif;
+  color: #ebf4fc;
+  border: 1px solid #5c7b8d65;
+  border-radius: 30px;
+  background: #10202f;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+.gull-theater button:hover,
+.gull-theater button:focus-visible {
+  color: white;
+  background: #1b4651;
+  outline: 1px solid #90e5d3;
+}
+.gull-theater button[data-action='ack'] {
+  color: #022e2a;
+  background: #8debd3;
+}
+.gull-theater button[hidden] {
+  display: none;
+}
+@media (max-width: 640px) {
+  .gull-theater button {
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .gull-theater img {
+    max-width: calc((100dvh - 155px) * 4 / 3);
+  }
+  .gull-theater.mono img {
+    max-width: calc((100dvh - 155px) * 2);
+  }
+}
+
+/* 1.4.1. Keep physical resolution, appearance and clock settings distinct. */
+.gull .display-card {
+  --frame-accent: #bcebe5;
+  --panel-glow: #284a5e;
+  background: linear-gradient(156deg, var(--panel-glow), #101e2b 64%, #09121c);
+}
+.gull[data-look='dawn'] .display-card,
+.gull[data-look='sunset'] .display-card {
+  --panel-glow: #553e50;
+  --frame-accent: #ffdab8;
+}
+.gull[data-look='dark'] .display-card,
+.gull[data-look='night'] .display-card {
+  --panel-glow: #223754;
+}
+.gull[data-look='porcelain'] .display-card {
+  --panel-glow: #474641;
+  --frame-accent: #f7e9da;
+}
+.gull-standalone .gull .display-card {
+  background: linear-gradient(152deg, var(--panel-glow), #101e2b 62%, #09121c);
+  padding: 20px 21px 19px;
+  gap: 15px;
+}
+.gull .desk-lead {
+  width: 100%;
+}
+.gull .gull-looks {
+  width: 100%;
+  gap: 2px;
+  padding: 3px;
+  background: #09131f87;
+}
+.gull .gull-looks button {
+  padding: 7px 4px;
+  min-width: 0;
+  flex: 1;
+  white-space: nowrap;
+  font-size: 13px;
+  line-height: 1.4;
+  border-radius: 7px;
+  color: #ccdae5;
+  font-weight: 560;
+}
+.gull .gull-looks button[aria-pressed='true'],
+.gull .gull-looks button:enabled:hover {
+  background: var(--frame-accent);
+  color: #092339;
+}
+.gull .glass-data {
+  width: 100%;
+  gap: 4px;
+  min-height: 25px;
+  padding-inline: 3px;
+  margin-block: -6px;
+}
+.gull #desk-kind {
+  font:
+    500 12px/1.35 'Segoe UI',
+    system-ui,
+    sans-serif;
+  color: #d1e1ed;
+}
+.desk-light,
+#desk-dim-hint {
+  font-size: 12px;
+  color: #d1e1ed;
+  line-height: 1.35;
+}
+.gull .desk-light:not([hidden]) {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+}
+.gull .desk-light[hidden],
+.gull #desk-dim-hint[hidden] {
+  display: none;
+}
+.gull .desk-light select {
+  cursor: pointer;
+  font-size: 12px;
+  margin-left: 6px;
+  max-width: 106px;
+  border-radius: 6px;
+  padding: 4px 3px;
+  border: 1px solid #cfdeef42;
+  background: #0f1c2a96;
+  color: #fff;
+}
+.gull .desk-light option {
+  color: #f9fbfe;
+  background: #192733;
+}
+.gull .display-well {
+  display: block;
+}
+.gull .bezel {
+  display: block;
+  line-height: 0;
+  position: relative;
+}
+.gull #desk-glass:not(.mono) .display-well {
+  padding: 1.8%;
+}
+.gull .gull-tabs {
+  background: #071420ad;
+}
+.gull .gull-tabs button[aria-pressed='true'] {
+  background: #a1c5d936;
+  color: #ffffff;
+}
+.gull .usb-connect {
+  background: var(--frame-accent);
+  color: #132f3e;
+}
+.gull .desk-col,
+.gull .gull-card {
+  min-width: 0;
+}
+.gull .work-card,
+.gull .budget-card {
+  box-shadow: 0 3px 9px #111e2b04;
+}
+.gull #desk-reminders > button {
+  text-align: left;
+  position: relative;
+  border: 1px solid transparent;
+  background: #f4f7f7;
+  color: #193638;
+  min-width: 0;
+}
+.gull #desk-reminders > button:hover {
+  border-color: #8abaae;
+}
+#desk-reminders > button i {
+  grid-column: 1/3;
+  display: block;
+  margin-top: 4px;
+  overflow: hidden;
+  background: #dce6e9;
+  border-radius: 2px;
+  height: 3px;
+}
+#desk-reminders > button i span {
+  height: 100%;
+  display: block;
+  background: #078a76;
+  border-radius: 2px;
+}
+#desk-reminders > button:nth-child(2) i span {
+  background: #cc7124;
+}
+#desk-reminders > button:nth-child(3) i span {
+  background: #3382c1;
+}
+#desk-reminders > button:nth-child(2) svg {
+  color: #ad5717;
+}
+#desk-reminders > button:nth-child(3) svg {
+  color: #2271b2;
+}
+.gull .desk-chooser {
+  overflow-wrap: anywhere;
+  align-items: stretch;
+  gap: 7px;
+}
+.gull .desk-chooser button[data-midx] {
+  display: grid;
+  align-content: center;
+  justify-content: start;
+  text-align: left;
+  gap: 5px;
+  min-width: 0;
+  max-width: 100%;
+  flex: 1 0 86px;
+}
+.gull .desk-chooser button[data-midx] small {
+  font-size: 11px;
+  color: #4a675f;
+  font-weight: 450;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.gull .desk-chooser button[data-midx] small i {
+  height: 12px;
+  width: 12px;
+  background: conic-gradient(#147760 var(--pct), #cad9d8 0);
+  border-radius: 50%;
+  mask: radial-gradient(circle at center, transparent 43%, black 47%);
+}
+.gull .desk-chooser button[data-midx] .near-limit {
+  color: #a34619;
+}
+.gull .desk-chooser button[data-midx] .near-limit i {
+  background: conic-gradient(#bf4e17 var(--pct), #e6d4cb 0);
+}
+.gull-standalone .gull .desk-chooser button[data-midx] {
+  padding: 12px;
+  flex: 1 0 94px;
+  gap: 8px;
+}
+.gull-standalone .gull .desk-chooser button[data-midx] small {
+  font-size: 12px;
+}
+#dlg-body .gull .desk-chooser button[data-midx] {
+  padding: 7px;
+  flex: 1 0 76px;
+}
+.gull-theater img {
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.gull .quota-number {
+  gap: 10px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.gull .quota-number > span,
+.gull .numbers {
+  overflow-wrap: anywhere;
+}
+.gull .numbers,
+.gull .desk-setting {
+  line-height: 1.65;
+}
+.gull .budget-bar {
+  margin-top: 12px;
+  height: 6px;
+}
+.gull .budget-card > .desk-row > b {
+  font-size: 15px;
+  color: #142f31;
+}
+.gull-standalone {
+  max-width: 1090px;
+  margin-top: clamp(18px, 4.5vh, 56px);
+}
+.gull-standalone header {
+  margin-bottom: 19px;
+}
+.gull-standalone .gull .desk-top {
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 21px;
+}
+.gull-standalone .gull-card {
+  padding: 24px 25px;
+}
+.gull-standalone .gull .display-card {
+  border-radius: 20px;
+}
+.gull-standalone .gull .desk-col {
+  gap: 17px;
+}
+.gull-standalone .gull .work-clock {
+  font:
+    540 58px/1.1 'Bahnschrift',
+    'Segoe UI',
+    sans-serif;
+  letter-spacing: -2px;
+}
+.gull-standalone .gull .time-row {
+  margin: 23px 0;
+}
+.gull-standalone .gull #desk-reminders > button {
+  padding: 13px 13px 12px;
+}
+.gull-standalone .gull #desk-reminders > button b {
+  font-size: 17px;
+}
+.gull-standalone .quota-number b {
+  font-size: 33px;
+  font-weight: 610;
+  letter-spacing: -1px;
+}
+.gull-standalone .gull .desk-chooser {
+  margin: 19px 0 10px;
+}
+.gull-standalone .gull .desk-chooser button {
+  min-height: 34px;
+  padding: 6px 11px;
+  font-size: 13px;
+}
+.gull-standalone .gull .budget-bar {
+  margin-block: 14px 10px;
+}
+.gull-standalone .gull .desk-bottom {
+  margin: 17px auto;
+  gap: 12px;
+}
+#dlg-body .gull .glass-data {
+  margin-block: -4px;
+}
+#dlg-body .gull .gull-looks button {
+  padding-block: 5px;
+  font-size: 12px;
+}
+#dlg-body .gull #desk-glass {
+  max-width: 350px;
+}
+#dlg-body .gull .desk-top {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.04fr);
+}
+.gull-standalone .gull .desk-chooser button[aria-pressed='true'] {
+  background: #e2f5ef;
+}
+@media (max-width: 1010px) {
+  .gull-standalone .gull .desk-chooser button[data-midx] {
+    padding: 9px;
+    flex-basis: 80px;
+  }
+  .gull-standalone .gull .desk-chooser button[data-midx] small {
+    font-size: 11px;
+  }
+  .gull-standalone .gull .display-card,
+  .gull-standalone .gull-card {
+    padding: 17px;
+  }
+  .gull-standalone .gull .time-row {
+    margin: 14px 0;
+  }
+  .gull-standalone .gull .desk-top {
+    gap: 13px;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .gull-standalone .gull .work-clock {
+    font-size: 44px;
+  }
+  .gull-standalone .gull #desk-reminders > button {
+    padding: 9px;
+  }
+  .gull-standalone .gull #desk-reminders > button b {
+    font-size: 15px;
+  }
+  .gull-standalone .gull .desk-chooser button {
+    font-size: 12px;
+    padding: 5px 8px;
+  }
+}
+@media (max-width: 760px) {
+  .gull-standalone .gull .desk-top,
+  #dlg-body .gull .desk-top {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gull-standalone .gull .desk-col {
+    gap: 12px;
+  }
+  .gull .glass-data {
+    padding: 0;
+  }
+  .gull-standalone .gull-card {
+    padding: 16px 18px;
+  }
+  .gull-standalone .gull .desk-chooser {
+    margin: 12px 0 16px;
+  }
+  .gull-standalone .quota-number b {
+    font-size: 26px;
+  }
+  .gull-standalone header svg {
+    width: 35px;
+  }
+  .gull-standalone h1 {
+    font-size: 22px;
+  }
+  .gull .desk-bottom > .desk-row {
+    gap: 10px 14px;
+  }
+}
+@media (max-width: 420px) {
+  .gull-standalone .gull .display-card,
+  .gull-standalone .gull-card {
+    padding: 12px;
+  }
+  .gull .gull-looks button {
+    font-size: 12px;
+    padding: 7px 3px;
+  }
+  .gull .glass-data {
+    gap: 4px;
+  }
+  .gull #desk-kind {
+    font-size: 11px;
+  }
+  .gull .desk-light {
+    font-size: 0;
+  }
+  .gull-standalone .gull .work-clock {
+    font-size: 36px;
+  }
+  .gull-standalone .gull #desk-reminders > button {
+    padding: 7px 6px 9px;
+  }
+  .gull-standalone .gull #desk-reminders > button b {
+    font-size: 14px;
+  }
+}
+@media (max-width: 365px) {
+  .gull-standalone .gull .desk-chooser button[data-midx] {
+    flex-basis: 72px;
+    padding: 6px 5px;
+  }
+  .gull-standalone .gull .display-card {
+    padding: 11px 10px;
+  }
+  .gull #desk-connect {
+    padding-inline: 7px;
+  }
+  .gull .display-tools label,
+  .gull .pixel-view,
+  .gull .usb-connect {
+    font-size: 11px;
+  }
+  .gull .display-tools,
+  .gull .time-row {
+    gap: 5px;
+  }
+  .gull .time-row .desk-primary {
+    padding: 9px 10px;
+  }
+}
