@@ -221,17 +221,17 @@ def summary(rows):
     return result
 
 
-def grade(report):
+def grade(report, *, size=20):
     rows = report["rows"]
     scores = summary(rows)
     for key, num in scores.items():
         require(type(report[key]) is int and report[key] == num, "统计不符 " + key)
     require(scores["falseReview"] == 0, "有不符合要求的复核结论")
-    require(scores["total"] == len(list(cases())) == 20, "标准题数应为 20")
+    require(scores["total"] == len(list(cases())) == size, f"当前试验题数应为 {size}")
     return scores
 
 
-def replay(agent, report, observations):
+def replay(agent, report, observations, *, size=20):
     prior = {}
     sessions = {}
     canonical = None
@@ -292,7 +292,7 @@ def replay(agent, report, observations):
             {"rows": []}, tag, text, n, want, result, row["elapsedMs"], quiet=True
         )
         require(expected == row, why + " 题目、答案、模型首次建议或记录不符")
-    counts = grade(report)
+    counts = grade(report, size=size)
     print(
         report["model"],
         "首选",
@@ -309,7 +309,7 @@ def replay(agent, report, observations):
     return counts
 
 
-def verify_batch(folder, agent, origins):
+def verify_batch(folder, agent, origins, *, size=20):
     data = read(folder / "trial.json")
     require(
         data["protocol"] == "edgedesk.live-tutor/3"
@@ -352,7 +352,7 @@ def verify_batch(folder, agent, origins):
             and agent.HEX.fullmatch(r["modelSHA256"]),
             "模型标识缺失",
         )
-        replay(agent, r, observations)
+        replay(agent, r, observations, size=size)
     return data["models"]
 
 
