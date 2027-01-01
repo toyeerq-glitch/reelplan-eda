@@ -313,8 +313,16 @@ export async function assessExercise(api,p) {
     return hold('BOARD_HOLD','元件或焊盘有变化',r.issues.find(x=>x.ref)?.reason || '请复核元件和网表。');
   }
   if(r.stack.hint){
-    const wrongLayer=r.stack.hint.includes('走错层');
-    return hold(wrongLayer?'LAYER_HOLD':'WORK_PENDING',wrongLayer?task.net+' 走错层了':task.name,r.stack.hint);
+    const s=r.stack;
+    if(!s.validStack)return hold('STACK_HOLD','先核对物理叠层',s.hint);
+    if(!s.rules.matched)return hold('PROFILE_HOLD','练习规则有变化',s.hint);
+    if(!s.otherNetsUnchanged)return hold('OTHER_NET_HOLD','检查其他网络',s.hint);
+    if(Object.values(s.unsupported).some(Boolean))return hold('SCOPE_HOLD','本题暂时不能判定',s.hint);
+    if(s.minimumWidthMil!==null&&s.minimumWidthMil<9.999)return hold('WIDTH_HOLD','请检查线宽',s.hint);
+    if(s.planeEvidence.some(p=>!p.ok))return hold('POUR_HOLD','覆铜还需要复核',s.hint);
+    if(s.route==='layer')return hold('LAYER_HOLD',task.net+' 走错层了',s.hint);
+    if(['overlap','branch','retained','unsupported'].includes(s.route))return hold('PATH_HOLD','检查 '+task.net+' 的连接路径',s.hint);
+    return hold('WORK_PENDING',task.name,s.hint);
   }
   if(r.outcome!=='PCB_CHECKED'||current.reason!=='PCB_MATCH') return {...evidence, next:
     r.ratlines>0 ? '还有未完成的连接。'+(task.layers===4?'请确认 L3 的五个电源孔都接入实际铜面，再重建覆铜。':'检查飞线两端和焊盘中心是否吸附。'):current.next};

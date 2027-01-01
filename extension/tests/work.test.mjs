@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { collect } from '../assets.mjs';
 import { makeTask, readTask, taskStream } from '../agent/work.js';
-import { taskFor, stepState, pathJoined } from '../src/tasks.js';
+import { taskFor, stepState, pathJoined, routeStatus } from '../src/tasks.js';
 import { readSavedBoard } from '../src/self-check.js';
 import { boardSource } from '../ui/export.js';
 import { inspectLayers, FOUR_MM, LESSON_MM } from '../src/stack.js';
@@ -69,6 +69,57 @@ test('Routing follows the pads, net and copper layer even if the path has new co
   assert.throws(() => taskFor(8));
 });
 
+test('EDU-02 and EDU-06 retain the third pad but reject stubs, loops and crossings', async () => {
+  for (const n of [2, 6]) {
+    const task = taskFor(n);
+    const original = readSavedBoard(await boardSource(assets, 'GV', task.base));
+    const full = original.lines.filter(([, name]) => name === task.net);
+    const seg = (p, q) => [task.target, task.net, ...p, ...q, 14];
+    const a = task.points[0],
+      b = task.points[1],
+      p = n === 2 ? [2240, 1910] : [1080, 340];
+    const keep = full;
+    assert.equal(routeStatus(keep, task), 'chain');
+    assert.equal(
+      routeStatus(keep.map(([l, net, x, y, u, v, w]) => [l, net, u, v, x, y, w]).reverse(), task),
+      'chain'
+    );
+    const extra = seg(p, n === 2 ? [2000, 1910] : [1080, 400]);
+    assert.equal(pathJoined([seg(a, p), seg(p, b), extra], task), false);
+    assert.equal(routeStatus([...full, full[0]], task), 'overlap');
+    assert.equal(routeStatus([seg(a, p), seg(p, b)], task), 'retained');
+    assert.equal(
+      routeStatus([seg(a, p), seg(p, b), seg(task.points[task.junction], task.retained)], task),
+      'chain'
+    );
+    assert.notEqual(routeStatus([...full, seg(b, [300, 700])], task), 'chain');
+    assert.notEqual(routeStatus([...full, seg([11, 11], [12, 12])], task), 'chain');
+    assert.notEqual(routeStatus([...full, seg([0, 0], [0, 0])], task), 'chain');
+  }
+  const t = taskFor(6),
+    s = (x, y, u, v) => [16, 'KEY_A', x, y, u, v, 14];
+  assert.equal(
+    routeStatus([s(930, 340, 1090, 340), s(1090, 340, 1269, 519), s(1269, 519, 1728, 519)], t),
+    'chain'
+  );
+  assert.equal(
+    routeStatus([s(930, 340, 1472, 519), s(1472, 519, 1728, 519), s(1472, 519, 1510, 560)], t),
+    'branch'
+  );
+  assert.equal(
+    routeStatus(
+      [
+        s(930, 340, 1320, 540),
+        s(1320, 540, 1320, 300),
+        s(1320, 300, 1040, 540),
+        s(1040, 540, 1472, 519),
+        s(1472, 519, 1728, 519),
+      ],
+      t
+    ),
+    'overlap'
+  );
+});
 function stackSpec(t) {
   const layers = t.layers === 4 ? [1, 15, 16, 2] : [1, 15, 16, 17, 18, 2];
   const mm = t.layers === 4 ? FOUR_MM : LESSON_MM;
@@ -85,6 +136,7 @@ function stackSpec(t) {
     [1, 'SCL'],
     [1, 'SDA'],
     [t.layers === 6 ? 16 : 1, 'KEY_A', 930, 340, 1472, 519, 14],
+    ...(t.layers === 6 ? [[16, 'KEY_A', 1472, 519, 1728, 519, 14]] : []),
     [2, 'KEY_B'],
   ];
   const pours = [

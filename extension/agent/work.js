@@ -10,6 +10,40 @@ const gv = 'GND VCC SCL SDA';
 function need(ok) {
   if (!ok) throw Error('练习文件未通过完整性检查。请重新下载原版。');
 }
+// In Pro 4.1.148 the bundled two- and multi-layer system profiles differ
+// in these three physical limits. RULE stores widths and radii in mil, not
+// diameters in mm. Update only the new EDU-04/06 copies on creation.
+// Existing documents, including the archived teaching references, stay untouched.
+function multiRules(rows) {
+  const required = new Set(['name', 'track', 'via']);
+  const mil = (mm) => Number((mm / 0.0254).toFixed(4));
+  for (const row of rows) {
+    const { head: h, b } = row;
+    if (h.type === 'RULE_TEMPLATE') {
+      need(b.name === 'JLCPCB Capability(Two Layers Board)' && required.delete('name'));
+      b.name = 'JLCPCB Capability(Multiple Layers Board)';
+    } else if (
+      h.type === 'RULE' &&
+      b.ruleState === 'DEFAULT' &&
+      h.id === JSON.stringify(['RULE', 'TRACK', 'copperThickness1oz'])
+    ) {
+      const tracks = b.ruleContext.track.content;
+      need(tracks.length === 1 && tracks[0].stroMin === 5 && required.delete('track'));
+      tracks[0].stroMin = mil(0.102);
+    } else if (
+      h.type === 'RULE' &&
+      b.ruleState === 'DEFAULT' &&
+      h.id === JSON.stringify(['RULE', 'RADIUS', 'viaSize'])
+    ) {
+      const rule = b.ruleContext;
+      need(rule.minRadius === 9.8425 && rule.minInner === 5.9055 && required.delete('via'));
+      rule.minRadius = mil(0.3 / 2);
+      rule.minInner = mil(0.2 / 2);
+    } else continue;
+    row.raw = JSON.stringify(h) + '||' + JSON.stringify(b) + '|';
+  }
+  need(!required.size);
+}
 // Only derived from a checked, bundled reference. Existing user files are never edited.
 function omitTask(text, t) {
   const offset = text.lastIndexOf('{"type":"DOCHEAD"');
@@ -26,6 +60,7 @@ function omitTask(text, t) {
         b: JSON.parse(raw.slice(sep + 2, -1) || 'null'),
       };
     });
+  if (t.layers > 2) multiRules(rows);
   const plane = rows.find(
     (x) => x.head.type === 'POUR' && x.b.layerId === 16 && x.b.netName === '3V3'
   );
