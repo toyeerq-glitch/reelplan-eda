@@ -1,4 +1,6 @@
-# 海鸥 · 第一次画板，先看这两个孔
+# 历史素材 · 海鸥四针接口演示
+
+以下演示录制于 1.4 系列。它可以解释四针接口，未覆盖 1.5 的三份实训和模型对话。新版实测见[教学回放](../edgedesk/Readback.html)，新版社交平台视频尚未发布。
 
 #嘉立创EDA AI生态热身赛
 
@@ -27,4 +29,4 @@
 
 操作画面来自项目界面、插件面板和工程复验记录，鼠标与提示为后期标注，计时过程有加速。中文配音由本机 VoxCPM2 合成，产品片配乐为 AI 生成的原创音频。模型输出、用户操作与工具检查分别记录。预算数据为手动录入示例，提醒基于计时。三维外壳与点亮画面是设计示意，未打样、未上电。
 
-[打开 EdgeDesk 分支](https://github.com/toyeerq-glitch/reelplan-eda/tree/feature/edgedesk-first-board) · [四份示例和对照记录](../../edge/acceptance/skill/README.md) · [视频文件摘要](edgedesk.sha256)
+[打开 EdgeDesk 分支](https://github.com/toyeerq-glitch/reelplan-eda/tree/feature/edgedesk-first-board) · [本版的五份参考工程和对照记录](../../edge/acceptance/skill/README.md) · [视频文件摘要](edgedesk.sha256)

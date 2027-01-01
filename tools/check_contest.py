@@ -41,10 +41,22 @@ def verify_sources():
         EXT / "trace/README.md",
         ROOT / "edge/assistant/README.md",
         ROOT / "edge/agent/README.md",
+        ROOT / "edge/agent/模型实测.md",
+        ROOT / "edge/acceptance/diagnostic/README.md",
+        ROOT / "edge/acceptance/extra-deepseek/README.md",
         ROOT / "edge/gull/README.md",
         ROOT / "edge/gull/board/README.md",
         ROOT / "edge/six/README.md",
         ROOT / "edge/acceptance/skill/README.md",
+        ROOT / "edge/acceptance/hands_on/README.md",
+        ROOT / "edge/acceptance/limits/README.md",
+        ROOT / "edge/acceptance/sections/README.md",
+        ROOT / "edge/acceptance/package.md",
+        ROOT / "edge/acceptance/phrases/README.md",
+        ROOT / "edge/acceptance/phrases-models/方法.md",
+        ROOT / "edge/acceptance/phrases-models/README.md",
+        ROOT / "edge/acceptance/same-question/README.md",
+        ROOT / "edge/acceptance/before_guard/README.md",
         ROOT / "docs/media/edgedesk.md",
     ):
         doc = text(path)
@@ -95,8 +107,39 @@ def run():
             "海鸥彩屏与单色固件",
             [*python, "-m", "unittest", "discover", "-s", "edge/gull"],
         ),
-        ("四份教学文件与脚序反例", [*python, "tools/check_lessons.py"]),
+        ("五份教学文件与脚序反例", [*python, "tools/check_lessons.py"]),
         ("两次制板文件导出的实际绘图指令", [*python, "edge/six/compare_exports.py"]),
+        ("助教原始模型判断与练习实读", [*python, "edge/agent/replay_tutor.py"]),
+        (
+            "DeepSeek 同题独立补测回放",
+            [
+                *python,
+                "edge/agent/replay_tutor.py",
+                "--batch",
+                "edge/acceptance/extra-deepseek",
+            ],
+        ),
+        (
+            "诊断题首次工具选择复算",
+            [*python, "edge/agent/diagnostic_trial.py", "--check"],
+        ),
+        ("新手口语补测回放", [*python, "edge/agent/check_phrases.py", "--check"]),
+        (
+            "九份权重选课与追问的逐轮复算",
+            [
+                *python,
+                "edge/agent/compare_phrases.py",
+                "--check",
+                "edge/acceptance/phrases-models",
+            ],
+        ),
+        (
+            "选用条件、口语和带练的同版核对",
+            [*python, "tools/intake_report.py", "--check"],
+        ),
+        ("固定一句提问实读回放", [*python, "edge/agent/same_question.py", "--check"]),
+        ("权重版本与同题实测结果", [*python, "tools/model_report.py", "--check"]),
+        ("从原始记录复算交互页", [*python, "tools/build_readback.py", "--check"]),
         ("三款模型的 72 份原始建议", [*python, "edge/agent/replay.py"]),
         ("装配条件与工单复算", [node, "--test", "extension/trace/compare.test.mjs"]),
         ("两组已保存模型输出", [node, "edge/assistant/evaluate.mjs"]),
@@ -108,7 +151,7 @@ def run():
     ]
     for i, (name, cmd) in enumerate(steps, 1):
         print(f"\n[{i}/{len(steps)}] {name}", flush=True)
-        result = subprocess.run(cmd, cwd=ROOT, stdin=subprocess.DEVNULL)
+        result = subprocess.run(cmd, cwd=ROOT, stdin=subprocess.DEVNULL, check=False)
         need(result.returncode == 0, f"{name} 未通过，退出值 {result.returncode}")
     print("离线复核完成。未读取当前编辑器、重新推理、验证实物或提交作品。")
 

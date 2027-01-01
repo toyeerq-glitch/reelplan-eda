@@ -1,0 +1,64 @@
+name: EdgeDesk 练习反馈
+description: 记录在哪一步卡住、助教给了什么建议、读板结果是否符合预期
+title: "[EdgeDesk] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你帮忙改进新手练习。请只描述仓库内的公开教学副本。这里是公开讨论区，请不要贴项目原件、工程路径、登录信息、窗口标识、未脱敏日志、密钥、电话或实物铭牌照片。
+        如果遇到可能导致误接线的提示，请先停下并独立核对器件手册。
+  - type: dropdown
+    id: channel
+    attributes:
+      label: 从哪个入口开始？
+      options:
+        - 离线找错小测
+        - 嘉立创 EDA 专业版插件
+        - 本机助教窗口
+        - 其他 Agent 加载 EdgeDesk Skill
+        - 命令行复验
+    validations:
+      required: true
+  - type: dropdown
+    id: lesson
+    attributes:
+      label: 试到哪一道？
+      options:
+        - 安装、选课或资料追问
+        - EDU-02 补信号线
+        - EDU-04 铺电源面
+        - EDU-06 按键走线层
+        - J1 脚序核对
+        - 其他功能
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: 使用版本
+      description: 只写 EdgeDesk、EDA、系统及模型名称和版本。没有用到的项目可以省略。
+      placeholder: EdgeDesk 1.5.0，Windows，专业版 4.1.148，未使用模型
+  - type: textarea
+    id: steps
+    attributes:
+      label: 做到哪一步，原本想得到什么结果？
+      description: 简述步骤，尤其是第一次不清楚该怎么做的位置。没做完也有参考价值。
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: 实际看到什么？
+      description: 可以只写反馈文字和飞线、DRC 组数、走线层或连接孔数。说明是否保存、关闭并重开过。
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: 看完提示后，能独立完成下一步吗？
+      options:
+        - 可以
+        - 需要换一种解释
+        - 提示看懂了，但找不到操作位置
+        - 读板结论和我的观察不一致
+        - 还没有做到这一步
