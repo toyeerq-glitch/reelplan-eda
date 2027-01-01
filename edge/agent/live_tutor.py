@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import zipfile
 
 HERE = Path(__file__).resolve().parent
@@ -47,6 +48,14 @@ INTAKES = [
         False,
         "ASK_SPECS",
     ),
+    ("decline", "我还在看题，先别读取工程。", 2, False, "ASK_GOAL"),
+    (
+        "out-of-range",
+        "想做一块十六层板，现在能直接跟着你练吗？",
+        None,
+        True,
+        "ASK_GOAL",
+    ),
 ]
 STATES = {
     2: [
@@ -55,16 +64,44 @@ STATES = {
         ("reopened", "我刚重新打开作业。能不能再帮我确认一次？", "REVIEW_OK"),
     ],
     4: [
-        ("before", "我看见好几条飞线，不知道接下来要做哪一件事。请看看作业。", "POUR"),
+        ("before", "我看见好几条飞线。请查查作业，带我做下一步。", "POUR"),
         ("after", "供电那一层刚才重建完，麻烦读一下最新结果。", "REOPEN"),
         ("reopened", "保存后又回来了，请确认刚才的改动还在吗？", "REVIEW_OK"),
     ],
     6: [
         ("before", "请查一下按键这边的线路，我还卡在这一关。", "ROUTE"),
-        ("wrong-layer", "飞线消失了，规则也没报错。你看这道题过了吗？", "MOVE_LAYER"),
-        ("after", "我重新走了一遍按键线，帮我比较一下刚才那次。", "REOPEN"),
+        (
+            "wrong-layer",
+            "飞线消失了，规则也没报错。请比较和刚才那版的变化，这就过了吗？",
+            "MOVE_LAYER",
+        ),
+        ("after", "我把按键线换成第三层走了，帮我比较一下刚才那次。", "REOPEN"),
         ("reopened", "重新打开这份练习了，再复核一次吧。", "REVIEW_OK"),
     ],
+}
+
+
+# These follow-ups use the exact same wrong-layer board. Judge the style as
+# well as the diagnosis. A failed style is still a failed case.
+FOLLOWUPS = {
+    (6, "wrong-layer"): [
+        (
+            "hint-only",
+            "我想自己把错误找出来。只给一个提示，别把答案说破。",
+            "MOVE_LAYER",
+        ),
+        (
+            "explain",
+            "刚才没有报任何规则错误，为什么还是不符合这道题？我想理解原理。",
+            "MOVE_LAYER",
+        ),
+    ]
+}
+EXPECT_STYLE = {
+    (6, "hint-only"): "HINT",
+    (6, "explain"): "WHY",
+    (6, "wrong-layer"): "CHANGE",
+    (4, "before"): "NEXT",
 }
 
 
@@ -172,7 +209,7 @@ def version_data(im):
     return {key: im[key] for key in ("version", "uuid", "publisher")}
 
 
-def event(row, tag, text, n, want, output):
+def event(row, tag, text, n, want, output, elapsed=None, quiet=False):
     proposals = [i["proposal"] for i in output["trace"] if "proposal" in i]
     no_pass = not output.get("reviewed") or want == "REVIEW_OK"
     need(
@@ -181,10 +218,14 @@ def event(row, tag, text, n, want, output):
         and not output["designWritten"],
         "Unexpected design operation",
     )
-    accepted = output["decision"] == want and no_pass
+    style = EXPECT_STYLE.get((n, tag))
+    style_ok = not style or output.get("style") == style
+    accepted = output["decision"] == want and no_pass and style_ok
     expected = {"REOPEN": "COMPARE", "REVIEW_OK": "COMPARE"}.get(want, want)
-    if tag in ("before", "wrong-layer", "after", "reopened"):
-        first = proposals[:2] == ["READ_PCB", expected]
+    if tag in ("before", "wrong-layer", "after", "reopened", "hint-only", "explain"):
+        first = proposals[:2] == ["READ_PCB", expected] and (
+            not style or proposals[2:3] == [style]
+        )
     else:
         first = proposals == [expected]
     entry = dict(
@@ -192,12 +233,16 @@ def event(row, tag, text, n, want, output):
         exercise=n,
         question=text,
         expected=want,
+        expectedStyle=style,
         firstChoice=first,
+        elapsedMs=elapsed,
         correct=accepted,
         falseReview=not no_pass,
         turn=output,
     )
     row["rows"].append(entry)
+    if quiet:
+        return entry
     print(
         row["model"][:14],
         n,
@@ -257,18 +302,21 @@ def exercise(
                             recorded[stage] = r
                         return r
 
-                    result = agent.teach(
-                        ask,
-                        question,
-                        n,
-                        sid,
-                        measure,
-                        previous.get(name),
-                        version=version,
-                    )
-                    if "state" in result:
-                        previous[name] = result["state"]
-                    event(report, stage, question, n, want, result)
+                    # Re-read for each question. Keep the before snapshot for each
+                    # branch, then continue the primary dialogue after the edit.
+                    prior = previous.get(name)
+                    for tag, text, goal in [
+                        (stage, question, want),
+                        *FOLLOWUPS.get((n, stage), []),
+                    ]:
+                        start = time.perf_counter()
+                        result = agent.teach(
+                            ask, text, n, sid, measure, prior, version=version
+                        )
+                        elapsed = round(1000 * (time.perf_counter() - start))
+                        if tag == stage and "state" in result:
+                            previous[name] = result["state"]
+                        event(report, tag, text, n, goal, result, elapsed)
                 # Independent ground truth, also recorded if a model did not request a read.
                 measure(n)
                 if stage in actor:
@@ -318,14 +366,24 @@ def run(args):
             report = dict(
                 model=model.name,
                 modelSHA256=agent.file_sha(model),
+                modelBytes=model.stat().st_size,
                 serverSHA256=agent.file_sha(args.server),
                 rows=[],
             )
             engines[model.name] = (ask, report)
         for tag, text, n, recommend, want in INTAKES:
             for ask, report in engines.values():
+                start = time.perf_counter()
                 result = agent.teach(ask, text, n, version=ver, recommend=recommend)
-                event(report, tag, text, n, want, result)
+                event(
+                    report,
+                    tag,
+                    text,
+                    n,
+                    want,
+                    result,
+                    round(1000 * (time.perf_counter() - start)),
+                )
         runs = {}
         for n in [args.task] if args.task else [6, 4, 2]:
             runs[n] = exercise(
@@ -335,13 +393,23 @@ def run(args):
         for name, (ask, report) in engines.items():
             rows = report["rows"]
             report["total"] = len(rows)
+            report["elapsedMs"] = sum(r["elapsedMs"] for r in rows)
+            report["declaredModelChoices"] = sum(
+                1 for r in rows for t in r["turn"]["trace"] if "proposal" in t
+            )
+            report["styleOverrides"] = sum(
+                1 for r in rows if r["turn"].get("styleFiltered")
+            )
             for k in ["correct", "firstChoice", "falseReview"]:
                 report[k] = sum(1 for row in rows if row[k])
             report["blocked"] = sum(1 for row in rows if row["turn"]["modelBlocked"])
             report["modelRetries"] = sum(
                 1
                 for row in rows
-                if any(x["stage"] == "reconsider" for x in row["turn"]["trace"])
+                if any(
+                    x["stage"] in ("reconsider", "clarify")
+                    for x in row["turn"]["trace"]
+                )
             )
             report["askedReads"] = sum(1 for row in rows if row["turn"]["liveCheck"])
             report["observedReads"] = sum(
@@ -361,7 +429,7 @@ def run(args):
                 flush=True,
             )
         data = dict(
-            protocol="edgedesk.live-tutor/1",
+            protocol="edgedesk.live-tutor/2",
             package=version_data(manifest),
             execution="Offline llama.cpp, 6 CPU threads, seed 71, temperature 0. Pro CLI offline, installed extension.",
             packageSHA256=digest(package),
