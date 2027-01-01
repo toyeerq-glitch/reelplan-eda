@@ -240,8 +240,20 @@ def coach_prompt(public):
         anomalies.append("规则偏离基准")
     if not public.get("其他网络未动", True):
         anomalies.append("其他网络有变化")
-    if public.get("拓扑") == "branch":
+    if not public.get("原有铜面未动", True):
+        old = public.get("异常原有铜面", "")
+        anomalies.append((old + " " if old else "") + "原有覆铜与基准不同或已缺失")
+    if public.get("范围外图元"):
+        anomalies.append("有额外图元超出练习范围")
+    topology = public.get("拓扑")
+    if topology == "branch":
         anomalies.append("目标线有分支")
+    if topology == "overlap":
+        anomalies.append("目标线存在急折返或线宽范围内的铜线交叠")
+    if topology == "retained":
+        anomalies.append("原有第三焊盘连接缺失")
+    if topology in ("unsupported", "未确认"):
+        anomalies.append("目标线几何超出本题支持范围")
     if (public.get("最小线宽mil") or 0) < 9.999:
         anomalies.append("有走线低于题目线宽下限")
     if public.get("任务") == "电源面" and public.get("实测走线层"):
@@ -250,7 +262,11 @@ def coach_prompt(public):
         if p["未接"]:
             anomalies.append("已有铜面未接入" + "、".join(p["未接"]))
         if not p["总数"] or p["命中"] * 100 < 60 * p["总数"]:
-            anomalies.append("已有铜面采样不足")
+            anomalies.append(
+                f"已有铜面采样不足，命中 {p['命中'] or 0}/{p['总数']} 点"
+                if p["总数"]
+                else "未取得可用实铜采样"
+            )
     if anomalies:
         return [
             *turns,

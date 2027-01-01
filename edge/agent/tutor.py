@@ -43,7 +43,16 @@ from coaching import (
     review_prompt,
 )
 from edgedesk import invoke
-from lesson_checks import HEX, ORDER, PADS, PLANES, permitted, signal_issue
+from lesson_checks import (
+    HEX,
+    ORDER,
+    PADS,
+    PLANES,
+    permitted,
+    signal_issue,
+    changed_plane,
+    valid_rules,
+)
 from teaching import (
     STYLES,
     dialogue_prompt,
@@ -244,6 +253,7 @@ def validate_prior(state):
 def brief(r, n):
     """Build a small, non-personal view. Do not feed plugin verdicts/hints to a model."""
     s = r["stack"]
+    plane = changed_plane(s, n)
     facts = {
         "题号": n,
         "目标": NET[n],
@@ -254,9 +264,11 @@ def brief(r, n):
         "任务": "电源面" if n == 4 else "信号线",
         "铜层数": s.get("copperLayers"),
         "层序相符": s.get("validStack") is True and s.get("order") == ORDER[n],
-        "基准规则相符": s.get("rules", {}).get("matched") is True,
+        "基准规则相符": valid_rules(s, n),
         "其他网络未动": s.get("otherNetsUnchanged") is True,
-        "原有铜面未动": s.get("otherPlanesUnchanged") is True,
+        "原有铜面未动": s.get("otherPlanesUnchanged") is True and not plane,
+        "异常原有铜面": plane,
+        "范围外图元": any(s.get("unsupported", {}).values()),
         "最小线宽mil": s.get("minimumWidthMil"),
         "要求": sorted("L" + str(i) + " " + net for i, net in PLANES[n]),
         "实测走线层": ["L" + str(i) for i in s["layersUsed"]],
@@ -278,7 +290,17 @@ def brief(r, n):
         ],
         "拓扑": s.get("route")
         if s.get("route")
-        in ("chain", "open", "branch", "overlap", "thin", "layer", "plane")
+        in (
+            "chain",
+            "open",
+            "branch",
+            "overlap",
+            "thin",
+            "layer",
+            "plane",
+            "retained",
+            "unsupported",
+        )
         else "未确认",
     }
     if n != 4:

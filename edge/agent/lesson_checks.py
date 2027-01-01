@@ -16,6 +16,12 @@ PADS = {
     "3V3": set("U1.36 C1.1 J1.2 R1.1 R2.2".split()),
 }
 J1 = {"1": "GND", "2": "3V3", "3": "SCL", "4": "SDA"}
+RULE_BASELINE = {
+    2: "e712f9990c655ccc5975f2578a8e8d869f86bb299a90670c1a6eb76ecfbe5acf",
+    4: "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+    6: "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+}
+NET_RULES = "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611"
 FIXED = {
     "GND": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d",
     "3V3": "cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80",
@@ -98,9 +104,20 @@ def valid_copper(s, expected):
     )
 
 
+def valid_rules(s, n):
+    rules = s.get("rules")
+    return (
+        type(rules) is dict
+        and rules.get("matched") is True
+        and rules.get("configuration") == RULE_BASELINE[n]
+        and rules.get("assignment") == NET_RULES
+        and rules.get("expected")
+        == ("Two Layers Board" if n == 2 else "Multiple Layers Board")
+    )
+
+
 def usable(r, n):
     s = r["stack"]
-    rules = s.get("rules")
     extras = s.get("unsupported")
     width = s.get("minimumWidthMil")
     return (
@@ -115,18 +132,8 @@ def usable(r, n):
         and s.get("otherNetsUnchanged") is True
         and s.get("otherPlanesUnchanged") is True
         and not changed_plane(s, n)
-        and type(rules) is dict
-        and rules.get("matched") is True
-        and rules.get("expected")
-        == ("Two Layers Board" if n == 2 else "Multiple Layers Board")
-        and all(
-            HEX.fullmatch(str(h))
-            for h in [
-                rules.get("configuration"),
-                rules.get("assignment"),
-                s.get("geometryDigest"),
-            ]
-        )
+        and valid_rules(s, n)
+        and HEX.fullmatch(str(s.get("geometryDigest"))) is not None
         and type(extras) is dict
         and set(extras) == UNSUPPORTED
         and all(type(v) is int and v == 0 for v in extras.values())
@@ -205,7 +212,7 @@ def signal_issue(r):
         r.get("exercise")
     ):
         return "工程层序或厚度与本题不符。请先核实物理叠层与题号。"
-    if s.get("rules", {}).get("matched") is not True:
+    if not valid_rules(s, r["exercise"]):
         return "规则配置或网络分配已偏离作业基准。请对照新副本检查规则，不能靠放宽规则消除报错。"
     if s.get("otherNetsUnchanged") is not True:
         return "目标网之外的走线发生了变化。请与原始作业对照，先找出误改的位置。"

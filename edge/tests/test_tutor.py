@@ -437,6 +437,35 @@ class TeachingTests(unittest.TestCase):
             a["j1Pads"][1]["actual"] = "GND"
             self.assertEqual(tutor.permitted(a, n), "STOP")
 
+    def test_every_negative_sample_changes_the_evidence_sent_to_the_model(self):
+        seen = 0
+        for file in sorted((ARCHIVE.parent / "limits").glob("*.json")):
+            x = json.loads(file.read_text("utf8"))
+            if x["expected"] == "TASK_CHECKED":
+                continue
+            actual = x["observed"]
+            n = actual["exercise"]
+            reference = observed(n, "after")
+            prompt = lambda r: tutor.coach_prompt(tutor.brief(r, n))[-1]["content"]
+            self.assertNotEqual(prompt(actual), prompt(reference), x["case"])
+            self.assertNotIn(x["expected"], prompt(actual))
+            self.assertNotIn("TASK_CHECKED", prompt(reference))
+            if x["case"] in ("crop", "removed", "removed2"):
+                self.assertIn("L2 GND", prompt(actual))
+            if x["case"] == "fold":
+                self.assertIn("交叠", prompt(actual))
+            seen += 1
+        self.assertEqual(seen, 11)
+
+    def test_invalid_rule_digest_cannot_be_labelled_unchanged(self):
+        for n in (2, 4, 6):
+            for k in ("configuration", "assignment"):
+                r = observed(n, "after")
+                r["stack"]["rules"][k] = "0" * 64
+                self.assertFalse(tutor.brief(r, n)["基准规则相符"])
+                self.assertEqual(tutor.permitted(r, n), "STOP")
+                self.assertIn("规则", play(n, [r], ["READ_PCB", "COMPARE"])["message"])
+
     def test_an_invented_digest_does_not_pass_the_ground_check(self):
         for n in (2, 4, 6):
             r = observed(n, "after")
