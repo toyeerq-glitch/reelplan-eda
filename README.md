@@ -4,7 +4,7 @@
 
 从补一根线到检查多层板，学生在嘉立创 EDA 里动手，助教根据工程读数给线索、解释原因，改完后再读板复核。
 
-**[下载新手包](https://toyeerq-glitch.github.io/reelplan-eda/downloads/EdgeDesk-Start-1.5.0.zip)**　·　[在线找错](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/Readback.html#try)　·　[项目演示](https://toyeerq-glitch.github.io/reelplan-eda/)　·　[验收表](目标验收表.md)　·　[模型与复现](edge/agent/README.md)
+**[下载新手包](https://toyeerq-glitch.github.io/reelplan-eda/downloads/EdgeDesk-Start-1.5.0.zip)**　·　[在线找错](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/Readback.html#try)　·　[项目演示](https://toyeerq-glitch.github.io/reelplan-eda/)　·　[验收表](目标验收表.md)　·　[模型与复现](edge/agent/README.md)　·　[接入 MCP](edge/edgedesk_mcp/README.md)
 
 [![海鸥教学板与按键、主控和显示模组的装配效果，Blender 渲染](docs/media/edgedesk/assembly.webp)](docs/media/edgedesk/assembly.webp)
 
@@ -23,6 +23,8 @@
 1. **只看效果**　打开[在线实测对照](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/Readback.html)，或完整解压新手包，打开 `先打开我.html`，选择「实测对照」。想先挑战自己就选「先试着找错」，四道题取材自实测，答完可直接查看证据。也可以点六层的「接到顶层」「修正后」「重开复查」。再看「易错改法与对照」里的折返和误裁地铜。两种入口都展示存档读数，不启动模型或 EDA。
 2. **亲手做**　在嘉立创 EDA 专业版的「扩展管理器」导入 `EdgeDesk-1.5.0.eext`，启用并显示在顶部菜单。在「EdgeDesk → PCB 实训」选课，领取一份练习，导入为新工程并打开 PCB。核对板上 EDU 编号，点「读取当前 PCB」。先在专业版动手，改完再读，最后保存并重开同一工程复查。[三份练习](edge/acceptance/hands_on/README.md)
 3. **让助教带练**　可将 Skill ZIP 里的整个 `edgedesk` 目录交给支持本机工具的 AI 助手，按 [SKILL.md](extension/skill/SKILL.md) 操作。也可用 Windows 新手包里的 `启动本机助教.cmd`，依次选择自己已有的 llama-server 和 GGUF 文件。打开本机窗口，点击「只帮我选题」，或刷新并选中已打开的练习，点击「读板并提问」。用完点「结束本次练习」。
+
+4. **接到自己的 AI 客户端**　可另装 [助教 MCP 0.1.0](https://toyeerq-glitch.github.io/reelplan-eda/downloads/EdgeDesk-MCP-0.1.0.zip)。先请 AI「回放六层 wrong-layer 存档」，再在本机选择自己的练习窗口，让它读板、对比改动、保存重开后复查。五个工具只读练习，存档结果不能替你通过复查。[安装与参数](edge/edgedesk_mcp/README.md) · [专业版实测](edge/acceptance/mcp/README.md)
 
 本机助教使用 Python 3.11+、Node.js 20.17+ 和本地对话模型。按明确步骤手动领题、读板，只需扩展和专业版。从助教或测试脚本读取专业版还需要同机可用的[官方 CLI](https://prodocs.lceda.cn/cn/api/guide/cli.html)。本次复验环境为 Windows、嘉立创 EDA 专业版 4.1.148.7025a4ca、Node.js 24 和 Python 3.14。新手包不分发模型、推理程序或 EDA。
 

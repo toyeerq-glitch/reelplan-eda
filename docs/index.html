@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#080f15">
+  <meta name="theme-color" content="#070a0d">
   <title>EdgeDesk · 新手 PCB 设计助教 Agent</title>
   <meta name="description" content="在嘉立创 EDA 专业版动手练习二、四、六层板。查漏接、复核电源铜面、定位走错层的按键信号。#嘉立创EDA AI生态热身赛">
   <meta property="og:title" content="EdgeDesk · 新手 PCB 设计助教 Agent">
@@ -26,102 +26,298 @@
   <script defer src="edgedesk-home.js"></script>
 </head>
 <body>
-  <header><div class="frame bar">
-    <a class="brand" href="./" aria-label="EdgeDesk 首页">
-      <svg aria-hidden="true" viewBox="0 0 38 38" width="35" height="35" fill="none" stroke="currentColor" stroke-width="2.7">
-        <rect x="3" y="3" width="32" height="32" rx="9"/><path d="M11 13h9l4-4m-13 10h13m-13 6h9l4 4"/><circle cx="26" cy="19" r="2.6"/>
-      </svg>EdgeDesk</a>
-    <nav aria-label="主要入口"><a href="#lessons">三份练习</a><a href="#evidence">读板实测</a><a class="git" href="https://github.com/toyeerq-glitch/reelplan-eda">GitHub ↗</a></nav>
-  </div></header>
-  <main>
-    <section class="frame hero" aria-labelledby="headline-now">
-      <div class="intro">
-        <div class="eyebrow"><span class="light"></span>嘉立创 EDA 专业版　/　v1.5.0</div>
-        <h1 id="headline-now">我的第一根线<br>画<span>对</span>了吗？</h1>
-        <p>在真实 PCB 里动手。卡住时，向 AI 助教要一个线索。改完后重新读板，核对连接、铜面和走线层。</p>
-        <div class="actions">
-          <a class="button primary" download href="downloads/EdgeDesk-Start-1.5.0.zip">下载新手包 <span>↓</span></a>
-          <a class="button" href="edgedesk/Readback.html#try">先试四道找错题 <span>↗</span></a>
-        </div>
-        <small>19.5 MB　·　含插件、Skill 与三份练习工程</small>
-      </div>
-      <figure class="hero-board">
-        <a href="media/edgedesk/assembly.webp" aria-label="查看装配渲染原图"><img src="media/edgedesk/assembly.webp" alt="主控、四针屏与两个按键的教学板装配效果" width="2560" height="1440" fetchpriority="high"></a>
-        <figcaption><span>ED-01A　/　教学板装配</span><span>Blender 渲染</span></figcaption>
-      </figure>
-    </section>
-    <section class="frame band" id="lessons" aria-labelledby="lessons-h">
-      <div class="section-title"><div><div class="eyebrow">01　/　动手练习</div><h2 id="lessons-h">从一个连接开始</h2></div>
-        <a class="more" href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/edge/acceptance/hands_on">打开图文步骤 ↗</a>
-      </div>
-      <div class="lessons">
-        <a href="edgedesk/Readback.html#2"><span>EDU-02　·　二层</span><h3>补一根信号线</h3><p>找到 J1.4 和 R2.1，补上缺少的 SDA 连接，保留通往主控的线段。</p><b>查看前后读数 ↗</b></a>
-        <a href="edgedesk/Readback.html#4"><span>EDU-04　·　四层</span><h3>铺一片电源铜</h3><p>在第三层重建 3V3 铜面，逐一检查五个电源孔，再确认原有地铜完整。</p><b>查看实际填充 ↗</b></a>
-        <a href="edgedesk/Readback.html#6"><span>EDU-06　·　六层</span><h3>找出走错层的线</h3><p>按键接通以后，逐段检查 KEY_A。保存并重新打开作业，确认改动保留。</p><b>查看实测证据 ↗</b></a>
-      </div>
-    </section>
-    <section class="frame band" id="evidence" aria-labelledby="evidence-h">
-      <div class="eyebrow">02　/　六层练习实测</div>
-      <h2 id="evidence-h">飞线是零，为什么还得改？</h2>
-      <p class="lead">这道题要求按键信号全程走在物理第三层。切换同一份作业的记录，找出哪项读数能区分对错。</p>
-      <div class="proof">
-        <div class="proof-copy">
-          <div class="switcher" role="group" aria-label="查看作业阶段">
-            <button data-stage="before" aria-pressed="false">补线前</button>
-            <button data-stage="wrong-layer" aria-pressed="true">接到顶层</button>
-            <button data-stage="after" aria-pressed="false">改回内层</button>
-            <button data-stage="reopened" aria-pressed="false">重开复查</button>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <header>
+    <div class="frame bar">
+      <a class="brand" href="./" aria-label="EdgeDesk 首页">
+        <svg aria-hidden="true" viewBox="0 0 38 38" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="32" height="32" rx="9"/>
+          <path d="M11 13h9l4-4m-13 10h13m-13 6h9l4 4"/>
+          <circle cx="26" cy="19" r="2.6"/>
+        </svg>
+        <span>EdgeDesk</span>
+      </a>
+      <nav aria-label="主要入口">
+        <a href="#lessons">三份练习</a>
+        <a href="#evidence">读板实测</a>
+        <a href="#start">开始使用</a>
+        <a class="git" href="https://github.com/toyeerq-glitch/reelplan-eda">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-stage" aria-labelledby="headline-now">
+      <div class="frame hero">
+        <div class="intro">
+          <div class="eyebrow"><span class="light" aria-hidden="true"></span>嘉立创 EDA 专业版　/　v1.5.0</div>
+          <h1 id="headline-now">我的第一根线<br>画<span>对</span>了吗？</h1>
+          <p class="hero-lead">二层板补线，四层板铺铜，六层板查错。你动手画，AI 助教读板给提示，改完再复查。</p>
+          <div class="actions">
+            <a class="button primary" download href="downloads/EdgeDesk-Start-1.5.0.zip">下载新手包 <span aria-hidden="true">↓</span></a>
+            <a class="button" href="edgedesk/Readback.html#try">先试四道找错题 <span aria-hidden="true">↗</span></a>
           </div>
-          <div aria-live="polite" aria-atomic="true">
-            <dl>
-              <div><dt>飞线</dt><dd id="wire">0</dd></div>
-              <div><dt>DRC 组</dt><dd id="drc">0</dd></div>
-              <div><dt>匹配焊盘</dt><dd id="pads">58/58</dd></div>
-              <div><dt>KEY_A 走线层</dt><dd id="layers">L1 + L3</dd></div>
-            </dl>
-            <p class="code" id="reason">LAYER_HOLD</p>
-            <p id="finding">新增长线走在顶层，原有短线仍在第三层。接通了，还需要改层。</p>
-          </div>
-          <div class="footlinks"><a class="more" href="edgedesk/Readback.html#6">完整实测 ↗</a><a class="more" id="source" href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/edge/acceptance/hands_on/6/wrong-layer.json">原始读数 ↗</a></div>
+          <small class="pack-meta">19.5 MB　·　含插件、Skill 与三份练习工程</small>
         </div>
-        <figure class="proof-img">
-          <img id="board" src="media/edgedesk/wrong-layer.png" width="737" height="608" loading="lazy" alt="顶层补线后，嘉立创 EDA 专业版的练习画布">
-          <figcaption>专业版画布实录　/　脚本模拟学生操作</figcaption>
+
+        <figure class="hero-board">
+          <a class="hero-media" href="media/edgedesk/assembly.webp" aria-label="查看装配渲染原图">
+            <img src="media/edgedesk/assembly.webp" alt="主控、四针屏与两个按键的教学板装配效果" width="2560" height="1440" fetchpriority="high">
+          </a>
+          <figcaption>
+            <span>ED-01A　/　教学板装配</span>
+            <a href="media/edgedesk/assembly.webp">Blender 渲染 · 原图 ↗</a>
+          </figcaption>
         </figure>
       </div>
-      <small>本页回放已经保存的工程测量。要读自己的练习，请安装扩展并在专业版里选中练习副本。</small>
-    </section>
-    <section class="frame band" id="gallery" aria-labelledby="gallery-h">
-      <div class="eyebrow">03　/　设计示意</div>
-      <h2 id="gallery-h">从铜层到桌面屏</h2>
-      <div class="gallery">
-        <figure><a href="media/edgedesk/layers.webp"><img src="media/edgedesk/layers.webp" width="2560" height="1440" loading="lazy" alt="六层 PCB 分层设计示意，Blender 渲染"></a>
-          <figcaption><span>六层板分层　/　Blender 渲染</span><a href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/edge/six">制板文件复算 ↗</a></figcaption></figure>
-        <figure><a href="media/edgedesk/gull.webp"><img src="media/edgedesk/gull.webp" width="2560" height="1440" loading="lazy" alt="海鸥信息屏夜间灯塔表盘，Blender 渲染"></a>
-          <figcaption><span>海鸥灯塔　/　Blender 渲染</span><a href="edgedesk/Gull.html">试用表盘 ↗</a></figcaption></figure>
+
+      <div class="frame bench-rail" aria-label="练习与复查流程">
+        <div class="rail-item">
+          <span class="rail-idx">01</span>
+          <div><strong>在真实工程里改板</strong><p>领取可编辑的练习副本，试着补上缺少的那段线。</p></div>
+        </div>
+        <div class="rail-item">
+          <span class="rail-idx">02</span>
+          <div><strong>卡住时向助教要线索</strong><p>说一句「只给我提示」，自己找出哪里接错了。</p></div>
+        </div>
+        <div class="rail-item">
+          <span class="rail-idx">03</span>
+          <div><strong>保存重开，再查一次</strong><p>重新打开同一份作业，检查修改有没有保留下来。</p></div>
+        </div>
       </div>
-      <small>三张效果图均为三维渲染，尚未打样或上电。桌面彩屏有独立的转接设计，预算及时间为示例。L3 是本题要求，实际板卡仍需单独评估回流、阻抗和制造条件。</small>
     </section>
-    <section class="frame band start" id="start">
-      <div><div class="eyebrow">04　/　开始使用</div><h2>下一步，在专业版里练习</h2></div>
-      <ol>
-        <li>下载并完整解压新手包，打开「先打开我.html」。</li>
-        <li>在扩展管理器导入 .eext 并启用，打开「EdgeDesk → PCB 实训」。</li>
-        <li>领取练习并导入为新工程，改完点「读取当前 PCB」，保存重开再复查。</li>
-      </ol>
-      <p class="lead">对话带练还需准备本机推理程序和模型。通过助教读取专业版需要官方 CLI。</p>
-      <div class="actions">
-        <a class="button primary" href="downloads/EdgeDesk-Start-1.5.0.zip" download>下载新手包 ↓</a>
-        <a class="button" href="edgedesk/EdgeDesk-1.5.0.eext" download>扩展 .eext</a>
-        <a class="button" href="edgedesk/edgedesk-skill-1.5.0.zip" download>Agent Skill</a>
-        <a class="button" href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/edge/agent">模型设置 ↗</a>
+
+    <section class="frame band" id="lessons" aria-labelledby="lessons-h">
+      <div class="section-title">
+        <div>
+          <div class="eyebrow">01　/　动手练习</div>
+          <h2 id="lessons-h">从一个连接开始</h2>
+        </div>
+        <a class="more" href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/edge/acceptance/hands_on">打开图文步骤 ↗</a>
+      </div>
+
+      <div class="lessons">
+        <a class="lesson-card" href="edgedesk/Readback.html#2">
+          <div class="lesson-head">
+            <span class="lesson-tag">EDU-02　·　二层</span>
+            <svg class="stack-mark" aria-hidden="true" viewBox="0 0 24 20" width="24" height="20">
+              <rect x="2" y="5" width="20" height="2.4" rx="1.2" fill="currentColor"/>
+              <rect x="2" y="12.6" width="20" height="2.4" rx="1.2" fill="currentColor" opacity=".45"/>
+            </svg>
+          </div>
+          <h3>补一根信号线</h3>
+          <p>找到 J1.4 和 R2.1，补上缺少的 SDA 连接，保留通往主控的线段。</p>
+          <b>查看前后读数 ↗</b>
+        </a>
+
+        <a class="lesson-card" href="edgedesk/Readback.html#4">
+          <div class="lesson-head">
+            <span class="lesson-tag">EDU-04　·　四层</span>
+            <svg class="stack-mark" aria-hidden="true" viewBox="0 0 24 20" width="24" height="20">
+              <rect x="2" y="2" width="20" height="2" rx="1" fill="currentColor" opacity=".4"/>
+              <rect x="2" y="6.8" width="20" height="2" rx="1" fill="currentColor" opacity=".4"/>
+              <rect x="2" y="11.6" width="20" height="2.2" rx="1.1" fill="currentColor"/>
+              <rect x="2" y="16.4" width="20" height="2" rx="1" fill="currentColor" opacity=".4"/>
+            </svg>
+          </div>
+          <h3>铺一片电源铜</h3>
+          <p>在第三层重建 3V3 铜面，逐一检查五个电源孔，再确认原有地铜完整。</p>
+          <b>查看实际填充 ↗</b>
+        </a>
+
+        <a class="lesson-card" href="edgedesk/Readback.html#6">
+          <div class="lesson-head">
+            <span class="lesson-tag">EDU-06　·　六层</span>
+            <svg class="stack-mark" aria-hidden="true" viewBox="0 0 24 20" width="24" height="20">
+              <rect x="2" y="1.5" width="20" height="1.6" rx=".8" fill="currentColor" opacity=".4"/>
+              <rect x="2" y="4.9" width="20" height="1.6" rx=".8" fill="currentColor" opacity=".32"/>
+              <rect x="2" y="8.3" width="20" height="2" rx="1" fill="var(--mint)"/>
+              <rect x="2" y="12" width="20" height="1.6" rx=".8" fill="currentColor" opacity=".32"/>
+              <rect x="2" y="15.4" width="20" height="1.6" rx=".8" fill="currentColor" opacity=".32"/>
+              <rect x="2" y="18.6" width="20" height="1.4" rx=".7" fill="currentColor" opacity=".4"/>
+            </svg>
+          </div>
+          <h3>找出走错层的线</h3>
+          <p>按键接通以后，逐段检查 KEY_A。保存并重新打开作业，确认改动保留。</p>
+          <b>查看实测证据 ↗</b>
+        </a>
+      </div>
+    </section>
+
+    <section class="frame band" id="evidence" aria-labelledby="evidence-h">
+      <div class="section-title">
+        <div>
+          <div class="eyebrow">02　/　六层练习实测</div>
+          <h2 id="evidence-h">飞线是零，为什么还得改？</h2>
+        </div>
+        <span class="bench-badge">EDU-06　·　KEY_A 目标层 L3</span>
+      </div>
+      <p class="lead">飞线清零说明已经接通。设计规则检查（DRC）没有报错，仍需核对本题指定的走线层。切换四次实测记录，看看 KEY_A 哪一段走错了。</p>
+
+      <div class="bench-console">
+        <noscript><p class="no-script">当前显示接到顶层的记录。启用 JavaScript 可切换其余三个阶段。</p></noscript>
+        <div class="console-bar" hidden>
+          <div class="switcher" role="group" aria-label="查看作业阶段">
+            <button type="button" data-stage="before" aria-pressed="false"><span>01</span>补线前</button>
+            <button type="button" data-stage="wrong-layer" aria-pressed="true"><span>02</span>接到顶层</button>
+            <button type="button" data-stage="after" aria-pressed="false"><span>03</span>改回内层</button>
+            <button type="button" data-stage="reopened" aria-pressed="false"><span>04</span>重开复查</button>
+          </div>
+        </div>
+
+        <div class="proof">
+          <div class="proof-copy" data-stage="wrong-layer" data-ok="false">
+            <div class="readout-live" aria-live="polite" aria-atomic="true">
+              <dl>
+                <div class="metric" data-metric="wire"><dt>飞线</dt><dd id="wire">0</dd></div>
+                <div class="metric" data-metric="drc"><dt>DRC 组</dt><dd id="drc">0</dd></div>
+                <div class="metric" data-metric="pads"><dt>匹配焊盘</dt><dd id="pads">58/58</dd></div>
+                <div class="metric" data-metric="layers"><dt>KEY_A 走线层</dt><dd id="layers">L1 + L3</dd></div>
+              </dl>
+              <div class="verdict">
+                <p class="code" id="reason">LAYER_HOLD</p>
+                <p id="finding">U1.22 到 SW1.1 的新线在顶层，按键原有的短线在第三层。本题要求整条 KEY_A 都走 L3。</p>
+              </div>
+            </div>
+
+            <div class="stackup" id="stackup" data-split="true" aria-label="KEY_A 走线层 L1 至 L6 剖面示意">
+              <div class="stackup-head">
+                <span class="stackup-title">KEY_A 走线层剖面示意</span>
+                <span class="stackup-note">示意 · 非实板几何</span>
+              </div>
+              <ol class="stackup-list">
+                <li class="layer-row" data-layer="L1" data-state="fault">
+                  <span class="layer-id"><b>L1</b><small>顶层</small></span>
+                  <span class="layer-track" aria-hidden="true"><span class="seg seg-fault"></span></span>
+                  <span class="layer-status">错层 · 需改</span>
+                </li>
+                <li class="layer-row" data-layer="L2" data-state="idle">
+                  <span class="layer-id"><b>L2</b><small>内层</small></span>
+                  <span class="layer-track" aria-hidden="true"><span class="seg seg-fault"></span></span>
+                  <span class="layer-status">—</span>
+                </li>
+                <li class="layer-row is-target" data-layer="L3" data-state="partial-split">
+                  <span class="layer-id"><b>L3</b><small>目标层</small></span>
+                  <span class="layer-track" aria-hidden="true"><span class="seg seg-stub"></span></span>
+                  <span class="layer-status">原有短线</span>
+                </li>
+                <li class="layer-row" data-layer="L4" data-state="idle">
+                  <span class="layer-id"><b>L4</b><small>内层</small></span>
+                  <span class="layer-track" aria-hidden="true"><span class="seg seg-fault"></span></span>
+                  <span class="layer-status">—</span>
+                </li>
+                <li class="layer-row" data-layer="L5" data-state="idle">
+                  <span class="layer-id"><b>L5</b><small>内层</small></span>
+                  <span class="layer-track" aria-hidden="true"><span class="seg seg-fault"></span></span>
+                  <span class="layer-status">—</span>
+                </li>
+                <li class="layer-row" data-layer="L6" data-state="idle">
+                  <span class="layer-id"><b>L6</b><small>底层</small></span>
+                  <span class="layer-track" aria-hidden="true"><span class="seg seg-fault"></span></span>
+                  <span class="layer-status">—</span>
+                </li>
+              </ol>
+              <p class="stackup-footnote">仅根据当前阶段原始读数标注所在层，不代表叠层厚度或板内几何。</p>
+            </div>
+
+            <div class="footlinks">
+              <a class="more" href="edgedesk/Readback.html#6">完整实测 ↗</a>
+              <a class="more" id="source" href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/edge/acceptance/hands_on/6/wrong-layer.json">原始读数 ↗</a>
+            </div>
+          </div>
+
+          <figure class="proof-img">
+            <div class="viewport-bar">
+              <span>嘉立创 EDA 专业版画布</span>
+              <span class="board-cue" id="board-cue">红线落在 L1 顶层</span>
+            </div>
+            <a class="viewport-frame" id="board-full" href="media/edgedesk/wrong-layer.png" aria-label="放大当前阶段的专业版画布">
+              <img id="board" src="media/edgedesk/wrong-layer.png" width="737" height="608" loading="lazy" alt="顶层补线后，嘉立创 EDA 专业版的练习画布">
+            </a>
+            <figcaption>
+              <span>点击放大　/　脚本模拟学生操作</span>
+              <span class="stage-file" id="stage-file">wrong-layer.json</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+      <small class="section-note">本页回放已经保存的工程测量。要读自己的练习，请安装扩展并在专业版里选中练习副本。</small>
+    </section>
+
+    <section class="frame band" id="gallery" aria-labelledby="gallery-h">
+      <div class="section-title">
+        <div>
+          <div class="eyebrow">03　/　设计示意</div>
+          <h2 id="gallery-h">从铜层到桌面屏</h2>
+        </div>
+        <span class="bench-badge">三维渲染示例</span>
+      </div>
+      <p class="lead">拆开六层教学板看看内部结构，再试试海鸥屏的夜间表盘。</p>
+
+      <div class="gallery">
+        <figure>
+          <a href="media/edgedesk/layers.webp">
+            <img src="media/edgedesk/layers.webp" width="2560" height="1440" loading="lazy" alt="六层 PCB 分层设计示意，Blender 渲染">
+          </a>
+          <figcaption>
+            <span>六层板分层　/　Blender 渲染</span>
+            <a href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/edge/six">制板文件复算 ↗</a>
+          </figcaption>
+        </figure>
+
+        <figure>
+          <a href="media/edgedesk/gull.webp">
+            <img src="media/edgedesk/gull.webp" width="2560" height="1440" loading="lazy" alt="海鸥信息屏夜间灯塔表盘，Blender 渲染">
+          </a>
+          <figcaption>
+            <span>海鸥灯塔示例　/　Blender 渲染</span>
+            <a href="edgedesk/Gull.html">试用表盘 ↗</a>
+          </figcaption>
+        </figure>
+      </div>
+      <small class="section-note">三张效果图均为三维渲染，尚未打样或上电。桌面彩屏有独立的转接设计，预算及时间为示例。L3 是本题要求，实际板卡仍需单独评估回流、阻抗和制造条件。</small>
+    </section>
+
+    <section class="frame band start" id="start" aria-labelledby="start-h">
+      <div class="eyebrow">04　/　开始使用</div>
+      <h2 id="start-h">下一步，在专业版里练习</h2>
+
+      <div class="start-layout">
+        <div class="start-main">
+          <ol class="steps">
+            <li><span class="step-num" aria-hidden="true">01</span><span>下载并完整解压新手包，打开「先打开我.html」。</span></li>
+            <li><span class="step-num" aria-hidden="true">02</span><span>在扩展管理器导入 .eext 并启用，打开「EdgeDesk → PCB 实训」。</span></li>
+            <li><span class="step-num" aria-hidden="true">03</span><span>领取练习并导入为新工程，改完点「读取当前 PCB」，保存重开再复查。</span></li>
+          </ol>
+          <p class="lead">使用本机对话助教需另备推理程序和模型。通过助教读板需要官方 CLI。</p>
+          <div class="actions">
+            <a class="button primary" href="downloads/EdgeDesk-Start-1.5.0.zip" download>下载新手包 <span aria-hidden="true">↓</span></a>
+            <a class="button" href="edgedesk/EdgeDesk-1.5.0.eext" download>扩展 .eext</a>
+            <a class="button" href="edgedesk/edgedesk-skill-1.5.0.zip" download>Agent Skill</a>
+            <a class="button" href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/edge/agent">模型设置 ↗</a>
+          </div>
+        </div>
+
+        <aside class="mcp-box" aria-labelledby="mcp-h">
+          <div class="mcp-tag">可选　·　只读　·　v0.1.0</div>
+          <h3 id="mcp-h">助教 MCP</h3>
+          <p>已有支持 MCP 的 AI 客户端？把助教接进去，试着问「我把线改到第三层了，和刚才有什么不同？」初次练习只需新手包。</p>
+          <div class="actions mcp-actions">
+            <a class="button button-quiet" href="downloads/EdgeDesk-MCP-0.1.0.zip" download>下载助教 MCP <span aria-hidden="true">↓</span></a>
+            <a class="button button-quiet" href="https://github.com/toyeerq-glitch/reelplan-eda/tree/main/edge/edgedesk_mcp">MCP 设置 ↗</a>
+          </div>
+        </aside>
       </div>
     </section>
   </main>
+
   <footer class="frame">
     <span>EdgeDesk　·　#嘉立创EDA AI生态热身赛</span>
-    <div><a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/目标验收表.md">目标验收表</a>
+    <div>
+      <a href="https://github.com/toyeerq-glitch/reelplan-eda/blob/main/目标验收表.md">目标验收表</a>
       <a href="https://github.com/toyeerq-glitch/reelplan-eda/issues/new?template=edgedesk-lesson.yml">试用反馈</a>
-      <a href="reelplan.html">历史版本与视频</a></div>
+      <a href="reelplan.html">历史版本与视频</a>
+    </div>
   </footer>
-</body></html>
+</body>
+</html>
