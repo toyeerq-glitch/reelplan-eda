@@ -1,6 +1,6 @@
 {
   "outcome": "HOLD",
-  "snapshot": "3ad6b9e6c741bc5c2ec5aaeacbf4e180c0b8c6e15e6a8e169b6912b9e097768f",
+  "snapshot": "d087bcc1b9a5885e12058692ba44e53a315a97c3ef1f3a2a9f383bfacf18bac6",
   "board": "EDGE-GV-01",
   "padsMatched": 58,
   "expectedPads": 58,
@@ -69,6 +69,25 @@
     "rightCopy": true,
     "hint": "在顶层把屏幕插座 J1 的第 4 脚接到电阻 R2 的第 1 脚。 本题按直线段端点核对，请吸附到焊盘中心。",
     "traceCount": 51,
+    "route": "open",
+    "widthMil": 14,
+    "minimumWidthMil": 14,
+    "otherNetsUnchanged": true,
+    "validStack": true,
+    "rules": {
+      "configuration": "e712f9990c655ccc5975f2578a8e8d869f86bb299a90670c1a6eb76ecfbe5acf",
+      "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+      "expected": "Two Layers Board",
+      "matched": true
+    },
+    "unsupported": {
+      "Via": 0,
+      "Arc": 0,
+      "Fill": 0,
+      "Region": 0,
+      "Polyline": 0,
+      "Pad": 0
+    },
     "layersUsed": [
       1
     ],
@@ -79,7 +98,38 @@
         "filled": true
       }
     ],
-    "geometryDigest": "41b1feb121861a890123df636b59e4d4d639e2452a3d2b2a1fda29a7c2f45398",
+    "planeEvidence": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "style": "solid",
+        "contacts": [
+          "U1.3",
+          "U1.8",
+          "U1.13",
+          "U1.18",
+          "U1.23",
+          "U1.28",
+          "U1.38",
+          "C1.2",
+          "J1.1",
+          "SW1.3",
+          "SW1.4",
+          "SW2.3",
+          "SW2.4"
+        ],
+        "missing": [],
+        "count": 13,
+        "samples": 153,
+        "copperHits": 150,
+        "coveragePct": 98,
+        "ok": true,
+        "reason": "observed",
+        "actualFill": true,
+        "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+      }
+    ],
+    "geometryDigest": "26c76a3b28baa5d0aee557d9c506d42de19facc5c09b9f5d7d15b2b9d8ffb825",
     "impedanceValidated": false
   },
   "issues": [
@@ -147,7 +197,7 @@
   "exercise": 2,
   "exercisePassed": false,
   "trainingOnly": true,
-  "document": "2bc5aad402caa49746803c3a7fd8e9b7cca3d71cbb3413bab71d5b0066e815a0",
+  "document": "221593421904005640cb29e171638c1071fb847eb1a6d1a735f27d9fa5f70be0",
   "target": "SDA",
   "focus": "J1"
 }

@@ -1,6 +1,6 @@
 {
   "outcome": "HOLD",
-  "snapshot": "221039f4903dec79b8654ad2410c98b1d850939b608bba8e4fa9f7bae9e87209",
+  "snapshot": "1ffdd2900f46537ab2d6a9ce0df8fd993c71f049b31ea2bdef4f1044d5c298cf",
   "board": "EDGE-GV-01",
   "padsMatched": 58,
   "expectedPads": 58,
@@ -82,6 +82,25 @@
     "rightCopy": true,
     "hint": "KEY_A 走错层了。请改到内层 L3_KEY_A。即使飞线已经归零也要改。",
     "traceCount": 19,
+    "route": "layer",
+    "widthMil": 14,
+    "minimumWidthMil": 14,
+    "otherNetsUnchanged": true,
+    "validStack": true,
+    "rules": {
+      "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+      "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+      "expected": "Multiple Layers Board",
+      "matched": true
+    },
+    "unsupported": {
+      "Via": 0,
+      "Arc": 0,
+      "Fill": 0,
+      "Region": 0,
+      "Polyline": 0,
+      "Pad": 0
+    },
     "layersUsed": [
       1,
       3
@@ -103,7 +122,88 @@
         "filled": true
       }
     ],
-    "geometryDigest": "f31a2752a04147e1770b0076c681a4ba4c202732b9375f63de6c1384972466ba",
+    "planeEvidence": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "style": "solid",
+        "contacts": [
+          "U1.3",
+          "U1.8",
+          "U1.13",
+          "U1.18",
+          "U1.23",
+          "U1.28",
+          "U1.38",
+          "C1.2",
+          "J1.1",
+          "SW1.3",
+          "SW1.4",
+          "SW2.3",
+          "SW2.4"
+        ],
+        "missing": [],
+        "count": 13,
+        "samples": 153,
+        "copperHits": 150,
+        "coveragePct": 98,
+        "ok": true,
+        "reason": "observed",
+        "actualFill": true,
+        "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+      },
+      {
+        "layer": 4,
+        "net": "3V3",
+        "style": "solid",
+        "contacts": [
+          "U1.36",
+          "C1.1",
+          "J1.2",
+          "R1.1",
+          "R2.2"
+        ],
+        "missing": [],
+        "count": 5,
+        "samples": 153,
+        "copperHits": 142,
+        "coveragePct": 92.8,
+        "ok": true,
+        "reason": "observed",
+        "actualFill": true,
+        "geometryDigest": "cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80"
+      },
+      {
+        "layer": 5,
+        "net": "GND",
+        "style": "solid",
+        "contacts": [
+          "U1.3",
+          "U1.8",
+          "U1.13",
+          "U1.18",
+          "U1.23",
+          "U1.28",
+          "U1.38",
+          "C1.2",
+          "J1.1",
+          "SW1.3",
+          "SW1.4",
+          "SW2.3",
+          "SW2.4"
+        ],
+        "missing": [],
+        "count": 13,
+        "samples": 153,
+        "copperHits": 150,
+        "coveragePct": 98,
+        "ok": true,
+        "reason": "observed",
+        "actualFill": true,
+        "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+      }
+    ],
+    "geometryDigest": "93aeef86a1db7cb997cd0325b9056a67eea63ff9c1a8e2eb14060aaa72dcf3c0",
     "impedanceValidated": false
   },
   "issues": [
@@ -167,7 +267,7 @@
   "exercise": 6,
   "exercisePassed": false,
   "trainingOnly": true,
-  "document": "42a88002316f5b5359efa8111dd31caa36108354e7db30e92e4664915c8a3285",
+  "document": "2412be35c6e1a104d2437aa1bc5590f7c292d419b76fec28a79eefee50950711",
   "target": "KEY_A",
   "focus": "SW1"
 }

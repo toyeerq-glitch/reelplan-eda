@@ -1,0 +1,226 @@
+{
+  "case": "profile",
+  "expected": "PROFILE_HOLD",
+  "exercise": 2,
+  "editor": "4.1.148.7025a4ca",
+  "version": "1.5.0",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "hardwareTested": false,
+  "sourceUnchanged": true,
+  "student": "isolated test script",
+  "scriptSHA256": "e8e12c2f41452046112b1e31d7dd1c52ee9167b0c55159f8d7622b4bd32c961c",
+  "runnerSHA256": "e90f6fa7069503ce2f501722339335ec24427c968f9c9c965bf04d8304d78960",
+  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
+  "sourceSHA256": {
+    "EdgeDeskGV.eprj3": "0657708a5ddbc83a176faff171fb6a70c1adb0fa460bda98f88458be9e2e7f64",
+    "pcb/EDGE-GV-01.epcb2": "34fb81709918000de7aebbc7d708f09b514504d5ae6499237810564346ad0b71",
+    "sch/Schematic1/EdgeDeskGV.esch2": "e554e3f37dde5c0cf6e9c638bc68f6ba6e7324f36bc16f2bb4bb09359d7d3172",
+    "sch/Schematic1/Schematic1.ecfg": "3b0d56ed221427faa1f6ca75e4321a134f76ce51ef99b6133522fca94ec0c73a",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "updatedSHA256": {
+    "EdgeDeskGV.eprj3": "91e743784fba50c0bb2a2fc7472aae460d7e99014036833956b12be1f07880ee",
+    "pcb/EDGE-GV-01.epcb2": "832b72f5b033e36218a48db1a35f20aba26e4d8afccd63ddde687a1e295868a7",
+    "sch/Schematic1/EdgeDeskGV.esch2": "e554e3f37dde5c0cf6e9c638bc68f6ba6e7324f36bc16f2bb4bb09359d7d3172",
+    "sch/Schematic1/Schematic1.ecfg": "3b0d56ed221427faa1f6ca75e4321a134f76ce51ef99b6133522fca94ec0c73a",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "first": "d1a443e88262e29bfa31e1e43676f34ed03fc4a36f4a44e27aeea7d7d8fa73e8",
+  "observed": {
+    "outcome": "HOLD",
+    "snapshot": "ab6ba8cd09ab22a854bea817d9b57fdecb4c044ae19d076bf3e843eaa64e1dcf",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "j1Pads": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true
+      }
+    ],
+    "order": "GV",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "ground": true,
+    "stack": {
+      "copperLayers": 2,
+      "physicalLayers": 2,
+      "order": [
+        1,
+        2
+      ],
+      "ground": true,
+      "notes": [
+        "设计规则或网络规则与本题基准不同。请核对规则设置，必要时在新的练习副本中重做。"
+      ],
+      "thicknessMm": [
+        0.035027,
+        1.510005,
+        0.035001
+      ],
+      "lab": false,
+      "exercise": 2,
+      "rightCopy": true,
+      "hint": "设计规则或网络规则与本题基准不同。请核对规则设置，必要时在新的练习副本中重做。",
+      "traceCount": 53,
+      "route": "chain",
+      "widthMil": 14,
+      "minimumWidthMil": 14,
+      "otherNetsUnchanged": true,
+      "validStack": true,
+      "rules": {
+        "configuration": "e477943a7efec67d58f218215b0209f2e4a18de46d49e92c75d733a5713051f7",
+        "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+        "expected": "Two Layers Board",
+        "matched": false
+      },
+      "unsupported": {
+        "Via": 0,
+        "Arc": 0,
+        "Fill": 0,
+        "Region": 0,
+        "Polyline": 0,
+        "Pad": 0
+      },
+      "layersUsed": [
+        1
+      ],
+      "planes": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "filled": true
+        }
+      ],
+      "planeEvidence": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "style": "solid",
+          "contacts": [
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "C1.2",
+            "J1.1",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4"
+          ],
+          "missing": [],
+          "count": 13,
+          "samples": 153,
+          "copperHits": 150,
+          "coveragePct": 98,
+          "ok": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+        }
+      ],
+      "geometryDigest": "b95d66f62bc38679be3d911b3ca3fd131a683bc46dcffe6d85d65ccdd12a869e",
+      "impedanceValidated": false
+    },
+    "issues": [
+      {
+        "ref": "",
+        "reason": "设计规则或网络规则与本题基准不同。请核对规则设置，必要时在新的练习副本中重做。"
+      }
+    ],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false,
+    "links": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true,
+        "mark": "GND"
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true,
+        "mark": "3V3"
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SCL"
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SDA"
+      }
+    ],
+    "liveCheck": true,
+    "physicalOrderTested": false,
+    "reason": "PROFILE_HOLD",
+    "headline": "练习规则有变化",
+    "next": "设计规则或网络规则与本题基准不同。请核对规则设置，必要时在新的练习副本中重做。",
+    "version": "1.5.0",
+    "exercise": 2,
+    "exercisePassed": false,
+    "trainingOnly": true,
+    "document": "df095885cbdca814e8e512bf6f1f45644d9b438cd3192786dd369c0693cc4888",
+    "target": "SDA",
+    "focus": "J1"
+  },
+  "imageSHA256": "dd62dee9b6038060463b0b909a6db7af5acaf0d49d331a38510554ffe90b1413"
+}

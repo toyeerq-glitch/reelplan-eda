@@ -1,6 +1,6 @@
 {
   "outcome": "HOLD",
-  "snapshot": "f2ad4f7c5b191845e0261178e22157d8b8d767462a185952b1eed62269a8378d",
+  "snapshot": "586daf3d457cf2ea56d191249260a65ad78049413dfc756e2feb235d387cf5b4",
   "board": "EDGE-GV-01",
   "padsMatched": 58,
   "expectedPads": 58,
@@ -76,6 +76,25 @@
     "rightCopy": true,
     "hint": "请在第三层添加一块 3V3 覆铜。不要改第二层的 GND。",
     "traceCount": 19,
+    "route": "plane",
+    "widthMil": null,
+    "minimumWidthMil": 14,
+    "otherNetsUnchanged": true,
+    "validStack": true,
+    "rules": {
+      "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+      "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+      "expected": "Multiple Layers Board",
+      "matched": true
+    },
+    "unsupported": {
+      "Via": 0,
+      "Arc": 0,
+      "Fill": 0,
+      "Region": 0,
+      "Polyline": 0,
+      "Pad": 0
+    },
     "layersUsed": [],
     "planes": [
       {
@@ -84,7 +103,38 @@
         "filled": true
       }
     ],
-    "geometryDigest": "c9137a4d90c18adff75227a1c3c86e3ceb70dfc8892657fa09dfc4ab3c2c2867",
+    "planeEvidence": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "style": "solid",
+        "contacts": [
+          "U1.3",
+          "U1.8",
+          "U1.13",
+          "U1.18",
+          "U1.23",
+          "U1.28",
+          "U1.38",
+          "C1.2",
+          "J1.1",
+          "SW1.3",
+          "SW1.4",
+          "SW2.3",
+          "SW2.4"
+        ],
+        "missing": [],
+        "count": 13,
+        "samples": 153,
+        "copperHits": 150,
+        "coveragePct": 98,
+        "ok": true,
+        "reason": "observed",
+        "actualFill": true,
+        "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+      }
+    ],
+    "geometryDigest": "b9b50301a92a39a8024e11c0b692a7f3c8c2cb43dfa4a89626a43650fb48b59c",
     "impedanceValidated": false
   },
   "issues": [
@@ -156,7 +206,7 @@
   "exercise": 4,
   "exercisePassed": false,
   "trainingOnly": true,
-  "document": "ad0deef149df745e369502fd2b2a138c3888405a41e4f64bc27779a70e34054b",
+  "document": "af21b138120f03845122834d03bd3d858e1fe46fec005c1f41d017e17ecfed42",
   "target": "3V3",
   "focus": "J1"
 }

@@ -1,0 +1,226 @@
+{
+  "case": "thin",
+  "expected": "WIDTH_HOLD",
+  "exercise": 2,
+  "editor": "4.1.148.7025a4ca",
+  "version": "1.5.0",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "hardwareTested": false,
+  "sourceUnchanged": true,
+  "student": "isolated test script",
+  "scriptSHA256": "e8e12c2f41452046112b1e31d7dd1c52ee9167b0c55159f8d7622b4bd32c961c",
+  "runnerSHA256": "e90f6fa7069503ce2f501722339335ec24427c968f9c9c965bf04d8304d78960",
+  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
+  "sourceSHA256": {
+    "EdgeDeskGV.eprj3": "0657708a5ddbc83a176faff171fb6a70c1adb0fa460bda98f88458be9e2e7f64",
+    "pcb/EDGE-GV-01.epcb2": "34fb81709918000de7aebbc7d708f09b514504d5ae6499237810564346ad0b71",
+    "sch/Schematic1/EdgeDeskGV.esch2": "e554e3f37dde5c0cf6e9c638bc68f6ba6e7324f36bc16f2bb4bb09359d7d3172",
+    "sch/Schematic1/Schematic1.ecfg": "3b0d56ed221427faa1f6ca75e4321a134f76ce51ef99b6133522fca94ec0c73a",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "updatedSHA256": {
+    "EdgeDeskGV.eprj3": "381a523aa7f72b82846dbe120297f081fd63c17e66233e8831701d3e4c0bf5cd",
+    "pcb/EDGE-GV-01.epcb2": "a35409f5df3825983eebf4e44eb78af14f48554e60d9a7a2b85085971a42258f",
+    "sch/Schematic1/EdgeDeskGV.esch2": "e554e3f37dde5c0cf6e9c638bc68f6ba6e7324f36bc16f2bb4bb09359d7d3172",
+    "sch/Schematic1/Schematic1.ecfg": "3b0d56ed221427faa1f6ca75e4321a134f76ce51ef99b6133522fca94ec0c73a",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "first": "be3b1ce08b47af6112f4ddb58d501699d558b151c7ab15fadb4b891b279fdb9f",
+  "observed": {
+    "outcome": "HOLD",
+    "snapshot": "3c33e870972aea10e3205e05eac8b8bd62fc4e5c7e270e7c6a9d15de7e47765c",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "j1Pads": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true
+      }
+    ],
+    "order": "GV",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "ground": true,
+    "stack": {
+      "copperLayers": 2,
+      "physicalLayers": 2,
+      "order": [
+        1,
+        2
+      ],
+      "ground": true,
+      "notes": [
+        "有走线低于本题 10 mil 下限。请检查线宽，按示例用 14 mil 重画。"
+      ],
+      "thicknessMm": [
+        0.035027,
+        1.510005,
+        0.035001
+      ],
+      "lab": false,
+      "exercise": 2,
+      "rightCopy": true,
+      "hint": "有走线低于本题 10 mil 下限。请检查线宽，按示例用 14 mil 重画。",
+      "traceCount": 53,
+      "route": "thin",
+      "widthMil": 8,
+      "minimumWidthMil": 8,
+      "otherNetsUnchanged": true,
+      "validStack": true,
+      "rules": {
+        "configuration": "e712f9990c655ccc5975f2578a8e8d869f86bb299a90670c1a6eb76ecfbe5acf",
+        "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+        "expected": "Two Layers Board",
+        "matched": true
+      },
+      "unsupported": {
+        "Via": 0,
+        "Arc": 0,
+        "Fill": 0,
+        "Region": 0,
+        "Polyline": 0,
+        "Pad": 0
+      },
+      "layersUsed": [
+        1
+      ],
+      "planes": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "filled": true
+        }
+      ],
+      "planeEvidence": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "style": "solid",
+          "contacts": [
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "C1.2",
+            "J1.1",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4"
+          ],
+          "missing": [],
+          "count": 13,
+          "samples": 153,
+          "copperHits": 150,
+          "coveragePct": 98,
+          "ok": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+        }
+      ],
+      "geometryDigest": "5b20c604354fcee258de614e4fa782b73ecbecb09a0816710d85bc6982e97df7",
+      "impedanceValidated": false
+    },
+    "issues": [
+      {
+        "ref": "",
+        "reason": "有走线低于本题 10 mil 下限。请检查线宽，按示例用 14 mil 重画。"
+      }
+    ],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false,
+    "links": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true,
+        "mark": "GND"
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true,
+        "mark": "3V3"
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SCL"
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SDA"
+      }
+    ],
+    "liveCheck": true,
+    "physicalOrderTested": false,
+    "reason": "WIDTH_HOLD",
+    "headline": "请检查线宽",
+    "next": "有走线低于本题 10 mil 下限。请检查线宽，按示例用 14 mil 重画。",
+    "version": "1.5.0",
+    "exercise": 2,
+    "exercisePassed": false,
+    "trainingOnly": true,
+    "document": "fd4897aadcb93d1f0cb16233b1481b0b2b4b602f0e5ae705db162665199d7caf",
+    "target": "SDA",
+    "focus": "J1"
+  },
+  "imageSHA256": "09350c46bc30de65f16167b0ddd8affabcf1f49df6349319696a7f16a60216cc"
+}

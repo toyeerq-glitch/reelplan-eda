@@ -1,0 +1,249 @@
+{
+  "case": "clean",
+  "expected": "TASK_CHECKED",
+  "exercise": 4,
+  "editor": "4.1.148.7025a4ca",
+  "version": "1.5.0",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "hardwareTested": false,
+  "sourceUnchanged": true,
+  "student": "isolated test script",
+  "scriptSHA256": "e8e12c2f41452046112b1e31d7dd1c52ee9167b0c55159f8d7622b4bd32c961c",
+  "runnerSHA256": "e90f6fa7069503ce2f501722339335ec24427c968f9c9c965bf04d8304d78960",
+  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
+  "sourceSHA256": {
+    "EdgeDeskGV.eprj3": "c3903f467eab6e7f762d44d329c91e9484db0548e33b803db396b9e71c7a2288",
+    "pcb/EDGE-GV-01.epcb2": "e5dc90be9ef9c9bb24e60aa3fc9383f49675ae6ac94df8dd6a08f68eb38273d5",
+    "sch/Schematic1/EdgeDeskGV.esch2": "b19ee2709f42ac2d4545cf3459049142c529692056c5feb6f298b00196c2d1b2",
+    "sch/Schematic1/Schematic1.ecfg": "87b28feae106ab5ff708f935503ba2077656447a049e804a66c5be81a987a874",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "updatedSHA256": {
+    "EdgeDeskGV.eprj3": "9305c15512710347e18d578b1c31bd1c7b585c1e1e41db1839764f3be5a42bf0",
+    "pcb/EDGE-GV-01.epcb2": "b7203e4a451fe513fe16ff66bf0bc4e1c2f8645732901e04fcd221cc9d5e108d",
+    "sch/Schematic1/EdgeDeskGV.esch2": "b19ee2709f42ac2d4545cf3459049142c529692056c5feb6f298b00196c2d1b2",
+    "sch/Schematic1/Schematic1.ecfg": "87b28feae106ab5ff708f935503ba2077656447a049e804a66c5be81a987a874",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "first": "d451a05c68912c1f3bfc2d4a95a5ed05e32b6186a98bf9ad5147690ec7c41e4f",
+  "observed": {
+    "outcome": "PCB_CHECKED",
+    "snapshot": "e03e31e634932f023396bc84275ca3187ef9a54e9a31b2aa737cc57384964f3c",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "j1Pads": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true
+      }
+    ],
+    "order": "GV",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "ground": true,
+    "stack": {
+      "copperLayers": 4,
+      "physicalLayers": 4,
+      "order": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "ground": true,
+      "notes": [],
+      "thicknessMm": [
+        0.035001,
+        0.210388,
+        0.015189,
+        1.064997,
+        0.015189,
+        0.210388,
+        0.035001
+      ],
+      "lab": true,
+      "exercise": 4,
+      "rightCopy": true,
+      "hint": "",
+      "traceCount": 19,
+      "route": "plane",
+      "widthMil": null,
+      "minimumWidthMil": 14,
+      "otherNetsUnchanged": true,
+      "validStack": true,
+      "rules": {
+        "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+        "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+        "expected": "Multiple Layers Board",
+        "matched": true
+      },
+      "unsupported": {
+        "Via": 0,
+        "Arc": 0,
+        "Fill": 0,
+        "Region": 0,
+        "Polyline": 0,
+        "Pad": 0
+      },
+      "layersUsed": [],
+      "planes": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "filled": true
+        },
+        {
+          "layer": 3,
+          "net": "3V3",
+          "filled": true
+        }
+      ],
+      "planeEvidence": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "style": "solid",
+          "contacts": [
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "C1.2",
+            "J1.1",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4"
+          ],
+          "missing": [],
+          "count": 13,
+          "samples": 153,
+          "copperHits": 150,
+          "coveragePct": 98,
+          "ok": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+        },
+        {
+          "layer": 3,
+          "net": "3V3",
+          "style": "solid",
+          "contacts": [
+            "U1.36",
+            "C1.1",
+            "J1.2",
+            "R1.1",
+            "R2.2"
+          ],
+          "missing": [],
+          "count": 5,
+          "samples": 153,
+          "copperHits": 142,
+          "coveragePct": 92.8,
+          "ok": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "8694321f50aab71348831075f96297ec76c445e227149ac1101c1f5fbda60935"
+        }
+      ],
+      "geometryDigest": "1fa7366b6ffd77c024d9469dfed62b22014bd3e24cf0d3fcbaddc3a0a3f71d53",
+      "impedanceValidated": false
+    },
+    "issues": [],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false,
+    "links": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true,
+        "mark": "GND"
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true,
+        "mark": "3V3"
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SCL"
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SDA"
+      }
+    ],
+    "liveCheck": true,
+    "physicalOrderTested": false,
+    "reason": "TASK_CHECKED",
+    "headline": "4 层练习符合本题要求",
+    "next": "本次 PCB 实读通过。请保存并重开同一副本再查。尚未核对真实屏幕方向、电平和上电结果。",
+    "version": "1.5.0",
+    "exercise": 4,
+    "exercisePassed": true,
+    "trainingOnly": true,
+    "document": "7f02ec75fe8767384119d0a1fd58a3fa38ed8cb295f59ba69999f804213bcf6f",
+    "target": "3V3",
+    "focus": "J1"
+  },
+  "imageSHA256": "3b2eee408a461f5e8df5fcc1fc9a8a1ca9c6dc0172c373b5b131844f41ac7d9d"
+}
