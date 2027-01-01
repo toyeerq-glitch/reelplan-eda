@@ -6,7 +6,13 @@
 
 [中文演示 · 2 分 34 秒](edgedesk-demo.mp4) · [中文字幕](edgedesk-zh.srt) · [Blender 产品片 · 32 秒](edgedesk-product.mp4) · [视频封面](edgedesk-cover.jpg)
 
-## 演示章节
+## 1.4.1 灯塔表盘
+
+[播放灯塔短片 · 13 秒](edgedesk-harbor.mp4) · [短片封面](edgedesk-harbor.jpg) · [直接使用信息屏](../edgedesk/Gull.html)
+
+晨曦、白昼、晚霞、星夜依次切换。模型预算页和休息提醒页采用软件导出的 320 × 240 画面。外壳与屏幕点亮为 Blender 三维示意，金额、次数、tokens 和时长为示例。网页和插件首次打开均未设置预算。2 分 34 秒的实操与 32 秒产品片保留 1.4.0 的夜航主题，仍可在新版选择。
+
+## 实操演示章节
 
 | 时间 | 内容 |
 | --- | --- |
