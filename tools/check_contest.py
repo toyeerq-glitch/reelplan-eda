@@ -73,10 +73,11 @@ def verify_sources():
                 target.is_relative_to(ROOT) and target.exists(),
                 f"{path.name} 本地链接无效 {link}",
             )
-    subprocess.run(
-        [sys.executable, "-B", "-X", "utf8", "tools/site_lessons.py", "--check"],
-        cwd=ROOT, check=True,
-    )
+    for generator in ("tools/site_lessons.py", "tools/site_harbor.py"):
+        subprocess.run(
+            [sys.executable, "-B", "-X", "utf8", generator, "--check"],
+            cwd=ROOT, check=True,
+        )
     for line in text(ROOT / "docs/media/edgedesk.sha256").splitlines():
         expected, file = line.split("  ", 1)
         need(
