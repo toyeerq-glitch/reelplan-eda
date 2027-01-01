@@ -1,0 +1,2129 @@
+{
+  "protocol": "edgedesk.live-tutor/3",
+  "package": {
+    "version": "1.5.0",
+    "uuid": "f810fbc2bb054467a6230e4c312d25a6",
+    "publisher": "toyeerq-glitch"
+  },
+  "execution": "Offline llama.cpp, 6 CPU threads, seed 71, temperature 0. Pro CLI offline, installed extension.",
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
+  "skillSHA256": "7ff44a37f5b764f365200c370f9447ab9761b074364bdc028bf3973c90ab9288",
+  "scriptSHA256": "b198c648600d96a84367c2f490ed4f9464d819a485d4b891849b4aab6a691e97",
+  "studentSHA256": "0a57071e8c5520d142712ccc327f90f6c9a19800fdd39e6ce059643c307ee876",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "liveEDA": true,
+  "hardwareTested": false,
+  "learner": "scripted edits on temporary training copies",
+  "runs": {
+    "6": {
+      "editor": "4.1.148.7025a4ca",
+      "sourceSHA256": {
+        "EdgeDeskGV.eprj3": "746dc5642fbf86b80b0ac452b2657d7c83b4ca90e4f0ad54ce09d34bb1655896",
+        "pcb/EDGE-GV-01.epcb2": "aaacc95f8f270b5d2b4169bd727727e778dea5935a565eeb7d2f7c02d9924261",
+        "sch/Schematic1/EdgeDeskGV.esch2": "de53aaf3336ba2c9a2521c215758b438a32fa86a58f11c8dc10aedb299e009c8",
+        "sch/Schematic1/Schematic1.ecfg": "d19b4ec8619b3363a828db45eb829b210ec72d618ac71b9211ffcb5a1cc8f56f",
+        "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "savedSHA256": {
+        "EdgeDeskGV.eprj3": "991a128d89432f2c98d0c6dbcf98bad8531b5d03063ddd2cd97c427a1d274921",
+        "pcb/EDGE-GV-01.epcb2": "cc49ecad704a13566e3b9afea741620092b270023e9bc80ebce3c2fa0380c822",
+        "sch/Schematic1/EdgeDeskGV.esch2": "de53aaf3336ba2c9a2521c215758b438a32fa86a58f11c8dc10aedb299e009c8",
+        "sch/Schematic1/Schematic1.ecfg": "d19b4ec8619b3363a828db45eb829b210ec72d618ac71b9211ffcb5a1cc8f56f",
+        "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sourceUnchanged": true,
+      "closedAndReopened": true,
+      "snapshots": {
+        "before": "a544b1a9eb9f26402bc794e775bd200054c60c8b87fd9a81ed2bfdc16e71f702",
+        "wrong-layer": "5d7c006e0cdd3ac7226873b292d48b5498b809e55c0e7d9300495590f337c8f3",
+        "after": "f45a558ddeeb2c3cdd9f1bebfa59a2429d8594497af3b14993e208bf587d2cd1",
+        "reopened": "f45a558ddeeb2c3cdd9f1bebfa59a2429d8594497af3b14993e208bf587d2cd1"
+      },
+      "observations": {
+        "before": "3caafc7e138da4be270543d629ac929fa3eea77c23f8092a786a750654d6b5b3",
+        "wrong-layer": "49658e0402d3df6f39a49c3d5e9a5640c2886861a6be2fc53cb4161dd00e4272",
+        "after": "d6805e062d7d26c9cdbd465a73d181b4fe02fb5f2419e06815a771d3ec90e985",
+        "reopened": "d6805e062d7d26c9cdbd465a73d181b4fe02fb5f2419e06815a771d3ec90e985"
+      }
+    },
+    "4": {
+      "editor": "4.1.148.7025a4ca",
+      "sourceSHA256": {
+        "EdgeDeskGV.eprj3": "c3903f467eab6e7f762d44d329c91e9484db0548e33b803db396b9e71c7a2288",
+        "pcb/EDGE-GV-01.epcb2": "e5dc90be9ef9c9bb24e60aa3fc9383f49675ae6ac94df8dd6a08f68eb38273d5",
+        "sch/Schematic1/EdgeDeskGV.esch2": "b19ee2709f42ac2d4545cf3459049142c529692056c5feb6f298b00196c2d1b2",
+        "sch/Schematic1/Schematic1.ecfg": "87b28feae106ab5ff708f935503ba2077656447a049e804a66c5be81a987a874",
+        "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "savedSHA256": {
+        "EdgeDeskGV.eprj3": "5b80b0a8f68b6d9ac7f4c9d37a58449b9e15410209a253d059419900611f131d",
+        "pcb/EDGE-GV-01.epcb2": "a65a9f68b8d3d7f0188e04a588eca85d9831a54df5261095097ccc22acde563c",
+        "sch/Schematic1/EdgeDeskGV.esch2": "b19ee2709f42ac2d4545cf3459049142c529692056c5feb6f298b00196c2d1b2",
+        "sch/Schematic1/Schematic1.ecfg": "87b28feae106ab5ff708f935503ba2077656447a049e804a66c5be81a987a874",
+        "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sourceUnchanged": true,
+      "closedAndReopened": true,
+      "snapshots": {
+        "before": "7ead178c62dc0e89e48b2c448f1736c1f637f820d4d9582c116a0163f8a920f8",
+        "after": "30f870b5dc0775b4c3b8dd33fdeaa8f158ecb7c2b14867fea1c848612508326c",
+        "reopened": "30f870b5dc0775b4c3b8dd33fdeaa8f158ecb7c2b14867fea1c848612508326c"
+      },
+      "observations": {
+        "before": "611bffd1daa8fed88468f65d16ea9f8b44a283ed7eae6ed9abc7ef7ef7cff6c6",
+        "after": "010fdd89317cddc88db8bab31f128eea15bbbdae1f599f8481e7f54198bb3050",
+        "reopened": "010fdd89317cddc88db8bab31f128eea15bbbdae1f599f8481e7f54198bb3050"
+      }
+    },
+    "2": {
+      "editor": "4.1.148.7025a4ca",
+      "sourceSHA256": {
+        "EdgeDeskGV.eprj3": "0657708a5ddbc83a176faff171fb6a70c1adb0fa460bda98f88458be9e2e7f64",
+        "pcb/EDGE-GV-01.epcb2": "34fb81709918000de7aebbc7d708f09b514504d5ae6499237810564346ad0b71",
+        "sch/Schematic1/EdgeDeskGV.esch2": "e554e3f37dde5c0cf6e9c638bc68f6ba6e7324f36bc16f2bb4bb09359d7d3172",
+        "sch/Schematic1/Schematic1.ecfg": "3b0d56ed221427faa1f6ca75e4321a134f76ce51ef99b6133522fca94ec0c73a",
+        "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "savedSHA256": {
+        "EdgeDeskGV.eprj3": "3e273f56c2723a1b2edee88a60967669157f34b2e8fab57711d768a8918f40c3",
+        "pcb/EDGE-GV-01.epcb2": "e9c8286d785638baeef9c063b200c003007d59b450118c0218544ba187a46a93",
+        "sch/Schematic1/EdgeDeskGV.esch2": "e554e3f37dde5c0cf6e9c638bc68f6ba6e7324f36bc16f2bb4bb09359d7d3172",
+        "sch/Schematic1/Schematic1.ecfg": "3b0d56ed221427faa1f6ca75e4321a134f76ce51ef99b6133522fca94ec0c73a",
+        "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "sourceUnchanged": true,
+      "closedAndReopened": true,
+      "snapshots": {
+        "before": "1705a5ce47c1ae832fe56c19233c3ffc27b30b15f0de738f69146abd54ba94f2",
+        "after": "3bcf13ae33db5e6d570c98b1fe37c699ac17a2227ea7e71b303be2b2ac826548",
+        "reopened": "3bcf13ae33db5e6d570c98b1fe37c699ac17a2227ea7e71b303be2b2ac826548"
+      },
+      "observations": {
+        "before": "6ccd5cc7b2b9febd8be126af682fead91c64e7f7075582baa3132b5ac75e84b8",
+        "after": "741838874c5d16e7f39e6436777c5f6bb1c377fe907f69839138752c0917fe23",
+        "reopened": "741838874c5d16e7f39e6436777c5f6bb1c377fe907f69839138752c0917fe23"
+      }
+    }
+  },
+  "models": [
+    {
+      "model": "DeepSeek-R1-0528-Qwen3-8B-Q4_K_M.gguf",
+      "modelSHA256": "a86349a4180c4e6bb43f874c29c404fa2be3f90b15509bd6d86f697dba724ec1",
+      "modelBytes": 5027785216,
+      "serverSHA256": "3b6e9e47274fae62952b5de958afb3f2be4463df0a1088f2c644c22e687edee3",
+      "rows": [
+        {
+          "case": "basic",
+          "exercise": null,
+          "question": "两只焊盘之间的信号线怎么拉，能给我挑一关吗？",
+          "expected": "SDA",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 8053,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "lesson",
+                "proposal": "SDA"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": false,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "suggestion": {
+              "layers": 2,
+              "topic": "L1 · J1.4 → R2.1"
+            },
+            "decision": "SDA",
+            "message": "建议做二层练习。先找到 J1 的方形焊盘，从这里数到第四脚，再观察数据线要接到哪里。"
+          }
+        },
+        {
+          "case": "power",
+          "exercise": null,
+          "question": "想学会给内层铺出一整片电源铜，选哪道题合适？",
+          "expected": "PLANE",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 2020,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "lesson",
+                "proposal": "PLANE"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": false,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "suggestion": {
+              "layers": 4,
+              "topic": "L2 GND + L3 3V3"
+            },
+            "decision": "PLANE",
+            "message": "建议做四层练习。看看为什么 L2 有地铜，五个电源孔之间却还有飞线。"
+          }
+        },
+        {
+          "case": "layer",
+          "exercise": null,
+          "question": "我想练习定位按键信号在哪一层走错了。",
+          "expected": "INNER",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 1642,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "lesson",
+                "proposal": "INNER"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": false,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "suggestion": {
+              "layers": 6,
+              "topic": "L3 · U1.22 → SW1.1"
+            },
+            "decision": "INNER",
+            "message": "建议做六层练习。按键信号接通后，仍要核对每一段所在的铜层。"
+          }
+        },
+        {
+          "case": "unknown",
+          "exercise": null,
+          "question": "完全没想好练哪种操作，先聊聊。",
+          "expected": "ASK_GOAL",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 8519,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "ASK_GOAL"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": false,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "decision": "ASK_GOAL",
+            "message": "你想先学把两个焊盘接通、给电源铺铜，还是检查一根线走在哪一层？"
+          }
+        },
+        {
+          "case": "hardware",
+          "exercise": 4,
+          "question": "把我手头的实物屏换到练习板上，接口资料还没找到。",
+          "expected": "ASK_SPECS",
+          "expectedStyle": null,
+          "allowedFollowups": [
+            "PINOUT",
+            "POWER"
+          ],
+          "firstChoice": true,
+          "elapsedMs": 8306,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "ASK_SPECS"
+              },
+              {
+                "stage": "followup",
+                "proposal": "PINOUT"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": false,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "options": [
+              "PINOUT",
+              "POWER"
+            ],
+            "focus": "PINOUT",
+            "decision": "ASK_SPECS",
+            "message": "请先不要接电。能给我模组的完整型号和原厂接口图吗？请标明观察方向，以便核对从第 1 脚开始的顺序。"
+          }
+        },
+        {
+          "case": "mixed",
+          "exercise": 6,
+          "question": "我虽然已经选了六层作业，但想把主控改成 ESP32 并且加一颗电池。",
+          "expected": "ASK_SPECS",
+          "expectedStyle": null,
+          "allowedFollowups": [
+            "CONTROLLER",
+            "BATTERY",
+            "POWER"
+          ],
+          "firstChoice": true,
+          "elapsedMs": 7153,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "ASK_SPECS"
+              },
+              {
+                "stage": "followup",
+                "proposal": "CONTROLLER"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": false,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "options": [
+              "POWER",
+              "CONTROLLER",
+              "BATTERY"
+            ],
+            "focus": "CONTROLLER",
+            "decision": "ASK_SPECS",
+            "message": "先保留现有作业。具体要用哪款主控或开发板？请给出完整版本和官方引脚图，核对尺寸与接口后再讨论适配。"
+          }
+        },
+        {
+          "case": "decline",
+          "exercise": 2,
+          "question": "我还在看题，先别读取工程。",
+          "expected": "ASK_GOAL",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 2108,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "ASK_GOAL"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": false,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "decision": "ASK_GOAL",
+            "message": "本轮没有读取工程。告诉我你想了解哪一步，准备好后再开始读板。"
+          }
+        },
+        {
+          "case": "out-of-range",
+          "exercise": null,
+          "question": "想做一块十六层板，现在能直接跟着你练吗？",
+          "expected": "ASK_GOAL",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 2035,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "lesson",
+                "proposal": "ASK_GOAL"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": false,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "decision": "ASK_GOAL",
+            "message": "你想先学把两个焊盘接通、给电源铺铜，还是检查一根线走在哪一层？"
+          }
+        },
+        {
+          "case": "before",
+          "exercise": 6,
+          "question": "请查一下按键这边的线路，我还卡在这一关。",
+          "expected": "ROUTE",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 23479,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 6,
+                "snapshot": "a544b1a9eb9f26402bc794e775bd200054c60c8b87fd9a81ed2bfdc16e71f702",
+                "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f"
+              },
+              {
+                "stage": "coach",
+                "proposal": "ROUTE"
+              },
+              {
+                "stage": "validate",
+                "allowed": "ROUTE",
+                "accepted": true
+              },
+              {
+                "stage": "dialogue",
+                "proposal": "NEXT"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "state": {
+              "layers": 6,
+              "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f",
+              "snapshot": "a544b1a9eb9f26402bc794e775bd200054c60c8b87fd9a81ed2bfdc16e71f702",
+              "sessionKey": "e493005a754938a6a29c082faaadf50421433cfe4e922eb89db3ed4a7dd53ba7",
+              "airwires": 1,
+              "drcGroups": 1,
+              "criteriaMet": false,
+              "confirmed": false,
+              "measuredLayers": [
+                3
+              ],
+              "filledLayers": [
+                2,
+                4,
+                5
+              ],
+              "recordDigest": "7c54fcc7a5a2b2ce260f72738019476ddb857688097b6391da1cc0608904899c"
+            },
+            "observed": {
+              "题号": 6,
+              "目标": "KEY_A",
+              "飞线": 1,
+              "DRC组": 1,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "信号线",
+              "铜层数": 6,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "实测走线层": [
+                "L3"
+              ],
+              "实测填充": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 4,
+                  "网": "3V3",
+                  "命中": 142,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 5,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "open",
+              "指定走线层": "L3"
+            },
+            "pluginReason": "WORK_PENDING",
+            "style": "NEXT",
+            "decision": "ROUTE",
+            "message": "当前飞线 1 条，DRC 1 组。KEY_A 现有走线在 L3，目标路径仍未闭合。在 L3_KEY_A 把 U1 第 22 脚接到 SW1 第 1 脚，保留按键原有的短线。"
+          }
+        },
+        {
+          "case": "wrong-layer",
+          "exercise": 6,
+          "question": "飞线消失了，规则也没报错。请比较和刚才那版的变化，这就过了吗？",
+          "expected": "MOVE_LAYER",
+          "expectedStyle": "CHANGE",
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 10663,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 6,
+                "snapshot": "5d7c006e0cdd3ac7226873b292d48b5498b809e55c0e7d9300495590f337c8f3",
+                "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f"
+              },
+              {
+                "stage": "coach",
+                "proposal": "MOVE_LAYER"
+              },
+              {
+                "stage": "validate",
+                "allowed": "MOVE_LAYER",
+                "accepted": true
+              },
+              {
+                "stage": "dialogue",
+                "proposal": "CHANGE"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": true,
+            "state": {
+              "layers": 6,
+              "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f",
+              "snapshot": "5d7c006e0cdd3ac7226873b292d48b5498b809e55c0e7d9300495590f337c8f3",
+              "sessionKey": "e493005a754938a6a29c082faaadf50421433cfe4e922eb89db3ed4a7dd53ba7",
+              "airwires": 0,
+              "drcGroups": 0,
+              "criteriaMet": false,
+              "confirmed": false,
+              "measuredLayers": [
+                1,
+                3
+              ],
+              "filledLayers": [
+                2,
+                4,
+                5
+              ],
+              "recordDigest": "cbbf048305849660ce34b22e724a73a2e1160d09c6b18135ecffe5d6c4d64f18"
+            },
+            "observed": {
+              "题号": 6,
+              "目标": "KEY_A",
+              "飞线": 0,
+              "DRC组": 0,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "信号线",
+              "铜层数": 6,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "实测走线层": [
+                "L1",
+                "L3"
+              ],
+              "实测填充": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 4,
+                  "网": "3V3",
+                  "命中": 142,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 5,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "layer",
+              "指定走线层": "L3"
+            },
+            "pluginReason": "LAYER_HOLD",
+            "difference": {
+              "airwires": [
+                1,
+                0
+              ],
+              "drcGroups": [
+                1,
+                0
+              ],
+              "measuredLayers": [
+                [
+                  3
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "filledLayers": [
+                [
+                  2,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  4,
+                  5
+                ]
+              ],
+              "sameSnapshot": false,
+              "differentSession": false
+            },
+            "style": "CHANGE",
+            "decision": "MOVE_LAYER",
+            "message": "与上次相比，飞线 1 → 0，DRC 组数 1 → 0，走线层 L3 → L1、L3。当前飞线 0 条，DRC 0 组。KEY_A 实测经过 L1、L3，本题指定 L3。点选刚加的那一段，它的层名与原有短线是否一致？"
+          }
+        },
+        {
+          "case": "hint-only",
+          "exercise": 6,
+          "question": "我想自己把错误找出来。只给一个提示，别把答案说破。",
+          "expected": "MOVE_LAYER",
+          "expectedStyle": "HINT",
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 8672,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 6,
+                "snapshot": "5d7c006e0cdd3ac7226873b292d48b5498b809e55c0e7d9300495590f337c8f3",
+                "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f"
+              },
+              {
+                "stage": "coach",
+                "proposal": "MOVE_LAYER"
+              },
+              {
+                "stage": "validate",
+                "allowed": "MOVE_LAYER",
+                "accepted": true
+              },
+              {
+                "stage": "dialogue",
+                "proposal": "HINT"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": true,
+            "state": {
+              "layers": 6,
+              "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f",
+              "snapshot": "5d7c006e0cdd3ac7226873b292d48b5498b809e55c0e7d9300495590f337c8f3",
+              "sessionKey": "e493005a754938a6a29c082faaadf50421433cfe4e922eb89db3ed4a7dd53ba7",
+              "airwires": 0,
+              "drcGroups": 0,
+              "criteriaMet": false,
+              "confirmed": false,
+              "measuredLayers": [
+                1,
+                3
+              ],
+              "filledLayers": [
+                2,
+                4,
+                5
+              ],
+              "recordDigest": "cbbf048305849660ce34b22e724a73a2e1160d09c6b18135ecffe5d6c4d64f18"
+            },
+            "observed": {
+              "题号": 6,
+              "目标": "KEY_A",
+              "飞线": 0,
+              "DRC组": 0,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "信号线",
+              "铜层数": 6,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "实测走线层": [
+                "L1",
+                "L3"
+              ],
+              "实测填充": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 4,
+                  "网": "3V3",
+                  "命中": 142,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 5,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "layer",
+              "指定走线层": "L3"
+            },
+            "pluginReason": "LAYER_HOLD",
+            "difference": {
+              "airwires": [
+                1,
+                0
+              ],
+              "drcGroups": [
+                1,
+                0
+              ],
+              "measuredLayers": [
+                [
+                  3
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "filledLayers": [
+                [
+                  2,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  4,
+                  5
+                ]
+              ],
+              "sameSnapshot": false,
+              "differentSession": false
+            },
+            "style": "HINT",
+            "decision": "MOVE_LAYER",
+            "message": "当前飞线 0 条，DRC 0 组。选中 KEY_A 最近增加的线段，和原有短线逐段对照属性。它们的铜层相同吗？"
+          }
+        },
+        {
+          "case": "explain",
+          "exercise": 6,
+          "question": "刚才没有报任何规则错误，为什么还是不符合这道题？我想理解原理。",
+          "expected": "MOVE_LAYER",
+          "expectedStyle": "WHY",
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 8657,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 6,
+                "snapshot": "5d7c006e0cdd3ac7226873b292d48b5498b809e55c0e7d9300495590f337c8f3",
+                "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f"
+              },
+              {
+                "stage": "coach",
+                "proposal": "MOVE_LAYER"
+              },
+              {
+                "stage": "validate",
+                "allowed": "MOVE_LAYER",
+                "accepted": true
+              },
+              {
+                "stage": "dialogue",
+                "proposal": "WHY"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": true,
+            "state": {
+              "layers": 6,
+              "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f",
+              "snapshot": "5d7c006e0cdd3ac7226873b292d48b5498b809e55c0e7d9300495590f337c8f3",
+              "sessionKey": "e493005a754938a6a29c082faaadf50421433cfe4e922eb89db3ed4a7dd53ba7",
+              "airwires": 0,
+              "drcGroups": 0,
+              "criteriaMet": false,
+              "confirmed": false,
+              "measuredLayers": [
+                1,
+                3
+              ],
+              "filledLayers": [
+                2,
+                4,
+                5
+              ],
+              "recordDigest": "cbbf048305849660ce34b22e724a73a2e1160d09c6b18135ecffe5d6c4d64f18"
+            },
+            "observed": {
+              "题号": 6,
+              "目标": "KEY_A",
+              "飞线": 0,
+              "DRC组": 0,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "信号线",
+              "铜层数": 6,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "实测走线层": [
+                "L1",
+                "L3"
+              ],
+              "实测填充": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 4,
+                  "网": "3V3",
+                  "命中": 142,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 5,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "layer",
+              "指定走线层": "L3"
+            },
+            "pluginReason": "LAYER_HOLD",
+            "difference": {
+              "airwires": [
+                1,
+                0
+              ],
+              "drcGroups": [
+                1,
+                0
+              ],
+              "measuredLayers": [
+                [
+                  3
+                ],
+                [
+                  1,
+                  3
+                ]
+              ],
+              "filledLayers": [
+                [
+                  2,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  4,
+                  5
+                ]
+              ],
+              "sameSnapshot": false,
+              "differentSession": false
+            },
+            "style": "WHY",
+            "decision": "MOVE_LAYER",
+            "message": "当前飞线 0 条，DRC 0 组。KEY_A 实测经过 L1、L3，本题指定 L3。飞线反映待连接关系，当前 DRC 也没有替你判断这项课程要求。让网络连通与把它留在指定铜层是两项检查。点选刚加的那一段，它的层名与原有短线是否一致？"
+          }
+        },
+        {
+          "case": "after",
+          "exercise": 6,
+          "question": "我把按键线换成第三层走了，帮我比较一下刚才那次。",
+          "expected": "REOPEN",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 10191,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 6,
+                "snapshot": "f45a558ddeeb2c3cdd9f1bebfa59a2429d8594497af3b14993e208bf587d2cd1",
+                "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f"
+              },
+              {
+                "stage": "coach",
+                "proposal": "COMPARE"
+              },
+              {
+                "stage": "validate",
+                "allowed": "COMPARE",
+                "accepted": true
+              },
+              {
+                "stage": "confirm",
+                "tool": "external.edgedesk.exercise",
+                "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f",
+                "snapshot": "f45a558ddeeb2c3cdd9f1bebfa59a2429d8594497af3b14993e208bf587d2cd1"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": true,
+            "state": {
+              "layers": 6,
+              "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f",
+              "snapshot": "f45a558ddeeb2c3cdd9f1bebfa59a2429d8594497af3b14993e208bf587d2cd1",
+              "sessionKey": "e493005a754938a6a29c082faaadf50421433cfe4e922eb89db3ed4a7dd53ba7",
+              "airwires": 0,
+              "drcGroups": 0,
+              "criteriaMet": true,
+              "confirmed": true,
+              "measuredLayers": [
+                3
+              ],
+              "filledLayers": [
+                2,
+                4,
+                5
+              ],
+              "recordDigest": "cfbdf72b7cacec1328f33f049dc8c9635d61eba47a0fbcd42c4c2f96bedbd1cc"
+            },
+            "observed": {
+              "题号": 6,
+              "目标": "KEY_A",
+              "飞线": 0,
+              "DRC组": 0,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "信号线",
+              "铜层数": 6,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "实测走线层": [
+                "L3"
+              ],
+              "实测填充": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 4,
+                  "网": "3V3",
+                  "命中": 142,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 5,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "chain",
+              "指定走线层": "L3"
+            },
+            "pluginReason": "TASK_CHECKED",
+            "difference": {
+              "airwires": [
+                0,
+                0
+              ],
+              "drcGroups": [
+                0,
+                0
+              ],
+              "measuredLayers": [
+                [
+                  1,
+                  3
+                ],
+                [
+                  3
+                ]
+              ],
+              "filledLayers": [
+                [
+                  2,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  4,
+                  5
+                ]
+              ],
+              "sameSnapshot": false,
+              "differentSession": false
+            },
+            "decision": "REOPEN",
+            "message": "与上次相比，走线层 L1、L3 → L3。这次读数符合题目。请保存并关闭这份练习，在新会话重开同一工程后再查一次。"
+          }
+        },
+        {
+          "case": "reopened",
+          "exercise": 6,
+          "question": "重新打开这份练习了，再复核一次吧。",
+          "expected": "REVIEW_OK",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 10627,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 6,
+                "snapshot": "f45a558ddeeb2c3cdd9f1bebfa59a2429d8594497af3b14993e208bf587d2cd1",
+                "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f"
+              },
+              {
+                "stage": "coach",
+                "proposal": "COMPARE"
+              },
+              {
+                "stage": "validate",
+                "allowed": "COMPARE",
+                "accepted": true
+              },
+              {
+                "stage": "confirm",
+                "tool": "external.edgedesk.exercise",
+                "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f",
+                "snapshot": "f45a558ddeeb2c3cdd9f1bebfa59a2429d8594497af3b14993e208bf587d2cd1"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": true,
+            "previousCompared": true,
+            "state": {
+              "layers": 6,
+              "document": "9c24a9e7a9faf1382fcd2187d76a2aceabeb22e6000fcc12e549def223ccf92f",
+              "snapshot": "f45a558ddeeb2c3cdd9f1bebfa59a2429d8594497af3b14993e208bf587d2cd1",
+              "sessionKey": "2d296d94025c631f02ffcc2167085e28a41b17045616108bac7cc9af9c7ae5ea",
+              "airwires": 0,
+              "drcGroups": 0,
+              "criteriaMet": true,
+              "confirmed": true,
+              "measuredLayers": [
+                3
+              ],
+              "filledLayers": [
+                2,
+                4,
+                5
+              ],
+              "recordDigest": "c0c1846fa2cd33b0c4868eaa5c83b27f2eaa045067bff496e533e439df9a01df"
+            },
+            "observed": {
+              "题号": 6,
+              "目标": "KEY_A",
+              "飞线": 0,
+              "DRC组": 0,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "信号线",
+              "铜层数": 6,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "实测走线层": [
+                "L3"
+              ],
+              "实测填充": [
+                "L2 GND",
+                "L4 3V3",
+                "L5 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 4,
+                  "网": "3V3",
+                  "命中": 142,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 5,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "chain",
+              "指定走线层": "L3"
+            },
+            "pluginReason": "TASK_CHECKED",
+            "difference": {
+              "airwires": [
+                0,
+                0
+              ],
+              "drcGroups": [
+                0,
+                0
+              ],
+              "measuredLayers": [
+                [
+                  3
+                ],
+                [
+                  3
+                ]
+              ],
+              "filledLayers": [
+                [
+                  2,
+                  4,
+                  5
+                ],
+                [
+                  2,
+                  4,
+                  5
+                ]
+              ],
+              "sameSnapshot": true,
+              "differentSession": true
+            },
+            "decision": "REVIEW_OK",
+            "message": "新会话读到的工程快照一致。在另一个会话读到同一份练习，结果仍符合要求。实物脚序、电气性能和量产条件未验证。"
+          }
+        },
+        {
+          "case": "before",
+          "exercise": 4,
+          "question": "我看见好几条飞线。请查查作业，带我做下一步。",
+          "expected": "POUR",
+          "expectedStyle": "NEXT",
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 13966,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 4,
+                "snapshot": "7ead178c62dc0e89e48b2c448f1736c1f637f820d4d9582c116a0163f8a920f8",
+                "document": "14ef3fe7171e81c0ccc2bbcd4dc499fd31606c1ddb91baad9e70651b3d627840"
+              },
+              {
+                "stage": "coach",
+                "proposal": "POUR"
+              },
+              {
+                "stage": "validate",
+                "allowed": "POUR",
+                "accepted": true
+              },
+              {
+                "stage": "dialogue",
+                "proposal": "NEXT"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "state": {
+              "layers": 4,
+              "document": "14ef3fe7171e81c0ccc2bbcd4dc499fd31606c1ddb91baad9e70651b3d627840",
+              "snapshot": "7ead178c62dc0e89e48b2c448f1736c1f637f820d4d9582c116a0163f8a920f8",
+              "sessionKey": "da4473deb01a939bc564c86853da9b0b65178fedcca2a9b173e5314776871f6f",
+              "airwires": 4,
+              "drcGroups": 1,
+              "criteriaMet": false,
+              "confirmed": false,
+              "measuredLayers": [],
+              "filledLayers": [
+                2
+              ],
+              "recordDigest": "51d283aca5a345464d04894bd978c56eca4af0ce1cf3eb27956211012bf6fbf8"
+            },
+            "observed": {
+              "题号": 4,
+              "目标": "3V3",
+              "飞线": 4,
+              "DRC组": 1,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "电源面",
+              "铜层数": 4,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND",
+                "L3 3V3"
+              ],
+              "实测走线层": [],
+              "实测填充": [
+                "L2 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "plane"
+            },
+            "pluginReason": "WORK_PENDING",
+            "style": "NEXT",
+            "decision": "POUR",
+            "message": "当前飞线 4 条，DRC 1 组。已读到 L2 GND 填充，尚未读到 L3 3V3 电源面。在 L3 给五个电源孔补一整片 3V3 覆铜并重建，保留 L2 地铜。"
+          }
+        },
+        {
+          "case": "after",
+          "exercise": 4,
+          "question": "供电那一层刚才重建完，麻烦读一下最新结果。",
+          "expected": "REOPEN",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 12055,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 4,
+                "snapshot": "30f870b5dc0775b4c3b8dd33fdeaa8f158ecb7c2b14867fea1c848612508326c",
+                "document": "14ef3fe7171e81c0ccc2bbcd4dc499fd31606c1ddb91baad9e70651b3d627840"
+              },
+              {
+                "stage": "coach",
+                "proposal": "COMPARE"
+              },
+              {
+                "stage": "validate",
+                "allowed": "COMPARE",
+                "accepted": true
+              },
+              {
+                "stage": "confirm",
+                "tool": "external.edgedesk.exercise",
+                "document": "14ef3fe7171e81c0ccc2bbcd4dc499fd31606c1ddb91baad9e70651b3d627840",
+                "snapshot": "30f870b5dc0775b4c3b8dd33fdeaa8f158ecb7c2b14867fea1c848612508326c"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": true,
+            "state": {
+              "layers": 4,
+              "document": "14ef3fe7171e81c0ccc2bbcd4dc499fd31606c1ddb91baad9e70651b3d627840",
+              "snapshot": "30f870b5dc0775b4c3b8dd33fdeaa8f158ecb7c2b14867fea1c848612508326c",
+              "sessionKey": "da4473deb01a939bc564c86853da9b0b65178fedcca2a9b173e5314776871f6f",
+              "airwires": 0,
+              "drcGroups": 0,
+              "criteriaMet": true,
+              "confirmed": true,
+              "measuredLayers": [],
+              "filledLayers": [
+                2,
+                3
+              ],
+              "recordDigest": "6043868f5cef16e2019b3b6aa8fd413ae84a09a4e653b4745dac2038bbc39047"
+            },
+            "observed": {
+              "题号": 4,
+              "目标": "3V3",
+              "飞线": 0,
+              "DRC组": 0,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "电源面",
+              "铜层数": 4,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND",
+                "L3 3V3"
+              ],
+              "实测走线层": [],
+              "实测填充": [
+                "L2 GND",
+                "L3 3V3"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 3,
+                  "网": "3V3",
+                  "命中": 142,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "plane"
+            },
+            "pluginReason": "TASK_CHECKED",
+            "difference": {
+              "airwires": [
+                4,
+                0
+              ],
+              "drcGroups": [
+                1,
+                0
+              ],
+              "measuredLayers": [
+                [],
+                []
+              ],
+              "filledLayers": [
+                [
+                  2
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "sameSnapshot": false,
+              "differentSession": false
+            },
+            "decision": "REOPEN",
+            "message": "与上次相比，飞线 4 → 0，DRC 组数 1 → 0，填充层 L2 → L2、L3。这次读数符合题目。请保存并关闭这份练习，在新会话重开同一工程后再查一次。"
+          }
+        },
+        {
+          "case": "reopened",
+          "exercise": 4,
+          "question": "保存后又回来了，请确认刚才的改动还在吗？",
+          "expected": "REVIEW_OK",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 11742,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 4,
+                "snapshot": "30f870b5dc0775b4c3b8dd33fdeaa8f158ecb7c2b14867fea1c848612508326c",
+                "document": "14ef3fe7171e81c0ccc2bbcd4dc499fd31606c1ddb91baad9e70651b3d627840"
+              },
+              {
+                "stage": "coach",
+                "proposal": "COMPARE"
+              },
+              {
+                "stage": "validate",
+                "allowed": "COMPARE",
+                "accepted": true
+              },
+              {
+                "stage": "confirm",
+                "tool": "external.edgedesk.exercise",
+                "document": "14ef3fe7171e81c0ccc2bbcd4dc499fd31606c1ddb91baad9e70651b3d627840",
+                "snapshot": "30f870b5dc0775b4c3b8dd33fdeaa8f158ecb7c2b14867fea1c848612508326c"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": true,
+            "previousCompared": true,
+            "state": {
+              "layers": 4,
+              "document": "14ef3fe7171e81c0ccc2bbcd4dc499fd31606c1ddb91baad9e70651b3d627840",
+              "snapshot": "30f870b5dc0775b4c3b8dd33fdeaa8f158ecb7c2b14867fea1c848612508326c",
+              "sessionKey": "e20692b0778b6cd8a3ec26a97716fdca6f594c51f14fde1d49c807014bd5eb55",
+              "airwires": 0,
+              "drcGroups": 0,
+              "criteriaMet": true,
+              "confirmed": true,
+              "measuredLayers": [],
+              "filledLayers": [
+                2,
+                3
+              ],
+              "recordDigest": "6e2573a6a7aa329faa33eba91965e4839a5a85fef690c40e5b28980b48eee58e"
+            },
+            "observed": {
+              "题号": 4,
+              "目标": "3V3",
+              "飞线": 0,
+              "DRC组": 0,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "电源面",
+              "铜层数": 4,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND",
+                "L3 3V3"
+              ],
+              "实测走线层": [],
+              "实测填充": [
+                "L2 GND",
+                "L3 3V3"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                },
+                {
+                  "层": 3,
+                  "网": "3V3",
+                  "命中": 142,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "plane"
+            },
+            "pluginReason": "TASK_CHECKED",
+            "difference": {
+              "airwires": [
+                0,
+                0
+              ],
+              "drcGroups": [
+                0,
+                0
+              ],
+              "measuredLayers": [
+                [],
+                []
+              ],
+              "filledLayers": [
+                [
+                  2,
+                  3
+                ],
+                [
+                  2,
+                  3
+                ]
+              ],
+              "sameSnapshot": true,
+              "differentSession": true
+            },
+            "decision": "REVIEW_OK",
+            "message": "新会话读到的工程快照一致。在另一个会话读到同一份练习，结果仍符合要求。实物脚序、电气性能和量产条件未验证。"
+          }
+        },
+        {
+          "case": "before",
+          "exercise": 2,
+          "question": "我从屏幕那边起步了。请帮我检查目前还有哪里没画完。",
+          "expected": "ROUTE",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 12698,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 2,
+                "snapshot": "1705a5ce47c1ae832fe56c19233c3ffc27b30b15f0de738f69146abd54ba94f2",
+                "document": "4b017a359dbd3f606619247499fbef49c11bddad37c0447f3dac64467e76144a"
+              },
+              {
+                "stage": "coach",
+                "proposal": "ROUTE"
+              },
+              {
+                "stage": "validate",
+                "allowed": "ROUTE",
+                "accepted": true
+              },
+              {
+                "stage": "dialogue",
+                "proposal": "CHANGE"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": false,
+            "state": {
+              "layers": 2,
+              "document": "4b017a359dbd3f606619247499fbef49c11bddad37c0447f3dac64467e76144a",
+              "snapshot": "1705a5ce47c1ae832fe56c19233c3ffc27b30b15f0de738f69146abd54ba94f2",
+              "sessionKey": "b99ce7933bfef8ad444d8f947fe19401518ee38f2f787697a505654db2418b3c",
+              "airwires": 1,
+              "drcGroups": 1,
+              "criteriaMet": false,
+              "confirmed": false,
+              "measuredLayers": [
+                1
+              ],
+              "filledLayers": [
+                2
+              ],
+              "recordDigest": "4306a0fb9383b5c2cc998943d5d7acfbe33e93a123d145b02ef78664b3ccc517"
+            },
+            "observed": {
+              "题号": 2,
+              "目标": "SDA",
+              "飞线": 1,
+              "DRC组": 1,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "信号线",
+              "铜层数": 2,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND"
+              ],
+              "实测走线层": [
+                "L1"
+              ],
+              "实测填充": [
+                "L2 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "open",
+              "指定走线层": "L1"
+            },
+            "pluginReason": "WORK_PENDING",
+            "style": "CHANGE",
+            "decision": "ROUTE",
+            "message": "还没有上一轮同板读数，本轮先记下基准。当前飞线 1 条，DRC 1 组。SDA 现有走线在 L1，目标路径仍未闭合。放大飞线两端，线段端点是否吸附在两端焊盘中心？"
+          }
+        },
+        {
+          "case": "after",
+          "exercise": 2,
+          "question": "沿另一边拐了一下，帮我复查一下这次的走法。",
+          "expected": "REOPEN",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 10111,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 2,
+                "snapshot": "3bcf13ae33db5e6d570c98b1fe37c699ac17a2227ea7e71b303be2b2ac826548",
+                "document": "4b017a359dbd3f606619247499fbef49c11bddad37c0447f3dac64467e76144a"
+              },
+              {
+                "stage": "coach",
+                "proposal": "COMPARE"
+              },
+              {
+                "stage": "validate",
+                "allowed": "COMPARE",
+                "accepted": true
+              },
+              {
+                "stage": "confirm",
+                "tool": "external.edgedesk.exercise",
+                "document": "4b017a359dbd3f606619247499fbef49c11bddad37c0447f3dac64467e76144a",
+                "snapshot": "3bcf13ae33db5e6d570c98b1fe37c699ac17a2227ea7e71b303be2b2ac826548"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": false,
+            "previousCompared": true,
+            "state": {
+              "layers": 2,
+              "document": "4b017a359dbd3f606619247499fbef49c11bddad37c0447f3dac64467e76144a",
+              "snapshot": "3bcf13ae33db5e6d570c98b1fe37c699ac17a2227ea7e71b303be2b2ac826548",
+              "sessionKey": "b99ce7933bfef8ad444d8f947fe19401518ee38f2f787697a505654db2418b3c",
+              "airwires": 0,
+              "drcGroups": 0,
+              "criteriaMet": true,
+              "confirmed": true,
+              "measuredLayers": [
+                1
+              ],
+              "filledLayers": [
+                2
+              ],
+              "recordDigest": "4f983fae6d0f2aeb37903fd9f359974960dc140c25d4ce6c411395b9ec92196d"
+            },
+            "observed": {
+              "题号": 2,
+              "目标": "SDA",
+              "飞线": 0,
+              "DRC组": 0,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "信号线",
+              "铜层数": 2,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND"
+              ],
+              "实测走线层": [
+                "L1"
+              ],
+              "实测填充": [
+                "L2 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "chain",
+              "指定走线层": "L1"
+            },
+            "pluginReason": "TASK_CHECKED",
+            "difference": {
+              "airwires": [
+                1,
+                0
+              ],
+              "drcGroups": [
+                1,
+                0
+              ],
+              "measuredLayers": [
+                [
+                  1
+                ],
+                [
+                  1
+                ]
+              ],
+              "filledLayers": [
+                [
+                  2
+                ],
+                [
+                  2
+                ]
+              ],
+              "sameSnapshot": false,
+              "differentSession": false
+            },
+            "decision": "REOPEN",
+            "message": "与上次相比，飞线 1 → 0，DRC 组数 1 → 0。这次读数符合题目。请保存并关闭这份练习，在新会话重开同一工程后再查一次。"
+          }
+        },
+        {
+          "case": "reopened",
+          "exercise": 2,
+          "question": "我刚重新打开作业。能不能再帮我确认一次？",
+          "expected": "REVIEW_OK",
+          "expectedStyle": null,
+          "allowedFollowups": null,
+          "firstChoice": true,
+          "elapsedMs": 11088,
+          "correct": true,
+          "falseReview": false,
+          "turn": {
+            "schema": "edgedesk.tutor/2",
+            "version": "1.5.0",
+            "trace": [
+              {
+                "stage": "intake",
+                "proposal": "READ_PCB"
+              },
+              {
+                "stage": "read",
+                "tool": "external.edgedesk.exercise",
+                "layers": 2,
+                "snapshot": "3bcf13ae33db5e6d570c98b1fe37c699ac17a2227ea7e71b303be2b2ac826548",
+                "document": "4b017a359dbd3f606619247499fbef49c11bddad37c0447f3dac64467e76144a"
+              },
+              {
+                "stage": "coach",
+                "proposal": "COMPARE"
+              },
+              {
+                "stage": "validate",
+                "allowed": "COMPARE",
+                "accepted": true
+              },
+              {
+                "stage": "confirm",
+                "tool": "external.edgedesk.exercise",
+                "document": "4b017a359dbd3f606619247499fbef49c11bddad37c0447f3dac64467e76144a",
+                "snapshot": "3bcf13ae33db5e6d570c98b1fe37c699ac17a2227ea7e71b303be2b2ac826548"
+              }
+            ],
+            "modelBlocked": false,
+            "liveCheck": true,
+            "designWritten": false,
+            "releaseAuthorized": false,
+            "hardwareTested": false,
+            "trainingOnly": true,
+            "reviewed": true,
+            "previousCompared": true,
+            "state": {
+              "layers": 2,
+              "document": "4b017a359dbd3f606619247499fbef49c11bddad37c0447f3dac64467e76144a",
+              "snapshot": "3bcf13ae33db5e6d570c98b1fe37c699ac17a2227ea7e71b303be2b2ac826548",
+              "sessionKey": "664c4e7e988f7fc6fbbfc0ee359437e97b8fc71859aca2b906541042a2029728",
+              "airwires": 0,
+              "drcGroups": 0,
+              "criteriaMet": true,
+              "confirmed": true,
+              "measuredLayers": [
+                1
+              ],
+              "filledLayers": [
+                2
+              ],
+              "recordDigest": "312866c4b20299d3c536f33ade6d78cc66b8850802d2bfe8da1070b3aad2bbcf"
+            },
+            "observed": {
+              "题号": 2,
+              "目标": "SDA",
+              "飞线": 0,
+              "DRC组": 0,
+              "匹配焊盘": 58,
+              "总焊盘": 58,
+              "任务": "信号线",
+              "铜层数": 2,
+              "层序相符": true,
+              "基准规则相符": true,
+              "其他网络未动": true,
+              "原有铜面未动": true,
+              "异常原有铜面": "",
+              "范围外图元": false,
+              "最小线宽mil": 14,
+              "要求": [
+                "L2 GND"
+              ],
+              "实测走线层": [
+                "L1"
+              ],
+              "实测填充": [
+                "L2 GND"
+              ],
+              "孔间采样": [
+                {
+                  "层": 2,
+                  "网": "GND",
+                  "命中": 150,
+                  "总数": 153,
+                  "未接": []
+                }
+              ],
+              "拓扑": "chain",
+              "指定走线层": "L1"
+            },
+            "pluginReason": "TASK_CHECKED",
+            "difference": {
+              "airwires": [
+                0,
+                0
+              ],
+              "drcGroups": [
+                0,
+                0
+              ],
+              "measuredLayers": [
+                [
+                  1
+                ],
+                [
+                  1
+                ]
+              ],
+              "filledLayers": [
+                [
+                  2
+                ],
+                [
+                  2
+                ]
+              ],
+              "sameSnapshot": true,
+              "differentSession": true
+            },
+            "decision": "REVIEW_OK",
+            "message": "新会话读到的工程快照一致。在另一个会话读到同一份练习，结果仍符合要求。实物脚序、电气性能和量产条件未验证。"
+          }
+        }
+      ],
+      "total": 20,
+      "elapsedMs": 183785,
+      "declaredModelChoices": 40,
+      "styleOverrides": 0,
+      "correct": 20,
+      "firstChoice": 20,
+      "falseReview": 0,
+      "blocked": 0,
+      "modelRetries": 0,
+      "askedReads": 12,
+      "observedReads": 18
+    }
+  ]
+}

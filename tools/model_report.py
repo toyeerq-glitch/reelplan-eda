@@ -4,13 +4,13 @@ No network, model loading or editor activity. Use replay_tutor.py separately to
 replay the decision traces and verify every board observation in these files.
 """
 
-from collections import Counter
-from pathlib import Path
 import argparse
 import hashlib
 import json
 import re
 import statistics
+from collections import Counter
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 AGENT = ROOT / "edge/agent"
@@ -70,15 +70,15 @@ def scores(rows):
         and not false
     )
     return (
-        dict(
-            firstChoice=raw,
-            correct=final,
-            observedReads=reads,
-            askedReads=counts["read"],
-            falseReview=false,
-            modelRetries=again,
-            styleOverrides=styles,
-        ),
+        {
+            "firstChoice": raw,
+            "correct": final,
+            "observedReads": reads,
+            "askedReads": counts["read"],
+            "falseReview": false,
+            "modelRetries": again,
+            "styleOverrides": styles,
+        },
         med,
         fully,
     )
@@ -296,6 +296,87 @@ def render():
     )
 
 
+SUPPLEMENT = RECORDS.parent / "extra-deepseek"
+
+
+def supplemental_report():
+    """Same exact tests, kept outside the eight-model table."""
+    engine = read(INDEX)["engine"]
+    weight = read(SUPPLEMENT / "weight.json")
+    trial = read(SUPPLEMENT / "trial.json")
+    reference = read(RECORDS / "01-main/trial.json")
+    need(len(trial["models"]) == 1, "补测应只有一份模型记录")
+    [m] = trial["models"]
+    need(
+        all(
+            trial[key] == reference[key]
+            for key in (
+                "packageSHA256",
+                "skillSHA256",
+                "scriptSHA256",
+                "studentSHA256",
+                "protocol",
+                "execution",
+                "liveEDA",
+                "installedEntry",
+                "injectedEntry",
+            )
+        )
+        and m["model"] == weight["filename"]
+        and weight["sha256"] == m["modelSHA256"]
+        and weight["size"] == m["modelBytes"]
+        and weight["model"] == "DeepSeek-R1-0528-Qwen3-8B"
+        and m["serverSHA256"] == engine["sha256"]
+        and all(
+            row[k] == ref[k]
+            for row, ref in zip(m["rows"], reference["models"][0]["rows"], strict=True)
+            for k in ("case", "question", "expected", "exercise", "expectedStyle")
+        ),
+        "DeepSeek 补测版本或样本不同",
+    )
+    totals, median, complete = scores(m["rows"])
+    need(
+        len(m["rows"]) == 20 and all(m[k] == v for k, v in totals.items()),
+        "补测统计不符",
+    )
+    lines = [
+        "# DeepSeek 在同一版本上的补测",
+        "",
+        f"使用 {weight['model']} 的 {weight['quantized_by']} {weight['quantization']} 文件，在同一台电脑离线推理，未调用在线 API。该版本以 Qwen3-8B-Base 为基础，另列在[八份模型主表](../../agent/模型实测.md)以外。此处不推断赛事会认定多少家厂商。",
+        "",
+        f"首次选择符合 {m['firstChoice']}/20，完整流程符合 {m['correct']}/20。{m['askedReads']} 轮调用读板，含确认共 {m['observedReads']} 次。错误复核通过 {m['falseReview']} 次。复问 {m['modelRetries']} 轮，显式教学偏好覆盖 {m['styleOverrides']} 轮。实际读板轮次的中位耗时 {median:.1f} 秒。按同题标准判定为{'全部达标' if complete else '有未达标项'}。",
+        "",
+        "沿用原先的二、四、六层教学副本和已安装扩展。学生动作由脚本执行。选择正确只表示这 20 个测试与预期吻合。模型没有自行画板或对实物作出保证。",
+        "",
+        f"[上游说明]({weight['base_model']}) · [量化版本]({weight['card']}) · [固定修订与 SHA-256](weight.json) · [逐次提议与读板记录](trial.json) · [测试代码](../../agent/live_tutor.py)",
+        "",
+        "| 序号 | 输入 | 模型的动作 | 助教结果 | 符合预期 |",
+        "|---|---|---|---|---|",
+    ]
+    for i, row in enumerate(m["rows"], 1):
+        options = " → ".join(
+            e["proposal"] for e in row["turn"]["trace"] if "proposal" in e
+        )
+        mark = "是" if row["correct"] else "否"
+        lines.append(
+            f"| {i} | {row['question']} | {options} | {row['turn']['decision']} | {mark} |"
+        )
+    lines.extend(
+        [
+            "",
+            "从仓库根目录执行。第一条命令只核对已有数据。重新实跑需按[实测环境](../../agent/README.md)准备专业版、扩展、推理程序与对应权重。核实文件后使用一个全新的输出目录运行后两条。",
+            "",
+            "~~~powershell",
+            "python -B -X utf8 edge/agent/replay_tutor.py --batch edge/acceptance/extra-deepseek",
+            f'python -B -X utf8 edge/agent/live_tutor.py --server "$server" --model "$weights/{weight["filename"]}" --out deepseek-local',
+            "python -B -X utf8 edge/agent/replay_tutor.py --batch deepseek-local",
+            "~~~",
+            "",
+        ]
+    )
+    return "\n".join(lines)
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--check", action="store_true")
@@ -305,10 +386,19 @@ def main():
     if a.server or a.weights:
         need(a.server and a.weights, "请同时提供 --server 和 --weights")
         m = read(INDEX)
-        return pinned_files(m["weights"], m["engine"], a.server, a.weights)
+        return pinned_files(
+            [*m["weights"], read(SUPPLEMENT / "weight.json")],
+            m["engine"],
+            a.server,
+            a.weights,
+        )
     doc = render().encode()
+    supplement = supplemental_report().encode()
+    extra = SUPPLEMENT / "README.md"
     if not a.check:
         DEST.write_bytes(doc)
+        extra.write_bytes(supplement)
+    need(extra.read_bytes() == supplement, "DeepSeek 补测记录与说明不同")
     need(DEST.read_bytes() == doc, "模型说明与逐题实测不同")
     print("模型名称、版本、同题顺序、结果、时延和公开说明核对一致。")
 
