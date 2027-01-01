@@ -139,7 +139,7 @@ def main():
         cli = a.eda or os.environ.get("LCEDA_PRO_CLI") or shutil.which("lceda-pro")
         if not cli:
             ap.error("未找到 lceda-pro，请指定 --eda")
-        registration = invoke(cli, a.session, "register", {}) if cmd != "open" else None
+        registration = invoke(cli, a.session, "register", {}) if cmd not in ("open", "exercise") else None
         if cmd == "help":
             payload = {"name": a.name}
         ret = (

@@ -22,6 +22,16 @@ description: 嘉立创 EDA 专业版新手 PCB 设计助教。二层布线、四
     python -B -X utf8 scripts/edgedesk.py exercise --layers 6 --session SID
     node bin/agent.cjs --task 6 --pcb "学生保存的练习.epcb2" --out check6
 
+## 本地模型带练（可选）
+
+已有 Agent 宿主时，由宿主按上面的步骤选择工具。想用现有的本机 GGUF 模型带练，可以运行下面的备选入口。它在回环地址临时启动 llama.cpp，离线推理，退出后关闭自己的服务。不上传电路文件。只把提问、所选题目和必要的测量值交给本机模型。服务路径、模型路径、工程会话号和输出文件由本人或宿主指定。无须 API Key。下方的 MODEL、SERVER 和 SID 要替换为实际位置和经确认的会话。
+
+    python -B -X utf8 scripts/tutor.py --server SERVER --model MODEL --recommend --idea "我想学会给地和电源铺铜" --out topic.json
+    python -B -X utf8 scripts/tutor.py --server SERVER --model MODEL --layers 6 --session SID --idea "帮我检查现在这一步" --out read01.json
+    python -B -X utf8 scripts/tutor.py --server SERVER --model MODEL --layers 6 --session SID --previous read01.json --idea "我改过了，请再看一次" --out read02.json
+
+`--recommend` 只推荐题目，不会创建工程。练习时模型先决定是否要读板，读到结果后再选下一步。建议与实测冲突时阻止执行，并可用另一种数据表达复核一次。`trace` 保留每次模型建议和采纳情况。出现 `MODEL_HOLD` 时请用插件的读数人工复查。`COMPARE` 会真实再读一次以排除模型推理过程中板子被改动。`REOPEN` 后请保存、关闭、重新打开同一项目，将新的会话号和上一份通过测量的报告传入下一轮。`REVIEW_OK` 仅代表在不同会话读到了相同项目标识和检查快照。未确认原会话已经关闭时，不声称学生已关过编辑器。不会向当前板写入数据。
+
 ## 对照板、定制和其他工具
 
 - 若用户要看时钟、预算、提醒或屏幕样式，使用 DESK。若用户要生成练习文件，区分 LAYOUT 双层未布线、LAB4 四层地与电源、LAB6 六层教学、COLOR 独立 ED-02 彩屏教学板。电池、改尺寸、其他显示器、触摸与无线等不支持的工程需求用 SPECS 收集专用资料。

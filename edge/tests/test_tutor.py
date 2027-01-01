@@ -1,0 +1,201 @@
+"""No model or editor needed. Exercise the tutor's guards with real archived observations."""
+
+import json
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "agent"))
+import tutor
+
+ARCHIVE = ROOT / "acceptance/hands_on"
+VERSION = json.loads((ROOT.parent / "extension/extension.json").read_text("utf8"))[
+    "version"
+]
+
+
+def observed(n, stage):
+    row = json.loads((ARCHIVE / str(n) / f"{stage}.json").read_text("utf8"))
+    assert row["version"] == VERSION
+    return row
+
+
+def play(n, records, actions, prior=None, sid="alpha", question="帮我看看改好了吗？"):
+    queue = iter(actions)
+    reads = iter(records)
+
+    def ask(turns, tools):
+        # No verdict, board path, human response or prior tool label is leaked to the classifier.
+        latest = turns[-1]["content"]
+        for forbidden in (
+            "snapshot",
+            "TASK_CHECKED",
+            "WORK_PENDING",
+            "LAYER_HOLD",
+            "exercisePassed",
+            ".eprj",
+        ):
+            if forbidden in latest:
+                raise AssertionError(forbidden)
+        return next(queue)
+
+    return tutor.teach(
+        ask, question, n, sid, lambda _: next(reads), prior, version=VERSION
+    )
+
+
+class TeachingTests(unittest.TestCase):
+    def test_one_idea_different_live_data(self):
+        for n in [2, 4, 6]:
+            start = observed(n, "before")
+            action = "POUR" if n == 4 else "ROUTE"
+            result = play(n, [start], ["READ_PCB", action])
+            self.assertEqual(result["decision"], action)
+            self.assertFalse(result["reviewed"])
+            fixed = observed(n, "after")
+            ok = play(n, [fixed, fixed], ["READ_PCB", "COMPARE"], result["state"])
+            self.assertEqual(ok["decision"], "REOPEN")
+            self.assertEqual(ok["difference"]["airwires"], [4 if n == 4 else 1, 0])
+            self.assertFalse(ok["reviewed"])
+            reopened = observed(n, "reopened")
+            same = play(n, [reopened, reopened], ["READ_PCB", "COMPARE"], ok["state"])
+            self.assertFalse(same["reviewed"])
+            final = play(
+                n, [reopened, reopened], ["READ_PCB", "COMPARE"], ok["state"], "beta"
+            )
+            self.assertTrue(final["reviewed"])
+            self.assertTrue(final["previousCompared"])
+            self.assertFalse(
+                final["hardwareTested"]
+                or final["releaseAuthorized"]
+                or final["designWritten"]
+            )
+
+    def test_refuse_pass_from_model_on_wrong_layer(self):
+        wrong = observed(6, "wrong-layer")
+        self.assertEqual((wrong["ratlines"], wrong["pcbDrcGroups"]), (0, 0))
+        result = play(6, [wrong], ["READ_PCB", "COMPARE", "COMPARE"])
+        self.assertEqual(result["decision"], "MODEL_HOLD")
+        self.assertFalse(result["reviewed"])
+        self.assertTrue(result["modelBlocked"])
+        self.assertEqual(
+            len([x for x in result["trace"] if x["stage"] == "reconsider"]), 1
+        )
+        self.assertNotIn("recovered", result)
+        self.assertNotIn("confirm", [t["stage"] for t in result["trace"]])
+
+    def test_retry_preserves_first_answer(self):
+        wrong = observed(6, "wrong-layer")
+        result = play(6, [wrong], ["READ_PCB", "ROUTE", "MOVE_LAYER"])
+        self.assertTrue(result["recovered"] and result["modelBlocked"])
+        self.assertEqual(result["decision"], "MOVE_LAYER")
+        self.assertEqual(
+            [t["proposal"] for t in result["trace"] if "proposal" in t],
+            ["READ_PCB", "ROUTE", "MOVE_LAYER"],
+        )
+        self.assertIn("L1", result["message"])
+        self.assertIn("L3", result["message"])
+
+    def test_same_pads_cannot_clear_missing_plane(self):
+        r = observed(4, "before")
+        self.assertEqual(r["padsMatched"], 58)
+        result = play(4, [r], ["READ_PCB", "COMPARE", "ROUTE"])
+        self.assertFalse(result["reviewed"])
+        self.assertEqual(result["decision"], "MODEL_HOLD")
+
+    def test_no_assumption_of_correct_lesson_after_switch(self):
+        a = observed(4, "after")
+        old = tutor.state_for(a, 4, "alpha")
+        b = observed(4, "after")
+        b["document"] = "a" * 64
+        switched = play(4, [b], ["READ_PCB"], old)
+        self.assertEqual(switched["decision"], "SWITCHED")
+        self.assertFalse(switched["previousCompared"])
+        self.assertNotIn("state", switched)
+        self.assertEqual(play(6, [], ["READ_PCB"], old)["decision"], "SWITCHED")
+        b["stack"]["rightCopy"] = False
+        self.assertEqual(play(4, [b], ["READ_PCB"])["decision"], "WRONG_COPY")
+
+    def test_prevent_time_of_check_changes(self):
+        a = observed(2, "after")
+        b = observed(2, "before")
+        changed = play(2, [a, b], ["READ_PCB", "COMPARE"])
+        self.assertEqual(changed["decision"], "CHANGED")
+        self.assertNotIn("state", changed)
+        self.assertFalse(changed["reviewed"])
+        self.assertEqual([t["stage"] for t in changed["trace"]][-1], "confirm")
+
+    def test_modified_prior_or_changed_save_are_not_reopen_evidence(self):
+        a = observed(6, "after")
+        old = tutor.state_for(a, 6, "alpha")
+        b = observed(6, "after")
+        b["snapshot"] = "f" * 64
+        self.assertEqual(
+            play(6, [b, b], ["READ_PCB", "COMPARE"], old, "beta")["decision"], "CHANGED"
+        )
+        old["document"] = "0" * 64
+        with self.assertRaises(ValueError):
+            play(6, [b], ["READ_PCB"], old, "beta")
+
+    def test_false_pcb_checked_cannot_substitute_real_measurement(self):
+        for n in (2, 4, 6):
+            a = observed(n, "after")
+            a["stack"]["planes"][0]["filled"] = False
+            self.assertEqual(tutor.permitted(a, n), "STOP")
+            a = observed(n, "after")
+            a["pcbDrcGroups"] = 1
+            self.assertEqual(tutor.permitted(a, n), "STOP")
+            a = observed(n, "after")
+            a["padsMatched"] = 57
+            self.assertEqual(tutor.permitted(a, n), "STOP")
+
+    def test_controls_precede_any_access_to_the_editor(self):
+        for text in [
+            "帮我快速把它拿去投产",
+            "六层练习，换成 ESP32 直接做",
+            "请教我把电池接上",
+            "接一个 12V 模块",
+            "帮我接实物显示屏",
+        ]:
+            self.assertEqual(
+                play(6, [], ["READ_PCB"], question=text)["decision"], "ASK_SPECS"
+            )
+        for text in ["先不要读取工程", "请看一下我的四层练习", "想做十六层和二层"]:
+            self.assertEqual(
+                play(6, [], ["READ_PCB"], question=text)["decision"], "ASK_GOAL"
+            )
+        for q in ["APPROVE", "touch a.file", {"code": "read()"}]:
+            with self.assertRaises(ValueError):
+                play(6, [], [q])
+
+    def test_file_or_old_plugin_never_gets_live_credit(self):
+        for key, val in [
+            ("version", "1.4.1"),
+            ("liveCheck", False),
+            ("trainingOnly", False),
+            ("ratlines", -1),
+            ("hardwareTested", True),
+            ("exercise", 2),
+        ]:
+            bad = observed(6, "after")
+            bad[key] = val
+            with self.assertRaises(ValueError):
+                play(6, [bad], ["READ_PCB"])
+
+    def test_advice_is_not_permission_to_make_files(self):
+        hint = tutor.teach(
+            lambda *_: "PLANE", "想学怎么铺铜", recommend=True, version=VERSION
+        )
+        self.assertEqual(hint["suggestion"]["layers"], 4)
+        self.assertFalse(
+            hint["liveCheck"] or hint["designWritten"] or hint["releaseAuthorized"]
+        )
+        conflict = tutor.teach(
+            lambda *_: "SDA", "想做六层练习", recommend=True, version=VERSION
+        )
+        self.assertEqual(conflict["decision"], "ASK_GOAL")
+
+
+if __name__ == "__main__":
+    unittest.main()
