@@ -165,7 +165,7 @@ Pick one relevant follow-up question. Never decide hardware compatibility.""",
 
 
 def topic_review(text):
-    """A second model decision for concrete questions classified as general chat."""
+    """A second model decision for a concrete learning goal left without a topic."""
     return [
         {
             "role": "system",
@@ -175,7 +175,7 @@ PLANE = filling copper for supply or ground, copper islands and holes.
 INNER = selecting the correct signal layer, diagnosing an internal button trace.
 ASK_SPECS = connecting a real module, replacing hardware, electrical changes.
 ASK_GOAL = the goal is unclear or unsupported. Unknown requests should stay here.
-学生已经描述了具体学习操作时即可选题，无须学生指定题号或板层数。连接两处端点或入门拉线选 SDA。成片铺铜选 PLANE。走错铜层选 INNER。""",
+学生已经描述了具体学习操作时即可选题，无须学生指定题号或板层数。连接两处端点或入门拉线选 SDA。成片铺铜选 PLANE。走错铜层选 INNER。学员描述接通但走错层、或按键信号层的练习，仍是内层课题。不要仅因提到器件名称就追问实物型号。""",
         },
         msg("user", "我想画接插件旁的一根短线"),
         msg("assistant", dict(action="SDA")),

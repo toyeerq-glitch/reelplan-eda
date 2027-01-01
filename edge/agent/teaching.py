@@ -29,7 +29,10 @@ def explicit_preference(text):
         name
         for name, pattern in [
             ("NEXT", r"带我做|一步一步|手把手|只教我一步|只告诉我下一步"),
-            ("WHY", r"解释(?:一下)?原因|讲(?:一下|讲)?原理|想理解|说说原因"),
+            (
+                "WHY",
+                r"解释(?:一下)?原因|讲(?:一下|讲)?原理|想理解|想知道为什么|说说原因",
+            ),
             ("CHANGE", r"帮我对比|请比较|只看变化|看看改了哪里"),
         ]
         if re.search(pattern, text)

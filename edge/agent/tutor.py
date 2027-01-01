@@ -438,13 +438,29 @@ def teach(
             row["recovered"] = True
     if (
         recommend
-        and action == "ASK_GOAL"
+        and (
+            action == "ASK_GOAL"
+            or (
+                action == "ASK_SPECS"
+                and re.search(
+                    r"练|教学|新手|入门|学会|想学|教我|作业|课程|lesson|exercise|learn|practice",
+                    text,
+                    re.I,
+                )
+                and not re.search(
+                    r"模组|模块|芯片|电平|外设|资料|接入|接上.{0,4}屏|屏幕型号|规格|参数|电压|电流|控制器|换|买|原厂|兼容|实物|module|device|specification|motor|chip",
+                    text,
+                    re.I,
+                )
+            )
+        )
         and re.search(
-            r"焊盘|布线|布通|引脚|接线|覆铜|铺铜|走线|数据线|飞线|拉线|信号|按键|内层|铜面|电源面|pad|plane|trace|wire|route",
+            r"焊盘|布线|布通|引脚|接线|覆铜|铺铜|走线|走错层|数据线|飞线|拉线|信号|按键|内层|铜面|电源面|pad|plane|trace|wire|route",
             text,
             re.I,
         )
     ):
+        # Reconsider a concrete request for an exercise. This path never reads a PCB.
         retry = proposal("topic_review", topic_review(text), LESSONS)
         if retry != action:
             row["recovered"] = True

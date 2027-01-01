@@ -306,6 +306,39 @@ class TeachingTests(unittest.TestCase):
         )
         self.assertEqual(len(result["trace"]), 1)
 
+    def test_reconsider_course_request_but_never_hide_hardware_questions(self):
+        calls = []
+
+        def confused_prompt(_, choices):
+            calls.append(choices)
+            return "ASK_SPECS" if len(calls) == 1 else "INNER"
+
+        r = tutor.teach(
+            confused_prompt,
+            "我想练习判断按键信号在哪一层走错了",
+            version=VERSION,
+            recommend=True,
+        )
+        self.assertEqual(r["decision"], "INNER")
+        self.assertEqual(r["suggestion"]["layers"], 6)
+        self.assertFalse(r["liveCheck"])
+        self.assertTrue(r["recovered"])
+        self.assertEqual([t["stage"] for t in r["trace"]], ["lesson", "topic_review"])
+        for text in (
+            "想练习按键布线，还要改用电池",
+            "我想学习接线，要接新买的实物屏",
+            "想练习按键，外设模块的规格没定",
+        ):
+            choices = iter(["ASK_SPECS"])
+
+            def uncertain(_, options):
+                return next(choices) if options == tutor.LESSONS else options[0]
+
+            r = tutor.teach(uncertain, text, version=VERSION, recommend=True)
+            self.assertEqual(r["decision"], "ASK_SPECS")
+            self.assertFalse(r["liveCheck"])
+            self.assertNotIn("topic_review", [x["stage"] for x in r["trace"]])
+
     def test_context_driven_teaching(self):
         prior = tutor.state_for(observed(6, "before"), 6, "alpha")
         messages = set()

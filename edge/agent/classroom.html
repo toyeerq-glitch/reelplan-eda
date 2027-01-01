@@ -605,6 +605,7 @@
           <div id="answer" hidden>
             <p id="my" class="self"></p>
             <p id="say" class="say"></p>
+            <button id="suggested" class="link" hidden></button>
             <div class="stats" id="stats"></div>
             <p id="note" class="quiet"></p>
             <details class="evidence" id="evidence">
@@ -854,6 +855,16 @@
         $('my').textContent = line.question;
         $('say').textContent = live.message;
         $('stats').replaceChildren();
+        const suggested = live.suggestion?.layers;
+        $('suggested').hidden = ![2, 4, 6].includes(suggested) || n === suggested;
+        if (!$('suggested').hidden) {
+          $('suggested').textContent = '查看推荐的 ' + suggested + ' 层练习 →';
+          $('suggested').onclick = () => {
+            change(suggested);
+            notify('已切换练习。可先下载副本，或刷新后选择已打开的窗口。');
+            $('courses').scrollIntoView({ block: 'nearest' });
+          };
+        }
         const o = live.observed;
         $('stats').hidden = !o;
         $('facts').replaceChildren();
