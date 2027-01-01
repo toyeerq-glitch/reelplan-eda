@@ -110,6 +110,39 @@ class ColorChecks(unittest.TestCase):
         panel.visible()
         self.assertTrue(light.value)
 
+    def test_corrupt_header_nacks_once_then_reconnects_at_a_fresh_boundary(self):
+        from test_gull import Port
+
+        for reconnect in (True, False):
+            with self.subTest(reconnect=reconnect):
+                self.lcd.dark()
+                port = Port()
+                app = Controller(port, self.lcd)
+                # One bad header followed by its remaining 6 kB, including a false magic.
+                port.data = b"EDC!" + self.band(0)[4:512] + b"EDC2" + self.band(0)[516:]
+                app.update(0, False, False)
+                self.assertEqual(port.sent[-1], b"ERR\n")
+                if reconnect:
+                    port.connected = False
+                    app.update(1, False, False)
+                    port.connected = True
+                for tick in range(2, 50):
+                    app.update(tick, False, False)
+                self.assertFalse(port.data)
+                self.assertEqual(port.sent.count(b"ERR\n"), 1)
+                self.assertEqual(port.sent.count(b"GULL/2 ed020002\n"), 1)
+                self.assertFalse(self.lcd.active)
+                app.update(300, False, False)
+                self.assertEqual(port.sent[-1], b"GULL/2 ed020002\n")
+                # Begin a clean handshaken transfer; no stale NACK should follow.
+                port.data = b"".join(self.band(i, 34) for i in range(24))
+                for tick in range(310, 710):
+                    app.update(tick, False, False)
+                self.assertEqual(port.sent.count(b"ERR\n"), 1)
+                self.assertEqual(port.sent[-1], b"PIX 34 23\n")
+                self.assertEqual(self.lcd.buf, self.frame)
+                self.assertTrue(self.lcd.active)
+
     def test_watchdog(self):
         from test_gull import Port
 

@@ -81,10 +81,12 @@ class Controller:
         channel.write_timeout = 0.02
         self.stream = Stream(lcd)
         self.ping = None
+        self.drain_at = None
         self.buttons = (Button(), Button())
         self.holds = [None, None]
 
     def clear(self):
+        self.drain_at = None
         self.stream.clear()
         self.ping = None
         self.holds = [None, None]
@@ -94,10 +96,24 @@ class Controller:
         if not p.connected:
             if self.ping is not None:
                 self.clear()
+                self.drain_at = now
             return False
         if self.stream.last is not None and elapsed(now, self.stream.last) >= 30000:
             self.clear()
         try:
+            # A bad header can be rejected before the rest of a 6412-byte
+            # packet has arrived. Drain its tail silently, including any magic
+            # sequences inside pixel data. Resume only after an idle interval
+            # and a new beacon. The host reconnects and waits for that beacon.
+            if self.drain_at is not None:
+                waiting = p.in_waiting
+                if waiting:
+                    p.read(min(waiting, 512))
+                    self.drain_at = now
+                    return False
+                if elapsed(now, self.drain_at) < 180:
+                    return False
+                self.drain_at = self.ping = None
             if self.ping is None or elapsed(now, self.ping) >= 950:
                 p.write(b"GULL/2 ed020002\n")
                 self.ping = now
@@ -118,11 +134,16 @@ class Controller:
             )
         except (RuntimeError, OSError):
             self.clear()
+            self.drain_at = now
             return False
         response = self.stream.receive(now, block)
         if response is not None:
+            if response == b"ERR\n":
+                self.clear()
+                self.drain_at = now
             try:
                 p.write(response)
             except (RuntimeError, OSError):
                 self.clear()
+                self.drain_at = now
         return self.buttons[0].stable or self.buttons[1].stable

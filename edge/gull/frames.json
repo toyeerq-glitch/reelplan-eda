@@ -3,58 +3,304 @@
   "hardwareTested": false,
   "frames": [
     {
-      "page": "clock",
+      "page": "unconfigured",
       "packets": 24,
       "pixels": 76800,
       "payloadBytes": 153600,
       "wireBytes": 153888,
       "differentPixels": 0,
-      "rgb565SHA256": "4e0fd917a876024fa6fe6be39197de610e6389217ad8cb0379fbc1a68d03967f"
+      "format": "RGB565",
+      "payloadSHA256": "6b86ff48fc9b9b9e254bd3f25ba3c70c6a55ca0f7ba5c421ba4225583ec93875"
     },
     {
-      "page": "dawn",
+      "page": "harbor-day",
       "packets": 24,
       "pixels": 76800,
       "payloadBytes": 153600,
       "wireBytes": 153888,
       "differentPixels": 0,
-      "rgb565SHA256": "2870d590cdf0fb8f14b6d1f088d944cb6d22958e5412acb76a8ab53d9132dbd0"
+      "format": "RGB565",
+      "payloadSHA256": "3bf9d43ee601f4742bd64fb0cb3d543c76f1b2d9cf36589d10c5dad8a99c6471"
     },
     {
-      "page": "models",
+      "page": "harbor-dawn",
       "packets": 24,
       "pixels": 76800,
       "payloadBytes": 153600,
       "wireBytes": 153888,
       "differentPixels": 0,
-      "rgb565SHA256": "402cc20c69170eef43deb9e5a6070c72d4b0d10efcec4fb0f27faaadedc9ea98"
+      "format": "RGB565",
+      "payloadSHA256": "e2c25ec283c24e58a19894d391029747696d1e9d209ae1568c09bd6e4f89c23d"
     },
     {
-      "page": "wellness",
+      "page": "harbor-sunset",
       "packets": 24,
       "pixels": 76800,
       "payloadBytes": 153600,
       "wireBytes": 153888,
       "differentPixels": 0,
-      "rgb565SHA256": "f9c41a029e36ee29dfe8633f9540aae8e1cbb7c7f9621cf263d6f1ac59ea9979"
+      "format": "RGB565",
+      "payloadSHA256": "66a6caa9b499efcd6daae624bf4c18e2a9f5f85cd7e59301ffeb49df9f44bd83"
     },
     {
-      "page": "porcelain",
+      "page": "harbor-dark",
       "packets": 24,
       "pixels": 76800,
       "payloadBytes": 153600,
       "wireBytes": 153888,
       "differentPixels": 0,
-      "rgb565SHA256": "6dec0b89a120588d24c888597e5507ca39ce5245b79fa1f5b65c33ae054cf774"
+      "format": "RGB565",
+      "payloadSHA256": "af240e26fee2385c6dda6971a942293170631e584cb69e0043aee7518728d048"
     },
     {
-      "page": "night",
+      "page": "harbor-auto",
       "packets": 24,
       "pixels": 76800,
       "payloadBytes": 153600,
       "wireBytes": 153888,
       "differentPixels": 0,
-      "rgb565SHA256": "1a19cf7ae01cc641a12ad785d5de9e6252b21aab700d80c98aef1e8e81466059"
+      "format": "RGB565",
+      "payloadSHA256": "3bf9d43ee601f4742bd64fb0cb3d543c76f1b2d9cf36589d10c5dad8a99c6471"
+    },
+    {
+      "page": "harbor-models",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "75f54bb4b9f656bb482ada5c772353bbc5b0eabfbc1fc476e4561a121f2c3cd6"
+    },
+    {
+      "page": "harbor-wellness",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "2631b981a99abec3544ab86029cbd9abb73e8397b686ffc2988a219b208d5246"
+    },
+    {
+      "page": "coast-clock",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "01ebf56e461341702c6c726f18a845dd350d5aa1e826c0c8fc542fe63548190d"
+    },
+    {
+      "page": "coast-models",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "75f54bb4b9f656bb482ada5c772353bbc5b0eabfbc1fc476e4561a121f2c3cd6"
+    },
+    {
+      "page": "coast-wellness",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "0ab86ff47c8058fc61ec3e8b8fe817d03f73c999b2e9a2530071c3d6928f018c"
+    },
+    {
+      "page": "dawn-clock",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "9665c072f42d6c47dcd1693e1ddd468c943f7197b3a9398275be19b4e9d305c3"
+    },
+    {
+      "page": "dawn-models",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "4f0f9a88e0a3490b3a47d5adc5d253279acde04254f82126ac6a44ea4849c1f2"
+    },
+    {
+      "page": "dawn-wellness",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "17ed92792466e2a795a0547a5baf24b2adf84f30adf7423b35846f4b17413edf"
+    },
+    {
+      "page": "porcelain-clock",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "e75f2c799ef621855db835cac6b4063bef546344554b6dd9205cf383096887b2"
+    },
+    {
+      "page": "porcelain-models",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "544a351598ed114f63975f6dcb03169a8d40b3c25c87e078162087d267d97b97"
+    },
+    {
+      "page": "porcelain-wellness",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "e925c99d80050401885f43536c71c535635a08d053c6a9aa971c9330dff00ce0"
+    },
+    {
+      "page": "night-clock",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "048207553a4f9289f924d31fc87e5de1c4a597245da129c382c435c303cd423d"
+    },
+    {
+      "page": "night-models",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "5824ad1f3c68f76ec0a24c9940ab78068c4584200d4428949571b60e6ffd4d8e"
+    },
+    {
+      "page": "night-wellness",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "9a4ec11f05561da763148f3fb02835a4fbdba7696fecd4d6090aad202bda5a52"
+    },
+    {
+      "page": "harbor-low",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "8e5226219885c296d4631fb0398421c43b0aa76ac79f483d8de2459a99c23671"
+    },
+    {
+      "page": "harbor-empty",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "7595ef4aa57a3c74baae8408b424f2d353700957839d17bdb2fb60ef6d040a8d"
+    },
+    {
+      "page": "harbor-over",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "0c36062fa64b718926229637c4bc9621b14aac17b9a5042e7eedfd3a1471c220"
+    },
+    {
+      "page": "alarm-eye",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "07a72c7f2db834e4e84c53f26b66bd2df5972688ad55e2c9d92b3bfd53aa405d"
+    },
+    {
+      "page": "alarm-stand",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "0ee72f74808b8f4e500d86686a20f4b30943c2f1978048ee4de590ff446d9340"
+    },
+    {
+      "page": "alarm-water",
+      "packets": 24,
+      "pixels": 76800,
+      "payloadBytes": 153600,
+      "wireBytes": 153888,
+      "differentPixels": 0,
+      "format": "RGB565",
+      "payloadSHA256": "ffd324aa2c656ab89d4877a9b8cd1a29c3a5ad0025e96247bcb619b5ff0ad653"
+    },
+    {
+      "page": "mono-clock",
+      "packets": 1,
+      "pixels": 8192,
+      "payloadBytes": 1024,
+      "wireBytes": 1032,
+      "differentPixels": 0,
+      "format": "mono1",
+      "payloadSHA256": "9880f1c2a6ef18ebc5f7bd8dcab6c071c2ad64e419e61706366c749b99a17cd1"
+    },
+    {
+      "page": "mono-models",
+      "packets": 1,
+      "pixels": 8192,
+      "payloadBytes": 1024,
+      "wireBytes": 1032,
+      "differentPixels": 0,
+      "format": "mono1",
+      "payloadSHA256": "61e2e0b08cf18d72091944c74c2687a4a5d26459759a50f1f84d8a53d66414bc"
+    },
+    {
+      "page": "mono-wellness",
+      "packets": 1,
+      "pixels": 8192,
+      "payloadBytes": 1024,
+      "wireBytes": 1032,
+      "differentPixels": 0,
+      "format": "mono1",
+      "payloadSHA256": "064b4e8e6b0f45638821052dcf255781ecd2d1459670fedebd534868a0ae5b77"
+    },
+    {
+      "page": "mono-alarm",
+      "packets": 1,
+      "pixels": 8192,
+      "payloadBytes": 1024,
+      "wireBytes": 1032,
+      "differentPixels": 0,
+      "format": "mono1",
+      "payloadSHA256": "96a4a400d32bcd3d3c4e0aee43d17819457e78144babf19ac34f6dc862b00ea2"
     }
   ]
 }
