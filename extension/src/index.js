@@ -1,5 +1,13 @@
-import { installAll, boardCheck, pick, checkScreen, assessExercise,pickTask } from './edge-tools.js';
+import {
+  installAll,
+  boardCheck,
+  pick,
+  checkScreen,
+  assessExercise,
+  pickTask,
+} from './edge-tools.js';
 import { capture, locate } from './eda.js';
+import { followPractice } from './task-history.js';
 let pending, registrations;
 async function showPanel(request = { page: 'start' }) {
   pending = request;
@@ -22,8 +30,9 @@ function startup() {
       rpc.rpcService('edgedesk.start.v1', () => pending || { page: 'start' });
       rpc.rpcService('edgedesk.check.v1', async (p) => (await boardCheck(eda, p)).summary);
       rpc.rpcService('edgedesk.pick.v1', (p) => pick(eda, p));
-      rpc.rpcService('edgedesk.exercise.v1',p=>assessExercise(eda,p));
-      rpc.rpcService('edgedesk.focus.v1',p=>pickTask(eda,p));
+      const remember = followPractice();
+      rpc.rpcService('edgedesk.exercise.v1', async (p) => remember(await assessExercise(eda, p)));
+      rpc.rpcService('edgedesk.focus.v1', (p) => pickTask(eda, p));
       rpc.rpcService('edgedesk.screen.v1', (p) => checkScreen(eda, p));
       rpc.rpcService('reelplan.read.v1', async () => ({
         record: await capture(eda),
@@ -75,7 +84,7 @@ export async function openInspector() {
   }
 }
 export const openDesk = () => launch('desk');
-export const openWorkshop=()=>launch('work');
+export const openWorkshop = () => launch('work');
 export const openStarter = () => launch('learn');
 export const openDesigner = () => launch('start');
 export const openReview = () => launch('assembly');

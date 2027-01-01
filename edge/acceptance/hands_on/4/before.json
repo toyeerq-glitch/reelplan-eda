@@ -1,0 +1,162 @@
+{
+  "outcome": "HOLD",
+  "snapshot": "f2ad4f7c5b191845e0261178e22157d8b8d767462a185952b1eed62269a8378d",
+  "board": "EDGE-GV-01",
+  "padsMatched": 58,
+  "expectedPads": 58,
+  "J1": {
+    "1": "GND",
+    "2": "3V3",
+    "3": "SCL",
+    "4": "SDA"
+  },
+  "j1Pads": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true
+    }
+  ],
+  "order": "GV",
+  "ratlines": 4,
+  "pcbDrcGroups": 1,
+  "ground": false,
+  "stack": {
+    "copperLayers": 4,
+    "physicalLayers": 4,
+    "order": [
+      1,
+      15,
+      16,
+      2
+    ],
+    "ground": false,
+    "notes": [
+      "请在第三层添加一块 3V3 覆铜。不要改第二层的 GND。",
+      "请核查 L2 的 GND 和 L3 的 3V3 是否有正确的覆铜网络和填充。"
+    ],
+    "thicknessMm": [
+      0.035001,
+      0.210388,
+      0.015189,
+      1.064997,
+      0.015189,
+      0.210388,
+      0.035001
+    ],
+    "lab": true,
+    "exercise": 4,
+    "rightCopy": true,
+    "hint": "请在第三层添加一块 3V3 覆铜。不要改第二层的 GND。",
+    "traceCount": 19,
+    "layersUsed": [],
+    "planes": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "filled": true
+      }
+    ],
+    "geometryDigest": "c9137a4d90c18adff75227a1c3c86e3ceb70dfc8892657fa09dfc4ab3c2c2867",
+    "impedanceValidated": false
+  },
+  "issues": [
+    {
+      "ref": "",
+      "reason": "PCB DRC 有 1 组待核查项"
+    },
+    {
+      "ref": "",
+      "reason": "仍有 4 条飞线。布局版不能用于生产"
+    },
+    {
+      "ref": "",
+      "reason": "请在第三层添加一块 3V3 覆铜。不要改第二层的 GND。"
+    },
+    {
+      "ref": "",
+      "reason": "请核查 L2 的 GND 和 L3 的 3V3 是否有正确的覆铜网络和填充。"
+    }
+  ],
+  "schematicChecked": false,
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "designWritten": false,
+  "links": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true,
+      "mark": "GND"
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true,
+      "mark": "3V3"
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SCL"
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SDA"
+    }
+  ],
+  "liveCheck": true,
+  "physicalOrderTested": false,
+  "reason": "WORK_PENDING",
+  "headline": "补回电源平面",
+  "next": "请在第三层添加一块 3V3 覆铜。不要改第二层的 GND。",
+  "version": "1.5.0",
+  "exercise": 4,
+  "exercisePassed": false,
+  "trainingOnly": true,
+  "document": "ad0deef149df745e369502fd2b2a138c3888405a41e4f64bc27779a70e34054b",
+  "target": "3V3",
+  "focus": "J1"
+}

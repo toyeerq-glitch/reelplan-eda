@@ -1,0 +1,175 @@
+{
+  "outcome": "HOLD",
+  "snapshot": "9a39c66c5679b138a5565b953b6e5f1aa1f4cf55722b4b3bf80fe09ef7c3e508",
+  "board": "EDGE-GV-01",
+  "padsMatched": 58,
+  "expectedPads": 58,
+  "J1": {
+    "1": "GND",
+    "2": "3V3",
+    "3": "SCL",
+    "4": "SDA"
+  },
+  "j1Pads": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true
+    }
+  ],
+  "order": "GV",
+  "ratlines": 1,
+  "pcbDrcGroups": 1,
+  "ground": true,
+  "stack": {
+    "copperLayers": 6,
+    "physicalLayers": 6,
+    "order": [
+      1,
+      15,
+      16,
+      17,
+      18,
+      2
+    ],
+    "ground": true,
+    "notes": [
+      "在第三层连接 U1.22 和左键 SW1.1。即使没有飞线，仍要核对走线在哪一层。 本题按直线段端点核对，请吸附到焊盘中心。"
+    ],
+    "thicknessMm": [
+      0.035001,
+      0.076403,
+      0.015189,
+      0.599999,
+      0.015189,
+      0.091796,
+      0.015189,
+      0.599999,
+      0.015189,
+      0.076403,
+      0.035001
+    ],
+    "lab": true,
+    "exercise": 6,
+    "rightCopy": true,
+    "hint": "在第三层连接 U1.22 和左键 SW1.1。即使没有飞线，仍要核对走线在哪一层。 本题按直线段端点核对，请吸附到焊盘中心。",
+    "traceCount": 17,
+    "layersUsed": [
+      3
+    ],
+    "planes": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "filled": true
+      },
+      {
+        "layer": 4,
+        "net": "3V3",
+        "filled": true
+      },
+      {
+        "layer": 5,
+        "net": "GND",
+        "filled": true
+      }
+    ],
+    "geometryDigest": "dde7840ff7b713bb524e03475a0b768d68c325629f0eabb6807ea0adcb5a3551",
+    "impedanceValidated": false
+  },
+  "issues": [
+    {
+      "ref": "",
+      "reason": "PCB DRC 有 1 组待核查项"
+    },
+    {
+      "ref": "",
+      "reason": "仍有 1 条飞线。布局版不能用于生产"
+    },
+    {
+      "ref": "",
+      "reason": "在第三层连接 U1.22 和左键 SW1.1。即使没有飞线，仍要核对走线在哪一层。 本题按直线段端点核对，请吸附到焊盘中心。"
+    }
+  ],
+  "schematicChecked": false,
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "designWritten": false,
+  "links": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true,
+      "mark": "GND"
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true,
+      "mark": "3V3"
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SCL"
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SDA"
+    }
+  ],
+  "liveCheck": true,
+  "physicalOrderTested": false,
+  "reason": "WORK_PENDING",
+  "headline": "把按键接到内层",
+  "next": "在第三层连接 U1.22 和左键 SW1.1。即使没有飞线，仍要核对走线在哪一层。 本题按直线段端点核对，请吸附到焊盘中心。",
+  "version": "1.5.0",
+  "exercise": 6,
+  "exercisePassed": false,
+  "trainingOnly": true,
+  "document": "42a88002316f5b5359efa8111dd31caa36108354e7db30e92e4664915c8a3285",
+  "target": "KEY_A",
+  "focus": "SW1"
+}

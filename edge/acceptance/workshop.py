@@ -44,9 +44,13 @@ def build_script(n, version, entry, reload):
     return (
         f"const count={n},version={json.dumps(version)},readOnly={json.dumps(reload)};\n"
         + (activation(entry) if entry else "")
-        + "const checkTask=p=>eda.sys_MessageBus.rpcCall('"
-        + prefix
-        + "edgedesk.exercise.v1',p,90000);\n"
+        + (
+            "const checkTask=p=>eda.sys_MessageBus.rpcCall('"
+            + prefix
+            + "edgedesk.exercise.v1',p,90000);\n"
+            if entry
+            else "const checkTask=p=>external.edgedesk.exercise(p);\n"
+        )
         + (HERE / "exercise.js").read_text("utf8")
     )
 
@@ -57,23 +61,51 @@ def check_observations(n, rows):
     again = rows["reopened"]
     v.need(first["ratlines"] == {2: 1, 4: 4, 6: 1}[n], "Initial ratline count changed")
     v.need(len({row["document"] for row in rows.values()}) == 1, "PCB identity changed")
-    v.need(first["snapshot"] != after["snapshot"] == again["snapshot"], "Save/reopen mismatch")
+    v.need(
+        first["snapshot"] != after["snapshot"] == again["snapshot"],
+        "Save/reopen mismatch",
+    )
     for row in rows.values():
-        v.need(row["stack"]["rightCopy"] and row["padsMatched"] == 58, "Changed endpoints")
-        v.need(row["trainingOnly"] and not row["hardwareTested"], "Not a teaching result")
-        v.need(not row["releaseAuthorized"] and not row["designWritten"], "Unexpected write")
+        v.need(
+            row["stack"]["rightCopy"] and row["padsMatched"] == 58, "Changed endpoints"
+        )
+        v.need(
+            row["trainingOnly"] and not row["hardwareTested"], "Not a teaching result"
+        )
+        v.need(
+            not row["releaseAuthorized"] and not row["designWritten"],
+            "Unexpected write",
+        )
     for row in (after, again):
-        v.need(row["exercisePassed"] and row["reason"] == "TASK_CHECKED", "Recheck failed")
-        v.need(row["ratlines"] == row["pcbDrcGroups"] == 0, "Outstanding DRC or flying lines")
+        v.need(
+            row["exercisePassed"] and row["reason"] == "TASK_CHECKED", "Recheck failed"
+        )
+        v.need(
+            row["ratlines"] == row["pcbDrcGroups"] == 0,
+            "Outstanding DRC or flying lines",
+        )
         if n == 4:
-            planes = {(p["layer"], p["net"], p["filled"]) for p in row["stack"]["planes"]}
-            v.need(planes == {(2, "GND", True), (3, "3V3", True)}, "Plane fill mismatch")
+            planes = {
+                (p["layer"], p["net"], p["filled"]) for p in row["stack"]["planes"]
+            }
+            v.need(
+                planes == {(2, "GND", True), (3, "3V3", True)}, "Plane fill mismatch"
+            )
         else:
-            v.need(row["stack"]["layersUsed"] == [1 if n == 2 else 3], "Unexpected trace layer")
+            v.need(
+                row["stack"]["layersUsed"] == [1 if n == 2 else 3],
+                "Unexpected trace layer",
+            )
     if n == 6:
         bad = rows["wrong-layer"]
-        v.need(bad["reason"] == "LAYER_HOLD" and not bad["exercisePassed"], "Missed wrong layer")
-        v.need(bad["ratlines"] == bad["pcbDrcGroups"] == 0, "Not a clean DRC counterexample")
+        v.need(
+            bad["reason"] == "LAYER_HOLD" and not bad["exercisePassed"],
+            "Missed wrong layer",
+        )
+        v.need(
+            bad["ratlines"] == bad["pcbDrcGroups"] == 0,
+            "Not a clean DRC counterexample",
+        )
         v.need(bad["stack"]["layersUsed"] == [1, 3], "Did not reproduce L1 error")
 
 
@@ -84,10 +116,16 @@ def reproduce(out, n, package, cmd, installed):
         version = json.loads(z.read("extension.json"))["version"]
         js = z.read("dist/index.js").decode("utf8")
     info = dict(
-        version=version, exercise=n, installedEntry=installed, injectedEntry=not installed,
-        entrySHA256=hashlib.sha256(js.encode()).hexdigest(), runnerSHA256=v.digest(RUN),
-        packageSHA256=v.digest(package), edits="Pro CLI API, isolated generated copy",
-        hardwareTested=False, releaseAuthorized=False,
+        version=version,
+        exercise=n,
+        installedEntry=installed,
+        injectedEntry=not installed,
+        entrySHA256=hashlib.sha256(js.encode()).hexdigest(),
+        runnerSHA256=v.digest(RUN),
+        packageSHA256=v.digest(package),
+        edits="Pro CLI API, isolated generated copy",
+        hardwareTested=False,
+        releaseAuthorized=False,
     )
     rows = {}
     with tempfile.TemporaryDirectory(prefix="edge-study-") as tmp:
@@ -95,10 +133,15 @@ def reproduce(out, n, package, cmd, installed):
         before = root / "pristine"
         subprocess.run(
             ["node", RUN, "--task", str(n), "--out", before],
-            capture_output=True, timeout=90, check=True,
+            capture_output=True,
+            timeout=90,
+            check=True,
         )
         result = v.load(before / "result.json")
-        v.need(result["version"] == version and result["status"] == "WORK_PENDING", "Wrong Skill")
+        v.need(
+            result["version"] == version and result["status"] == "WORK_PENDING",
+            "Wrong Skill",
+        )
         sources = result["lesson"]["sources"]
         info["sourceSHA256"] = sources
         work = root / "work"
@@ -107,19 +150,32 @@ def reproduce(out, n, package, cmd, installed):
         v.check_format(work, cmd)
         for reload in (False, True):
             script = root / ("reopen.js" if reload else "test.js")
-            script.write_text(build_script(n, version, "" if installed else js, reload), "utf8")
+            script.write_text(
+                build_script(n, version, "" if installed else js, reload), "utf8"
+            )
             run = v.session(work, cmd, script)
             v.need(run["mode"].lower() == "offline", "Expected offline session")
             info["editor"] = run["version"]
             for step in run["steps"]:
                 state = step["state"]
-                v.need(state in ("before","wrong-layer","after","reopened") and state not in rows, "Unexpected step")
+                v.need(
+                    state in ("before", "wrong-layer", "after", "reopened")
+                    and state not in rows,
+                    "Unexpected step",
+                )
                 row = rows[state] = step["summary"]
                 png = base64.b64decode(step["screenshot"], validate=True)
                 v.need(png.startswith(b"\x89PNG\r\n"), "Unexpected editor image")
                 (case / (state + ".png")).write_bytes(png)
                 v.save(case / (state + ".json"), row)
-                print(n, state, row["reason"], row["ratlines"], row["pcbDrcGroups"], flush=True)
+                print(
+                    n,
+                    state,
+                    row["reason"],
+                    row["ratlines"],
+                    row["pcbDrcGroups"],
+                    flush=True,
+                )
             v.check_format(work, cmd)
         check_observations(n, rows)
         info["savedSHA256"] = v.fingerprints(work)
@@ -130,14 +186,24 @@ def reproduce(out, n, package, cmd, installed):
         check = root / "workcheck"
         step = subprocess.run(
             ["node", RUN, "--task", str(n), "--pcb", saved, "--out", check],
-            capture_output=True, timeout=90,
+            capture_output=True,
+            timeout=90,
         )
-        v.need(step.returncode == 0, "Saved file rejected: " + step.stderr.decode("utf8","replace")[:180])
+        v.need(
+            step.returncode == 0,
+            "Saved file rejected: " + step.stderr.decode("utf8", "replace")[:180],
+        )
         recheck = v.load(check / "result.json")
-        v.need(recheck["status"] == "RECHECK_IN_EDA" and not recheck["check"]["exercisePassed"],
-               "File checker must not certify the board")
+        v.need(
+            recheck["status"] == "RECHECK_IN_EDA"
+            and not recheck["check"]["exercisePassed"],
+            "File checker must not certify the board",
+        )
         info["fileCheck"] = recheck["status"]
-        info["steps"] = {name: {ext: v.digest(case / (name + "." + ext)) for ext in ("png","json")} for name in rows}
+        info["steps"] = {
+            name: {ext: v.digest(case / (name + "." + ext)) for ext in ("png", "json")}
+            for name in rows
+        }
         v.save(case / "report.json", info)
 
 

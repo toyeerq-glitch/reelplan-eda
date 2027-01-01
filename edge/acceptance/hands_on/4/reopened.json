@@ -1,0 +1,147 @@
+{
+  "outcome": "PCB_CHECKED",
+  "snapshot": "58147d08901aa5d67b334ce60c0ec5f2a7ef4ba4e2bfb7c6c5d481c92bbef82a",
+  "board": "EDGE-GV-01",
+  "padsMatched": 58,
+  "expectedPads": 58,
+  "J1": {
+    "1": "GND",
+    "2": "3V3",
+    "3": "SCL",
+    "4": "SDA"
+  },
+  "j1Pads": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true
+    }
+  ],
+  "order": "GV",
+  "ratlines": 0,
+  "pcbDrcGroups": 0,
+  "ground": true,
+  "stack": {
+    "copperLayers": 4,
+    "physicalLayers": 4,
+    "order": [
+      1,
+      15,
+      16,
+      2
+    ],
+    "ground": true,
+    "notes": [],
+    "thicknessMm": [
+      0.035001,
+      0.210388,
+      0.015189,
+      1.064997,
+      0.015189,
+      0.210388,
+      0.035001
+    ],
+    "lab": true,
+    "exercise": 4,
+    "rightCopy": true,
+    "hint": "",
+    "traceCount": 19,
+    "layersUsed": [],
+    "planes": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "filled": true
+      },
+      {
+        "layer": 3,
+        "net": "3V3",
+        "filled": true
+      }
+    ],
+    "geometryDigest": "9e400e6427eb11a7905b3878509f093344cfc6f91a6bf3586b33787c8ea947be",
+    "impedanceValidated": false
+  },
+  "issues": [],
+  "schematicChecked": false,
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "designWritten": false,
+  "links": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true,
+      "mark": "GND"
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true,
+      "mark": "3V3"
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SCL"
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SDA"
+    }
+  ],
+  "liveCheck": true,
+  "physicalOrderTested": false,
+  "reason": "TASK_CHECKED",
+  "headline": "4 层练习符合本题要求",
+  "next": "本次 PCB 实读通过。请保存并重开同一副本再查。尚未核对真实屏幕方向、电平和上电结果。",
+  "version": "1.5.0",
+  "exercise": 4,
+  "exercisePassed": true,
+  "trainingOnly": true,
+  "document": "ad0deef149df745e369502fd2b2a138c3888405a41e4f64bc27779a70e34054b",
+  "target": "3V3",
+  "focus": "J1"
+}
