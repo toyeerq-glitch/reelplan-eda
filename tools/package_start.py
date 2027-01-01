@@ -3,9 +3,9 @@
 import argparse
 import hashlib
 import json
-from pathlib import Path
 import zipfile
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,6 +41,16 @@ def contents():
             raise ValueError(path)
         data[path.relative_to(ROOT).as_posix()] = path.read_bytes()
 
+    for layer in ("2", "4", "6"):
+        folder = ROOT / "edge/acceptance/hands_on" / layer
+        (lesson,) = folder.glob("*.epro2")
+        add(lesson)
+    add(ROOT / "edge/acceptance/hands_on/6/guide.png")
+    add(DIST / "Readback.html")
+    add(ROOT / "tools/launch_classroom.py")
+    data["启动本机助教.cmd"] = (
+        '@echo off\r\nsetlocal\r\npython -B -X utf8 "%~dp0tools\\launch_classroom.py"\r\nif errorlevel 1 pause\r\n'
+    ).encode("ascii")
     add(DIST / "SHA256SUMS.txt")
     for line in (DIST / "SHA256SUMS.txt").read_text("utf8").splitlines():
         want, name = line.split("  ", 1)
@@ -50,7 +60,7 @@ def contents():
         ):
             raise ValueError(name)
         add(DIST / name)
-    for case in ("first", "contrast", "second", "color", "layout"):
+    for case in ("first", "contrast", "second", "color", "layout", "four"):
         location = ROOT / "edge/acceptance/skill" / case
         for name in ("report.html", "result.json", "events.jsonl"):
             add(location / name)
