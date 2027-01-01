@@ -1,0 +1,205 @@
+{
+  "outcome": "HOLD",
+  "snapshot": "e1d1171692ba7222d70fe4b4a63204d43fea94b32e0e7a7f6c0123233cf57067",
+  "board": "EDGE-GV-01",
+  "padsMatched": 58,
+  "expectedPads": 58,
+  "J1": {
+    "1": "GND",
+    "2": "3V3",
+    "3": "SCL",
+    "4": "SDA"
+  },
+  "j1Pads": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true
+    }
+  ],
+  "order": "GV",
+  "ratlines": 1,
+  "pcbDrcGroups": 1,
+  "ground": true,
+  "stack": {
+    "copperLayers": 2,
+    "physicalLayers": 2,
+    "order": [
+      1,
+      2
+    ],
+    "ground": true,
+    "notes": [
+      "在顶层把屏幕插座 J1 的第 4 脚接到电阻 R2 的第 1 脚。 本题按直线段端点核对，请吸附到焊盘中心。"
+    ],
+    "thicknessMm": [
+      0.035027,
+      1.510005,
+      0.035001
+    ],
+    "lab": false,
+    "exercise": 2,
+    "rightCopy": true,
+    "hint": "在顶层把屏幕插座 J1 的第 4 脚接到电阻 R2 的第 1 脚。 本题按直线段端点核对，请吸附到焊盘中心。",
+    "traceCount": 51,
+    "route": "open",
+    "widthMil": 14,
+    "minimumWidthMil": 14,
+    "otherNetsUnchanged": true,
+    "otherPlanesUnchanged": true,
+    "validStack": true,
+    "rules": {
+      "configuration": "e712f9990c655ccc5975f2578a8e8d869f86bb299a90670c1a6eb76ecfbe5acf",
+      "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+      "expected": "Two Layers Board",
+      "matched": true
+    },
+    "unsupported": {
+      "Via": 0,
+      "Arc": 0,
+      "Fill": 0,
+      "Region": 0,
+      "Polyline": 0,
+      "Pad": 0
+    },
+    "layersUsed": [
+      1
+    ],
+    "planes": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "filled": true
+      }
+    ],
+    "planeEvidence": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "style": "solid",
+        "contacts": [
+          "U1.3",
+          "U1.8",
+          "U1.13",
+          "U1.18",
+          "U1.23",
+          "U1.28",
+          "U1.38",
+          "C1.2",
+          "J1.1",
+          "SW1.3",
+          "SW1.4",
+          "SW2.3",
+          "SW2.4"
+        ],
+        "missing": [],
+        "count": 13,
+        "samples": 153,
+        "copperHits": 150,
+        "coveragePct": 98,
+        "ok": true,
+        "frameConsistent": true,
+        "reason": "observed",
+        "actualFill": true,
+        "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+      }
+    ],
+    "geometryDigest": "30161568a5ee7e16038ff6f2dc6be7add8a38993630e747b5d37a2c2f1afa7ac",
+    "impedanceValidated": false
+  },
+  "issues": [
+    {
+      "ref": "",
+      "reason": "PCB DRC 有 1 组待核查项"
+    },
+    {
+      "ref": "",
+      "reason": "仍有 1 条飞线。布局版不能用于生产"
+    },
+    {
+      "ref": "",
+      "reason": "在顶层把屏幕插座 J1 的第 4 脚接到电阻 R2 的第 1 脚。 本题按直线段端点核对，请吸附到焊盘中心。"
+    }
+  ],
+  "schematicChecked": false,
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "designWritten": false,
+  "links": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true,
+      "mark": "GND"
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true,
+      "mark": "3V3"
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SCL"
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SDA"
+    }
+  ],
+  "liveCheck": true,
+  "physicalOrderTested": false,
+  "reason": "WORK_PENDING",
+  "headline": "补一条数据线",
+  "next": "在顶层把屏幕插座 J1 的第 4 脚接到电阻 R2 的第 1 脚。 本题按直线段端点核对，请吸附到焊盘中心。",
+  "version": "1.5.0",
+  "exercise": 2,
+  "exercisePassed": false,
+  "trainingOnly": true,
+  "document": "b40d8a270ceeba22ce6ca2101b7d7a2c29696e251de127497e37281207537242",
+  "target": "SDA",
+  "focus": "J1"
+}
