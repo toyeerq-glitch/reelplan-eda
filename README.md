@@ -2,21 +2,23 @@
 
 **第一次做 PCB，怎么知道屏幕的电源和地接对了？** 先试一个反例。打开同一份六层工程，飞线和设计规则检查（DRC）都是零。把屏幕前两个标记对调，再核对时只有 56/58 个焊盘符合。点「定位 J1」，就能找到这两个孔。
 
-![海鸥夜航界面与外壳三维示意](docs/media/edgedesk-cover.jpg)
+[![海鸥灯塔表盘与外壳三维示意，使用示例数据](docs/media/edgedesk-harbor.jpg)](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/Gull.html)
 
-嘉立创 EDA 专业版 · AI Agent 教学工程 · v1.4.0
+嘉立创 EDA 专业版 · AI Agent 教学工程 · v1.4.1
 
-这是从 ReelPlan 派生的独立工程分支。原立项保留在工具生态赛道。此处的 Agent 教学方案不代表已获第二项参赛资格、已换赛道或已提交。
+[在线试用灯塔表盘](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/Gull.html)　·　[双层与六层练习](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/EdgeDesk.html)　·　[逐脚核对 J1](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/)
 
-**安装验证仍待完成。** 专业版 4.1.148 已识别临时目录中的扩展，但安装状态跨会话保留，已撤销本次安装。尚未通过已安装入口复验。解压后的 Skill 和包内自检代码已复测，详见[三项复现与安装状态](edge/acceptance/package.md)。
+**已在嘉立创 EDA 专业版 4.1.148 全离线窗口打开。** 从顶部「EdgeDesk → 海鸥 · 桌面信息屏」直接进入灯塔。安装后另开离线会话，已通过注册接口实读正确和对调的 GV 脚序，定位 J1。[复现命令与安装记录](edge/acceptance/package.md)
+
+EdgeDesk 从换线尺 ReelPlan 的装配核对延伸到新手画板。本页记录产品进展，不代表已变更报名或提交作品。原项目文档和视频保留在本页下方。
 
 #嘉立创EDA AI生态热身赛
 
-[中文演示，2 分 34 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/media/edgedesk-demo.mp4)　·　[Blender 产品片，32 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/media/edgedesk-product.mp4)　·　[视频简介与章节](docs/media/edgedesk.md)　·　[目标验收表](目标验收表.md)
+[灯塔短片，13 秒](https://toyeerq-glitch.github.io/reelplan-eda/media/edgedesk-harbor.mp4)　·　[中文演示，2 分 34 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/media/edgedesk-demo.mp4)　·　[Blender 产品片，32 秒](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/media/edgedesk-product.mp4)　·　[视频简介与章节](docs/media/edgedesk.md)　·　[目标验收表](目标验收表.md)
 
 ## 第一次用，先打开这一页
 
-**[下载新手包（约 14 MB）](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/downloads/EdgeDesk-Start-1.4.0.zip)**，完整解压后双击 `先打开我.html`。先切换 GV 教学板的两行屏幕标记，观察 J1 的前两个孔。无需安装专业版即可练习。随后可以保存四份 .epro2、打开个人信息屏、取出插件或 Skill。
+**[下载新手包（约 14 MB）](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/downloads/EdgeDesk-Start-1.4.1.zip)**，完整解压后双击 `先打开我.html`。先切换 GV 教学板的两行屏幕标记，观察 J1 的前两个孔。无需安装专业版即可练习。随后可以保存四份 .epro2、打开个人信息屏、取出插件或 Skill。
 
 **[下载整个 EdgeDesk 分支（含源码和两支视频）](https://codeload.github.com/toyeerq-glitch/reelplan-eda/zip/refs/heads/feature/edgedesk-first-board)**。如果单文件地址连接不畅，用这个入口。完整解压后双击根目录的 `start.html`。直接进入 [docs/edgedesk](docs/edgedesk/) 也能找到插件、网页和两套 ZIP。所有工程均为本地教学副本。
 
@@ -24,11 +26,11 @@
 
 | 你想做什么 | 直接下载 | 第一步 |
 | --- | --- | --- |
-| 在专业版里边画边查 | [桌面插件 .eext](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-1.4.0.eext) | 在扩展管理器导入并启用，打开 EdgeDesk → 新手起步。[安装与菜单](extension/README.md) |
+| 在专业版里边画边查 | [桌面插件 .eext](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-1.4.1.eext) | 在扩展管理器导入并启用，打开 EdgeDesk → 新手起步。[安装与菜单](extension/README.md) |
 | 先玩一下，不装软件 | [新手练习页](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk.html) | 保存为 HTML 后用浏览器打开。选双层看飞线，选六层点 L3 和 L4。 |
-| 让 Agent 创建和核对工程 | [Agent Skill ZIP](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/edgedesk-skill-1.4.0.zip) | 解压后把整个 `edgedesk` 目录交给支持 Skill 的工具，或进入该目录运行下方命令。[使用说明](edge/agent/README.md) |
-| 看时间、预算和提醒 | [海鸥独立网页](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/Gull.html) | 保存并打开，选「夜航」，设置预算，点「开始工作」。点屏幕放大。 |
-| 研究外接彩屏 | [海鸥 ED-02 工程与固件包](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-Gull-1.4.0.zip) | 先看[接口图与接线表](edge/gull/README.md)。板端 J2 八针按信号名接屏侧 13 针线束。勿直插四针 J1。 |
+| 让 Agent 创建和核对工程 | [Agent Skill ZIP](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/edgedesk-skill-1.4.1.zip) | 解压后把整个 `edgedesk` 目录交给支持 Skill 的工具，或进入该目录运行下方命令。[使用说明](edge/agent/README.md) |
+| 看时间、预算和提醒 | [海鸥独立网页](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/Gull.html) | 保存后打开，灯塔会随本地时间变色。可以先点「设置预算」和「开始工作」，再点屏幕放大。 |
+| 研究外接彩屏 | [海鸥 ED-02 工程与固件包](https://raw.githubusercontent.com/toyeerq-glitch/reelplan-eda/refs/heads/feature/edgedesk-first-board/docs/edgedesk/EdgeDesk-Gull-1.4.1.zip) | 先看[接口图与接线表](edge/gull/README.md)。板端 J2 八针按信号名接屏侧 13 针线束。勿直插四针 J1。 |
 
 本版在 [feature/edgedesk-first-board](https://github.com/toyeerq-glitch/reelplan-eda/tree/feature/edgedesk-first-board) 分支。使用 GitHub 的 Code → Download ZIP 时请确认分支名。浏览器若显示 HTML 源码，请另存为同名文件后打开。[分发包摘要](docs/edgedesk/SHA256SUMS.txt) · [视频摘要](docs/media/edgedesk.sha256) · [MIT 许可](LICENSE)
 
@@ -79,13 +81,14 @@ node bin/agent.cjs --desk --out desk
 
 ## 海鸥信息屏
 
-![夜航 320×240 原屏传输帧](edge/gull/night.png)
+![灯塔时钟](edge/gull/harbor-day.png) ![三个独立的个人预算](edge/gull/harbor-models.png) ![三种工作间隔提醒](edge/gull/harbor-wellness.png)
 
-海湾、日落、瓷白、夜航四种 320 × 240 彩色表盘，另有 128 × 64 单色排版。电脑可显示高清预览，硬件收取原屏尺寸的像素。六种画面经模拟串口与固件重组，每种 76,800 个像素均和同次导出的 RGB565 还原图一致。[测试记录](edge/gull/frames.json)
+上图是按传输格式还原的 320 × 240 示例帧。灯塔在本地时间 05、08、17、20 点切换晨曦、白昼、晚霞和星夜。也可固定光线，另选四种彩色主题或 128 × 64 单色排版。彩屏从独立的 ED-02 转接板接出，不能直接插入 ED-01A 的四针座。
 
-- 左右键翻页，M 换模型，Esc 返回。三个页面也能自动轮播。
-- 每个模型单独按元、次数或 tokens 设置个人预算。用量由本人手填或导入，页面不读服务商账户余额。
-- 主动开始才计时。用眼、久坐、喝水分别设置间隔，到点后可以再等五分钟。关闭网页后停止计时。
+- 点屏幕放大，左右键或滑动翻页，M 换模型，Esc 返回。三个页面也能自动轮播。
+- 最多八个模型，按元、次数或 tokens 各设预算。用量手填或导入，不读服务商账户。当前模型和另外两个已设置的模型可同屏查看。
+- 主动开始才计时。用眼、久坐、喝水各设间隔，可延后五分钟。关闭网页后停止计时。
+- 26 帧彩色和 4 帧单色经模拟串口与固件重组，和同次导出的图像逐像素一致。[传输记录](edge/gull/frames.json) · [界面参考与固件说明](edge/gull/README.md)
 
 ## 开发复现
 

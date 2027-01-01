@@ -30,8 +30,8 @@ def contents():
     entry = ROOT / "start.html"
     data = {
         "先打开我.html": entry.read_text(encoding="utf-8").encode("utf-8"),
-        "docs/media/gull-night.webp": (
-            ROOT / "docs/media/gull-night.webp"
+        "docs/media/edgedesk-harbor.jpg": (
+            ROOT / "docs/media/edgedesk-harbor.jpg"
         ).read_bytes(),
         "LICENSE": (ROOT / "LICENSE").read_bytes(),
     }

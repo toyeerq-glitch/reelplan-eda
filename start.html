@@ -14,7 +14,7 @@ main,footer,nav{max-width:1160px;width:92%;margin:auto}
 nav,header,.actions,.row{display:flex;align-items:center;gap:18px}
 nav{min-height:76px;justify-content:space-between}nav b{font-size:23px;letter-spacing:-.8px}nav .row{gap:12px}nav a{font-weight:600;font-size:15px}nav small{color:var(--sub);font:14px 'Segoe UI',sans-serif}
 header{isolation:isolate;position:relative;overflow:hidden;min-height:442px;padding:49px 5.3%;background:#040608;color:#fff;border-radius:22px}
-header img{position:absolute;right:0;top:0;z-index:-2;width:51%;height:100%;object-fit:cover;object-position:center 49%}
+header img{position:absolute;right:1%;top:50%;transform:translateY(-50%);z-index:-2;width:46%;height:auto;aspect-ratio:1.1;object-fit:cover;object-position:96% center;mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 89%,transparent);mask-composite:intersect}
 header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#040608 0 43%,transparent 59%)}
 header article{max-width:51%}.overline{font-size:14px;letter-spacing:2px;color:var(--aqua);font-weight:600}h1,h2,h3,p{margin:0}
 h1{font-size:clamp(34px,4.3vw,59px);line-height:1.24;margin:18px 0;letter-spacing:-1.2px}
@@ -23,7 +23,7 @@ header small{color:#a8bdcb;position:absolute;right:3%;bottom:3.4%;font-size:12px
 .actions{flex-wrap:wrap;gap:12px;margin-top:23px}
 .button,button{font:inherit;font-size:15px;cursor:pointer;min-height:45px;padding:9px 19px;background:var(--sea);border:1px solid transparent;color:white;border-radius:9px;font-weight:600;display:inline-flex;align-items:center;justify-content:center}
 .button:hover{background:#074a43;text-decoration:none}header .button{background:var(--aqua);color:#083d35}header .button:hover{background:#b6fbe9}
-.outline,.outline:hover{background:transparent;color:#fff;border-color:#839497}.outline:hover{border-color:var(--aqua);color:var(--aqua)}
+header .outline,header .outline:hover{background:transparent;color:#fff;border-color:#839497}header .outline:hover{border-color:var(--aqua);color:var(--aqua)}
 section{margin:46px 0}.caption{display:block;letter-spacing:1.2px;font-size:13px;font-weight:650;color:var(--sea);margin-bottom:6px}
 h2{font-size:clamp(24px,2.8vw,34px);letter-spacing:-.5px;line-height:1.3;margin-bottom:21px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-radius:18px;overflow:hidden;background:white;box-shadow:0 2px 5px #1231}
@@ -49,21 +49,21 @@ h3{font-size:20px}.pins{display:grid;grid-template-columns:repeat(4,1fr);margin:
 .details{padding:18px 0;margin:16px 0 0;border-top:1px solid var(--edge)}summary{cursor:pointer;font-weight:650;color:var(--ink)}
 code{display:block;overflow-wrap:anywhere;background:#e7eeee;padding:13px 15px;border-radius:8px;margin-top:10px;font-size:14px}
 footer{border-top:1px solid var(--edge);padding:29px 0 41px;font-size:14px;color:var(--sub);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-@media(max-width:880px){header{padding:35px 4%;min-height:376px}header article{max-width:55%}header img{width:49%;object-fit:contain}header:before{background:linear-gradient(90deg,#040608 0 49%,transparent 62%)}nav{min-height:67px}h1{font-size:37px}header p{font-size:15px}.grid>div{padding:25px}.pin em{width:42px;height:42px}}
-@media(max-width:700px){.grid,.cases{grid-template-columns:1fr}header{display:flex;flex-direction:column;align-items:stretch;padding:29px 25px 5px;gap:0}header img{position:static;width:100%;height:auto;max-height:312px;object-fit:contain}header:before{display:none}header article{max-width:none}header p{max-width:none}header small{bottom:8px;right:16px;font-size:11px;background:#06101bb5;border-radius:5px;padding:1px 6px}nav .row{gap:7px}nav b{font-size:20px}nav a{font-size:14px}nav small,nav .extra{display:none}.button{padding:9px 14px;font-size:14px}section{margin:32px 0}h1{font-size:34px}.pin em{width:38px;height:38px}.pin em:after{width:18px;height:18px}.pin strong{font-size:16px}.grid>div{padding:22px}.case{padding:19px 22px}h3{font-size:18px}}
+@media(max-width:880px){header{padding:35px 4%;min-height:376px}header article{max-width:55%}header img{width:46%}header:before{background:linear-gradient(90deg,#040608 0 49%,transparent 62%)}nav{min-height:67px}h1{font-size:37px}header p{font-size:15px}.grid>div{padding:25px}.pin em{width:42px;height:42px}}
+@media(max-width:700px){.grid,.cases{grid-template-columns:1fr}header{display:flex;flex-direction:column;align-items:stretch;padding:29px 25px 5px;gap:0}header img{position:static;transform:none;width:min(100%,345px);margin:6px auto 12px}header:before{display:none}header article{max-width:none}header p{max-width:none}header small{bottom:8px;right:16px;font-size:11px;background:#06101bb5;border-radius:5px;padding:1px 6px}nav .row{gap:7px}nav b{font-size:20px}nav a{font-size:14px}nav small,nav .extra{display:none}.button{padding:9px 14px;font-size:14px}section{margin:32px 0}h1{font-size:34px}.pin em{width:38px;height:38px}.pin em:after{width:18px;height:18px}.pin strong{font-size:16px}.grid>div{padding:22px}.case{padding:19px 22px}h3{font-size:18px}}
 </style>
 <nav>
- <div class="row"><svg width="33" height="25" viewBox="0 0 68 33" aria-hidden="true"><path fill="#006958" d="M0 5Q16 2 29 18Q45 0 68 0Q44 9 31 30H27Q16 11 0 5Z"/></svg><b>EdgeDesk</b><small>1.4.0</small></div>
+ <div class="row"><svg width="33" height="25" viewBox="0 0 68 33" aria-hidden="true"><path fill="#006958" d="M0 5Q16 2 29 18Q45 0 68 0Q44 9 31 30H27Q16 11 0 5Z"/></svg><b>EdgeDesk</b><small>1.4.1</small></div>
  <div class="row"><a href="#test">脚序练习</a><a class="extra" href="#files">工程文件</a><a href="#setup">安装</a></div>
 </nav>
 <main>
 <header>
  <article><span class="overline">海鸥　/　我的第一块 AI 板</span>
  <h1>从两个孔开始，<br>做一块桌面信息屏。</h1>
- <p>先用教学板认出电源和地，再试试六层读图。手边没有硬件，也可以在电脑上看时间、记预算、设休息提醒。</p>
- <div class="actions"><a class="button" href="docs/edgedesk/EdgeDesk.html">打开新手练习　→</a><a class="button outline" href="docs/edgedesk/Gull.html">试用海鸥信息屏</a></div>
+ <p>先在教学板上认出电源和地，再学看六层走线。点开灯塔表盘，不接硬件也能记录模型用量和设置休息提醒。</p>
+ <div class="actions"><a class="button" href="docs/edgedesk/EdgeDesk.html">打开新手练习　→</a><a class="button outline" href="docs/edgedesk/Gull.html">试用灯塔表盘</a></div>
  </article>
- <img src="docs/media/gull-night.webp" width="1152" height="1024" alt="海鸥桌面屏的夜航表盘，显示时间、今日时长、提醒和个人预算"><small>外观示意 · 示例数据</small>
+ <img src="docs/media/edgedesk-harbor.jpg" width="2560" height="1440" alt="海鸥桌面屏的灯塔表盘，显示时间、今日时长、提醒和个人预算"><small>外观示意 · 示例数据</small>
 </header>
 <section id="test"><span class="caption">01　/　先猜一次</span><h2>飞线为零，屏幕就能直接插吗？</h2>
  <div class="grid">
@@ -90,7 +90,7 @@ footer{border-top:1px solid var(--edge);padding:29px 0 41px;font-size:14px;color
 <section id="setup" class="install"><span class="caption">03　/　专业版与 Agent</span>
  <h2>把练习带进嘉立创 EDA 专业版。</h2>
  <p>在桌面客户端的扩展管理器中导入 .eext 并启用。选择 EdgeDesk → 新手起步。切到 PCB 页之后，可以用「新手自检」读取当前工程并定位 J1。以下三个包按需选择。</p>
- <div class="actions"><a class="button" href="docs/edgedesk/EdgeDesk-1.4.0.eext" download>专业版插件 ↓</a><a href="docs/edgedesk/edgedesk-skill-1.4.0.zip" download>Agent Skill ↓</a><a href="docs/edgedesk/EdgeDesk-Gull-1.4.0.zip" download>信息屏与固件 ↓</a></div>
+ <div class="actions"><a class="button" href="docs/edgedesk/EdgeDesk-1.4.1.eext" download>专业版插件 ↓</a><a href="docs/edgedesk/edgedesk-skill-1.4.1.zip" download>Agent Skill ↓</a><a href="docs/edgedesk/EdgeDesk-Gull-1.4.1.zip" download>信息屏与固件 ↓</a></div>
  <details class="details"><summary>我想让 Agent 试做一块六层教学板</summary>
  <p class="note">解压 Skill，进入 edgedesk 文件夹。使用支持 Skill 的工具读取 SKILL.md，或安装 Node.js 20.17 以上版本后手动运行。每次使用新的输出目录，打开 contrast/report.html 看差异。</p>
  <code>node bin/agent.cjs --practice 6 --order GV --out first<br>node bin/agent.cjs --from first --markings "VCC GND SCL SDA" --out contrast</code></details>
