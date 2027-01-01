@@ -425,7 +425,7 @@ function guidePanel() {
  <h3>各自在哪里运行</h3><p>板上学节奏，四下产生三段间隔，两种节奏各练两遍。电脑端的一句话整理默认用本地规则，可通过官方 CLI 交给 AI Agent 预填，也可与本机模型联动。AI 不会替你确认电源脚。</p>
  <p>工程基于 ED–01A 两个实测回读的参考版本。定制覆盖电源脚序、板上英文丝印、中文显示内容和个性节奏。其他板型先做资料核对。</p>
  <div class="doclinks">${button('otherProject', '其他板型', 'ghost')}${button('learn-now', '模拟训练', 'ghost')}</div>
- <p class="fine">EdgeDesk 1.4.0　·　#嘉立创EDA AI生态热身赛</p>`
+ <p class="fine">EdgeDesk 1.4.1　·　#嘉立创EDA AI生态热身赛</p>`
   );
   on('otherProject', () => {
     $('dialog').close();
@@ -1185,6 +1185,28 @@ function render() {
     else [null, first, second, third][state.step]();
   } else ({ learn, check: checkPanel, flash, assembly })[state.page]();
 }
+async function launchRequest() {
+  const bus = eda.sys_MessageBus;
+  if (typeof bus.pullAsync === 'function') {
+    let timer;
+    try {
+      const expired = new Promise((resolve) => { timer = setTimeout(() => resolve(null), 2200); });
+      // A panel that was closed before its script loaded can leave a stale request.
+      for (let n = 0; n < 8; n++) {
+        const msg = await Promise.race([bus.pullAsync('edgedesk.launch.v1'), expired]);
+        if (!msg) break;
+        if (msg.request && msg.sent >= performance.timeOrigin - 500 &&
+            Math.abs(Date.now() - msg.sent) < 15000) return msg.request;
+      }
+    } catch {
+      // Older releases may only expose the private RPC API to an iframe.
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+  return rpc('edgedesk.start.v1', {});
+}
+
 async function boot() {
   $('connection').textContent = native
     ? '嘉立创 EDA 专业版 · 扩展'
@@ -1247,7 +1269,7 @@ async function boot() {
   let start = session;
   if (native)
     try {
-      start = await rpc('edgedesk.start.v1', {});
+      start = await launchRequest();
     } catch (e) {
       message('未能读取启动参数，可以手动定制。', true);
     }

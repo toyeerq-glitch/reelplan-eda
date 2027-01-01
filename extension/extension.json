@@ -3,7 +3,7 @@
   "uuid": "f810fbc2bb054467a6230e4c312d25a6",
   "displayName": "EdgeDesk · 我的第一块 AI 板",
   "description": "新手从双层布局入门，学看六层板，做海鸥桌面信息屏。Agent 可生成练习工程、按标记复验焊盘，通过专业版 CLI 检查飞线和 DRC。",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "publisher": "toyeerq-glitch",
   "engines": {
     "eda": "^4.1.140"
@@ -29,7 +29,7 @@
   },
   "homepage": "",
   "bugs": "",
-  "activationEvents": {},
+  "activationEvents": { "onStartupFinished": true },
   "entry": "./dist/index",
   "dependentExtensions": {},
   "headerMenus": {

@@ -10,6 +10,9 @@ async function showPanel(request = { page: 'start' }) {
     minimizeButton: true,
   });
   if (!ok) throw Error('没能打开，若已有 EdgeDesk 窗口，请先关闭再试。');
+  // The startup handler and a menu handler may be evaluated in separate contexts.
+  // Queue one request only when the editor actually opens the window.
+  eda.sys_MessageBus.push?.('edgedesk.launch.v1', { sent: Date.now(), request });
   return true;
 }
 function startup() {
@@ -50,12 +53,18 @@ async function launch(page) {
 export async function openInspector() {
   try {
     await startup();
-    const ok = await eda.sys_IFrame.openIFrame('/iframe/inspector.html', 438, 656, 'edgeDeskInspector', {
-      title: 'EdgeDesk · 新手自检',
-      grayscaleMask: false,
-      maximizeButton: true,
-      minimizeButton: true,
-    });
+    const ok = await eda.sys_IFrame.openIFrame(
+      '/iframe/inspector.html',
+      438,
+      656,
+      'edgeDeskInspector',
+      {
+        title: 'EdgeDesk · 新手自检',
+        grayscaleMask: false,
+        maximizeButton: true,
+        minimizeButton: true,
+      }
+    );
     if (!ok) throw Error('自检窗口未能打开。若已打开，请回到已有窗口。');
     return true;
   } catch (e) {

@@ -19,10 +19,12 @@ const get = (name) => {
 };
 const m = JSON.parse(await get('extension.json'));
 assert.deepEqual(m, config);
+assert.equal(m.activationEvents?.onStartupFinished, true);
 assert.match(m.uuid, /^[0-9a-f]{32}$/i);
 assert.match(m.name, /^[\w-]+$/);
 assert.match(m.version, /^\d+\.\d+\.\d+$/);
-for (const k of ['displayName', 'publisher', 'description', 'license', 'entry']) assert(m[k]?.trim());
+for (const k of ['displayName', 'publisher', 'description', 'license', 'entry'])
+  assert(m[k]?.trim());
 const cats = new Set([
   'Schematic',
   'Symbol',
@@ -77,10 +79,13 @@ assert(!menus.includes('sch.openInspector') && !menus.includes('home.openInspect
 for (const f of ['iframe/index.html', 'iframe/inspector.html']) {
   const html = await get(f);
   assert(moduleText.includes('/' + f));
-  assert(!html.includes('/*INSPECTOR*/') && !html.includes('/*STYLE*/') && !html.includes('/*APP*/'));
+  assert(
+    !html.includes('/*INSPECTOR*/') && !html.includes('/*STYLE*/') && !html.includes('/*APP*/')
+  );
   assert(!/<(?:script|link|img)[^>]+(?:src|href)=["']https?:\/\//i.test(html));
 }
 const actions = [],
+  launches = [],
   rpc = new Map(),
   tools = new Map();
 ctx.eda = {
@@ -92,7 +97,10 @@ ctx.eda = {
   },
   sys_Help: { help: (_, ns, key) => tools.get(ns + '.' + key)?.help },
   sys_ExternalApi: { register: (ns, key, fn, help) => tools.set(ns + '.' + key, { fn, help }) },
-  sys_MessageBus: { rpcService: (name, fn) => rpc.set(name, fn) },
+  sys_MessageBus: {
+    rpcService: (name, fn) => rpc.set(name, fn),
+    push: (topic, data) => launches.push([topic, data]),
+  },
   sys_Dialog: {
     showInformationMessage: (msg) => {
       throw Error(msg);
@@ -108,6 +116,17 @@ assert.equal(actions[0][4].grayscaleMask, false);
 assert.equal(await api.openDesigner(), true);
 assert.equal(actions[1][0], '/iframe/index.html');
 assert.notEqual(actions[0][3], actions[1][3]);
+assert.equal(await api.openDesk(), true);
+assert.equal(actions[2][0], '/iframe/index.html');
+assert.equal((await rpc.get('edgedesk.start.v1')()).page, 'desk');
+assert.equal(launches[1][0], 'edgedesk.launch.v1');
+assert.equal(launches[1][1].request.page, 'desk');
+assert.equal(await api.openStarter(), true);
+assert.equal(launches[2][1].request.page, 'learn');
+ctx.eda.sys_IFrame.openIFrame = () => false;
+await assert.rejects(() => api.openCheck(), /没能打开/);
+assert.equal(launches.length, 3);
+assert(menus.includes('pcb.openDesk') && menus.includes('home.openDesk'));
 const noRead = await rpc.get('edgedesk.screen.v1')({ markings: 'GND VCC SDA SCL' });
 assert(!noRead.liveCheck && noRead.outcome === 'HOLD');
 console.log(
