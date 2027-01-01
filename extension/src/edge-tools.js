@@ -319,7 +319,7 @@ export async function assessExercise(api,p) {
     if(!s.otherNetsUnchanged)return hold('OTHER_NET_HOLD','检查其他网络',s.hint);
     if(Object.values(s.unsupported).some(Boolean))return hold('SCOPE_HOLD','本题暂时不能判定',s.hint);
     if(s.minimumWidthMil!==null&&s.minimumWidthMil<9.999)return hold('WIDTH_HOLD','请检查线宽',s.hint);
-    if(s.planeEvidence.some(p=>!p.ok))return hold('POUR_HOLD','覆铜还需要复核',s.hint);
+    if(s.otherPlanesUnchanged!==true||s.planeEvidence.some(p=>!p.ok))return hold('POUR_HOLD','覆铜还需要复核',s.hint);
     if(s.route==='layer')return hold('LAYER_HOLD',task.net+' 走错层了',s.hint);
     if(['overlap','branch','retained','unsupported'].includes(s.route))return hold('PATH_HOLD','检查 '+task.net+' 的连接路径',s.hint);
     return hold('WORK_PENDING',task.name,s.hint);

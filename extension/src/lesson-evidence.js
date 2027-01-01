@@ -76,6 +76,37 @@ export function inspectPlane(fill, owner) {
   );
   return { ...check, actualFill, geometryDigest: digest([owner.boundary, owner.style, exact]) };
 }
+// Digests include the contour, the fill mode and every actual copper part.
+// Rebuilding unchanged L2/L5 ground and L4 power on Pro 4.1.148 reproduces
+// these values. A different editor representation must be reviewed.
+const fixedPlanes = {
+  GND: '589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d',
+  '3V3': 'cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80',
+};
+export function protectedPlaneIssue(n, pours, checks, order) {
+  const protectedLayers =
+    n === 6
+      ? [
+          [15, 'GND'],
+          [17, '3V3'],
+          [18, 'GND'],
+        ]
+      : [[n === 2 ? 2 : 15, 'GND']];
+  for (const [id, net] of protectedLayers) {
+    const label = 'L' + (order.indexOf(id) + 1) + ' ' + net;
+    const found = pours.filter((p) => p.layer === id && p.net === net);
+    if (found.length !== 1)
+      return label + ' 原有覆铜缺失或重复。请对照新副本复原该层，再完成本题。';
+    const match = checks.find((p) => p.id === found[0].id);
+    if (!match?.actualFill) return label + ' 没有实际填充。请检查原有边界并重建覆铜。';
+    if (!match.ok || match.geometryDigest !== fixedPlanes[net])
+      return label + ' 的原有边界或实铜与练习基准不同。请撤回误改，重建后复查。';
+  }
+  const editable = n === 4 ? pours.filter((p) => p.layer === 16 && p.net === '3V3') : [];
+  if (editable.length > 1 || pours.length !== protectedLayers.length + editable.length)
+    return '存在重复或额外的覆铜。请对照新副本，保留指定层和网络。';
+  return '';
+}
 export function planeAction(plane) {
   if (plane.reason === 'empty') return '已有覆铜边框，但没有可用填充。请重建覆铜再查。';
   if (plane.reason === 'contacts' && plane.missing.length)
@@ -140,6 +171,16 @@ export async function readExerciseEvidence(api, task, pours, poured, enabled) {
     if (!check) throw Error('填充与边框的层或网络不同，请重新铺铜。');
     if (check.ok) copper.push(id);
     checks.push({ id, ...check });
+  }
+  // Pro drops the POURED object when a contour changes. Keep explicit
+  // negative evidence even though there is no fill row to iterate.
+  for (const owner of pours) {
+    if (seen.has(owner.id)) continue;
+    const check = inspectPlane(
+      { parent: owner.id, layer: owner.layer, net: owner.net, parts: [] },
+      owner
+    );
+    checks.push({ id: owner.id, ...check });
   }
   const count = async (kind) => {
     const primitive = api['pcb_Primitive' + kind];

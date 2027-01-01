@@ -97,6 +97,48 @@ function onInterior(p, q, r) {
     Math.abs(cross(p, q, r)) <= 0.0001 * Math.hypot(p[0] - q[0], p[1] - q[1])
   );
 }
+// Compare the drawn width of each pair on an already connected simple path.
+// Do not flag tiny subdivisions of a straight line or an ordinary 90° bend.
+// At such a bend the distance along the path is at most sqrt(2) × the chord.
+// This threshold is an EDU exercise criterion, not a fabrication clearance.
+function foldsOntoItself(nodes, adj, edges) {
+  const offset = new Map([[adj.findIndex((s) => s.size === 1), 0]]);
+  const length = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+  for (const [i, at] of offset) {
+    for (const j of adj[i]) if (!offset.has(j)) offset.set(j, at + length(nodes[i], nodes[j]));
+    if (adj[i].size === 2) {
+      const [a, b] = [...adj[i]].map((k) => nodes[k]),
+        p = nodes[i];
+      if (dot(p, a, b) > Math.SQRT1_2 * length(p, a) * length(p, b) + 1e-6) return true;
+    }
+  }
+  function touches(i, j, k, radius) {
+    const a = nodes[i],
+      b = nodes[j],
+      p = nodes[k];
+    const t = Math.max(0, Math.min(1, dot(a, b, p) / dot(a, b, b)));
+    const gap = Math.hypot(p[0] - a[0] - t * (b[0] - a[0]), p[1] - a[1] - t * (b[1] - a[1]));
+    if (gap >= radius - 0.001) return false;
+    const along = Math.abs(offset.get(k) - offset.get(i) - t * (offset.get(j) - offset.get(i)));
+    return along > Math.SQRT2 * gap + 0.001;
+  }
+  for (let i = 0; i < edges.length; i++) {
+    const [a, b, w] = edges[i];
+    for (let j = i + 1; j < edges.length; j++) {
+      const [c, d, v] = edges[j];
+      if (a === c || a === d || b === c || b === d) continue;
+      const radius = (w + v) / 2;
+      if (
+        touches(a, b, c, radius) ||
+        touches(a, b, d, radius) ||
+        touches(c, d, a, radius) ||
+        touches(c, d, b, radius)
+      )
+        return true;
+    }
+  }
+  return false;
+}
 export function routeStatus(lines, task, whole = true) {
   if (task.layers === 4) return 'plane';
   const present = lines.filter(([, net]) => net === task.net);
@@ -136,14 +178,16 @@ export function routeStatus(lines, task, whole = true) {
       if (adj[end].has(other)) return 'overlap';
       adj[end].add(other);
       adj[other].add(end);
-      edges.push([end, other]);
+      edges.push([end, other, w]);
       end = other;
     }
   }
   for (let i = 0; i < edges.length; i++) {
-    const [a, b] = edges[i].map((k) => nodes[k]);
+    const a = nodes[edges[i][0]],
+      b = nodes[edges[i][1]];
     for (let j = i + 1; j < edges.length; j++) {
-      const [c, d] = edges[j].map((k) => nodes[k]);
+      const c = nodes[edges[j][0]],
+        d = nodes[edges[j][1]];
       if (
         onInterior(a, b, c) ||
         onInterior(a, b, d) ||
@@ -161,7 +205,7 @@ export function routeStatus(lines, task, whole = true) {
   if (!visited.has(1)) return 'open';
   if (whole && !visited.has(2)) return 'retained';
   if (visited.size !== nodes.length || edges.length !== nodes.length - 1) return 'branch';
-  return 'chain';
+  return foldsOntoItself(nodes, adj, edges) ? 'overlap' : 'chain';
 }
 // Exposed for segment-only callers that have isolated the missing leg.
 export function pathJoined(lines, task) {
@@ -190,7 +234,10 @@ export function stepState(task, lines, pours, copper) {
       ? '请复原 SW1.1 到 SW1.2 的原有短线。'
       : '请复核 U1.26 到 J1.4 的原有数据线。';
   if (status === 'branch' || status === 'overlap')
-    return task.net + ' 出现额外支线、回环或交叠。保留原有连接，检查最近添加的折点和线尾。';
+    return (
+      task.net +
+      ' 出现额外支线、回环、急折返或线宽范围内的交叠。保留原有连接，检查最近添加的折点和线尾。'
+    );
   if (status !== 'chain') return task.task + ' 本题按直线段端点核对，请吸附到焊盘中心。';
   return '';
 }

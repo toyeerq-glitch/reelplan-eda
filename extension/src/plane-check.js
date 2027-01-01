@@ -100,7 +100,7 @@ function polygon(source, scale) {
       bottom: Math.min(...ys),
     };
   });
-  return (x, y) => {
+  const insidePoint = (x, y) => {
     let inside = false;
     for (const { p, left, right, top, bottom } of contours) {
       if (x < left || x > right || y < bottom || y > top) continue;
@@ -112,6 +112,37 @@ function polygon(source, scale) {
     }
     return inside;
   };
+  insidePoint.rings = contours.map((c) => c.p);
+  insidePoint.count = count;
+  insidePoint.bounds = [
+    Math.min(...contours.map((c) => c.left)),
+    Math.min(...contours.map((c) => c.bottom)),
+    Math.max(...contours.map((c) => c.right)),
+    Math.max(...contours.map((c) => c.top)),
+  ];
+  return insidePoint;
+}
+// EDU-only consistency screen outside the pad window. Check actual copper
+// vertices and chord midpoints against the contour. Small edge clearances are
+// normal, so only a gross inward discrepancy raises a rebuild request.
+function frameConsistent(area, body) {
+  if (area.count * body.count > 1000000) throw Error('Contour over exercise budget');
+  if (
+    body.bounds.some((v, k) => {
+      const inset = k < 2 ? v - area.bounds[k] : area.bounds[k] - v;
+      return inset < -0.01 || inset > 75;
+    })
+  )
+    return false;
+  for (const path of body.rings) {
+    let prev = path.at(-1);
+    for (const point of path) {
+      if (!area(...point) || !area((point[0] + prev[0]) / 2, (point[1] + prev[1]) / 2))
+        return false;
+      prev = point;
+    }
+  }
+  return true;
 }
 function contacts(part, x, y, inside) {
   if (part.fill !== false || !Number.isFinite(part.lineWidth) || part.lineWidth <= 0) return false;
@@ -158,6 +189,8 @@ export function planeCheck(net, style, boundary, parts) {
     if (bodies.length !== 1) return fail('islands');
     const body = polygon(bodies[0].path, 10);
     const area = polygon(boundary, 1);
+    out.frameConsistent = frameConsistent(area, body);
+    if (!out.frameConsistent) return fail('stale');
     const inside = (x, y) => body(x, y) && area(x, y);
     for (const [ref, x, y] of pads) {
       if (!area(x, y)) continue;

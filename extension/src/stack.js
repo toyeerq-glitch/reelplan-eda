@@ -1,6 +1,11 @@
 import { digest } from './hash.js';
 import { stepState, routeStatus } from './tasks.js';
-import { readExerciseEvidence, planeAction, untouchedNets } from './lesson-evidence.js';
+import {
+  readExerciseEvidence,
+  planeAction,
+  protectedPlaneIssue,
+  untouchedNets,
+} from './lesson-evidence.js';
 // Bounded ED-01A checks. Numeric layer identifiers are not a physical stack order.
 export const LESSON_MM = [
   0.035, 0.0764, 0.0152, 0.6, 0.0152, 0.0918, 0.0152, 0.6, 0.0152, 0.0764, 0.035,
@@ -91,6 +96,7 @@ export function inspectLayers({
     planes.every(([id, net]) =>
       pours.some((p) => p.layer === id && p.net === net && p.id && copper.includes(p.id))
     );
+  if (!ground && exercise && !four && !six) notes.push('请核查 L2 原有 GND 的边界和实际填充。');
   if (!ground && six) notes.push('请核查第 2、5 层 GND 和第 4 层 3V3 的铺铜网络与实际填充。');
   if (!ground && four) notes.push('请核查 L2 的 GND 和 L3 的 3V3 是否有正确的覆铜网络和填充。');
   const required = [
@@ -125,6 +131,7 @@ export function inspectLayers({
       enabled.length === exercise.layers &&
       order.length === exercise.layers;
     const untouched = !rules || untouchedNets(lines, exercise);
+    const planeIssue = rules ? protectedPlaneIssue(exercise.layers, pours, checks, order) : '';
     const failed = checks.find((p) => !p.ok);
     const route = routeStatus(lines, exercise);
     const targetWidths = lines.filter(([, net]) => net === exercise.net).map((l) => l[6]);
@@ -149,9 +156,8 @@ export function inspectLayers({
               ? '检测到额外过孔、圆弧或其他范围外图元。请在练习副本里只使用直线段、原通孔焊盘和指定覆铜。'
               : minWidth !== null && minWidth < 9.999
                 ? '有走线低于本题 10 mil 下限。请检查线宽，按示例用 14 mil 重画。'
-                : failed
-                  ? planeAction(failed)
-                  : stepState(exercise, lines, pours, copper);
+                : planeIssue ||
+                  (failed ? planeAction(failed) : stepState(exercise, lines, pours, copper));
     if (hint && !notes.includes(hint)) notes.unshift(hint);
     detail = {
       exercise: exercise.layers,
@@ -162,6 +168,7 @@ export function inspectLayers({
       widthMil,
       minimumWidthMil: minWidth,
       otherNetsUnchanged: untouched,
+      otherPlanesUnchanged: rules ? !planeIssue : null,
       validStack,
       rules,
       unsupported,

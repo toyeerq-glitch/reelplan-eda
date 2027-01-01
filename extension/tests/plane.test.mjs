@@ -107,3 +107,38 @@ test('Pro round-trip: subnanodegree arc jitter is stable but a changed copper sh
   polygon[0] += 1e-6;
   assert.notEqual(inspectPlane(probe, area).geometryDigest, original);
 });
+
+import { protectedPlaneIssue } from '../src/lesson-evidence.js';
+test('A frame edited outside the five-pad sampling zone still invalidates stale copper', () => {
+  const cropped = planeCheck('3V3', 'solid', ['R', 24, 2176, 2952, 500, 0, 0], fills);
+  assert.equal(cropped.reason, 'stale');
+  const grown = planeCheck('3V3', 'solid', ['R', 24, 2176, 2952, 2380, 0, 0], fills);
+  assert.equal(grown.reason, 'stale');
+  assert.equal(planeCheck('3V3', 'solid', area.boundary, fills).frameConsistent, true);
+});
+test('Existing plane protection checks contour and actual fill, including both six-layer grounds', () => {
+  const order = [1, 15, 16, 17, 18, 2];
+  const pours = [
+    { id: 'a', net: 'GND', layer: 15 },
+    { id: 'b', net: '3V3', layer: 17 },
+    { id: 'c', net: 'GND', layer: 18 },
+  ];
+  const checks = pours.map((p) => ({
+    ...p,
+    ok: true,
+    actualFill: true,
+    geometryDigest:
+      p.net === 'GND'
+        ? '589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d'
+        : 'cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80',
+  }));
+  assert.equal(protectedPlaneIssue(6, pours, checks, order), '');
+  assert.match(protectedPlaneIssue(6, pours.slice(1), checks, order), /L2 GND/);
+  assert.match(protectedPlaneIssue(6, pours, checks.slice(0, 2), order), /L5 GND/);
+  checks[1].geometryDigest = '0'.repeat(64);
+  assert.match(protectedPlaneIssue(6, pours, checks, order), /L4 3V3/);
+  assert.match(protectedPlaneIssue(2, [], [], [1, 2]), /L2 GND/);
+  assert.equal(protectedPlaneIssue(4, [pours[0]], checks, [1, 15, 16, 2]), '');
+  checks[0].geometryDigest = '1'.repeat(64);
+  assert.match(protectedPlaneIssue(4, [pours[0]], checks, [1, 15, 16, 2]), /L2 GND/);
+});

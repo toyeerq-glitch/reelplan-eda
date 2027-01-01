@@ -230,3 +230,65 @@ test('A reopened panel can compare measures without storing project contents or 
   const switched = signal('b', 'good', [3]);
   assert.match(describeChange(switched.previous, switched), /已换工程/);
 });
+test('Width-aware routing rejects a narrow return without banning a normal short segment', () => {
+  const t = taskFor(6);
+  const trace = (points, w = 14) =>
+    points.slice(1).map((end, i) => [16, 'KEY_A', ...points[i], ...end, w]);
+  const route = (delta, w) =>
+    trace(
+      [
+        [930, 340],
+        [1200, 340],
+        [1200, 500],
+        [1200 + delta, 500],
+        [1200 + delta, 340],
+        [1472, 519],
+        [1728, 519],
+      ],
+      w
+    );
+  for (const lines of [
+    route(1, 14),
+    route(13.9, 14),
+    route(16, 20),
+    trace([
+      [930, 340],
+      [1280, 340],
+      [1150, 350],
+      [1472, 519],
+      [1728, 519],
+    ]),
+  ]) {
+    assert.equal(routeStatus(lines, t), 'overlap');
+    assert.equal(
+      routeStatus(lines.map(([l, n, x, y, u, v, w]) => [l, n, u, v, x, y, w]).reverse(), t),
+      'overlap'
+    );
+  }
+  for (const points of [
+    [
+      [930, 340],
+      [1100, 340],
+      [1101, 340],
+      [1293, 340],
+      [1472, 519],
+      [1728, 519],
+    ],
+    [
+      [930, 340],
+      [1100, 340],
+      [1100, 341],
+      [1294, 341],
+      [1472, 519],
+      [1728, 519],
+    ],
+    [
+      [930, 340],
+      [1100, 340],
+      [1100, 519],
+      [1472, 519],
+      [1728, 519],
+    ],
+  ])
+    assert.equal(routeStatus(trace(points), t), 'chain');
+});
