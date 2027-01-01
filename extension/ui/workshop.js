@@ -24,6 +24,48 @@ const shifts = [
   [0, 331],
 ];
 
+// Everything in this detail section is taken from the current read, not the drawing.
+export function measurementCard(r) {
+  const s = r.stack;
+  if (!s?.rightCopy || !s.rules || !Array.isArray(s.planeEvidence)) return '';
+  const route = s.layersUsed.map((k) => 'L' + k).join(' + ') || '无导线';
+  const routeText = {
+    layer: '与指定层不符',
+    chain: '三个焊盘形成一条路径',
+    thin: '线宽不足',
+    retained: '原有连接缺失',
+    branch: '多余支线或回路',
+    overlap: '交叠或相交',
+    open: '路径未完成',
+    unsupported: '需要人工核对',
+  };
+  const body = s.planeEvidence
+    .map((p) => {
+      const valid = Number.isInteger(p.count) && p.samples === 153;
+      const result = valid
+        ? '接入 ' + p.contacts.length + '/' + p.count + ' 孔，孔间采样 ' + p.copperHits + '/153'
+        : '未取得完整填充证据';
+      return `<li><b>L${p.layer} ${esc(p.net)}</b><span>${esc(result)}${p.missing.length ? '，待查 ' + esc(p.missing.join('、')) : ''}</span></li>`;
+    })
+    .join('');
+  const note =
+    r.exercise === 4
+      ? '本题在五个电源孔围成的矩形范围内取 17 × 9 个样点，至少 60% 须在铜面上。采样只用于识别过窄的铺铜。'
+      : r.exercise === 6
+        ? '本题要求 KEY_A 单独走 L3。L3 离 L4 电源面更近，回流还要查平面是否连续、去耦及回流过孔。这里未仿真。'
+        : 'SDA 要经过 U1.26、J1.4 和 R2.1，保留原来的主控连接。';
+  const target = r.exercise === 4 ? '电源层禁止用线代替铜面' : routeText[s.route] || '请人工核对';
+  const gap =
+    r.exercise === 6 && s.validStack
+      ? `<li><b>L3 两侧介质</b><span>到 L2 地 ${s.thicknessMm[3].toFixed(3)} mm，到 L4 电源 ${s.thicknessMm[5].toFixed(3)} mm</span></li>`
+      : '';
+  return `<details class="work-proof"><summary>查看工程依据 · ${s.rules.matched ? '规则一致' : '规则待查'}</summary><ul>
+ <li><b>${esc(r.target)} · ${esc(route)}</b><span>${esc(target)}${s.widthMil !== null ? '，最小线宽 ' + Number(s.widthMil.toFixed(3)) + ' mil' : ''}</span></li>
+ ${body}${gap}
+ <li><b>本题基准</b><span>${s.validStack ? '物理层序及厚度一致' : '请复核物理层叠'}，${s.rules.matched ? '设计规则和网络规则匹配' : '规则不一致，暂缓判断'}</span></li>
+ </ul><small>${note} 教学核对不含阻抗、工厂签核或上电结果。</small></details>`;
+}
+
 // Projection is from the checked geometry of the task itself. Copper plane diagrams
 // show net membership, not a fabrication mask or the live contents of an open document.
 export function taskDrawing(assets, t, index, answer) {
@@ -148,7 +190,7 @@ export function mountWorkshop(root, { assets, native, rpc, popup, download, init
     <li>切换到 PCB 页，确认板上左下角丝印 ${t.tag}。先在「EdgeDesk → PCB 实训」选择同一题，读取一次。</li>
     <li>${t.task}保存后回来再读，在同一工程里查看变化。</li></ol>
     <div class="doclinks"><button class="btn" id="work-save">保存 .epro2</button>${native ? '<button id="work-direct" class="ghost">直接新建本地副本…</button>' : ''}</div>
-    <div id="work-dir" role="status"></div><p class="minor">本题不带固件，不能直接送厂或通电。</p></div>`
+    <div id="work-dir" role="status"></div><p class="minor">实训只支持正片信号层与通孔练习。${t.layers === 4 ? '用实心覆铜，孔间采样覆盖至少 60%。' : '用直线段，吸附到焊盘中心。练习最小线宽 10 mil，示例 14 mil。'}这些是本题的检查条件，不能据此送厂或通电。</p></div>`
       );
       const note = $('work-dir');
       bind('work-save', async () => {
@@ -215,7 +257,7 @@ export function mountWorkshop(root, { assets, native, rpc, popup, download, init
         output(
           `<div class="work-verdict"><b>${esc(r.headline)}</b>${r.stack.rightCopy ? `<button id="work-focus">定位 ${esc(r.focus)} ↗</button>` : ''}</div>
       <div class="work-numbers">飞线 ${r.ratlines}　DRC ${r.pcbDrcGroups} 组　焊盘 ${r.padsMatched}/58　${r.stack.copperLayers} 铜层</div>
-      <p>${esc(r.next)}</p><small id="work-delta">${esc(delta)}</small>${r.stack.rightCopy ? '<button class="save-outcome" id="work-record">存读数</button>' : ''}`,
+      <p>${esc(r.next)}</p><small id="work-delta">${esc(delta)}</small>${r.stack.rightCopy ? '<button class="save-outcome" id="work-record">存读数</button>' : ''}${measurementCard(r)}`,
           r.exercisePassed ? 'passed' : 'hold'
         );
         bind('work-record', async () => {
@@ -291,7 +333,7 @@ export function mountWorkshop(root, { assets, native, rpc, popup, download, init
     bind('work-why', () =>
       popup(
         '这次该用几层？',
-        `<div class="learn-dialog"><p>同一块小屏底板，三个不同的学习目标。</p>${options.map((s) => `<h3>${num(s.layers)}　${s.skill}</h3><p>${s.why}</p>`).join('')}<p class="minor">换板型时要重新评估空间、回流、工艺和成本，层数越多不代表性能更好。</p></div>`
+        `<div class="learn-dialog"><p>同一块小屏底板，三个不同的学习目标。</p>${options.map((s) => `<h3>${num(s.layers)}　${s.skill}</h3><p>${s.why}</p>`).join('')}<h3>练习如何判定</h3><p>只检查本包的正片教学副本。保留原有器件和规则。用直线段连到焊盘中心，示例 14 mil，练习下限 10 mil。四层用实心覆铜覆盖五孔并重建，孔间抽样至少覆盖 60%。</p><p class="minor">这些数值是本题的约定。换板型时要重新评估空间、回流、工艺和成本，层数越多不代表性能更好。</p></div>`
       )
     );
     bind('work-see', () => {
@@ -313,9 +355,25 @@ export function mountWorkshop(root, { assets, native, rpc, popup, download, init
         '让 AI 助教跟我练',
         `<div class="learn-dialog"><p>在支持 Skill 的 AI 助手里载入新手包中的 edgedesk 文件夹。把这段话发给它。</p>
   <textarea readonly id="work-prompt" aria-label="给 AI 助教的指令">请用 EdgeDesk Skill 陪我做${num(t.layers)}板的「${t.name}」。先核实我打开的是 ${t.tag} 教学副本。如果我已领题，请用 exercise 读取当前 PCB，不要再生成样板。根据实际读数，一次只提示一个动作。等我亲手改好，比较同一工程修改前后的飞线、DRC 和${t.layers === 4 ? '实际填充' : '走线层'}，说明我是否符合这道题。缺证据时请明确告诉我。</textarea>
+  <div class="work-modes" aria-label="选择教学方式"><button type="button" aria-pressed="true" data-teach="NEXT">带我做一步</button><button type="button" aria-pressed="false" data-teach="HINT">只给提示</button><button type="button" aria-pressed="false" data-teach="WHY">解释原因</button></div>
   <button type="button" class="btn" id="work-copy">复制给 AI 助教</button><span role="status" id="work-copied"></span>
   <p>插件不内置大模型，也不读取账号。未连接模型时仍可领取练习、按步骤操作并只读复查。无法调用 EDA 时，请让助手明确标为文件自查。</p></div>`
       );
+      const box = $('work-prompt'),
+        initial = box.value;
+      const styles = {
+        NEXT: '',
+        HINT: '\n我希望自己找答案。只给一个观察提示，不要说出完整走法或目标层。',
+        WHY: '\n我想理解原因。先用这一轮的实测值解释为何这样判断，再留一个可以自己验证的问题。',
+      };
+      const buttons = [...document.querySelectorAll('[data-teach]')];
+      for (const button of buttons)
+        button.onclick = () => {
+          for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+          box.value = (styles[button.dataset.teach].trim() + '\n' + initial).trim();
+          box.scrollTop = 0;
+          $('work-copied').textContent = '';
+        };
       bind('work-copy', async () => {
         const box = $('work-prompt'),
           status = $('work-copied');
