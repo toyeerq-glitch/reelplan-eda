@@ -7,6 +7,8 @@ study is separate and must not replace a model's ordinary 20-case report.
 
 import argparse
 import contextlib
+import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
@@ -123,20 +125,37 @@ def main():
     mode.add_argument("--report", action="store_true")
     p.add_argument("--server", type=Path)
     p.add_argument("--model", type=Path)
-    p.add_argument("--out", type=Path)
+    p.add_argument(
+        "--out", type=Path, help="实跑时指定新目录，复验时可指定已有记录目录"
+    )
     p.add_argument("--eda")
     a = p.parse_args()
     with single_question():
         if a.check or a.report:
-            rt.require(not (a.server or a.model or a.out or a.eda), "复验只读取存档")
-            return audit(FOLDER, a.report, a.check)
+            rt.require(not (a.server or a.model or a.eda), "复验只读取存档")
+            return audit(a.out or FOLDER, a.report, a.check)
         if not (a.server and a.model and a.out):
             p.error("使用 --check 或提供 --server、--model 和新 --out")
         rt.require((rt.sha(a.server), rt.sha(a.model)) == pinned(), "与固定版本不同")
         a.model = [a.model]
         a.task = None
         lt.run(a)
-        audit(a.out, write=True)
+        # The live process has imported the Skill from an already-closed temporary
+        # folder. Verify a second unpacking in a fresh interpreter, just as --check
+        # does on a different machine. No model/EDA options go to that interpreter.
+        subprocess.run(
+            [
+                sys.executable,
+                "-B",
+                "-X",
+                "utf8",
+                str(Path(__file__).resolve()),
+                "--report",
+                "--out",
+                str(a.out.resolve()),
+            ],
+            check=True,
+        )
 
 
 if __name__ == "__main__":
