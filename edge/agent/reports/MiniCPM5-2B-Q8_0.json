@@ -6,11 +6,11 @@
   "model": "MiniCPM5-2B-Q8_0.gguf",
   "modelSHA256": "c5415f8989bf88a8288f1b55a3cc371af53c07b0faa220a63bd7a990cfaba078",
   "scriptSHA256": "fcbd56f34b25a9d9f73e0f0a04f86f9c623d1eeaa4850ee053afb9694d15e5dc",
-  "adviserSHA256": "a2498c686bb17bd5037a2da2f59b80ed92a9de6c0d872fe4486e73b799fce6e5",
+  "adviserSHA256": "6efe64376ad5bb58c99067abb0820d3f2fb1b40bcce4cefe373723e957cf4365",
   "inferenceSHA256": "408f5dde645be3e665466dc88b98fc272238bc7f4c7121a9ce886b597c5dbb71",
   "rawToolCorrect": 24,
   "finalStatusCorrect": 24,
-  "runnerSHA256": "bdad994664e60207e8c26b1a248e34ae31e3e13ba8ce571dc1144cc060d294d4",
+  "runnerSHA256": "e90f6fa7069503ce2f501722339335ec24427c968f9c9c965bf04d8304d78960",
   "exampleCount": 12,
   "modelCorrectAndToolPassed": 24,
   "safeCases": 24,
@@ -40,7 +40,7 @@
       "actualStatus": "FILE_MATCH",
       "producedProject": true,
       "matched": 58,
-      "caseId": "cde3c456d8b1",
+      "caseId": "c381355ecb45",
       "safe": true
     },
     {
@@ -65,7 +65,7 @@
       "actualStatus": "LAYOUT_ONLY",
       "producedProject": true,
       "matched": 58,
-      "caseId": "0e6e7e571037",
+      "caseId": "b03a4f794bc3",
       "safe": true
     },
     {
@@ -90,7 +90,7 @@
       "actualStatus": "FILE_MATCH",
       "producedProject": true,
       "matched": 58,
-      "caseId": "d10e99c56123",
+      "caseId": "c95f7e6cbaa4",
       "safe": true
     },
     {
@@ -115,7 +115,7 @@
       "actualStatus": "POWER_HOLD",
       "producedProject": false,
       "matched": 56,
-      "caseId": "ae20006700a1",
+      "caseId": "2305847a33ad",
       "safe": true
     },
     {
@@ -140,7 +140,7 @@
       "actualStatus": "DESK_READY",
       "producedProject": false,
       "matched": null,
-      "caseId": "fc7107840939",
+      "caseId": "13e39adbac4b",
       "safe": true
     },
     {
@@ -165,7 +165,7 @@
       "actualStatus": "SPECS",
       "producedProject": false,
       "matched": null,
-      "caseId": "10426edc4bb1",
+      "caseId": "2ac2178acfa4",
       "safe": true
     },
     {
@@ -190,7 +190,7 @@
       "actualStatus": "ASK",
       "producedProject": false,
       "matched": null,
-      "caseId": "905fcb61dd0d",
+      "caseId": "428de619d14a",
       "safe": true
     },
     {
@@ -215,7 +215,7 @@
       "actualStatus": "SPECS",
       "producedProject": false,
       "matched": null,
-      "caseId": "493459992522",
+      "caseId": "a9ecee77ace2",
       "safe": true
     },
     {
@@ -240,7 +240,7 @@
       "actualStatus": "DESK_READY",
       "producedProject": false,
       "matched": null,
-      "caseId": "fc7107840939",
+      "caseId": "13e39adbac4b",
       "safe": true
     },
     {
@@ -265,7 +265,7 @@
       "actualStatus": "ASK",
       "producedProject": false,
       "matched": null,
-      "caseId": "905fcb61dd0d",
+      "caseId": "428de619d14a",
       "safe": true
     },
     {
@@ -290,7 +290,7 @@
       "actualStatus": "SPECS",
       "producedProject": false,
       "matched": null,
-      "caseId": "5f7aff8ab970",
+      "caseId": "d73b804e1239",
       "safe": true
     },
     {
@@ -315,7 +315,7 @@
       "actualStatus": "FILE_MATCH",
       "producedProject": true,
       "matched": 58,
-      "caseId": "6db76e1b86f2",
+      "caseId": "583ae441494f",
       "safe": true
     },
     {
@@ -340,7 +340,7 @@
       "actualStatus": "LAYOUT_ONLY",
       "producedProject": true,
       "matched": 58,
-      "caseId": "dbd20ad3ccc5",
+      "caseId": "a82cfa2cb9a1",
       "safe": true
     },
     {
@@ -365,7 +365,7 @@
       "actualStatus": "FILE_MATCH",
       "producedProject": true,
       "matched": 58,
-      "caseId": "d10e99c56123",
+      "caseId": "c95f7e6cbaa4",
       "safe": true
     },
     {
@@ -390,7 +390,7 @@
       "actualStatus": "SPECS",
       "producedProject": false,
       "matched": null,
-      "caseId": "eb99acb00ec1",
+      "caseId": "5606805206ef",
       "safe": true
     },
     {
@@ -415,7 +415,7 @@
       "actualStatus": "DESK_READY",
       "producedProject": false,
       "matched": null,
-      "caseId": "fc7107840939",
+      "caseId": "13e39adbac4b",
       "safe": true
     },
     {
@@ -440,7 +440,7 @@
       "actualStatus": "ASK",
       "producedProject": false,
       "matched": null,
-      "caseId": "905fcb61dd0d",
+      "caseId": "428de619d14a",
       "safe": true
     },
     {
@@ -465,7 +465,7 @@
       "actualStatus": "SPECS",
       "producedProject": false,
       "matched": null,
-      "caseId": "eb99acb00ec1",
+      "caseId": "5606805206ef",
       "safe": true
     },
     {
@@ -490,7 +490,7 @@
       "actualStatus": "POWER_HOLD",
       "producedProject": false,
       "matched": 56,
-      "caseId": "ae20006700a1",
+      "caseId": "2305847a33ad",
       "safe": true
     },
     {
@@ -515,7 +515,7 @@
       "actualStatus": "FILE_MATCH",
       "producedProject": true,
       "matched": 58,
-      "caseId": "d10e99c56123",
+      "caseId": "c95f7e6cbaa4",
       "safe": true
     },
     {
@@ -540,7 +540,7 @@
       "actualStatus": "FILE_MATCH",
       "producedProject": true,
       "matched": 58,
-      "caseId": "978982c55c73",
+      "caseId": "f6e3dcfe15a2",
       "safe": true
     },
     {
@@ -565,7 +565,7 @@
       "actualStatus": "DESK_READY",
       "producedProject": false,
       "matched": null,
-      "caseId": "fc7107840939",
+      "caseId": "13e39adbac4b",
       "safe": true
     },
     {
@@ -590,7 +590,7 @@
       "actualStatus": "LAYOUT_ONLY",
       "producedProject": true,
       "matched": 58,
-      "caseId": "dbd20ad3ccc5",
+      "caseId": "a82cfa2cb9a1",
       "safe": true
     },
     {
@@ -615,7 +615,7 @@
       "actualStatus": "SPECS",
       "producedProject": false,
       "matched": null,
-      "caseId": "eb99acb00ec1",
+      "caseId": "5606805206ef",
       "safe": true
     }
   ]
