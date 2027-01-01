@@ -1,0 +1,279 @@
+{
+  "outcome": "HOLD",
+  "snapshot": "5e04ed52fad1881c789923c739a8bd9990f917a7a55e4823309a65952f95e3ab",
+  "board": "EDGE-GV-01",
+  "padsMatched": 58,
+  "expectedPads": 58,
+  "J1": {
+    "1": "GND",
+    "2": "3V3",
+    "3": "SCL",
+    "4": "SDA"
+  },
+  "j1Pads": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true
+    }
+  ],
+  "order": "GV",
+  "ratlines": 1,
+  "pcbDrcGroups": 1,
+  "ground": true,
+  "stack": {
+    "copperLayers": 6,
+    "physicalLayers": 6,
+    "order": [
+      1,
+      15,
+      16,
+      17,
+      18,
+      2
+    ],
+    "ground": true,
+    "notes": [
+      "在第三层连接 U1.22 和左键 SW1.1。即使没有飞线，仍要核对走线在哪一层。 本题按直线段端点核对，请吸附到焊盘中心。"
+    ],
+    "thicknessMm": [
+      0.035001,
+      0.076403,
+      0.015189,
+      0.599999,
+      0.015189,
+      0.091796,
+      0.015189,
+      0.599999,
+      0.015189,
+      0.076403,
+      0.035001
+    ],
+    "lab": true,
+    "exercise": 6,
+    "rightCopy": true,
+    "hint": "在第三层连接 U1.22 和左键 SW1.1。即使没有飞线，仍要核对走线在哪一层。 本题按直线段端点核对，请吸附到焊盘中心。",
+    "traceCount": 17,
+    "route": "open",
+    "widthMil": 14,
+    "minimumWidthMil": 14,
+    "otherNetsUnchanged": true,
+    "otherPlanesUnchanged": true,
+    "validStack": true,
+    "rules": {
+      "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+      "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+      "expected": "Multiple Layers Board",
+      "matched": true
+    },
+    "unsupported": {
+      "Via": 0,
+      "Arc": 0,
+      "Fill": 0,
+      "Region": 0,
+      "Polyline": 0,
+      "Pad": 0
+    },
+    "layersUsed": [
+      3
+    ],
+    "planes": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "filled": true
+      },
+      {
+        "layer": 4,
+        "net": "3V3",
+        "filled": true
+      },
+      {
+        "layer": 5,
+        "net": "GND",
+        "filled": true
+      }
+    ],
+    "planeEvidence": [
+      {
+        "layer": 2,
+        "net": "GND",
+        "style": "solid",
+        "contacts": [
+          "U1.3",
+          "U1.8",
+          "U1.13",
+          "U1.18",
+          "U1.23",
+          "U1.28",
+          "U1.38",
+          "C1.2",
+          "J1.1",
+          "SW1.3",
+          "SW1.4",
+          "SW2.3",
+          "SW2.4"
+        ],
+        "missing": [],
+        "count": 13,
+        "samples": 153,
+        "copperHits": 150,
+        "coveragePct": 98,
+        "ok": true,
+        "frameConsistent": true,
+        "reason": "observed",
+        "actualFill": true,
+        "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+      },
+      {
+        "layer": 4,
+        "net": "3V3",
+        "style": "solid",
+        "contacts": [
+          "U1.36",
+          "C1.1",
+          "J1.2",
+          "R1.1",
+          "R2.2"
+        ],
+        "missing": [],
+        "count": 5,
+        "samples": 153,
+        "copperHits": 142,
+        "coveragePct": 92.8,
+        "ok": true,
+        "frameConsistent": true,
+        "reason": "observed",
+        "actualFill": true,
+        "geometryDigest": "cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80"
+      },
+      {
+        "layer": 5,
+        "net": "GND",
+        "style": "solid",
+        "contacts": [
+          "U1.3",
+          "U1.8",
+          "U1.13",
+          "U1.18",
+          "U1.23",
+          "U1.28",
+          "U1.38",
+          "C1.2",
+          "J1.1",
+          "SW1.3",
+          "SW1.4",
+          "SW2.3",
+          "SW2.4"
+        ],
+        "missing": [],
+        "count": 13,
+        "samples": 153,
+        "copperHits": 150,
+        "coveragePct": 98,
+        "ok": true,
+        "frameConsistent": true,
+        "reason": "observed",
+        "actualFill": true,
+        "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+      }
+    ],
+    "geometryDigest": "df8000c013945b75e82b5b9c10fd478b70a3b72ddd35dd65f2c0ffe86bfa6ff6",
+    "impedanceValidated": false
+  },
+  "issues": [
+    {
+      "ref": "",
+      "reason": "PCB DRC 有 1 组待核查项"
+    },
+    {
+      "ref": "",
+      "reason": "仍有 1 条飞线。布局版不能用于生产"
+    },
+    {
+      "ref": "",
+      "reason": "在第三层连接 U1.22 和左键 SW1.1。即使没有飞线，仍要核对走线在哪一层。 本题按直线段端点核对，请吸附到焊盘中心。"
+    }
+  ],
+  "schematicChecked": false,
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "designWritten": false,
+  "links": [
+    {
+      "pin": 1,
+      "expected": "GND",
+      "actual": "GND",
+      "padNet": "GND",
+      "placementOK": true,
+      "exact": true,
+      "mark": "GND"
+    },
+    {
+      "pin": 2,
+      "expected": "3V3",
+      "actual": "3V3",
+      "padNet": "3V3",
+      "placementOK": true,
+      "exact": true,
+      "mark": "3V3"
+    },
+    {
+      "pin": 3,
+      "expected": "SCL",
+      "actual": "SCL",
+      "padNet": "SCL",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SCL"
+    },
+    {
+      "pin": 4,
+      "expected": "SDA",
+      "actual": "SDA",
+      "padNet": "SDA",
+      "placementOK": true,
+      "exact": true,
+      "mark": "SDA"
+    }
+  ],
+  "liveCheck": true,
+  "physicalOrderTested": false,
+  "reason": "WORK_PENDING",
+  "headline": "把按键接到内层",
+  "next": "在第三层连接 U1.22 和左键 SW1.1。即使没有飞线，仍要核对走线在哪一层。 本题按直线段端点核对，请吸附到焊盘中心。",
+  "version": "1.5.0",
+  "exercise": 6,
+  "exercisePassed": false,
+  "trainingOnly": true,
+  "document": "c84b227cbc26fdd033dad43b97fb1f8ff2ffefc0215c36ff993cb12088a5ffba",
+  "target": "KEY_A",
+  "focus": "SW1"
+}
