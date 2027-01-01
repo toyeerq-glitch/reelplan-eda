@@ -1,0 +1,467 @@
+{
+  "bridge": "0.1.0",
+  "plugin": "1.5.0",
+  "transport": "stdio",
+  "sdk": "1.30.0",
+  "packageSHA256": "0aab362ca712575ef697a3db1e47262d82653c798ec4ad5ae5bd06883d6bf5e4",
+  "actor": "scripted learner on disposable offline copies",
+  "modelInvoked": false,
+  "hardwareTested": false,
+  "courses": [
+    {
+      "lesson": 6,
+      "editor": "4.1.148.7025a4ca",
+      "steps": [
+        {
+          "stage": "before",
+          "tool": "check",
+          "result": {
+            "source": "live",
+            "status": "ROUTE",
+            "message": "当前飞线 1 条，DRC 1 组。KEY_A 现有走线在 L3，目标路径仍未闭合。同名网络说明设计上应该相连。线段末端看似贴着焊盘，并不能证明接通。放大飞线两端，线段端点是否吸附在两端焊盘中心？",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 6,
+            "evidence": {
+              "net": "KEY_A",
+              "ratlines": 1,
+              "drcGroups": 1,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [
+                3
+              ],
+              "powerCopper": [],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 1
+          }
+        },
+        {
+          "stage": "wrong-layer",
+          "tool": "compare",
+          "result": {
+            "source": "live",
+            "status": "MOVE_LAYER",
+            "message": "当前飞线 0 条，DRC 0 组。KEY_A 实测经过 L1、L3，本题指定 L3。飞线反映待连接关系，当前 DRC 也没有替你判断这项课程要求。让网络连通与把它留在指定铜层是两项检查。点选刚加的那一段，它的层名与原有短线是否一致？",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 6,
+            "evidence": {
+              "net": "KEY_A",
+              "ratlines": 0,
+              "drcGroups": 0,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [
+                1,
+                3
+              ],
+              "powerCopper": [],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 1,
+            "changes": {
+              "ratlines": {
+                "from": 1,
+                "to": 0
+              },
+              "drcGroups": {
+                "from": 1,
+                "to": 0
+              },
+              "routeLayers": {
+                "from": [
+                  3
+                ],
+                "to": [
+                  1,
+                  3
+                ]
+              }
+            },
+            "sameSnapshot": false
+          }
+        },
+        {
+          "stage": "hint",
+          "tool": "check",
+          "result": {
+            "source": "live",
+            "status": "HINT",
+            "message": "当前飞线 0 条，DRC 0 组。选中 KEY_A 最近增加的线段，和原有短线逐段对照属性。它们的铜层相同吗？",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 6,
+            "freshReads": 1
+          }
+        },
+        {
+          "stage": "after",
+          "tool": "compare",
+          "result": {
+            "source": "live",
+            "status": "REOPEN",
+            "message": "读数符合本课条件。还需要保存，在新会话重开同一份作业并复核。",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 6,
+            "evidence": {
+              "net": "KEY_A",
+              "ratlines": 0,
+              "drcGroups": 0,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [
+                3
+              ],
+              "powerCopper": [],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 2,
+            "changes": {
+              "routeLayers": {
+                "from": [
+                  1,
+                  3
+                ],
+                "to": [
+                  3
+                ]
+              }
+            },
+            "sameSnapshot": false
+          }
+        },
+        {
+          "stage": "same-session",
+          "tool": "recheck",
+          "result": {
+            "source": "live",
+            "status": "SAME_SESSION",
+            "message": "仍是原会话。保存并关闭这份练习，在新会话重开后重新配对。",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 6,
+            "freshReads": 2
+          }
+        },
+        {
+          "stage": "reopened",
+          "tool": "recheck",
+          "result": {
+            "source": "live",
+            "status": "REVIEW_OK",
+            "message": "不同会话中同一份作业的实测快照一致，仅确认本次练习。",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 6,
+            "evidence": {
+              "net": "KEY_A",
+              "ratlines": 0,
+              "drcGroups": 0,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [
+                3
+              ],
+              "powerCopper": [],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 2
+          }
+        }
+      ],
+      "originalUnchanged": true,
+      "differentSession": true,
+      "reopenSnapshotMatched": true,
+      "checkedAgainstDirectRead": true
+    },
+    {
+      "lesson": 2,
+      "editor": "4.1.148.7025a4ca",
+      "steps": [
+        {
+          "stage": "before",
+          "tool": "check",
+          "result": {
+            "source": "live",
+            "status": "ROUTE",
+            "message": "当前飞线 1 条，DRC 1 组。SDA 现有走线在 L1，目标路径仍未闭合。同名网络说明设计上应该相连。线段末端看似贴着焊盘，并不能证明接通。放大飞线两端，线段端点是否吸附在两端焊盘中心？",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 2,
+            "evidence": {
+              "net": "SDA",
+              "ratlines": 1,
+              "drcGroups": 1,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [
+                1
+              ],
+              "powerCopper": [],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 1
+          }
+        },
+        {
+          "stage": "after",
+          "tool": "compare",
+          "result": {
+            "source": "live",
+            "status": "REOPEN",
+            "message": "读数符合本课条件。还需要保存，在新会话重开同一份作业并复核。",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 2,
+            "evidence": {
+              "net": "SDA",
+              "ratlines": 0,
+              "drcGroups": 0,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [
+                1
+              ],
+              "powerCopper": [],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 2,
+            "changes": {
+              "ratlines": {
+                "from": 1,
+                "to": 0
+              },
+              "drcGroups": {
+                "from": 1,
+                "to": 0
+              }
+            },
+            "sameSnapshot": false
+          }
+        },
+        {
+          "stage": "same-session",
+          "tool": "recheck",
+          "result": {
+            "source": "live",
+            "status": "SAME_SESSION",
+            "message": "仍是原会话。保存并关闭这份练习，在新会话重开后重新配对。",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 2,
+            "freshReads": 2
+          }
+        },
+        {
+          "stage": "reopened",
+          "tool": "recheck",
+          "result": {
+            "source": "live",
+            "status": "REVIEW_OK",
+            "message": "不同会话中同一份作业的实测快照一致，仅确认本次练习。",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 2,
+            "evidence": {
+              "net": "SDA",
+              "ratlines": 0,
+              "drcGroups": 0,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [
+                1
+              ],
+              "powerCopper": [],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 2
+          }
+        }
+      ],
+      "originalUnchanged": true,
+      "differentSession": true,
+      "reopenSnapshotMatched": true,
+      "checkedAgainstDirectRead": true
+    },
+    {
+      "lesson": 4,
+      "editor": "4.1.148.7025a4ca",
+      "steps": [
+        {
+          "stage": "before",
+          "tool": "check",
+          "result": {
+            "source": "live",
+            "status": "POUR",
+            "message": "当前飞线 4 条，DRC 1 组。已读到 L2 GND 填充，尚未读到 L3 3V3 电源面。覆铜的边界只定义区域。重建后，实际生成的铜才可能让同一网络的孔接通。重建后，五个电源孔是否都有接入证据？",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 4,
+            "evidence": {
+              "net": "3V3",
+              "ratlines": 4,
+              "drcGroups": 1,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [],
+              "powerCopper": [],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 1
+          }
+        },
+        {
+          "stage": "after",
+          "tool": "compare",
+          "result": {
+            "source": "live",
+            "status": "REOPEN",
+            "message": "读数符合本课条件。还需要保存，在新会话重开同一份作业并复核。",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 4,
+            "evidence": {
+              "net": "3V3",
+              "ratlines": 0,
+              "drcGroups": 0,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [],
+              "powerCopper": [
+                {
+                  "layer": 3,
+                  "hits": 142,
+                  "total": 153,
+                  "missing": []
+                }
+              ],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 2,
+            "changes": {
+              "ratlines": {
+                "from": 4,
+                "to": 0
+              },
+              "drcGroups": {
+                "from": 1,
+                "to": 0
+              },
+              "powerCopper": {
+                "from": [],
+                "to": [
+                  {
+                    "layer": 3,
+                    "hits": 142,
+                    "total": 153,
+                    "missing": []
+                  }
+                ]
+              }
+            },
+            "sameSnapshot": false
+          }
+        },
+        {
+          "stage": "same-session",
+          "tool": "recheck",
+          "result": {
+            "source": "live",
+            "status": "SAME_SESSION",
+            "message": "仍是原会话。保存并关闭这份练习，在新会话重开后重新配对。",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 4,
+            "freshReads": 2
+          }
+        },
+        {
+          "stage": "reopened",
+          "tool": "recheck",
+          "result": {
+            "source": "live",
+            "status": "REVIEW_OK",
+            "message": "不同会话中同一份作业的实测快照一致，仅确认本次练习。",
+            "trainingOnly": true,
+            "designWritten": false,
+            "hardwareTested": false,
+            "releaseAuthorized": false,
+            "lesson": 4,
+            "evidence": {
+              "net": "3V3",
+              "ratlines": 0,
+              "drcGroups": 0,
+              "matchedPads": 58,
+              "requiredPads": 58,
+              "routeLayers": [],
+              "powerCopper": [
+                {
+                  "layer": 3,
+                  "hits": 142,
+                  "total": 153,
+                  "missing": []
+                }
+              ],
+              "rulesUnchanged": true,
+              "referenceCopperIntact": true,
+              "otherNetsUnchanged": true
+            },
+            "freshReads": 2
+          }
+        }
+      ],
+      "originalUnchanged": true,
+      "differentSession": true,
+      "reopenSnapshotMatched": true,
+      "checkedAgainstDirectRead": true
+    }
+  ],
+  "protocol": "2025-11-25"
+}

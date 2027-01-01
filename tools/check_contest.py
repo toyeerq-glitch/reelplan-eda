@@ -41,6 +41,8 @@ def verify_sources():
         EXT / "trace/README.md",
         ROOT / "edge/assistant/README.md",
         ROOT / "edge/agent/README.md",
+        ROOT / "edge/edgedesk_mcp/README.md",
+        ROOT / "edge/acceptance/mcp/README.md",
         ROOT / "edge/agent/模型实测.md",
         ROOT / "edge/acceptance/diagnostic/README.md",
         ROOT / "edge/acceptance/extra-deepseek/README.md",
@@ -104,6 +106,8 @@ def run():
     python = [sys.executable, "-B", "-X", "utf8"]
     steps = [
         ("新手包与离线入口", [*python, "tools/package_start.py", "--check"]),
+        ("助教 MCP 分发包与实测摘要", [*python, "tools/package_mcp.py", "--check"]),
+        ("助教 MCP 读板与配对边界", [*python, "edge/edgedesk_mcp/test_bridge.py"]),
         ("构建本机扩展", [npm, "--prefix", "extension", "run", "build"]),
         ("安装包结构", [npm, "--prefix", "extension", "run", "check:package"]),
         ("插件和样例", [npm, "--prefix", "extension", "test"]),
