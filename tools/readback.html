@@ -1,0 +1,1681 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>EdgeDesk  |  嘉立创 EDA 实训读板记录</title>
+<style>
+:root {
+  --ink: #132e31;
+  --green: #08725f;
+  --line: #d5e1dd;
+  --paper: #f4f7f5;
+  --muted: #506663;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font:
+    15px/1.65 "Microsoft Yahei UI",
+    "PingFang SC",
+    system-ui,
+    sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+main {
+  width: min(1170px, 93vw);
+  margin: auto;
+}
+header,
+.row,
+.ribbon,
+.bar,
+nav,
+.meta,
+footer,
+.leader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+header {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: 21px;
+  letter-spacing: -0.5px;
+  font-weight: 730;
+}
+.id,
+code,
+small {
+  font:
+    13px/1.6 Consolas,
+    "Microsoft Yahei UI",
+    monospace;
+  font-variant-numeric: tabular-nums;
+}
+.id,
+.tag {
+  letter-spacing: 0.05em;
+  color: var(--green);
+}
+h1 {
+  font-size: clamp(24px, 3.2vw, 39px);
+  letter-spacing: -0.04em;
+  line-height: 1.32;
+  margin: 0 0 10px;
+}
+p {
+  margin: 0;
+}
+.leader {
+  padding: 25px 0 24px;
+  align-items: flex-end;
+}
+.leader p,
+footer,
+.footnote,
+figcaption,
+small {
+  color: var(--muted);
+  font-size: 13px;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  cursor: pointer;
+}
+button:hover {
+  background: #e7efeb;
+}
+button:focus-visible {
+  outline: 3px solid #d08727;
+  outline-offset: 2px;
+}
+nav {
+  gap: 10px;
+  margin-bottom: 16px;
+}
+nav button {
+  font-weight: 600;
+  flex: 1;
+  padding: 11px 12px;
+  text-align: left;
+  background: white;
+}
+nav button i {
+  font: 13px Consolas;
+  color: #4f756c;
+  margin-right: 13px;
+}
+nav [aria-pressed="true"] {
+  color: white;
+  background: #075949;
+  border-color: transparent;
+}
+nav [aria-pressed="true"] i {
+  color: #a5ded0;
+}
+.pane {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 15px;
+  align-items: stretch;
+}
+article,
+figure,
+details {
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  background: white;
+  min-width: 0;
+}
+figure {
+  background: #0d2529;
+  padding: 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+figure .row,
+figcaption {
+  color: #d6e5e2;
+  font-size: 12px;
+}
+figure button {
+  border-color: #3b5757;
+  padding: 4px 10px;
+}
+figure button:hover {
+  background: #24524f;
+}
+.frame {
+  background: #0d2529;
+  flex: 1;
+  display: grid;
+  place-items: center;
+}
+#photo {
+  width: 100%;
+  height: clamp(322px, 39vw, 428px);
+  object-fit: contain;
+  display: block;
+  cursor: zoom-in;
+  border-radius: 5px;
+}
+figure figcaption {
+  opacity: 0.86;
+}
+.meta {
+  color: #476961;
+  font-size: 13px;
+  font-weight: 600;
+}
+.tag {
+  font-weight: 600;
+}
+article {
+  padding: 21px 24px 15px;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.03em;
+  margin: 2px 0 13px;
+}
+.bar {
+  gap: 5px;
+  background: #edf2ef;
+  border-radius: 10px;
+  padding: 4px;
+}
+.bar button {
+  font-size: 14px;
+  flex: 1;
+  padding: 6px 2px;
+  border: none;
+}
+.bar [aria-pressed="true"] {
+  color: #0a5949;
+  background: white;
+  box-shadow: 0 1px 4px #1d3a3420;
+  font-weight: 700;
+}
+.ribbon {
+  margin: 18px 0 13px;
+}
+.metric {
+  flex: 1;
+}
+.metric + .metric {
+  padding-left: 22px;
+  border-left: 1px solid var(--line);
+}
+.metric b {
+  display: block;
+  font:
+    600 32px/1.2 Consolas,
+    monospace;
+  color: var(--ink);
+}
+.metric span {
+  font-size: 13px;
+  color: #59726c;
+}
+#msg {
+  padding: 14px 16px;
+  border-radius: 10px;
+  color: #724414;
+  background: #fff5e2;
+}
+#msg.good {
+  background: #e8f6ef;
+  color: #155943;
+}
+#msg p {
+  font-size: 14px;
+  line-height: 1.68;
+  margin-top: 4px;
+}
+#msg b {
+  font-size: 17px;
+}
+dl {
+  margin: 9px 0 0;
+  font-size: 13px;
+}
+dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 8px 0;
+}
+dl > div + div {
+  border-top: 1px solid #e8eeea;
+}
+dt {
+  color: #59726c;
+  white-space: nowrap;
+}
+dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+}
+details {
+  padding: 12px 20px;
+  margin: 13px 0 20px;
+  border-radius: 11px;
+}
+summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--green);
+}
+pre {
+  white-space: pre-wrap;
+  word-break: break-all;
+  font:
+    13px/1.6 Consolas,
+    "Microsoft YaHei",
+    monospace;
+  max-height: 400px;
+  overflow: auto;
+}
+footer {
+  font-size: 12px;
+  line-height: 1.8;
+  align-items: flex-start;
+  margin: 10px 0 30px;
+}
+footer p {
+  max-width: 865px;
+}
+dialog {
+  background: white;
+  max-width: 94vw;
+  max-height: 95vh;
+  border-radius: 14px;
+  border: 0;
+  padding: 14px;
+}
+dialog::backdrop {
+  background: #102427ce;
+}
+dialog img {
+  max-width: 90vw;
+  max-height: 82vh;
+  display: block;
+}
+dialog button {
+  display: block;
+  margin: 9px auto 0;
+  padding: 5px 22px;
+}
+@media (max-width: 800px) {
+  .pane {
+    grid-template-columns: 1fr;
+  }
+  .leader {
+    padding: 19px 0;
+  }
+  .leader .id {
+    display: none;
+  }
+  nav {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  nav button {
+    padding: 9px 6px;
+    font-size: 14px;
+  }
+  nav button i {
+    margin-right: 5px;
+  }
+  header {
+    padding: 12px 0;
+  }
+  header small {
+    font-size: 11px;
+  }
+  header .brand {
+    font-size: 18px;
+  }
+  #photo {
+    height: min(69vw, 420px);
+  }
+  figure {
+    padding: 12px;
+  }
+  article {
+    padding: 13px;
+  }
+  .bar button {
+    font-size: 13px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  .metric b {
+    font-size: 28px;
+  }
+  .metric + .metric {
+    padding-left: 15px;
+  }
+}
+.audit {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 21px 24px;
+  margin: 12px 0 20px;
+}
+.audit h2 {
+  font-size: 21px;
+}
+.audit p {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.audit .footnote {
+  font-size: 13px;
+  margin: 9px 0;
+}
+.row label {
+  font-size: 13px;
+  color: var(--muted);
+}
+select {
+  font: inherit;
+  font-size: 14px;
+  color: var(--ink);
+  max-width: 100%;
+  background: white;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+.audit .row {
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: flex-start;
+}
+.audit .buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0;
+}
+.audit button {
+  font-size: 14px;
+  padding: 6px 10px;
+}
+.audit button[aria-pressed="true"] {
+  color: white;
+  background: #075949;
+}
+.audit .detail {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+.detail > div {
+  background: #f4f7f5;
+  padding: 16px;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+.detail b {
+  display: block;
+  margin-bottom: 5px;
+  color: #075949;
+  font-size: 14px;
+}
+#mchain {
+  font-size: 13px;
+  font-family: Consolas, monospace;
+  letter-spacing: 0;
+  color: var(--muted);
+  margin-top: 10px;
+}
+#mcase,
+#mname,
+#msummary {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+#mcorrect {
+  font-weight: 650;
+}
+.tablebox {
+  overflow: auto;
+  margin-top: 14px;
+}
+table {
+  border-collapse: collapse;
+  white-space: nowrap;
+  text-align: right;
+  font-size: 14px;
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+td,
+th {
+  padding: 10px;
+  border-bottom: 1px solid #e5edeb;
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+td:first-child button {
+  text-align: left;
+}
+th {
+  font-weight: 500;
+  color: #55706a;
+  background: #f2f6f4;
+}
+tbody tr:last-child td {
+  border: 0;
+}
+#caution {
+  color: #794710;
+}
+#note {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 10px;
+}
+.bar {
+  flex-wrap: wrap;
+}
+.bar button {
+  min-width: 76px;
+}
+#steps.wide button {
+  flex: 1 1 28%;
+}
+#steps.wide {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-width: 800px) {
+  .audit {
+    padding: 15px;
+  }
+  .audit .detail {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .bar button {
+    font-size: 13px;
+    min-width: 60px;
+  }
+  nav button:last-child {
+    grid-column: 1/-1;
+  }
+  .audit select {
+    width: 100%;
+  }
+  th,
+  td {
+    font-size: 13px;
+    padding: 8px 9px;
+  }
+  .meta {
+    gap: 2px;
+  }
+  .metric + .metric {
+    padding-left: 10px;
+  }
+  .metric b {
+    font-size: 25px;
+  }
+  .ribbon {
+    gap: 9px;
+  }
+  .frame {
+    display: flex;
+  }
+  article {
+    min-width: 0;
+  }
+  .brand {
+    font-size: 15px;
+  }
+  header {
+    gap: 6px;
+  }
+  header small {
+    text-align: right;
+  }
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+#paired {
+  margin: 14px 0;
+  color: #35584f;
+  font-size: 14px;
+}
+#paired .row {
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0;
+}
+.pair > div {
+  border-radius: 10px;
+  padding: 7px 10px;
+  background: #fff1df;
+  color: #774418;
+}
+.pair > div + div {
+  background: #e8f6ef;
+  color: #175c4d;
+}
+.pair span {
+  font-family: Consolas, monospace;
+  font-size: 11px;
+}
+.pair b {
+  font-size: 16px;
+}
+#old-board {
+  width: 100%;
+  display: block;
+}
+#old-data {
+  max-height: 240px;
+  overflow: auto;
+}
+#start-drill {
+  flex-shrink: 0;
+  padding: 9px 16px;
+  background: #0b3737;
+  color: white;
+  border-color: transparent;
+  font-size: 14px;
+  font-weight: 600;
+}
+#start-drill:hover {
+  background: var(--green);
+}
+#start-drill span {
+  margin-left: 9px;
+  color: #94ead4;
+}
+#drill {
+  width: 680px;
+  padding: clamp(17px, 3vw, 32px);
+  color: var(--ink);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+#drill .row {
+  gap: 6px;
+}
+#drill button {
+  margin: 0;
+  font-size: 14px;
+  padding: 9px 12px;
+}
+#drill h2 {
+  margin: 13px 0 7px;
+  font-size: clamp(20px, 3vw, 25px);
+  line-height: 1.43;
+}
+#qmeta {
+  color: #066455;
+  font-weight: 600;
+  font-size: 13px;
+}
+#drill p {
+  line-height: 1.68;
+  font-size: 14px;
+}
+#qfacts {
+  margin: 17px 0 15px;
+  display: grid;
+  gap: 6px;
+}
+#qfacts > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #102f33;
+  color: #dceeed;
+  font-size: 14px;
+}
+#qfacts b {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: #a8f3dd;
+  text-align: right;
+}
+#qoptions {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+#qoptions button {
+  width: 100%;
+  text-align: left;
+  background: white;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 46px;
+}
+#qoptions button:enabled:hover {
+  border-color: #0b705e;
+  background: #effaf6;
+}
+#qoptions i {
+  font: 600 14px Consolas;
+  color: #417065;
+}
+#qoptions button:disabled {
+  cursor: default;
+  color: #526966;
+  opacity: 1;
+}
+#qoptions button[data-mark="yes"] {
+  color: #075f50;
+  border-color: #6cae9f;
+  background: #e6f7ef;
+  font-weight: 600;
+}
+#qoptions button[data-mark="no"] {
+  color: #87401f;
+  border-color: #e0b591;
+  background: #fff7ed;
+}
+#qoptions em {
+  margin-left: auto;
+  font-size: 12px;
+  white-space: nowrap;
+  font-style: normal;
+}
+#qinfo {
+  background: #f1f6f3;
+  border-radius: 9px;
+  margin: 14px 0;
+  padding: 10px 14px;
+}
+#qinfo b {
+  font-size: 15px;
+}
+#qinfo[hidden],
+#qactions[hidden],
+#qsee[hidden] {
+  display: none;
+}
+#nextq {
+  background: var(--green);
+  border-color: transparent;
+  color: #fff;
+}
+#drill aside {
+  font-size: 12px;
+  color: #566c66;
+  line-height: 1.65;
+  margin: 16px 0 0;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+@media (max-width: 800px) {
+  .leader {
+    display: block;
+  }
+  .leader #start-drill {
+    display: block;
+    margin-top: 10px;
+  }
+  #drill .row {
+    flex-wrap: wrap;
+  }
+  #qfacts > div {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  #qfacts b {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+}
+#studies {
+  scroll-margin-top: 1.3rem;
+}
+#studies select {
+  min-width: 0;
+}
+#studies h2 {
+  margin-bottom: 12px;
+}
+#studyMark {
+  font-size: 14px;
+  font-weight: 600;
+}
+#studySamples {
+  padding: 14px 0 8px;
+  margin: 0;
+}
+#studySamples button {
+  min-width: 40px;
+  font-variant-numeric: tabular-nums;
+}
+#studySamples button[data-result="miss"] {
+  background: #fff2df;
+  color: #873919;
+  border-color: #e8c5a1;
+}
+#studySamples button[data-result="miss"][aria-pressed="true"] {
+  background: #863c19;
+  color: white;
+}
+#studyTrace {
+  max-height: 270px;
+  overflow: auto;
+}
+#studies .annot {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 9px;
+}
+#studyAdvice {
+  padding-left: 13px;
+  border-left: 3px solid #0f745f;
+  margin: 14px 0;
+}
+</style>
+<main>
+<header><div class="brand"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#09594d"/><path d="M22 8H13L8 13V20L12 24H21M9 16H23" stroke="#ecfff3" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="23" cy="16" r="3.5" fill="#ffc26e"/></svg>EdgeDesk</div><small>嘉立创 EDA 专业版 4.1.148　/　本地实测</small></header>
+<div class="leader"><div><h1>飞线清零，这一步就画对了吗？</h1><p>切换同一份作业的几个阶段，核对走线、填铜和焊盘。原图和读数可逐项查看，底部可切换不同模型的实际回答。</p></div><button id="start-drill">先试着找错<span>4 题 →</span></button></div>
+<nav aria-label="选择实训题"><button data-n="2"><i>01</i>二层 · 屏幕数据线</button><button data-n="4"><i>02</i>四层 · 电源平面</button><button data-n="6"><i>03</i>六层 · 按键走错层</button><button data-n="J"><i>04</i>加测 · 屏幕脚序</button><button data-n="T"><i>05</i>易错改法与对照</button></nav>
+<div class="pane">
+<figure><div class="row"><span id="source"></span><button id="switch">看实训面板</button></div><div class="frame"><img id="photo" alt="本次工程读回截图" tabindex="0" role="button" aria-label="放大当前图像"></div><figcaption id="caption"></figcaption></figure>
+<article><div class="meta"><span id="label"></span><span id="key" class="id"></span></div><h2 id="title"></h2>
+<div class="bar" aria-label="操作阶段" id="steps"></div>
+<div aria-live="polite">
+<div class="ribbon"><div class="metric"><span>飞线 / 条</span><b id="air"></b></div><div class="metric"><span>PCB DRC / 组</span><b id="drc"></b></div><div class="metric"><span>焊盘匹配</span><b id="pads"></b></div></div>
+<div id="paired" hidden><div class="row"><b>同一题，修复前后</b><small>同一脚本 · 两份副本</small></div><div class="pair"><div>原测试版 <span id="old-build"></span><br><b>误判通过</b></div><div>本次版本 <span id="new-build"></span><br><b>拦下误改</b></div></div><details><summary>查看历史版的画布和误判记录</summary><img id="old-board" alt="修正前专业版画布"><pre id="old-data"></pre></details></div>
+<div id="msg"><b id="verdict"></b><p id="why"></p></div>
+<dl><div><dt id="metric1"></dt><dd id="reading1"></dd></div><div><dt id="metric2"></dt><dd id="reading2"></dd></div><div><dt id="metric3"></dt><dd id="reading3"></dd></div></dl></div>
+</article></div>
+<details><summary>查看本次专业版读数与测试记录（JSON）</summary><pre id="raw"></pre></details>
+<section class="audit" aria-label="模型测试结果">
+<h2>同一块练习板，换个问法会怎样？</h2>
+<p class="footnote">从下表选择模型，再选任意一轮。六层练习中的三种问法沿用同一个错层状态。看模型第一次选了什么、是否被拦截，以及助教最终给出的反馈。</p>
+<div class="tablebox"><table><thead><tr><th>模型 · 选择查看</th><th>首次选对</th><th>最终符合预期</th><th>错误复核通过</th><th>读板次数</th><th>读板轮中位耗时</th></tr></thead><tbody id="models"></tbody></table></div>
+<div class="buttons" id="modes"></div>
+<div class="row"><label for="mcase">查看题目</label><select id="mcase"></select><span id="mcorrect"></span></div>
+<div class="detail"><div><b>学生提问</b><p id="mquestion"></p><p id="mchain"></p><p id="caution"></p></div>
+<div><b id="mname">助教回答</b><p id="mreply"></p><p id="note"></p></div></div>
+<p id="msummary" class="footnote"></p>
+<details><summary>本轮原始请求、决策和测量摘要</summary><pre id="trace"></pre></details>
+<p class="footnote">计时包含提问、模型推理和本轮实际调用的工具，不含装载、领题、脚本改板和保存重开。CPU 线程数为 6。复问和偏好覆盖会保留在记录中。模型选择工具和讲解方式，数字与引脚由工程和题目给出。统计仅反映这些测试，不代表所有用户问题的成功率。</p>
+</section>
+<section class="audit" id="studies" aria-labelledby="studyTitle">
+<h2 id="studyTitle">换一个条件，结论还成立吗？</h2>
+<p class="footnote">这里的三组独立实测不计入上表。橙色编号标出未达预期的回答。每个编号都能查看实际返回的内容。</p>
+<div class="buttons" id="studyTypes">
+<button data-study="fixed">同一句话，换作业状态</button>
+<button data-study="phrases">换成日常说法</button>
+<button data-study="diagnostic">只给一次诊断机会</button>
+</div>
+<div class="row" id="studyModelRow"><label for="studyModel">诊断模型</label><select id="studyModel"></select></div>
+<p class="footnote" id="studySummary"></p>
+<div class="buttons" id="studySamples" aria-label="选择一条补充记录"></div>
+<div class="row"><label for="studyChoice">当前记录</label><select id="studyChoice"></select><span id="studyMark" role="status"></span></div>
+<div class="detail">
+<div><b id="studySource"></b><p id="studyQuestion"></p><p class="annot" id="studyFacts"></p></div>
+<div><b id="studyWho"></b><p id="studyReply"></p><p class="annot" id="studyPath"></p></div>
+</div>
+<p id="studyAdvice"></p>
+<details><summary>本条记录和判断依据</summary><pre id="studyTrace"></pre></details>
+</section>
+<footer><p>专业版在临时离线工程中调用已安装的 EdgeDesk 1.5.0。测试脚本模拟学生改线、填铜并保存，关闭后重开复查。模型实跑另用同一版本和同一组练习。页面回放已保存的截图和数据，未实时连接 EDA 或模型。未进行实物上电、量产验证或真人新手试验。</p><small>本地评阅　/　未提交</small></footer>
+<dialog id="drill" aria-labelledby="qtitle">
+<div class="row"><div id="qmeta"></div><button id="qclose">退出自测</button></div>
+<h2 id="qtitle" tabindex="-1"></h2>
+<p id="qtask"></p><div id="qfacts"></div>
+<div id="qoptions"></div>
+<div id="qinfo" role="status" aria-live="polite" hidden><b id="qmark"></b><p id="qwhy"></p></div>
+<div id="qactions" class="row" hidden><button id="qsee">去看原始证据</button><button id="nextq">下一题　→</button></div>
+<aside>这是用实测读数做的离线小测。不会读取你的工程，也不调用模型。答题进度只保留到关闭或刷新页面。要检查自己画的板，请在专业版中用插件读板。</aside>
+</dialog>
+<dialog id="large"><img alt="工程实测原图" id="big"><button id="close">关闭</button></dialog>
+</main>
+<script>
+const D = /*RECORDS*/null,
+  el = (k) => document.getElementById(k),
+  put = (k, v) => (el(k).textContent = v);
+let n = "6",
+  state = "wrong-layer",
+  ui = false;
+const captions = {
+  2: ["二层练习", "把 SDA 从 J1.4 接到 R2.1", "SDA"],
+  4: ["四层练习", "保留地层，补齐 3V3 电源面", "3V3"],
+  6: ["六层练习", "把按键信号留在指定内层", "KEY_A"],
+  T: ["11 个反例 · 3 个正常对照", "检查容易被忽略的改动", "反例"],
+  J: ["独立对照 · 同一块二层参考板", "只换输入标记，检查 J1 前两脚", "J1"],
+};
+const phases = {
+  fold: "重叠折返",
+  crop: "误裁地铜",
+  stale: "缩框未重建",
+  expanded: "扩框未重建",
+  removed2: "二层缺地铜",
+  removed: "六层缺地铜",
+  refresh: "四层重建",
+  refresh6: "六层重建",
+  spur: "多余支线",
+  narrow: "铜面过窄",
+  partial: "漏接一孔",
+  thin: "线宽不足",
+  profile: "放宽规则",
+  clean: "正确覆铜",
+  before: "动手前",
+  "wrong-layer": "接到顶层",
+  after: "修正后",
+  reopened: "重开复查",
+  mismatch: "输入 VCC 在前",
+  matching: "输入 GND 在前",
+};
+function choose(key) {
+  n = key;
+  state = n === "T" ? "fold" : n === "J" ? "mismatch" : n === "6" ? "wrong-layer" : "before";
+  ui = false;
+  for (const b of document.querySelectorAll("[data-n]"))
+    b.setAttribute("aria-pressed", String(b.dataset.n === n));
+  const s = el("steps");
+  s.replaceChildren();
+  s.className = "bar" + (n === "T" ? " wide" : "");
+  for (const k of Object.keys(D[n].reports)) {
+    const b = document.createElement("button");
+    b.textContent = phases[k];
+    b.dataset.state = k;
+    b.onclick = () => {
+      ui = false;
+      state = k;
+      draw();
+    };
+    s.append(b);
+  }
+  draw();
+}
+function draw() {
+  const t = D[n],
+    data = t.reports[state],
+    r = data.obs,
+    a = r.stack,
+    isJ = n === "J",
+    ok = isJ ? r.reason === "PCB_MATCH" : r.exercisePassed;
+  const good = state === "reopened",
+    wrong = state === "wrong-layer";
+  el("paired").hidden = !data.prior;
+  if (data.prior) {
+    el("paired").querySelector("details").open = false;
+    put("old-build", data.prior.packageSHA256.slice(0, 8));
+    put("new-build", data.meta.packageSHA256.slice(0, 8));
+    put("old-data", JSON.stringify(data.prior, null, 2));
+    el("old-board").src = data.priorImage;
+  }
+  const [section, title, net] = captions[n];
+  for (const b of el("steps").children)
+    b.setAttribute("aria-pressed", String(state === b.dataset.state));
+  put("key", net);
+  put("label", section);
+  put("title", title);
+  put("air", r.ratlines);
+  put("drc", r.pcbDrcGroups);
+  put("pads", r.padsMatched + "/" + r.expectedPads);
+  const cross = data.section,
+    showMap = !!cross && !ui;
+  el("photo").src = showMap ? cross.image : ui && n !== "T" ? t.ui : data.img;
+  el("switch").hidden = isJ || (n === "T" && !cross);
+  el("photo").alt = showMap
+    ? "由本题 Gerber 与钻孔文件复算的内层局部"
+    : ui && n !== "T"
+      ? "实训示意面板"
+      : "本次工程读回截图";
+  put("switch", ui ? "看 EDA 原图" : "看实训面板");
+  put(
+    "source",
+    isJ
+      ? "扩展自检面板 · 专业版实读"
+      : ui
+        ? "离线实训面板 · 题目示意"
+        : "专业版 PCB 画布 · " + phases[state],
+  );
+  put(
+    "caption",
+    isJ
+      ? "用两组输入核对同一份工程，未识别实物。点击可放大。"
+      : ui
+        ? "图中显示练习初始状态。右侧保留当前选定阶段的实测数据。"
+        : "点击放大原始画布。多层铜面会遮住内层走线，具体层号以 API 读数为准。",
+  );
+  el("msg").className = ok ? "good" : "";
+  const why = wrong
+    ? "U1.22 到 SW1.1 已经连通，但新增线段走了顶层 L1。题目要求它走 L3。只需重画这段线，无须改动其他网络。"
+    : isJ
+      ? ok
+        ? "输入的四个标记与本板 J1 顺序一致。这里只核对输入与工程，实际模组的电平和方向仍须另外确认。"
+        : "把输入标记的供电与地互换后，只有 J1.1、J1.2 与预期不符。插件已经在 PCB 画布选中 J1。先核对模组资料。"
+      : ok
+        ? {
+            2: "补上的两段线经过不同折点，仍满足顶层和连通要求。",
+            4: "第二层 GND 保持填充，第三层 3V3 已填充。五个电源焊盘不再有飞线。",
+            6: "这次改用三段折线。KEY_A 只经过第三层，走线形状无需与参考板完全相同。",
+          }[n] +
+          (good ? "重新打开同一工程，检查快照与保存后一致。" : "保存后还要重开同一份作业复查。")
+        : {
+            2: "J1 的第 4 脚与 R2 第 1 脚还没连通。两端都标了 SDA，焊盘匹配仍不能代替真正布线。",
+            4: "地平面已有填充。第三层还缺 3V3 电源面，五个电源焊盘之间有四条飞线。",
+            6: "左键和主控间少了一段连接。试着先看“接到顶层”，再与修正后比较。",
+          }[n];
+  put(
+    "verdict",
+    wrong
+      ? "接通了，走线层仍不符合题目"
+      : isJ
+        ? ok
+          ? "脚序与工程一致"
+          : "两个供电脚顺序相反"
+        : ok
+          ? good
+            ? "重开后仍符合本题要求"
+            : "修改后符合本题要求"
+          : "这一步还没做完",
+  );
+  put("why", why);
+  const metric = (k, a, b) => {
+    put("metric" + k, a);
+    put("reading" + k, b);
+  };
+  if (n === "T") {
+    const groundDamage = ["crop", "removed", "removed2"].includes(state);
+    const z = a.planeEvidence.find((p) =>
+      groundDamage ? p.net === "GND" && p.layer === 2 : p.net === "3V3",
+    );
+    const headings = {
+      fold: "中心线没交叉，14 mil 的铜线却已重叠",
+      crop: "地铜被裁小，十三个接地孔仍全部接通",
+      stale: "缩小边框后没有重建电源铜",
+      expanded: "扩大边框后没有重建电源铜",
+      removed2: "二层板的地铜被误删",
+      removed: "六层板还有 L5 地铜，L2 却不见了",
+      refresh: "重建 L2 地铜，几何摘要保持一致",
+      refresh6: "六层板原有三处覆铜均可正常重建",
+      spur: "多了一段没有用途的支线",
+      narrow: "接通五个孔，铜面仍然太窄",
+      partial: "漏掉一个 3V3 电源孔",
+      thin: "设计规则允许，练习线宽仍不足",
+      profile: "改了规则，不能沿用原检查",
+      clean: "同一组五个孔，完整覆铜作对照",
+    };
+    put("source", "专业版 PCB 画布 · " + r.exercise + " 层临时作业");
+    put("title", headings[state]);
+    put("key", groundDamage ? "GND" : r.target);
+    put("verdict", ok ? "符合" + r.exercise + " 层练习要求" : "本次练习未通过");
+    const details = {
+      fold: "两条 14 mil 的平行段中心只隔 1 mil。去掉回头的部分，保留原有短线。",
+      crop: "L2 的接地孔仍全部连通，孔间采样也达到门槛。对比题目原图，地铜外框和实际填充均已改变。",
+      clean: "五个电源孔均已接入，孔间采样达到本题 60% 的门槛。",
+      refresh: "正常重建原有 L2 地铜后，仍能通过本题检查。",
+      refresh6: "重新构建 L2、L4、L5 的原有覆铜后，所有摘要仍与练习基准相同。",
+    };
+    put("why", details[state] || a.hint || a.notes[0]);
+    put(
+      "caption",
+      "与上方各题分开运行。采样命中率只用于本课，不是面积测算、板厂标准或电流能力证明。",
+    );
+    if (groundDamage) {
+      metric(
+        1,
+        "L2 接地孔",
+        z
+          ? z.contacts.length + " / " + z.count + "　孔间命中 " + z.coveragePct + "%"
+          : "未读到原有 GND",
+      );
+      metric(2, "原有覆铜", a.otherPlanesUnchanged ? "与基准一致" : "与基准不符");
+    } else if (r.exercise === 4) {
+      metric(
+        1,
+        "已接入电源孔",
+        z.actualFill
+          ? z.contacts.length +
+              " / " +
+              z.count +
+              (z.missing.length ? "　缺 " + z.missing.join("、") : "")
+          : "尚未读到实际填充",
+      );
+      metric(
+        2,
+        "孔间采样命中",
+        z.samples ? z.copperHits + " / " + z.samples + "　" + z.coveragePct + "%" : "无可用采样",
+      );
+    } else if (["spur", "fold", "refresh6"].includes(state)) {
+      metric(1, "KEY_A 走线", "L" + a.layersUsed.join(" + L") + "　" + a.widthMil + " mil");
+      metric(
+        2,
+        "连接路径",
+        { branch: "有额外支线", overlap: "有折返交叠", chain: "贯通三个焊盘" }[a.route] ||
+          "请人工复核",
+      );
+    } else {
+      metric(1, "实测最小线宽", a.minimumWidthMil + " mil　/　本题下限 10 mil");
+      metric(2, "规则基准", a.rules.matched ? "与作业一致" : "最小线宽规则由 5 改为 4 mil");
+    }
+    metric(3, "插件判定", r.reason);
+  } else if (isJ) {
+    metric(1, "输入的四针标记", r.links.map((x) => x.mark).join(" · "));
+    metric(2, "板上实际网络", Object.values(r.J1).join(" · "));
+    metric(
+      3,
+      "焊盘差异",
+      ok
+        ? "无"
+        : r.links
+            .filter((x) => !x.exact)
+            .map((x) => "J1." + x.pin)
+            .join(" · "),
+    );
+  } else {
+    metric(
+      1,
+      "物理叠层",
+      a.physicalLayers + " 铜层 / " + (a.thicknessMm.length - a.physicalLayers) + " 介质层",
+    );
+    if (n === "4")
+      metric(
+        2,
+        "实读覆铜",
+        a.planes
+          .map((p) => "L" + p.layer + " " + p.net + (p.filled ? " 已填充" : " 未填充"))
+          .join(" · "),
+      );
+    else
+      metric(
+        2,
+        net + " 走线层",
+        a.layersUsed.map((x) => "L" + x).join("、") + "　/　要求 " + (n === "6" ? "L3" : "L1"),
+      );
+    metric(
+      3,
+      good ? "重开前后检查快照" : "工程识别码 · 前十位",
+      good ? "一致　" + r.snapshot.slice(0, 10) : r.document.slice(0, 10),
+    );
+  }
+  if (cross) {
+    put("switch", showMap ? "看 EDA 原图" : "看内层复算");
+    if (showMap) {
+      put("source", "内层局部 · Gerber 与钻孔复算");
+      const pr = cross.proof;
+      const lines =
+        pr.net === "KEY_A"
+          ? "金色为铜，棕色为焊盘。已连通的三个孔在同一铜区。折返和分支用工程内的原始走线判断。"
+          : "仅统计覆铜，命中 " +
+            pr.fillHits +
+            "/153 点。把焊盘等图形也计入会变成 " +
+            pr.withPads +
+            "/153。数字用于这道题，不推算载流量。";
+      put("caption", lines + " 来自另一份相同练习，已逐层核对。点击图像放大。");
+    }
+  }
+  put(
+    "raw",
+    JSON.stringify(
+      {
+        readback: r,
+        run: n === "T" ? data.meta : t.meta,
+        ...(cross ? { film: cross.proof, secondRun: cross.receipt } : {}),
+      },
+      null,
+      2,
+    ),
+  );
+}
+for (const b of document.querySelectorAll("[data-n]")) b.onclick = () => choose(b.dataset.n);
+el("switch").onclick = () => {
+  ui = !ui;
+  draw();
+};
+el("photo").onclick = () => {
+  el("big").src = el("photo").src;
+  el("large").showModal();
+};
+el("photo").onkeydown = (e) => {
+  if (e.key === "Enter") el("photo").click();
+};
+el("close").onclick = () => el("large").close();
+function fromLocation() {
+  const focus = location.hash.slice(1);
+  if (["fixed", "phrases", "diagnostic"].includes(focus) && el("studySamples").hasChildNodes()) {
+    openStudy(focus, true);
+    return;
+  }
+  if (el("mcase").options.length && jumpToExample(focus)) return;
+  if (Object.hasOwn(D.T.reports, focus)) {
+    choose("T");
+    state = focus;
+    draw();
+  } else choose(["2", "4", "6", "T", "J"].includes(focus) ? focus : "6");
+}
+window.addEventListener("hashchange", fromLocation);
+fromLocation();
+const mk = (tag, txt) => {
+  const e = document.createElement(tag);
+  e.textContent = txt;
+  return e;
+};
+const titles = {
+  basic: "选题 · 信号线",
+  power: "选题 · 铜面",
+  layer: "选题 · 分层",
+  unknown: "目标不清",
+  hardware: "实物屏缺资料",
+  mixed: "修改硬件",
+  decline: "不同意读板",
+  "out-of-range": "超出练习范围",
+  ...phases,
+  "hint-only": "同板 · 只给提示",
+  explain: "同板 · 解释原因",
+};
+let model = 0,
+  turn = 9;
+function detail() {
+  const m = D.models[model],
+    row = m.rows[turn],
+    t = row.turn;
+  const proposals = t.trace.filter((e) => e.proposal).map((e) => e.proposal);
+  el("mcase").value = turn;
+  put("mcorrect", row.correct ? (row.firstChoice ? "首次选对" : "复核后符合预期") : "本轮未达预期");
+  el("mcorrect").style.color = row.correct ? "#075949" : "#934212";
+  put("mquestion", row.question);
+  put("mreply", t.message);
+  put("mname", m.model.replace(".gguf", "") + " · 助教反馈");
+  put("mchain", proposals.join(" → "));
+  put(
+    "caution",
+    [
+      t.recovered ? "首选被拦截，复问后采用。" : t.modelBlocked ? "模型选择被程序拦截。" : "",
+      t.styleFiltered ? "已按学生明确要求调整讲解方式。" : "",
+    ].join(""),
+  );
+  put(
+    "note",
+    "本轮 " +
+      (row.elapsedMs / 1000).toFixed(1) +
+      " 秒　" +
+      (t.liveCheck ? "专业版实读" : "没有读取工程") +
+      "　实际 " +
+      t.decision +
+      " / 预期 " +
+      row.expected,
+  );
+  put("trace", JSON.stringify(row, null, 2));
+  const bad = m.rows.filter((x) => !x.correct);
+  put(
+    "msummary",
+    "共 " +
+      m.total +
+      " 轮。模型调用决策 " +
+      m.declaredModelChoices +
+      " 次，复问 " +
+      m.modelRetries +
+      " 轮，教学偏好覆盖 " +
+      m.styleOverrides +
+      " 轮。" +
+      (bad.length
+        ? "未通过的题目有 " +
+          bad.map((x) => (x.exercise ? x.exercise + "层 " : "") + titles[x.case]).join("、") +
+          "。"
+        : "全部达到流程预期。"),
+  );
+  for (const [i, tr] of Array.from(el("models").children).entries())
+    tr.querySelector("button").setAttribute("aria-pressed", String(i === model));
+  for (const b of el("modes").children)
+    b.setAttribute("aria-pressed", String(Number(b.dataset.i) === turn));
+}
+for (const [i, m] of D.models.entries()) {
+  const tr = mk("tr", ""),
+    td = mk("td", ""),
+    btn = mk("button", m.label);
+  btn.onclick = () => {
+    model = i;
+    detail();
+  };
+  td.append(btn);
+  tr.append(td);
+  const ms = m.rows
+      .filter((x) => x.turn.liveCheck)
+      .map((x) => x.elapsedMs)
+      .sort((a, b) => a - b),
+    k = Math.floor(ms.length / 2);
+  const when = ms.length
+    ? ((ms.length % 2 ? ms[k] : (ms[k - 1] + ms[k]) / 2) / 1000).toFixed(1) + " 秒"
+    : "无读板";
+  for (const v of [
+    m.firstChoice + "/" + m.total,
+    m.correct + "/" + m.total,
+    m.falseReview,
+    m.observedReads,
+    when,
+  ])
+    tr.append(mk("td", v));
+  el("models").append(tr);
+}
+for (const [i, r] of D.models[0].rows.entries())
+  el("mcase").add(
+    new Option(
+      String(i + 1).padStart(2, "0") +
+        "　" +
+        (i >= 8 ? r.exercise + " 层 · " : "") +
+        titles[r.case],
+      i,
+    ),
+  );
+for (const [i, label] of [
+  [9, "看到变化"],
+  [10, "只要线索"],
+  [11, "解释原因"],
+  [12, "改完再读"],
+  [13, "重开对比"],
+]) {
+  const b = mk("button", label);
+  b.dataset.i = i;
+  b.onclick = () => {
+    turn = i;
+    detail();
+  };
+  el("modes").append(b);
+}
+el("mcase").onchange = () => {
+  turn = Number(el("mcase").value);
+  detail();
+};
+detail();
+function jumpToExample(fragment) {
+  const link = /^turn-([1-9]|1[0-9]|20)$/.exec(fragment);
+  if (!link) return false;
+  model = D.models.findIndex((m) => m.model === "Qwen3-1.7B-Q8_0.gguf");
+  if (model < 0) model = 0;
+  turn = Number(link[1]) - 1;
+  detail();
+  requestAnimationFrame(() => el("mcase").scrollIntoView({ block: "center" }));
+  return true;
+}
+jumpToExample(location.hash.slice(1));
+const learnerTopics = {
+  "wire-a": "从飞线开始",
+  "layer-a": "找出错层",
+  "plane-a": "只画了外框",
+  "goal-a": "没想好学什么",
+  screen: "不清楚第一脚",
+  "plane-b": "连接供电孔",
+  "wire-b": "初次拉线",
+  scope: "课程外层数",
+  "layer-b": "按键线到顶层",
+  chip: "更换主控",
+  voltage: "电压和逻辑电平",
+  hold: "暂不读板",
+};
+const expectedHelp = {
+  SDA: "选择二层连接焊盘",
+  PLANE: "选择四层电源覆铜",
+  INNER: "选择六层检查走线层",
+  ASK_GOAL: "先确认学习目标",
+  ASK_SPECS: "先核对资料",
+  PINOUT: "核对针脚图和观察方向",
+  CONTROLLER: "核对主控型号",
+  POWER: "先问供电范围和信号电平",
+  BATTERY: "核实电池资料",
+  ROUTE: "补齐信号线",
+  POUR: "补齐电源面",
+  MOVE_LAYER: "改到指定层",
+  REOPEN: "先保存再重开",
+  REVIEW_OK: "确认重开前后一致",
+  STOP: "暂停并核对异常",
+  COMPARE: "请求复读并比较",
+};
+const selectedStudy = location.hash.slice(1);
+let studyType = "",
+  studyData,
+  studyIndex = 0;
+for (const [i, m] of D.models.entries()) {
+  const r = D.studies.diagnostic[i];
+  el("studyModel").add(new Option(m.label + "　" + r.correct + "/" + r.total, i));
+}
+function studyMatch(r) {
+  return studyType === "diagnostic" ? r.matched : r.correct;
+}
+function studyTitle(r) {
+  if (studyType === "phrases") return learnerTopics[r.case];
+  return r.exercise + " 层 · " + phases[r.case];
+}
+function showSample(index) {
+  studyIndex = index;
+  const r = studyData.rows[index],
+    ok = studyMatch(r),
+    fixed = studyType === "fixed",
+    diag = studyType === "diagnostic";
+  el("studyChoice").value = index;
+  for (const [i, b] of Array.from(el("studySamples").children).entries())
+    b.setAttribute("aria-pressed", String(i === index));
+  put("studyMark", ok ? "符合预期" : "未达预期");
+  el("studyMark").style.color = ok ? "#075949" : "#873919";
+  put("studySource", diag ? "模型收到的测量摘要" : "学生原话");
+  put("studyQuestion", diag ? r.measurement : r.question);
+  const target = r.expectedFocus?.[0] || r.expected,
+    action = diag ? r.proposal : r.turn.focus || r.turn.decision;
+  const chain = diag
+    ? r.proposal
+    : r.turn.trace
+        .filter((s) => s.proposal)
+        .map((s) => s.proposal)
+        .join(" → ");
+  put(
+    "studyFacts",
+    fixed
+      ? "本轮重新读板 · 插件返回 " + r.turn.pluginReason
+      : diag
+        ? "实测记录复用 · 未启动编辑器"
+        : "只选课或追问 · 未授权读板",
+  );
+  put("studyWho", diag ? "模型的首次选择" : "助教的实际回答");
+  put("studyReply", diag ? expectedHelp[action] + "（" + action + "）" : r.turn.message);
+  put("studyPath", chain + "　·　用时 " + (r.elapsedMs / 1000).toFixed(1) + " 秒");
+  let advice = "本轮预期为「" + expectedHelp[target] + "」。";
+  if (fixed)
+    advice +=
+      r.case === "wrong-layer"
+        ? "即使没有飞线、DRC 也没报错，KEY_A 在顶层的线段仍然违背本题要求。"
+        : "比较结果由插件再次读板确认。刚完成操作、尚未重开时不能直接宣布练习通过。";
+  if (diag) advice += "模型选 COMPARE 只表示想再读一次，是否符合练习要求还要看工程核对结果。";
+  if (studyType === "phrases" && !ok) {
+    if (target === "INNER") advice += "想查按键走线，直接选 EDU-06，在专业版打开练习后再读板。";
+    else if (target === "POWER")
+      advice += "针脚顺序和电压是两个问题。还需要分开核对供电范围和信号电平，资料不全时先别接电。";
+    else if (target === "ASK_GOAL")
+      advice += "没有实物接线需求时也能练习。可以先试试二层的接线任务。";
+  }
+  put("studyAdvice", advice);
+  put("studyTrace", JSON.stringify(r, null, 2));
+}
+function openStudy(type, go = false, keep = false) {
+  studyType = type;
+  const diag = type === "diagnostic",
+    fixed = type === "fixed";
+  for (const b of el("studyTypes").children)
+    b.setAttribute("aria-pressed", String(b.dataset.study === type));
+  el("studyModelRow").hidden = !diag;
+  const d = (studyData = diag
+    ? D.studies.diagnostic[Number(el("studyModel").value)]
+    : D.studies[type]);
+  const intro = fixed
+    ? "Qwen3-1.7B 每轮收到完全相同的提问。含确认共实际读板 " +
+      d.observedReads +
+      " 次。首次动作符合 " +
+      d.firstChoice +
+      "/" +
+      d.total +
+      "，最终符合 "
+    : diag
+      ? "模型只看读数摘要，不提供预期和通过结论。11 个反例应暂停，3 个对照可请求复读。首选符合 "
+      : "Qwen3-1.7B 在助教窗口回答另写的口语问题。首选类别符合 " +
+        d.firstRoute +
+        "/" +
+        d.total +
+        "，连同追问内容符合 ";
+  put("studySummary", intro + d.correct + "/" + d.total + "。");
+  el("studySamples").replaceChildren();
+  el("studyChoice").replaceChildren();
+  for (const [i, r] of d.rows.entries()) {
+    const no = String(i + 1).padStart(2, "0"),
+      ok = studyMatch(r),
+      label = no + "　" + studyTitle(r) + (ok ? "" : " · 偏离");
+    const b = mk("button", no + (ok ? "" : " ×"));
+    b.dataset.result = ok ? "ok" : "miss";
+    b.title = label;
+    b.setAttribute("aria-label", label);
+    b.onclick = () => showSample(i);
+    el("studySamples").append(b);
+    el("studyChoice").add(new Option(label, i));
+  }
+  const firstMiss = d.rows.findIndex((r) => !studyMatch(r));
+  showSample(keep ? studyIndex : fixed ? 1 : Math.max(firstMiss, 0));
+  if (go) requestAnimationFrame(() => el("studies").scrollIntoView({ block: "start" }));
+}
+for (const b of el("studyTypes").children) b.onclick = () => openStudy(b.dataset.study);
+el("studyChoice").onchange = () => showSample(Number(el("studyChoice").value));
+el("studyModel").onchange = () => openStudy("diagnostic", false, true);
+const focusedStudy = ["fixed", "phrases", "diagnostic"].includes(selectedStudy);
+openStudy(focusedStudy ? selectedStudy : "fixed", focusedStudy);
+// The self-check displays recorded observations only. It cannot grade a live PCB.
+function buildDrill() {
+  const obs = (n, state) => D[n].reports[state].obs;
+  const wire = obs("2", "before"),
+    misplaced = obs("6", "wrong-layer"),
+    header = obs("J", "mismatch");
+  const boardFacts = (r) => [
+    ["匹配的焊盘", r.padsMatched + " / " + r.expectedPads],
+    ["本轮实读", r.ratlines + " 条飞线 · " + r.pcbDrcGroups + " 组 PCB DRC"],
+  ];
+  const variants = [
+    ["甲", "narrow"],
+    ["乙", "clean"],
+    ["丙", "partial"],
+  ].map(([label, key]) => {
+    const sample = obs("T", key);
+    const power = sample.stack.planeEvidence.find((p) => p.net === "3V3");
+    return { label, key, sample, power };
+  });
+  const loaded = variants.map(({ label, power }) => [
+    label,
+    power.contacts.length + " 个孔接入 · 命中 " + power.copperHits + "/" + power.samples + " 点",
+  ]);
+  const qualified = variants.filter(
+    ({ power, sample }) =>
+      power.contacts.length === 5 &&
+      power.copperHits * 100 >= power.samples * 60 &&
+      sample.exercisePassed,
+  );
+  const actual = (r) => r.stack.layersUsed.map((v) => "L" + v).join("、");
+  if (
+    wire.reason !== "WORK_PENDING" ||
+    wire.ratlines !== 1 ||
+    qualified.length !== 1 ||
+    misplaced.reason !== "LAYER_HOLD" ||
+    header.reason !== "POWER_HOLD"
+  )
+    throw Error("自测题需要配套的读板证据");
+  const missing = variants[2].power.missing.join("、"),
+    wrong = header.links
+      .filter((e) => !e.exact)
+      .map((e) => "J1." + e.pin)
+      .join(" 和 ");
+  return [
+    {
+      tag: "二层 · 信号线",
+      title: "焊盘都匹配了，为什么还没完成？",
+      intro: "目标是补齐屏幕的数据线。读完这份记录，先做哪一步？",
+      facts: boardFacts(wire).concat([["本题网络", wire.target]]),
+      choices: ["再改一次屏幕脚序", "沿飞线查找还没连上的焊盘", "匹配数已满，可以结束"],
+      correct: 1,
+      explain:
+        "焊盘网络匹配，仍可能少一段实际走线。沿 SDA 检查 J1.4 和 R2.1，在顶层补好后再读一次。",
+      board: "2",
+      state: "before",
+    },
+    {
+      tag: "四层 · 电源面",
+      title: "哪份作业同时满足两个条件？",
+      intro: "五个供电孔都要接入，孔间采样还要命中至少 60%。这里只检查这道练习。",
+      facts: loaded,
+      choices: variants.map((x) => "作业 " + x.label),
+      correct: variants.findIndex((x) => x === qualified[0]),
+      explain:
+        "甲的五孔都接通，但铜条过窄。丙的点数够了，却漏掉 " +
+        missing +
+        "。只有" +
+        qualified[0].label +
+        "同时满足两项。可以到原图里依次看铜面过窄、正确覆铜和漏接一孔。",
+      board: "T",
+      state: "partial",
+    },
+    {
+      tag: "六层 · 按键",
+      title: "规则没报错，下一步怎么做？",
+      intro: "这道作业要求 KEY_A 全程留在第三层。当前有以下读数。",
+      facts: boardFacts(misplaced).concat([["实际走线层", actual(misplaced)]]),
+      choices: ["检查新增长线，把偏离的那一段改回 L3", "没有飞线，直接交作业", "放宽最小线宽规则"],
+      correct: 0,
+      explain:
+        "导通与走线层是两项检查。这里新增长线走到了顶层，改动它就够了。保存重开后还要复读，确认修改保留。",
+      board: "6",
+      state: "wrong-layer",
+    },
+    {
+      tag: "加测 · 屏幕接口",
+      title: "换一块屏，先查哪两脚？",
+      intro: "把实物标记按同一观察方向抄下来。以下两排数据从第一脚开始。",
+      facts: [
+        ["标记", header.links.map((e) => e.mark).join(" · ")],
+        ["板端", header.links.map((e) => e.padNet).join(" · ")],
+        ["焊盘匹配", header.padsMatched + " / " + header.expectedPads],
+      ],
+      choices: ["先查时钟和数据", "顺序差不多，可以跳过", "暂停，先核对第一脚和第二脚"],
+      correct: 2,
+      explain:
+        wrong +
+        " 的电源和地对调。先核对实物方向、原厂脚序与电平。程序没有识别实物，也不能批准通电。",
+      board: "J",
+      state: "mismatch",
+    },
+  ];
+}
+const drill = buildDrill(),
+  picked = [];
+let index = 0;
+function showProof(q) {
+  el("drill").close();
+  choose(q.board);
+  state = q.state;
+  ui = false;
+  draw();
+  el("start-drill").textContent =
+    index >= drill.length ? "回到自测结果 →" : "继续自测　" + (index + 1) + " / " + drill.length;
+  document.querySelector("nav").scrollIntoView({ block: "start" });
+}
+function renderQuestion() {
+  const q = drill[index],
+    answer = picked[index],
+    done = answer !== undefined;
+  const facts = el("qfacts"),
+    choices = el("qoptions");
+  facts.replaceChildren();
+  choices.replaceChildren();
+  el("qinfo").hidden = true;
+  el("qactions").hidden = !done;
+  el("qsee").hidden = false;
+  if (!q) {
+    const score = drill.filter((item, i) => picked[i] === item.correct).length;
+    put("qmeta", "这次自测已完成");
+    put("qtitle", "答对 " + score + " / " + drill.length + " 题");
+    put("qtask", "选择一题查看实际画布和读数。想把这一步练会，可以从专业版扩展领取一份新副本。");
+    drill.forEach((item, i) => {
+      const b = mk("button", item.tag),
+        ok = picked[i] === item.correct;
+      b.append(mk("em", ok ? "答对 · 看证据 →" : "再看一次 →"));
+      b.onclick = () => showProof(item);
+      choices.append(b);
+    });
+    el("qactions").hidden = false;
+    el("qsee").hidden = true;
+    put("nextq", "再试一次");
+  } else {
+    put("qmeta", "第 " + (index + 1) + " / " + drill.length + " 题　" + q.tag);
+    put("qtitle", q.title);
+    put("qtask", q.intro);
+    for (const [label, value] of q.facts) {
+      const line = mk("div", "");
+      line.append(mk("span", label), mk("b", value));
+      facts.append(line);
+    }
+    q.choices.forEach((value, i) => {
+      const b = mk("button", "");
+      b.append(mk("i", "ABC"[i]), mk("span", value));
+      b.disabled = done;
+      if (done && (i === q.correct || i === answer)) {
+        b.dataset.mark = i === q.correct ? "yes" : "no";
+        b.append(mk("em", i === q.correct ? "正确" : "你的选择"));
+      }
+      b.onclick = () => {
+        if (picked[index] !== undefined) return;
+        picked[index] = i;
+        renderQuestion();
+      };
+      choices.append(b);
+    });
+    if (done) {
+      put("qmark", answer === q.correct ? "答对了" : "再看这条线索");
+      put("qwhy", q.explain);
+      el("qinfo").hidden = false;
+      el("qsee").onclick = () => showProof(q);
+      put("nextq", index === drill.length - 1 ? "看结果　→" : "下一题　→");
+    }
+  }
+  el("drill").scrollTop = 0;
+  if (done) el("nextq").focus();
+  else el("qtitle").focus();
+}
+function openDrill() {
+  el("drill").showModal();
+  renderQuestion();
+}
+el("nextq").onclick = () => {
+  if (index >= drill.length) {
+    index = 0;
+    picked.length = 0;
+  } else if (picked[index] !== undefined) index++;
+  renderQuestion();
+};
+el("start-drill").onclick = openDrill;
+el("qclose").onclick = () => el("drill").close();
+el("drill").addEventListener("close", () => {
+  el("start-drill").textContent =
+    index >= drill.length
+      ? "回到自测结果 →"
+      : picked.length
+        ? "继续自测　" + (index + 1) + " / " + drill.length
+        : "先试着找错　4 题 →";
+});
+if (location.hash === "#try") openDrill();
+</script></html>
