@@ -3,9 +3,9 @@
   "exercise": 4,
   "installedEntry": true,
   "injectedEntry": false,
-  "entrySHA256": "5cf00139f539dc73b77052fea2463f80d0ab87e541a81d7bb5816c3bc9de0386",
-  "runnerSHA256": "e90f6fa7069503ce2f501722339335ec24427c968f9c9c965bf04d8304d78960",
-  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
+  "entrySHA256": "5062e129dfc6343bf7c1d08f67aeb1f873fb828a9c55add86ccea498f5361c77",
+  "runnerSHA256": "9545d4cea12d5acd7565e13cdd9a631b926fb4d762c02e83d86c6bcc0a5db6b4",
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
   "edits": "Pro CLI API, isolated generated copy",
   "hardwareTested": false,
   "releaseAuthorized": false,
@@ -18,8 +18,8 @@
   },
   "editor": "4.1.148.7025a4ca",
   "savedSHA256": {
-    "EdgeDeskGV.eprj3": "5106015061a363e4663374210bcb20477efa566b14932da483be71598048e15d",
-    "pcb/EDGE-GV-01.epcb2": "63fe5294bae6e0f7a4d2fe17b79e650f65be5635d46cebaffa8b52e2c37add60",
+    "EdgeDeskGV.eprj3": "22bd6eb1b647bae25849fdfd32def24f61e0d1e334e906a05abf8563007a5fc1",
+    "pcb/EDGE-GV-01.epcb2": "c0d51c91e4a017e2751d5caa46a50a17ad09b4020c6b57fefe38b0e45f0b0e01",
     "sch/Schematic1/EdgeDeskGV.esch2": "b19ee2709f42ac2d4545cf3459049142c529692056c5feb6f298b00196c2d1b2",
     "sch/Schematic1/Schematic1.ecfg": "87b28feae106ab5ff708f935503ba2077656447a049e804a66c5be81a987a874",
     "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
@@ -29,15 +29,15 @@
   "steps": {
     "before": {
       "png": "17771062ea6bbc9cbfcada6333161eca3112c86ad0701a1d81852d45933835a6",
-      "json": "eacc3fd7772e7687436b079a9b02456e81610f7abcc02014de9a69ec0d480c98"
+      "json": "71b55fac5750676b64fa7026ec2e941df684591a509bb2f057d493a98aeb0e17"
     },
     "after": {
       "png": "2145fe82ba31f9278ee61073dc53e5b079f5adf686e193f1a6ea365a642f0d4a",
-      "json": "34f68732d75a8d38c06abad68d68d22ffc61ee772f322d6df2fc59ce58a73fb8"
+      "json": "815e7d3acbb71d75450a1f9d6856109e3e8da33277f0cc8c85c0c3f63c6047a6"
     },
     "reopened": {
       "png": "2145fe82ba31f9278ee61073dc53e5b079f5adf686e193f1a6ea365a642f0d4a",
-      "json": "34f68732d75a8d38c06abad68d68d22ffc61ee772f322d6df2fc59ce58a73fb8"
+      "json": "815e7d3acbb71d75450a1f9d6856109e3e8da33277f0cc8c85c0c3f63c6047a6"
     }
   }
 }

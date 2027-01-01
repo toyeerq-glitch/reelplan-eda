@@ -1,6 +1,6 @@
 {
   "outcome": "PCB_CHECKED",
-  "snapshot": "a5f71da439c4098f4646dd5dea64ab822153c67c048222a11ff498de763688a9",
+  "snapshot": "211fe8c1e316d360cec6d87a2ddd255704229fe8e8a7b41da4cc2652a73bd694",
   "board": "EDGE-GV-01",
   "padsMatched": 58,
   "expectedPads": 58,
@@ -83,6 +83,7 @@
     "widthMil": 14,
     "minimumWidthMil": 14,
     "otherNetsUnchanged": true,
+    "otherPlanesUnchanged": true,
     "validStack": true,
     "rules": {
       "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
@@ -144,6 +145,7 @@
         "copperHits": 150,
         "coveragePct": 98,
         "ok": true,
+        "frameConsistent": true,
         "reason": "observed",
         "actualFill": true,
         "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
@@ -165,6 +167,7 @@
         "copperHits": 142,
         "coveragePct": 92.8,
         "ok": true,
+        "frameConsistent": true,
         "reason": "observed",
         "actualFill": true,
         "geometryDigest": "cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80"
@@ -194,12 +197,13 @@
         "copperHits": 150,
         "coveragePct": 98,
         "ok": true,
+        "frameConsistent": true,
         "reason": "observed",
         "actualFill": true,
         "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
       }
     ],
-    "geometryDigest": "4bfba8a356c4b03a65cbb367193e9a36338d2eae4f3fe5272852a78d751ef026",
+    "geometryDigest": "b5f6f55d1ec6ff0473eeebce51b4b1d0b1b8ecee663d1c07774057c8ba1c5e69",
     "impedanceValidated": false
   },
   "issues": [],
@@ -254,7 +258,7 @@
   "exercise": 6,
   "exercisePassed": true,
   "trainingOnly": true,
-  "document": "2412be35c6e1a104d2437aa1bc5590f7c292d419b76fec28a79eefee50950711",
+  "document": "2624754c0ea7979d29bf1a0547197cc53584f6c98fb22ddaf1097271b677b15b",
   "target": "KEY_A",
   "focus": "SW1"
 }

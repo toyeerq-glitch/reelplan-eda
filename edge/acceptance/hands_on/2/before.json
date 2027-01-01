@@ -1,6 +1,6 @@
 {
   "outcome": "HOLD",
-  "snapshot": "d087bcc1b9a5885e12058692ba44e53a315a97c3ef1f3a2a9f383bfacf18bac6",
+  "snapshot": "131dcbc5f6ec10d7e8e30137af931a512a69869aa8c16713c4ffe3fdba7ca26b",
   "board": "EDGE-GV-01",
   "padsMatched": 58,
   "expectedPads": 58,
@@ -73,6 +73,7 @@
     "widthMil": 14,
     "minimumWidthMil": 14,
     "otherNetsUnchanged": true,
+    "otherPlanesUnchanged": true,
     "validStack": true,
     "rules": {
       "configuration": "e712f9990c655ccc5975f2578a8e8d869f86bb299a90670c1a6eb76ecfbe5acf",
@@ -124,12 +125,13 @@
         "copperHits": 150,
         "coveragePct": 98,
         "ok": true,
+        "frameConsistent": true,
         "reason": "observed",
         "actualFill": true,
         "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
       }
     ],
-    "geometryDigest": "26c76a3b28baa5d0aee557d9c506d42de19facc5c09b9f5d7d15b2b9d8ffb825",
+    "geometryDigest": "30161568a5ee7e16038ff6f2dc6be7add8a38993630e747b5d37a2c2f1afa7ac",
     "impedanceValidated": false
   },
   "issues": [
@@ -197,7 +199,7 @@
   "exercise": 2,
   "exercisePassed": false,
   "trainingOnly": true,
-  "document": "221593421904005640cb29e171638c1071fb847eb1a6d1a735f27d9fa5f70be0",
+  "document": "2a0d0290379ae51a14b94f751ba2b01fe93a0e256282601238c42da7492b3f21",
   "target": "SDA",
   "focus": "J1"
 }

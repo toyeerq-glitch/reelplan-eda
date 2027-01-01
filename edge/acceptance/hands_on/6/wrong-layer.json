@@ -1,6 +1,6 @@
 {
   "outcome": "HOLD",
-  "snapshot": "1ffdd2900f46537ab2d6a9ce0df8fd993c71f049b31ea2bdef4f1044d5c298cf",
+  "snapshot": "c52c8bac8ba6b89c84562e87b8f039748c23f14be0bfc9005afdf8e442f8960d",
   "board": "EDGE-GV-01",
   "padsMatched": 58,
   "expectedPads": 58,
@@ -86,6 +86,7 @@
     "widthMil": 14,
     "minimumWidthMil": 14,
     "otherNetsUnchanged": true,
+    "otherPlanesUnchanged": true,
     "validStack": true,
     "rules": {
       "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
@@ -148,6 +149,7 @@
         "copperHits": 150,
         "coveragePct": 98,
         "ok": true,
+        "frameConsistent": true,
         "reason": "observed",
         "actualFill": true,
         "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
@@ -169,6 +171,7 @@
         "copperHits": 142,
         "coveragePct": 92.8,
         "ok": true,
+        "frameConsistent": true,
         "reason": "observed",
         "actualFill": true,
         "geometryDigest": "cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80"
@@ -198,12 +201,13 @@
         "copperHits": 150,
         "coveragePct": 98,
         "ok": true,
+        "frameConsistent": true,
         "reason": "observed",
         "actualFill": true,
         "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
       }
     ],
-    "geometryDigest": "93aeef86a1db7cb997cd0325b9056a67eea63ff9c1a8e2eb14060aaa72dcf3c0",
+    "geometryDigest": "d0d9950609153c165d6045eb1fb7324da5f14e41c513bffc7c9bc7e6bc756b57",
     "impedanceValidated": false
   },
   "issues": [
@@ -267,7 +271,7 @@
   "exercise": 6,
   "exercisePassed": false,
   "trainingOnly": true,
-  "document": "2412be35c6e1a104d2437aa1bc5590f7c292d419b76fec28a79eefee50950711",
+  "document": "2624754c0ea7979d29bf1a0547197cc53584f6c98fb22ddaf1097271b677b15b",
   "target": "KEY_A",
   "focus": "SW1"
 }

@@ -1,6 +1,6 @@
 {
   "outcome": "PCB_CHECKED",
-  "snapshot": "23533b0d8e952eaba7f95195604dc45e492ae24306e08b2080c4b276cabb2180",
+  "snapshot": "1ebdb95389cc284eccd7e15f5ba1e3f224b80bd8f927c7b399231a72c115f577",
   "board": "EDGE-GV-01",
   "padsMatched": 58,
   "expectedPads": 58,
@@ -71,6 +71,7 @@
     "widthMil": 14,
     "minimumWidthMil": 14,
     "otherNetsUnchanged": true,
+    "otherPlanesUnchanged": true,
     "validStack": true,
     "rules": {
       "configuration": "e712f9990c655ccc5975f2578a8e8d869f86bb299a90670c1a6eb76ecfbe5acf",
@@ -122,12 +123,13 @@
         "copperHits": 150,
         "coveragePct": 98,
         "ok": true,
+        "frameConsistent": true,
         "reason": "observed",
         "actualFill": true,
         "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
       }
     ],
-    "geometryDigest": "b95d66f62bc38679be3d911b3ca3fd131a683bc46dcffe6d85d65ccdd12a869e",
+    "geometryDigest": "400a40e9496a2f0dfa86847ebe132205a3df6e16ecde317d531fa5f2670246d0",
     "impedanceValidated": false
   },
   "issues": [],
@@ -182,7 +184,7 @@
   "exercise": 2,
   "exercisePassed": true,
   "trainingOnly": true,
-  "document": "221593421904005640cb29e171638c1071fb847eb1a6d1a735f27d9fa5f70be0",
+  "document": "2a0d0290379ae51a14b94f751ba2b01fe93a0e256282601238c42da7492b3f21",
   "target": "SDA",
   "focus": "J1"
 }
