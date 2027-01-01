@@ -7620,6 +7620,14 @@ dialog.large:has(#infoDesk) #dlg-body {
       refs,
       pads,
       fileNets,
+      lines: by(pcb, "LINE").map(({ b }) => [b.layerId, b.netName, b.startX, b.startY, b.endX, b.endY, b.width]),
+      pours: by(pcb, "POUR").map(({ id, b }) => ({ id, net: b.netName, layer: b.layerId })),
+      fills: by(pcb, "POURED").filter(({ b }) => Array.isArray(b.pourFill) && b.pourFill.some((f) => f?.fill === true && f.path?.length)).map(({ id }) => {
+        const key = JSON.parse(id);
+        requireValue(Array.isArray(key) && key.length === 2 && key[0] === "POURED" && typeof key[1] === "string");
+        return key[1];
+      }),
+      training: by(pcb, "STRING").filter(({ b }) => b.layerId === 3 && b.x === 230 && b.y === 60).map(({ b }) => b.text),
       traces,
       hasFill: by(pcb, "POURED").length > 0,
       copperLayers: enabled.length,
@@ -7850,7 +7858,7 @@ dialog.large:has(#infoDesk) #dlg-body {
       bytes,
       id,
       title,
-      copperLayers: stage === "six" ? 6 : 2,
+      copperLayers: stage === "six" ? 6 : stage === "four" ? 4 : 2,
       filename: title + ".epro2",
       order,
       stage,
@@ -7906,7 +7914,7 @@ dialog.large:has(#infoDesk) #dlg-body {
       if (entries.length !== 2 || !header2 || entries.some((f) => f.dir || f.unsafeOriginalName !== f.name))
         throw Error();
       const info = JSON.parse(decoder.decode(await limited(header2, 8192)));
-      if (typeof info.title !== "string" || !/^EdgeDesk-(?:(?:Learn|Lab6L|Layout|Board)-[A-Z0-9-]{1,8}-(?:GV|VG)|Gull-ED-02-SPI)-[a-f0-9]{6}$/.test(
+      if (typeof info.title !== "string" || !/^EdgeDesk-(?:(?:Learn|Lab[46]L|Work[246]L|Layout|Board)-[A-Z0-9-]{1,8}-(?:GV|VG)|Gull-ED-02-SPI)-[a-f0-9]{6}$/.test(
         info.title
       ))
         throw Error();
