@@ -153,7 +153,28 @@ def pieces(g):
             yield from pieces(a)
 
 
-def verify(zpath, proof):
+def verify(zpath, proof, count=6):
+    if not __debug__:
+        raise RuntimeError("此复核器使用断言，请关闭 python -O")
+    if count not in (2, 4, 6):
+        raise ValueError("仅支持 ED-01A 的二、四、六层工程")
+    wanted = {
+        2: {"GTL": ["SCL", "SDA", "KEY_A", "KEY_B", "3V3"], "GBL": ["GND"]},
+        4: {
+            "GTL": ["SCL", "SDA", "KEY_A"],
+            "G1": ["GND"],
+            "G2": ["3V3"],
+            "GBL": ["KEY_B"],
+        },
+        6: {
+            "GTL": ["SCL", "SDA"],
+            "G1": ["GND"],
+            "G2": ["KEY_A"],
+            "G3": ["3V3"],
+            "G4": ["GND"],
+            "GBL": ["KEY_B"],
+        },
+    }[count]
     data = json.loads(proof.read_text("utf8"))
     assert (
         data["pcbNet"] == data["schNet"]
@@ -193,10 +214,13 @@ def verify(zpath, proof):
         parent[find(a)] = find(b)
 
     info = []
-    for k, expected in zip(
-        ("GTL", "G1", "G2", "G3", "G4", "GBL"),
-        [["SCL", "SDA"], ["GND"], ["KEY_A"], ["3V3"], ["GND"], ["KEY_B"]],
-    ):
+    films = [
+        i.rsplit(".", 1)[-1]
+        for i in z.namelist()
+        if re.search(r"\.(?:GTL|GBL|G\d+)$", i, re.I)
+    ]
+    assert sorted(films) == sorted(wanted), "缺失、多余或重复的铜层"
+    for k, expected in wanted.items():
         obj, _, n = layer(read(k))
         assert n == 58
         groups = {}
@@ -224,10 +248,12 @@ def verify(zpath, proof):
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(
-        description="仅检查 inspect_six.py 在本地导出的六层教学工程文件。"
-    )
+    ap = argparse.ArgumentParser(description="仅复核指定格式的 ED-01A 教学板制版导出。")
     ap.add_argument("evidence", type=Path)
-    path = ap.parse_args().evidence.resolve(strict=True)
-    result = verify(path / "ED-6L-lab.zip", path / "readback.json")
+    ap.add_argument("--layers", type=int, choices=(2, 4, 6), default=6)
+    args = ap.parse_args()
+    path = args.evidence.resolve(strict=True)
+    result = verify(
+        path / f"ED-{args.layers}L-lab.zip", path / "readback.json", args.layers
+    )
     print(json.dumps(result, ensure_ascii=False, indent=2))

@@ -1,0 +1,1537 @@
+{
+  "stack": {
+    "layers": [
+      {
+        "layerId": 3,
+        "layerName": "Top Silkscreen Layer",
+        "layerType": "TOP_SILK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1
+      },
+      {
+        "layerId": 7,
+        "layerName": "Top Paste Mask Layer",
+        "layerType": "TOP_PASTE_MASK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 2
+      },
+      {
+        "layerId": 5,
+        "layerName": "Top Solder Mask Layer",
+        "layerType": "TOP_SOLDER_MASK",
+        "kind": "other",
+        "material": "",
+        "thickness": 0.394,
+        "permittivity": 3.3,
+        "lossTangent": 0.02,
+        "isKeepIsland": true,
+        "zIndex": 3
+      },
+      {
+        "layerId": 1,
+        "layerName": "Top Layer",
+        "layerType": "TOP",
+        "kind": "copper",
+        "material": null,
+        "thickness": 1.3779999999999997,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1000
+      },
+      {
+        "layerId": 361,
+        "layerName": "Dielectric1",
+        "layerType": "SUBSTRATE",
+        "kind": "dielectric",
+        "material": "7628",
+        "thickness": 8.283,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1001
+      },
+      {
+        "layerId": 15,
+        "layerName": "L2_GND",
+        "layerType": "SIGNAL",
+        "kind": "copper",
+        "material": null,
+        "thickness": 0.598,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1002
+      },
+      {
+        "layerId": 362,
+        "layerName": "Dielectric2",
+        "layerType": "SUBSTRATE",
+        "kind": "dielectric",
+        "material": "FR4",
+        "thickness": 41.929,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1003
+      },
+      {
+        "layerId": 16,
+        "layerName": "L3_3V3",
+        "layerType": "SIGNAL",
+        "kind": "copper",
+        "material": null,
+        "thickness": 0.598,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1004
+      },
+      {
+        "layerId": 363,
+        "layerName": "Dielectric3",
+        "layerType": "SUBSTRATE",
+        "kind": "dielectric",
+        "material": "7628",
+        "thickness": 8.283,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 1005
+      },
+      {
+        "layerId": 2,
+        "layerName": "Bottom Layer",
+        "layerType": "BOTTOM",
+        "kind": "copper",
+        "material": null,
+        "thickness": 1.3779999999999997,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 9000
+      },
+      {
+        "layerId": 6,
+        "layerName": "Bottom Solder Mask Layer",
+        "layerType": "BOT_SOLDER_MASK",
+        "kind": "other",
+        "material": "",
+        "thickness": 0.394,
+        "permittivity": 3.3,
+        "lossTangent": 0.02,
+        "isKeepIsland": true,
+        "zIndex": 10000
+      },
+      {
+        "layerId": 8,
+        "layerName": "Bottom Paste Mask Layer",
+        "layerType": "BOT_PASTE_MASK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 10001
+      },
+      {
+        "layerId": 4,
+        "layerName": "Bottom Silkscreen Layer",
+        "layerType": "BOT_SILK",
+        "kind": "other",
+        "material": null,
+        "thickness": 0,
+        "permittivity": 0,
+        "lossTangent": 0,
+        "isKeepIsland": true,
+        "zIndex": 10002
+      }
+    ],
+    "totalThickness": 63.235,
+    "unit": "mil"
+  },
+  "activeLayers": [
+    1,
+    2,
+    15,
+    16
+  ],
+  "lines": [
+    [
+      1,
+      "SCL"
+    ],
+    [
+      1,
+      "SCL"
+    ],
+    [
+      1,
+      "SCL"
+    ],
+    [
+      1,
+      "SCL"
+    ],
+    [
+      1,
+      "SCL"
+    ],
+    [
+      1,
+      "SCL"
+    ],
+    [
+      1,
+      "SDA"
+    ],
+    [
+      1,
+      "SDA"
+    ],
+    [
+      1,
+      "SDA"
+    ],
+    [
+      1,
+      "SDA"
+    ],
+    [
+      1,
+      "SDA"
+    ],
+    [
+      1,
+      "KEY_A"
+    ],
+    [
+      1,
+      "KEY_A"
+    ],
+    [
+      1,
+      "KEY_A"
+    ],
+    [
+      2,
+      "KEY_B"
+    ],
+    [
+      2,
+      "KEY_B"
+    ],
+    [
+      2,
+      "KEY_B"
+    ],
+    [
+      2,
+      "KEY_B"
+    ],
+    [
+      2,
+      "KEY_B"
+    ]
+  ],
+  "padInfo": {
+    "U1": [
+      [
+        "1",
+        230,
+        2140,
+        "",
+        [
+          "RECT",
+          68,
+          68,
+          4
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "2",
+        230,
+        2040,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "3",
+        230,
+        1940,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "4",
+        230,
+        1840,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "5",
+        230,
+        1740,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "6",
+        230,
+        1640,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "7",
+        230,
+        1540,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "8",
+        230,
+        1440,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "9",
+        230,
+        1340,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "10",
+        230,
+        1240,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "11",
+        230,
+        1140,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "12",
+        230,
+        1040,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "13",
+        230,
+        940,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "14",
+        230,
+        840,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "15",
+        230,
+        740,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "16",
+        230,
+        640,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "17",
+        230,
+        540,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "18",
+        230,
+        440,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "19",
+        230,
+        340,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "20",
+        230,
+        240,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "21",
+        930,
+        240,
+        "KEY_B",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "22",
+        930,
+        340,
+        "KEY_A",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "23",
+        930,
+        440,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "24",
+        930,
+        540,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "25",
+        930,
+        640,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "26",
+        930,
+        740,
+        "SDA",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "27",
+        930,
+        840,
+        "SCL",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "28",
+        930,
+        940,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "29",
+        930,
+        1040,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "30",
+        930,
+        1140,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "31",
+        930,
+        1240,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "32",
+        930,
+        1340,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "33",
+        930,
+        1440,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "34",
+        930,
+        1540,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "35",
+        930,
+        1640,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "36",
+        930,
+        1740,
+        "3V3",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "37",
+        930,
+        1840,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "38",
+        930,
+        1940,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "39",
+        930,
+        2040,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "40",
+        930,
+        2140,
+        "",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ]
+    ],
+    "J1": [
+      [
+        "1",
+        1890,
+        1810,
+        "GND",
+        [
+          "RECT",
+          68,
+          68,
+          4
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "2",
+        1990,
+        1810,
+        "3V3",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "3",
+        2090,
+        1810,
+        "SCL",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ],
+      [
+        "4",
+        2190,
+        1810,
+        "SDA",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          42
+        ],
+        12,
+        0
+      ]
+    ],
+    "C1": [
+      [
+        "1",
+        1320,
+        1740,
+        "3V3",
+        [
+          "ELLIPSE",
+          64,
+          64
+        ],
+        [
+          "ROUND",
+          36
+        ],
+        12,
+        -90.00000000000001
+      ],
+      [
+        "2",
+        1320,
+        1640,
+        "GND",
+        [
+          "ELLIPSE",
+          64,
+          64
+        ],
+        [
+          "ROUND",
+          36
+        ],
+        12,
+        -90.00000000000001
+      ]
+    ],
+    "R1": [
+      [
+        "1",
+        1310,
+        2010,
+        "3V3",
+        [
+          "ELLIPSE",
+          64,
+          64
+        ],
+        [
+          "ROUND",
+          36
+        ],
+        12,
+        0
+      ],
+      [
+        "2",
+        1610,
+        2010,
+        "SCL",
+        [
+          "ELLIPSE",
+          64,
+          64
+        ],
+        [
+          "ROUND",
+          36
+        ],
+        12,
+        0
+      ]
+    ],
+    "R2": [
+      [
+        "1",
+        2290,
+        2010,
+        "SDA",
+        [
+          "ELLIPSE",
+          64,
+          64
+        ],
+        [
+          "ROUND",
+          36
+        ],
+        12,
+        0
+      ],
+      [
+        "2",
+        2590,
+        2010,
+        "3V3",
+        [
+          "ELLIPSE",
+          64,
+          64
+        ],
+        [
+          "ROUND",
+          36
+        ],
+        12,
+        0
+      ]
+    ],
+    "SW1": [
+      [
+        "1",
+        1472,
+        519,
+        "KEY_A",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          40
+        ],
+        12,
+        0
+      ],
+      [
+        "2",
+        1728,
+        519,
+        "KEY_A",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          40
+        ],
+        12,
+        0
+      ],
+      [
+        "3",
+        1472,
+        341,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          40
+        ],
+        12,
+        0
+      ],
+      [
+        "4",
+        1728,
+        341,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          40
+        ],
+        12,
+        0
+      ]
+    ],
+    "SW2": [
+      [
+        "1",
+        2412,
+        519,
+        "KEY_B",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          40
+        ],
+        12,
+        0
+      ],
+      [
+        "2",
+        2668,
+        519,
+        "KEY_B",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          40
+        ],
+        12,
+        0
+      ],
+      [
+        "3",
+        2412,
+        341,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          40
+        ],
+        12,
+        0
+      ],
+      [
+        "4",
+        2668,
+        341,
+        "GND",
+        [
+          "ELLIPSE",
+          68,
+          68
+        ],
+        [
+          "ROUND",
+          40
+        ],
+        12,
+        0
+      ]
+    ]
+  },
+  "artwork": {
+    "tags": [
+      [
+        230,
+        60,
+        "MY-LAB",
+        0,
+        false
+      ]
+    ],
+    "marks": []
+  },
+  "schNet": {
+    "U1": {
+      "footprint": "ED_PICO_H_SOCKET_2x20",
+      "value": "PICO H",
+      "sku": "ED-PICO-H",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "",
+        "2": "",
+        "3": "GND",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "GND",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "GND",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": "GND",
+        "19": "",
+        "20": "",
+        "21": "KEY_B",
+        "22": "KEY_A",
+        "23": "GND",
+        "24": "",
+        "25": "",
+        "26": "SDA",
+        "27": "SCL",
+        "28": "GND",
+        "29": "",
+        "30": "",
+        "31": "",
+        "32": "",
+        "33": "",
+        "34": "",
+        "35": "",
+        "36": "3V3",
+        "37": "",
+        "38": "GND",
+        "39": "",
+        "40": ""
+      }
+    },
+    "J1": {
+      "footprint": "ED_OLED_GV_4P",
+      "value": "SSD1306 / GV",
+      "sku": "ED-OLED-GV",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SCL",
+        "4": "SDA"
+      }
+    },
+    "C1": {
+      "footprint": "ED_C_DTH_254",
+      "value": "100nF",
+      "sku": "ED-C100N-P254",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    "R1": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "SCL"
+      }
+    },
+    "R2": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "SDA",
+        "2": "3V3"
+      }
+    },
+    "SW1": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_A",
+        "2": "KEY_A",
+        "3": "GND",
+        "4": "GND"
+      }
+    },
+    "SW2": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_B",
+        "2": "KEY_B",
+        "3": "GND",
+        "4": "GND"
+      }
+    }
+  },
+  "pcbNet": {
+    "U1": {
+      "footprint": "ED_PICO_H_SOCKET_2x20",
+      "value": "PICO H",
+      "sku": "ED-PICO-H",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "",
+        "2": "",
+        "3": "GND",
+        "4": "",
+        "5": "",
+        "6": "",
+        "7": "",
+        "8": "GND",
+        "9": "",
+        "10": "",
+        "11": "",
+        "12": "",
+        "13": "GND",
+        "14": "",
+        "15": "",
+        "16": "",
+        "17": "",
+        "18": "GND",
+        "19": "",
+        "20": "",
+        "21": "KEY_B",
+        "22": "KEY_A",
+        "23": "GND",
+        "24": "",
+        "25": "",
+        "26": "SDA",
+        "27": "SCL",
+        "28": "GND",
+        "29": "",
+        "30": "",
+        "31": "",
+        "32": "",
+        "33": "",
+        "34": "",
+        "35": "",
+        "36": "3V3",
+        "37": "",
+        "38": "GND",
+        "39": "",
+        "40": ""
+      }
+    },
+    "J1": {
+      "footprint": "ED_OLED_GV_4P",
+      "value": "SSD1306 / GV",
+      "sku": "ED-OLED-GV",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "GND",
+        "2": "3V3",
+        "3": "SCL",
+        "4": "SDA"
+      }
+    },
+    "C1": {
+      "footprint": "ED_C_DTH_254",
+      "value": "100nF",
+      "sku": "ED-C100N-P254",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "GND"
+      }
+    },
+    "R1": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "3V3",
+        "2": "SCL"
+      }
+    },
+    "R2": {
+      "footprint": "ED_R_AXIAL_762",
+      "value": "4.7k",
+      "sku": "ED-R4K7-P762",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "SDA",
+        "2": "3V3"
+      }
+    },
+    "SW1": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_A",
+        "2": "KEY_A",
+        "3": "GND",
+        "4": "GND"
+      }
+    },
+    "SW2": {
+      "footprint": "ED_B3F_1000",
+      "value": "B3F-1000",
+      "sku": "B3F-1000",
+      "intoBom": "yes",
+      "supplier": "EdgeDesk REF",
+      "pins": {
+        "1": "KEY_B",
+        "2": "KEY_B",
+        "3": "GND",
+        "4": "GND"
+      }
+    }
+  },
+  "schDrc": [],
+  "pcbDrc": [],
+  "rat": {
+    "items": [],
+    "hasMore": false,
+    "total": 0
+  },
+  "pours": [
+    [
+      "f963cc85b3adc115",
+      "GND",
+      15
+    ],
+    [
+      "d865c6ec0d01460a",
+      "3V3",
+      16
+    ]
+  ],
+  "copper": [
+    "f963cc85b3adc115",
+    "d865c6ec0d01460a"
+  ],
+  "bom": "//5OAG8ALgAJAFEAdQBhAG4AdABpAHQAeQAJAEMAbwBtAG0AZQBuAHQACQBEAGUAcwBpAGcAbgBhAHQAbwByAAkARgBvAG8AdABwAHIAaQBuAHQACQBWAGEAbAB1AGUACQBNAGEAbgB1AGYAYQBjAHQAdQByAGUAcgAgAFAAYQByAHQACQBNAGEAbgB1AGYAYQBjAHQAdQByAGUAcgAJAFMAdQBwAHAAbABpAGUAcgAgAFAAYQByAHQACQBTAHUAcABwAGwAaQBlAHIACgAxAAkAMQAJADEAMAAwAG4ARgAJAEMAMQAJAEUARABfAEMAXwBEAFQASABfADIANQA0AAkAMQAwADAAbgBGAAkACQAJAEUARAAtAEMAMQAwADAATgAtAFAAMgA1ADQACQBFAGQAZwBlAEQAZQBzAGsAIABSAEUARgAKADIACQAxAAkAUwBTAEQAMQAzADAANgAgAC8AIABHAFYACQBKADEACQBFAEQAXwBPAEwARQBEAF8ARwBWAF8ANABQAAkAUwBTAEQAMQAzADAANgAgAC8AIABHAFYACQAJAAkARQBEAC0ATwBMAEUARAAtAEcAVgAJAEUAZABnAGUARABlAHMAawAgAFIARQBGAAoAMwAJADIACQA0AC4ANwBrAAkAUgAxACwAUgAyAAkARQBEAF8AUgBfAEEAWABJAEEATABfADcANgAyAAkANAAuADcAawAJAAkACQBFAEQALQBSADQASwA3AC0AUAA3ADYAMgAJAEUAZABnAGUARABlAHMAawAgAFIARQBGAAoANAAJADIACQBCADMARgAtADEAMAAwADAACQBTAFcAMQAsAFMAVwAyAAkARQBEAF8AQgAzAEYAXwAxADAAMAAwAAkAQgAzAEYALQAxADAAMAAwAAkACQAJAEIAMwBGAC0AMQAwADAAMAAJAEUAZABnAGUARABlAHMAawAgAFIARQBGAAoANQAJADEACQBQAEkAQwBPACAASAAJAFUAMQAJAEUARABfAFAASQBDAE8AXwBIAF8AUwBPAEMASwBFAFQAXwAyAHgAMgAwAAkAUABJAEMATwAgAEgACQAJAAkARQBEAC0AUABJAEMATwAtAEgACQBFAGQAZwBlAEQAZQBzAGsAIABSAEUARgAKAA==",
+  "pnp": "//5EAGUAcwBpAGcAbgBhAHQAbwByAAkARABlAHYAaQBjAGUACQBGAG8AbwB0AHAAcgBpAG4AdAAJAE0AaQBkACAAWAAJAE0AaQBkACAAWQAJAFIAZQBmACAAWAAJAFIAZQBmACAAWQAJAFAAYQBkACAAWAAJAFAAYQBkACAAWQAJAFAAaQBuAHMACQBMAGEAeQBlAHIACQBSAG8AdABhAHQAaQBvAG4ACQBTAE0ARAAJAEMAbwBtAG0AZQBuAHQACQBWAGEAbAB1AGUACQBUAHkAcABlAAkAUwB1AHAAcABsAGkAZQByAAkARABhAHQAYQBzAGgAZQBlAHQADQAKACIAVQAxACIACQAiAEUARAAtAFAASQBDAE8ALQBIACIACQAiAEUARABfAFAASQBDAE8AXwBIAF8AUwBPAEMASwBFAFQAXwAyAHgAMgAwACIACQAiADEANAAuADcAMwAyAG0AbQAiAAkAIgAzADAALgAyADIANgBtAG0AIgAJACIAMQA0AC4ANwAzADIAbQBtACIACQAiADMAMAAuADIAMgA2AG0AbQAiAAkAIgA1AC4AOAA0ADIAbQBtACIACQAiADUANAAuADMANQA2AG0AbQAiAAkAIgA0ADAAIgAJACIAVAAiAAkAIgAwACIACQAiAE4AbwAiAAkAIgBQAEkAQwBPACAASAAiAAkAIgBQAEkAQwBPACAASAAiAAkAIgAiAAkAIgBFAGQAZwBlAEQAZQBzAGsAIABSAEUARgAiAAkAIgAiAA0ACgAiAEoAMQAiAAkAIgBFAEQALQBPAEwARQBEAC0ARwBWACIACQAiAEUARABfAE8ATABFAEQAXwBHAFYAXwA0AFAAIgAJACIANQAxAC4AOAAxADYAbQBtACIACQAiADQANQAuADkANwA0AG0AbQAiAAkAIgA1ADEALgA4ADEANgBtAG0AIgAJACIANAA1AC4AOQA3ADQAbQBtACIACQAiADQAOAAuADAAMAA2AG0AbQAiAAkAIgA0ADUALgA5ADcANABtAG0AIgAJACIANAAiAAkAIgBUACIACQAiADAAIgAJACIATgBvACIACQAiAFMAUwBEADEAMwAwADYAIAAvACAARwBWACIACQAiAFMAUwBEADEAMwAwADYAIAAvACAARwBWACIACQAiACIACQAiAEUAZABnAGUARABlAHMAawAgAFIARQBGACIACQAiACIADQAKACIAQwAxACIACQAiAEUARAAtAEMAMQAwADAATgAtAFAAMgA1ADQAIgAJACIARQBEAF8AQwBfAEQAVABIAF8AMgA1ADQAIgAJACIAMwAzAC4ANQAyADgAbQBtACIACQAiADQAMgAuADkAMgA2AG0AbQAiAAkAIgAzADMALgA1ADIAOABtAG0AIgAJACIANAAyAC4AOQAyADYAbQBtACIACQAiADMAMwAuADUAMgA4AG0AbQAiAAkAIgA0ADQALgAxADkANgBtAG0AIgAJACIAMgAiAAkAIgBUACIACQAiADIANwAwACIACQAiAE4AbwAiAAkAIgAxADAAMABuAEYAIgAJACIAMQAwADAAbgBGACIACQAiACIACQAiAEUAZABnAGUARABlAHMAawAgAFIARQBGACIACQAiACIADQAKACIAUgAxACIACQAiAEUARAAtAFIANABLADcALQBQADcANgAyACIACQAiAEUARABfAFIAXwBBAFgASQBBAEwAXwA3ADYAMgAiAAkAIgAzADcALgAwADgANABtAG0AIgAJACIANQAxAC4AMAA1ADQAbQBtACIACQAiADMANwAuADAAOAA0AG0AbQAiAAkAIgA1ADEALgAwADUANABtAG0AIgAJACIAMwAzAC4AMgA3ADQAbQBtACIACQAiADUAMQAuADAANQA0AG0AbQAiAAkAIgAyACIACQAiAFQAIgAJACIAMAAiAAkAIgBOAG8AIgAJACIANAAuADcAawAiAAkAIgA0AC4ANwBrACIACQAiACIACQAiAEUAZABnAGUARABlAHMAawAgAFIARQBGACIACQAiACIADQAKACIAUgAyACIACQAiAEUARAAtAFIANABLADcALQBQADcANgAyACIACQAiAEUARABfAFIAXwBBAFgASQBBAEwAXwA3ADYAMgAiAAkAIgA2ADEALgA5ADcANgBtAG0AIgAJACIANQAxAC4AMAA1ADQAbQBtACIACQAiADYAMQAuADkANwA2AG0AbQAiAAkAIgA1ADEALgAwADUANABtAG0AIgAJACIANQA4AC4AMQA2ADYAbQBtACIACQAiADUAMQAuADAANQA0AG0AbQAiAAkAIgAyACIACQAiAFQAIgAJACIAMAAiAAkAIgBOAG8AIgAJACIANAAuADcAawAiAAkAIgA0AC4ANwBrACIACQAiACIACQAiAEUAZABnAGUARABlAHMAawAgAFIARQBGACIACQAiACIADQAKACIAUwBXADEAIgAJACIAQgAzAEYALQAxADAAMAAwACIACQAiAEUARABfAEIAMwBGAF8AMQAwADAAMAAiAAkAIgA0ADAALgA2ADQAbQBtACIACQAiADEAMAAuADkAMgAyAG0AbQAiAAkAIgA0ADAALgA2ADQAbQBtACIACQAiADEAMAAuADkAMgAyAG0AbQAiAAkAIgAzADcALgAzADgAOQBtAG0AIgAJACIAMQAzAC4AMQA4ADMAbQBtACIACQAiADQAIgAJACIAVAAiAAkAIgAwACIACQAiAE4AbwAiAAkAIgBCADMARgAtADEAMAAwADAAIgAJACIAQgAzAEYALQAxADAAMAAwACIACQAiACIACQAiAEUAZABnAGUARABlAHMAawAgAFIARQBGACIACQAiACIADQAKACIAUwBXADIAIgAJACIAQgAzAEYALQAxADAAMAAwACIACQAiAEUARABfAEIAMwBGAF8AMQAwADAAMAAiAAkAIgA2ADQALgA1ADEANgBtAG0AIgAJACIAMQAwAC4AOQAyADIAbQBtACIACQAiADYANAAuADUAMQA2AG0AbQAiAAkAIgAxADAALgA5ADIAMgBtAG0AIgAJACIANgAxAC4AMgA2ADUAbQBtACIACQAiADEAMwAuADEAOAAzAG0AbQAiAAkAIgA0ACIACQAiAFQAIgAJACIAMAAiAAkAIgBOAG8AIgAJACIAQgAzAEYALQAxADAAMAAwACIACQAiAEIAMwBGAC0AMQAwADAAMAAiAAkAIgAiAAkAIgBFAGQAZwBlAEQAZQBzAGsAIABSAEUARgAiAAkAIgAiAA0ACgA=",
+  "version": "4.1.148.7025a4ca",
+  "mode": "OFFLINE"
+}

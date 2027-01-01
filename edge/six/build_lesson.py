@@ -1,4 +1,4 @@
-"""Rebuild a six-layer teaching fixture in a new directory from the pinned two-layer layout."""
+"""Rebuild a four- or six-layer teaching fixture in a new directory from the pinned two-layer layout."""
 
 import argparse
 import json
@@ -27,7 +27,21 @@ cuts = [
 ]
 
 
-def build(key, saved, target):
+# Published reference JLC04161H-7628, https://jlcpcb.com/features/4-layer-pcb
+four_cuts = [
+    (1, 0.035, None),
+    (361, 0.2104, "7628"),
+    (15, 0.0152, None),
+    (362, 1.065, "FR4"),
+    (16, 0.0152, None),
+    (363, 0.2104, "7628"),
+    (2, 0.035, None),
+]
+
+
+def build(key, saved, target, count=6):
+    need(count in (4, 6), "Only the four- and six-layer exercises are defined")
+    layers = cuts if count == 6 else four_cuts
     base = repo / "edge/layouts" / key
     need(
         v.fingerprints(base)
@@ -40,10 +54,12 @@ def build(key, saved, target):
     doc = docs[-1]
     live = parse(next(saved.rglob("*.epcb2")))[-1]
     copper = [(h, b) for h, b in live if b and h["type"] in ("LINE", "POUR", "POURED")]
-    need(len(copper) == 25, "Expected 19 lines plus three pours and three fills")
+    need(
+        len(copper) == 19 + (6 if count == 6 else 4), "Unexpected trace or plane count"
+    )
     actual = {b["layerId"]: b for h, b in live if b and h["type"] == "LAYER"}
     for h, b in doc:
-        if h["type"] == "LAYER" and b["layerId"] in (15, 16, 17, 18):
+        if h["type"] == "LAYER" and b["layerId"] in range(15, 15 + count - 2):
             b.update(actual[b["layerId"]])
             need(b["use"], "layer disabled")
     index = max(h["ticket"] for h, b in doc)
@@ -60,14 +76,14 @@ def build(key, saved, target):
             )
         )
 
-    for i in range(362, 366):
+    for i in range(362, 360 + count):
         add(
             "LAYER",
             i,
             dict(actual[361], layerId=i, layerName="Dielectric" + str(i - 360)),
         )
     location = {json.loads(h["id"])[1]: b for h, b in doc if h["type"] == "LAYER_PHYS"}
-    for num, (layer, mm, mat) in enumerate(cuts):
+    for num, (layer, mm, mat) in enumerate(layers):
         # 4.1.140 round-trip getStackup() reports mil on this fixture. Confirm every value after reload.
         body = deepcopy(location[1 if not mat else 361])
         body.update(
@@ -88,7 +104,8 @@ def build(key, saved, target):
     return dest
 
 
-def run(key, out, cmd):
+def run(key, out, cmd, count=6):
+    need(count in (4, 6), "Only 4 and 6 supported")
     base = repo / "edge/layouts" / key
     need(not out.exists(), "请用新目录")
     need(
@@ -111,30 +128,35 @@ def run(key, out, cmd):
         and b.get("netName") in ["SCL", "SDA", "KEY_A", "KEY_B"]
     ]
     need(len(lines) == 19, "信号线数量不符")
-    with tempfile.TemporaryDirectory(prefix="edgedesk-6L-build-") as d:
+    with tempfile.TemporaryDirectory(prefix=f"edgedesk-{count}L-build-") as d:
         tmp = Path(d) / "EDA"
         shutil.copytree(base, tmp)
         script = Path(d) / "build.js"
         script.write_text(
-            "const lines="
+            f"const layerCount={count}; const lines="
             + json.dumps(lines)
             + ";\n"
             + (HERE / "route.js").read_text("utf8"),
             "utf8",
         )
+        v.check_format(tmp, cmd)
         status = v.session(tmp, cmd, script)
         need(
             status["rat"] == 0 and status["errors"] == 0 and status["lines"] == 19,
             "临时布线未通过检查",
         )
-        build(key, tmp, out)
-    print("已生成六层副本。下一步用 inspect_six.py 重新打开并检查物理叠层。")
+        build(key, tmp, out, count)
+    v.check_format(out, cmd)
+    print(
+        f"已生成 {count} 层副本。用 inspect_six.py --layers {count} 重开核对物理叠层。"
+    )
 
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--order", required=True, choices=("GV", "VG"))
     ap.add_argument("--out", type=Path, required=True)
+    ap.add_argument("--layers", type=int, choices=(4, 6), default=6)
     ap.add_argument("--eda")
     opt = ap.parse_args()
-    run(opt.order, opt.out, v.eda_command(opt.eda))
+    run(opt.order, opt.out, v.eda_command(opt.eda), opt.layers)

@@ -1,0 +1,79 @@
+{
+  "schema": "edgedesk.four/1",
+  "version": "4.1.148.7025a4ca",
+  "mode": "OFFLINE",
+  "status": "FOUR_LAYER_LAB_CHECKED",
+  "order": "GV",
+  "pads": 58,
+  "parts": 7,
+  "tags": [
+    "MY-LAB"
+  ],
+  "schNetEqualsPcbNet": true,
+  "traces": 19,
+  "ratlines": 0,
+  "pcbDrcGroups": 0,
+  "schDrc": 0,
+  "copperIds": [
+    1,
+    15,
+    16,
+    2
+  ],
+  "physicalIds": [
+    1,
+    361,
+    15,
+    362,
+    16,
+    363,
+    2
+  ],
+  "unit": "mil",
+  "readThickness": [
+    1.378,
+    8.283,
+    0.598,
+    41.929,
+    0.598,
+    8.283,
+    1.378
+  ],
+  "mm": [
+    0.035001,
+    0.210388,
+    0.015189,
+    1.064997,
+    0.015189,
+    0.210388,
+    0.035001
+  ],
+  "totalWithMaskMm": 1.606169,
+  "fills": [
+    [
+      15,
+      "GND"
+    ],
+    [
+      16,
+      "3V3"
+    ]
+  ],
+  "sourceSHA256": {
+    "EdgeDeskGV.eprj3": "d352d86a835197857cb3c0ded9fef4fbfd89f83ae0da5d701d37ab5529b8c84a",
+    "pcb/EDGE-GV-01.epcb2": "d6c1d53c3e74a880589562a56a42e3b1de0b1bb7913efbbe6b9d5efe7e2f3a23",
+    "sch/Schematic1/EdgeDeskGV.esch2": "9ab012ecc2cc547b43a63e6a97f6754579c1600fdd7645c3b52a9b23be3c0bdb",
+    "sch/Schematic1/Schematic1.ecfg": "2e246dd437d8014678e3a05048ef09a71e26119cd3b575ba5f43583c828025ab",
+    "sch/Schematic1/Schematic1.evar": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "gerberSHA256": {
+    ".GTL": "c3bc0f00147b3e99d794da20852430b5657a4c3f8361c2c7cc6c241dac3d0467",
+    ".G1": "7bb9cc0b9e401fdac0abd5fc90cf293b444e6ebf99044128f64d38e8a1d4ddb6",
+    ".G2": "76a9274e5661aa4be39856b008afffe902845ee77597be490fd52bba9fcb7224",
+    ".GBL": "22e94a98b0bf7e1577a331d1d2ab022c60c243349438b2fdbdf7137cfc16ffed",
+    ".DRL": "64fce784600552fe96831980f0ec09f120481ede05bdb3bb3ac188fc066a10b1"
+  },
+  "hardwareTested": false,
+  "impedanceValidated": false,
+  "releaseAuthorized": false
+}

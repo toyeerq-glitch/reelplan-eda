@@ -1,4 +1,4 @@
-"""Pro 4.1.140 ED-01A six-copper-layer lab. A successful run is NOT a release."""
+"""Pro 4.1.14x ED-01A four- and six-copper-layer labs. A successful run is NOT a release."""
 
 from __future__ import annotations
 
@@ -41,7 +41,19 @@ LAYERS = [".GTL", ".G1", ".G2", ".G3", ".G4", ".GBL"]
 need = v.need
 
 
-def check(data, key, hashes, archive):
+def check(data, key, hashes, archive, count=6):
+    need(count in (4, 6), "不支持的练习层数")
+    four = count == 4
+    expected_ids = [1, 15, 16, 2] if four else COPPER
+    physical = [1, 361, 15, 362, 16, 363, 2] if four else PHYSICAL
+    expected_mm = [0.035, 0.2104, 0.0152, 1.065, 0.0152, 0.2104, 0.035] if four else MM
+    expected_tracks = (
+        {(1, "SCL"): 6, (1, "SDA"): 5, (1, "KEY_A"): 3, (2, "KEY_B"): 5}
+        if four
+        else TRACKS
+    )
+    planes = [(15, "GND"), (16, "3V3")] if four else PLANES
+    films = [".GTL", ".G1", ".G2", ".GBL"] if four else LAYERS
     design = v.contract(key)
     need(data["schNet"] == data["pcbNet"], "原理图与 PCB 网表不一致")
     need(set(data["schNet"]) == set(design), "缺失或多余的器件")
@@ -63,37 +75,43 @@ def check(data, key, hashes, archive):
     need(stack["unit"] in ("mil", "mm"), "无法识别叠层单位")
     unit = 0.0254 if stack["unit"] == "mil" else 1
     rows = [x for x in stack["layers"] if x["kind"] in ("dielectric", "copper")]
-    need(sorted(data["activeLayers"]) == sorted(COPPER), "没有六个可布线信号层")
-    need([x["layerId"] for x in rows] == PHYSICAL, "物理叠层与启用图层不符")
+    need(sorted(data["activeLayers"]) == sorted(expected_ids), "启用铜层数量或编号不符")
+    need([x["layerId"] for x in rows] == physical, "物理叠层与启用图层不符")
     need(
         all(a["zIndex"] < b["zIndex"] for a, b in zip(rows, rows[1:])),
         "物理层次重复或逆序",
     )
-    for i, (row, expected) in enumerate(zip(rows, MM)):
+    for i, (row, expected) in enumerate(zip(rows, expected_mm, strict=True)):
         kind = "dielectric" if i % 2 else "copper"
         need(
             row["kind"] == kind and abs(row["thickness"] * unit - expected) <= 0.0001,
             f"第 {i + 1} 项材料类型或厚度不符",
         )
-    need(Counter(map(tuple, data["lines"])) == TRACKS, "信号线层别、网络或段数不符")
+    need(
+        Counter(map(tuple, data["lines"])) == expected_tracks,
+        "信号线层别、网络或段数不符",
+    )
     pours = data["pours"]
     need(
-        sorted((layer, net) for _, net, layer in pours) == PLANES, "地层或 3V3 铺铜不符"
+        sorted((layer, net) for _, net, layer in pours) == planes, "地层或 3V3 铺铜不符"
     )
     ids = [a[0] for a in pours]
-    need(len(set(ids)) == 3 and Counter(data["copper"]) == Counter(ids), "缺少关联填充")
+    need(
+        len(set(ids)) == len(planes) and Counter(data["copper"]) == Counter(ids),
+        "缺少关联填充",
+    )
     with zipfile.ZipFile(io.BytesIO(archive)) as z:
         need(z.testzip() is None, "制版导出校验失败")
         gerbers = {}
-        for suffix in LAYERS + [".DRL"]:
+        for suffix in films + [".DRL"]:
             (item,) = [v for v in z.infolist() if v.filename.upper().endswith(suffix)]
             need(item.file_size > 200, "制版图层为空 " + suffix)
             gerbers[suffix] = hashlib.sha256(z.read(item)).hexdigest()
     return {
-        "schema": "edgedesk.six/1",
+        "schema": "edgedesk.four/1" if four else "edgedesk.six/1",
         "version": data["version"],
         "mode": data["mode"],
-        "status": "SIX_LAYER_LAB_CHECKED",
+        "status": "FOUR_LAYER_LAB_CHECKED" if four else "SIX_LAYER_LAB_CHECKED",
         "order": key,
         "pads": pads,
         "parts": parts,
@@ -103,13 +121,13 @@ def check(data, key, hashes, archive):
         "ratlines": data["rat"]["total"],
         "pcbDrcGroups": len(data["pcbDrc"]),
         "schDrc": len(data["schDrc"]),
-        "copperIds": COPPER,
-        "physicalIds": PHYSICAL,
+        "copperIds": expected_ids,
+        "physicalIds": physical,
         "unit": stack["unit"],
         "readThickness": [round(x["thickness"], 6) for x in rows],
         "mm": [round(x["thickness"] * unit, 6) for x in rows],
         "totalWithMaskMm": round(stack["totalThickness"] * unit, 6),
-        "fills": PLANES,
+        "fills": planes,
         "sourceSHA256": hashes,
         "gerberSHA256": gerbers,
         "hardwareTested": False,
@@ -132,7 +150,7 @@ def snapshot(root):
     return hashes
 
 
-def run(root, key, out, cmd):
+def run(root, key, out, cmd, count=6):
     hashes = snapshot(root)
     with tempfile.TemporaryDirectory(prefix="edgedesk-read-") as t:
         temp = Path(t)
@@ -156,11 +174,11 @@ def run(root, key, out, cmd):
         data = v.session(target, cmd, entry)
         need(hashes == snapshot(root), "复核期间源工程已变化")
     blob = base64.b64decode(data.pop("gerber"))
-    report = check(data, key, hashes, blob)
+    report = check(data, key, hashes, blob, count)
     out.mkdir(parents=True, exist_ok=False)
     for field in ("pcbImage", "preview", "schPrint"):
         (out / (field + ".png")).write_bytes(base64.b64decode(data.pop(field)))
-    (out / "ED-6L-lab.zip").write_bytes(blob)
+    (out / f"ED-{count}L-lab.zip").write_bytes(blob)
     v.save(out / "projection.json", projected_pads(data["padInfo"]))
     v.save(out / "report.json", report)
     v.save(out / "readback.json", data)
@@ -169,14 +187,19 @@ def run(root, key, out, cmd):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(
-        description="在副本中重新打开六层练习板，核对真实叠层、网络、铺铜与制版导出"
+        description="在副本中重新打开四层或六层练习板，核对真实叠层、网络、铺铜与制版导出"
     )
     ap.add_argument("--project", required=True, type=Path, help="本地 EDA 文件夹")
     ap.add_argument("--order", required=True, choices=("GV", "VG"))
     ap.add_argument("--out", required=True, type=Path, help="新目录")
+    ap.add_argument("--layers", type=int, choices=(4, 6), default=6)
     ap.add_argument("--eda")
     args = ap.parse_args()
     report = run(
-        args.project.resolve(strict=True), args.order, args.out, v.eda_command(args.eda)
+        args.project.resolve(strict=True),
+        args.order,
+        args.out,
+        v.eda_command(args.eda),
+        args.layers,
     )
     print(json.dumps(report, ensure_ascii=False))
