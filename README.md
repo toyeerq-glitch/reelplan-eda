@@ -4,7 +4,11 @@
 
 从补一根线到检查多层板，学生在嘉立创 EDA 里动手，助教根据工程读数给线索、解释原因，改完后再读板复核。
 
-**[下载新手包](https://toyeerq-glitch.github.io/reelplan-eda/downloads/EdgeDesk-Start-1.5.0.zip)**　·　[在线找错](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/Readback.html#try)　·　[项目演示](https://toyeerq-glitch.github.io/reelplan-eda/)　·　[验收表](目标验收表.md)　·　[模型与复现](edge/agent/README.md)　·　[接入 MCP](edge/edgedesk_mcp/README.md)
+**[下载新手包](https://toyeerq-glitch.github.io/reelplan-eda/downloads/EdgeDesk-Start-1.5.0.zip)**　·　[在线找错](https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/Readback.html#try)　·　[读板演示](https://toyeerq-glitch.github.io/reelplan-eda/lab.html#evidence)　·　[验收表](目标验收表.md)　·　[模型与复现](edge/agent/README.md)　·　[接入 MCP](edge/edgedesk_mcp/README.md)
+
+**[试用视频里的海鸥桌面屏](https://toyeerq-glitch.github.io/reelplan-eda/)**　·　[看 ED-02 走线并下载工程](https://toyeerq-glitch.github.io/reelplan-eda/#start)　·　[接线与自检](edge/gull/board/README.md)
+
+海鸥彩屏用 ED-02 八针转接板，与下方四针练习板不能互插。外观为设计渲染，尚未打样或上电。
 
 [![海鸥教学板与按键、主控和显示模组的装配效果，Blender 渲染](docs/media/edgedesk/assembly.webp)](docs/media/edgedesk/assembly.webp)
 
