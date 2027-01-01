@@ -50,14 +50,22 @@ def sample(label, output):
     return next(output.glob("*.eprj3")), report["order"]
 
 
-def trial(label, eext, cmd):
+def trial(label, eext, cmd, isolated=False):
     with tempfile.TemporaryDirectory(prefix="edgedesk-check-") as temporary:
         root = Path(temporary).resolve()
         project, order = sample(label, root / "EDA")
         with zipfile.ZipFile(eext) as z:
             entry = z.read("dist/index.js")
         runner = root / "check.js"
-        runner.write_bytes(entry + b"\nreturn await edaEsbuildExportName.activate();\n")
+        channel = "preview." if isolated else ""
+        if isolated:
+            bootstrap = (HERE / "preview.js").read_bytes()
+            runner.write_bytes(
+                bootstrap + b"\nreturn await (async (eda)=>{\n" + entry
+                + b"\nreturn await edaEsbuildExportName.activate();\n})(inPreview(eda));\n"
+            )
+        else:
+            runner.write_bytes(entry + b"\nreturn await edaEsbuildExportName.activate();\n")
         pcb = next(iter(load(project)["profile"]["pcbs"]))
         session = cmd("open", "--path", project, "--headless", "--mode", "offline")
         need(
@@ -82,7 +90,7 @@ def trial(label, eext, cmd):
 
         def inspect(marks):
             return invoke(
-                "return await eda.sys_MessageBus.rpcCall('edgedesk.screen.v1',__CLI__.args,90000);",
+                f"return await eda.sys_MessageBus.rpcCall('{channel}edgedesk.screen.v1',__CLI__.args,90000);",
                 {"markings": marks},
             )
 
@@ -108,7 +116,7 @@ def trial(label, eext, cmd):
                 "未检出供电颠倒",
             )
             sel = invoke(
-                "return await eda.sys_MessageBus.rpcCall('edgedesk.pick.v1',__CLI__.args,90000);",
+                f"return await eda.sys_MessageBus.rpcCall('{channel}edgedesk.pick.v1',__CLI__.args,90000);",
                 {"ref": "J1", "order": wrong["order"], "snapshot": wrong["snapshot"]},
             )
             need(sel["selected"] and sel["ref"] == "J1", "没有选中 J1")
@@ -145,13 +153,14 @@ def main():
     )
     opts.add_argument("--sample", choices=("GV", "VG", "layout", "all"), default="GV")
     opts.add_argument("--eda")
+    opts.add_argument("--isolated", action="store_true", help="旧版已安装时使用临时测试名称")
     args = opts.parse_args()
     manifest = load(ROOT / "extension/extension.json")
     pkg = ROOT / "extension/out" / f"{manifest['name']}-v{manifest['version']}.eext"
     need(pkg.is_file(), "请在 extension 目录先运行 npm ci 和 npm run build")
     cmd = eda_command(args.eda)
     for label in ["GV", "layout", "VG"] if args.sample == "all" else [args.sample]:
-        trial(label, pkg, cmd)
+        trial(label, pkg, cmd, args.isolated)
 
 
 if __name__ == "__main__":

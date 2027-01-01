@@ -9,9 +9,15 @@ import { fileText } from '../src/lesson-file.js';
 import { decide, actionSchema } from './decision.js';
 import { makeLesson, inspect, propose, compareAgain } from './lesson.js';
 import { report } from './report.js';
+import { makeTask,readTask } from './work.js';
+import { taskFor } from '../src/tasks.js';
 
 const root = __dirname;
 const help = `EdgeDesk ${release} · 使用单独的新目录，默认只在本机工作
+  node bin/agent.cjs --task 2 --out lesson2
+  node bin/agent.cjs --task 4 --out lesson4
+  node bin/agent.cjs --task 6 --out lesson6
+  node bin/agent.cjs --task 6 --pcb 修改后的.epcb2 --out homework
   node bin/agent.cjs --idea "我想定制桌牌" --out clarify
   node bin/agent.cjs --idea "我叫海鸥，板上印 LAB-06" --practice 6 --order GV --out lab6
   node bin/agent.cjs --from lab6 --markings "VCC GND SCL SDA" --out compare
@@ -29,6 +35,7 @@ const help = `EdgeDesk ${release} · 使用单独的新目录，默认只在本�
 const strings = [
   'out',
   'practice',
+  'task',
   'action',
   'idea',
   'pcb',
@@ -53,6 +60,10 @@ function parse() {
   for (const flag of strings)
     if (o[flag] !== undefined) guard(o[flag].trim().length, '参数不能为空。');
   if (o.help || o.schema) return o;
+  if (o.task) {
+    guard(['2','4','6'].includes(o.task)&&o.out&&Object.keys(o).every(k=>['task','pcb','out','markings'].includes(k))&&(!o.markings||o.pcb),'实训仅支持 --task 2、4 或 6 和新 --out，可加 --pcb 与四针 --markings。');
+    return o;
+  }
   guard(
     o.out && (o.idea || o.pcb || o.from || o.practice || o.desk),
     '请指定工作目标与新 --out 目录。',
@@ -132,7 +143,7 @@ async function readPrevious(dir, assets) {
     prev.version === release &&
       prev.schema === 'edgedesk.run/1' &&
       prev.lesson?.educational === true &&
-      prev.lesson.stage &&
+      prev.lesson.stage && !prev.lesson.stage.startsWith('work') &&
       prev.releaseAuthorized === false &&
       prev.status !== 'VERIFY_FAILED',
     '仅支持用同一版本完成的教学副本。',
@@ -227,7 +238,7 @@ async function main() {
     guard(prior !== parent && !parent.startsWith(prior + path.sep), '新目录不能在上一份结果里面。');
   }
   const action = opts.action ? readJSON(opts.action, 8192) : undefined;
-  const decision = decide(opts, action);
+  const decision = opts.task ? {tool:'WORK', model:'NONE',questions:[],reasons:taskFor(+opts.task).steps}:decide(opts, action);
   const events = [];
   const note = (step, value) => events.push({ n: events.length + 1, step, note: value });
   const r = {
@@ -251,7 +262,18 @@ async function main() {
           : '已拦截模型建议'),
   );
   let output, previous;
-  if (decision.tool === 'CHECK') {
+  if(opts.task){
+    if(opts.pcb){
+      const bytes=plain(opts.pcb,3000000);
+      r.inputSHA256=hash(bytes);
+      r.check=await readTask(assets,await fileText(path.basename(opts.pcb),bytes),+opts.task,opts.markings);
+      note('文件自查','只对照本题的结构和连接。请在插件内读取当前 PCB 复查飞线与规则。');
+    }else{
+      output=await makeTask(assets,+opts.task);
+      r.check=output.check;
+      note('生成实训题',opts.task+' 层 · 已在独立教学副本中留出任务，需在编辑器完成。');
+    }
+  } else if (decision.tool === 'CHECK') {
     if (opts.pcb) {
       const bytes = plain(opts.pcb, 3000000);
       const text = await fileText(path.basename(opts.pcb), bytes);

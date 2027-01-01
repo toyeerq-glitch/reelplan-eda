@@ -189,6 +189,15 @@ export async function portableProject(input, assets, stage) {
   return wrap(title, stream, desc, stage, order, id, assembled);
 }
 
+export async function workPackage(data, task) {
+  const title='EdgeDesk-Work'+task.layers+'L-'+task.tag+'-GV-'+data.spec.id.slice(0,6);
+  const source=records(data.entries, data.entry, title);
+  const pcb=only(Object.entries(data.entries).filter(([name])=>name.endsWith('.epcb2')))[1];
+  const packed=checkSavedBoard(source,pcb,'GND VCC SCL SDA');
+  must(packed.matched===58 && packed.code==='FILE_MATCH' && packed.copperLayers===task.layers,'练习封装前后不一致。');
+  return wrap(title,source,'待完成 · '+task.name+' · 禁止直接下单',task.variant,'GV',data.spec.id,packed);
+}
+
 async function wrap(title, stream, desc, stage, order, id, assembled) {
   const project = {
     uuid: hash((stage === 'color' ? 'ED-02:' : 'ED-01A:') + title),

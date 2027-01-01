@@ -7,6 +7,7 @@ const escape = (s) =>
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
 const title = {
+  WORK: 'PCB 分层实训',
   ASK: '先确认需求',
   SPECS: '需要专用资料',
   DESK: '海鸥信息屏',

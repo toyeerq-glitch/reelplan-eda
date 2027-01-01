@@ -2,6 +2,7 @@ import { plan, pins, release } from './intent.js';
 import { capture, locate } from './eda.js';
 import { digest } from './hash.js';
 import { readStack } from './stack.js';
+import { taskFor } from './tasks.js';
 import { readLegends } from './self-check.js';
 import { install as assembly } from './tools.js';
 
@@ -30,6 +31,12 @@ const defs = {
     [order],
     '读取实际活动 PCB，检查 58 个引脚、板框、放置、飞线及 PCB DRC。原理图复核需用生成包的 verify.py。',
     "{order:'GV'}",
+  ],
+  exercise: [
+    '分层实训 · 读取并复核当前作业',
+    [string('layers','实训题的铜层数量，字符串 2、4 或 6')],
+    '只读 ED-01A 的 EDU-02/04/06 专用教学副本。检查目标网络、物理层、覆铜、焊盘、飞线和 PCB DRC。禁止将其用于真实模组的脚序确认。',
+    "{layers:'4'}"
   ],
   checkScreen: [
     '新手自检 · 屏幕标记与当前 PCB',
@@ -253,24 +260,32 @@ async function map(api) {
   }
   return net;
 }
-export async function boardCheck(api, p) {
+export async function boardCheck(api, p, task=null) {
   normalize(p, 'check');
   const before = await capture(api);
   if (before.parts.length > 50) throw Error('该工程与七器件参考板不符，请切换到 ED-01 PCB');
   const net = await map(api);
   const drc = await api.pcb_Drc.check(true, false, true);
   const rat = await api.pcb_Document.getRatlines();
-  const stack = await readStack(api);
+  const stack = await readStack(api,task);
   const ground = stack.ground;
   if (!Array.isArray(drc) || !Number.isInteger(rat?.total) || rat.total < 0)
     throw Error('未取得完整 DRC 或飞线');
   const after = await capture(api);
+  if (task) {
+    // Pro assigns transient IDs and timings to individual DRC markers. Compare
+    // stable group names/counts and ratlines. Any nonempty list still blocks a pass.
+    const summary=groups=>digest(groups.map(g=>[g.name,g.list?.length]).sort());
+    const repeat=await api.pcb_Drc.check(true,false,true);
+    if(!Array.isArray(repeat)||rat.total!==(await api.pcb_Document.getRatlines())?.total || summary(drc)!==summary(repeat))
+      throw Error('检查期间飞线或 DRC 变化，请保存后重新读取。');
+  }
   if (
     before.snapshot !== after.snapshot ||
     digest(geometry(before.parts)) !== digest(geometry(after.parts)) ||
     digest(before.outlines) !== digest(after.outlines) ||
     digest(net) !== digest(await map(api)) ||
-    digest(stack) !== digest(await readStack(api))
+    digest(stack) !== digest(await readStack(api,task))
   )
     throw Error('工程已变化，停止核对');
   return {
@@ -280,6 +295,38 @@ export async function boardCheck(api, p) {
     ),
     record: after,
   };
+}
+export async function assessExercise(api,p) {
+  normalize(p,'exercise');
+  if(!['2','4','6'].includes(p.layers)) throw Error('只接受题号 2、4 或 6。');
+  const task=taskFor(Number(p.layers));
+  // This reference order belongs to the named practice copy. Never infer a physical order.
+  const {summary:r,record}=await boardCheck(api,{order:'GV'},task);
+  const current=guidance(r,['GND','3V3','SCL','SDA']);
+  const evidence={...current,version:release,exercise:task.layers,exercisePassed:false,
+    trainingOnly:true,physicalOrderTested:false,
+    document:digest([record.documentKey,record.pcbKey]),target:task.net,focus:task.focus};
+  const hold=(reason,headline,next)=>({...evidence,reason,headline,next,outcome:'HOLD'});
+  if (!r.stack.rightCopy) return hold('WRONG_COPY','请确认当前练习',r.stack.hint);
+  if (r.padsMatched!==58 || r.issues.some(x=>x.ref)) {
+    if(current.reason==='POWER_HOLD')return {...evidence,focus:'J1'};
+    return hold('BOARD_HOLD','元件或焊盘有变化',r.issues.find(x=>x.ref)?.reason || '请复核元件和网表。');
+  }
+  if(r.stack.hint){
+    const wrongLayer=r.stack.hint.includes('走错层');
+    return hold(wrongLayer?'LAYER_HOLD':'WORK_PENDING',wrongLayer?task.net+' 走错层了':task.name,r.stack.hint);
+  }
+  if(r.outcome!=='PCB_CHECKED'||current.reason!=='PCB_MATCH') return {...evidence, next:
+    r.ratlines>0 ? '还有未完成的连接。'+(task.layers===4?'请确认 L3 的五个电源孔都接入实际铜面，再重建覆铜。':'检查飞线两端和焊盘中心是否吸附。'):current.next};
+  return {...evidence,exercisePassed:true,reason:'TASK_CHECKED',headline:task.layers+' 层练习符合本题要求',
+    next:'本次 PCB 实读通过。请保存并重开同一副本再查。尚未核对真实屏幕方向、电平和上电结果。'};
+}
+export async function pickTask(api,p) {
+  if(!p || typeof p.snapshot!=='string' || !['2','4','6'].includes(p.layers)) throw Error('请先复查当前练习。');
+  const t=taskFor(+p.layers);
+  const {summary,record}=await boardCheck(api,{order:'GV'},t);
+  if(!summary.stack.rightCopy||summary.snapshot!==p.snapshot)throw Error('练习已修改或切换，请重新读取。');
+  return locate(api,{ref:summary.j1Pads.slice(0,2).some(x=>!x.exact)?'J1':t.focus,snapshot:record.snapshot});
 }
 export async function pick(api, p) {
   normalize(p, 'locate');
@@ -349,7 +396,7 @@ export function guidance(r, labels) {
     'PCB_MATCH',
     '本次 PCB 核对通过',
     r.stack?.lab
-      ? '六层教学板已核对。请继续复查原理图。未验证阻抗及实物，不可直接下单。'
+      ? r.stack.copperLayers+' 层教学板已核对。请继续复查原理图。未验证阻抗及实物，不可直接下单。'
       : '再用交付包 verify.py 复核原理图和固件。打样前须核实实物脚序、电压与尺寸。'
   );
 }
@@ -380,6 +427,7 @@ export async function registerEdge(api, open) {
     check: async (p) => (await boardCheck(api, p)).summary,
     locate: (p) => pick(api, p),
     checkScreen: (p) => checkScreen(api, p),
+    exercise: (p) => assessExercise(api,p),
   };
   if (open)
     tools.open = async (p) => ({

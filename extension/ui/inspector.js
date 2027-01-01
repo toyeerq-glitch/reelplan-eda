@@ -54,7 +54,7 @@
    <div class="tagline">${esc(r.board)}　·　屏幕 ${esc(r.order)}　·　${new Date().toLocaleTimeString('zh-CN', { hour12: false })} 读取</div>
    <h1>${esc(r.headline)}</h1>
    <div class="meter"><div><span>焊盘匹配</span><b>${esc(r.padsMatched)} / 58</b></div><div><span>飞线</span><b>${esc(r.ratlines)}</b></div><div><span>PCB DRC 组</span><b>${esc(r.pcbDrcGroups)}</b></div></div>
-   ${r.stack ? `<div class="tagline">铜层 ${esc(r.stack.copperLayers)}　·　物理铜层 ${esc(r.stack.physicalLayers)}　·　${r.stack.lab ? '六层教学，未核验阻抗' : '双层参考'}</div>` : ''}
+   ${r.stack ? `<div class="tagline">铜层 ${esc(r.stack.copperLayers)}　·　物理铜层 ${esc(r.stack.physicalLayers)}　·　${r.stack.lab ? '多层练习，未核验阻抗' : '双层参考'}</div>` : ''}
    ${tb}<p class="advice">${esc(r.next)}</p>
    ${issues.length ? `<details><summary>查看 ${issues.length} 项差异</summary>${issues.map((i) => `<p>${esc(i.ref)}　${esc(i.reason)}</p>`).join('')}${refs.length > 1 ? refs.map((n) => `<button data-focus="${n}">定位 ${n}</button>`).join('') : ''}</details>` : ''}
    <div class="tools">${first ? `<button id="pick" data-focus="${first}">定位 ${first}</button>` : ''}<button id="save">保存记录</button></div></section>`;

@@ -1,10 +1,10 @@
-import { installAll, boardCheck, pick, checkScreen } from './edge-tools.js';
+import { installAll, boardCheck, pick, checkScreen, assessExercise,pickTask } from './edge-tools.js';
 import { capture, locate } from './eda.js';
 let pending, registrations;
 async function showPanel(request = { page: 'start' }) {
   pending = request;
   const ok = await eda.sys_IFrame.openIFrame('/iframe/index.html', 1080, 696, 'edgeDeskStart', {
-    title: 'EdgeDesk · 我的第一块 AI 板',
+    title: 'EdgeDesk · 新手 PCB 设计助教',
     grayscaleMask: false,
     maximizeButton: true,
     minimizeButton: true,
@@ -22,6 +22,8 @@ function startup() {
       rpc.rpcService('edgedesk.start.v1', () => pending || { page: 'start' });
       rpc.rpcService('edgedesk.check.v1', async (p) => (await boardCheck(eda, p)).summary);
       rpc.rpcService('edgedesk.pick.v1', (p) => pick(eda, p));
+      rpc.rpcService('edgedesk.exercise.v1',p=>assessExercise(eda,p));
+      rpc.rpcService('edgedesk.focus.v1',p=>pickTask(eda,p));
       rpc.rpcService('edgedesk.screen.v1', (p) => checkScreen(eda, p));
       rpc.rpcService('reelplan.read.v1', async () => ({
         record: await capture(eda),
@@ -73,6 +75,7 @@ export async function openInspector() {
   }
 }
 export const openDesk = () => launch('desk');
+export const openWorkshop=()=>launch('work');
 export const openStarter = () => launch('learn');
 export const openDesigner = () => launch('start');
 export const openReview = () => launch('assembly');
@@ -80,7 +83,7 @@ export const openCheck = () => launch('check');
 export async function about() {
   const r = await startup();
   return eda.sys_Dialog.showInformationMessage(
-    '小白也可以拥有属于自己的 AI 端侧，从嘉立创 EDA 做起\n\n' +
+    'EdgeDesk · 新手 PCB 设计助教\n\n' +
       'external.edgedesk  ·  ' +
       r.tools.join('   ') +
       '\nexternal.reelplan  ·  ' +

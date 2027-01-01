@@ -80,7 +80,7 @@ write(
   'skill/bin/help.js',
   "return await eda.sys_Help.help('external','reelplan',__CLI__.args.name);\n"
 );
-for (const name of ['plan', 'check', 'locate', 'checkScreen', 'open'])
+for (const name of ['plan', 'check', 'locate', 'checkScreen','exercise', 'open'])
   write(
     'skill/bin/edge-' + name + '.js',
     'return await external.edgedesk.' + name + '(__CLI__.args || {});\n'
@@ -154,7 +154,7 @@ await JSZip.loadAsync(screenZip, { checkCRC32: true });
 write('EdgeDesk-Gull-' + manifest.version + '.zip', screenZip);
 write('skill/bin/Gull.html', desktop);
 const template = read('ui/index.html')
-  .replace('/*STYLE*/', () => read('ui/app.css') + '\n' + read('ui/learn.css') + '\n' + deskStyle)
+  .replace('/*STYLE*/', () => read('ui/app.css') + '\n' + read('ui/learn.css') + '\n' + deskStyle + '\n'+read('ui/workshop.css'))
   .replace(
     '</body>',
     () =>

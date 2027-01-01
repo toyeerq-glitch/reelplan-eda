@@ -1,4 +1,4 @@
 interface:
-  display_name: "EdgeDesk · 海鸥"
-  short_description: "用嘉立创 EDA 做一块桌面信息屏，学看六层板、复核脚序并对照改版"
-  default_prompt: "请用 $edgedesk 帮我从海鸥小屏开始学画 PCB，先做一份六层教学副本，再指导我核对真实屏幕的脚序。"
+  display_name: "EdgeDesk · 新手 PCB 设计助教"
+  short_description: "在嘉立创 EDA 亲手画二层、四层、六层板，实读改动并按步骤复查"
+  default_prompt: "请用 $edgedesk 帮我在嘉立创 EDA 里做二层 PCB 实训，给我独立的练习工程。每次只教我下一步，等我改过后读取同一份作业再检查。"

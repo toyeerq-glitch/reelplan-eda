@@ -1,9 +1,9 @@
 {
   "name": "reelplan-edgedesk",
   "uuid": "f810fbc2bb054467a6230e4c312d25a6",
-  "displayName": "EdgeDesk · 我的第一块 AI 板",
-  "description": "新手从双层布局入门，学看六层板，做海鸥桌面信息屏。Agent 可生成练习工程、按标记复验焊盘，通过专业版 CLI 检查飞线和 DRC。",
-  "version": "1.4.1",
+  "displayName": "EdgeDesk · 新手 PCB 设计助教",
+  "description": "AI 助教配套插件。领取二层、四层、六层 PCB 练习，在专业版亲手布线、铺铜，读回实际走线、飞线、DRC 与屏幕脚序。支持 Agent Skill 和官方 CLI。",
+  "version": "1.5.0",
   "publisher": "toyeerq-glitch",
   "engines": {
     "eda": "^4.1.140"
@@ -11,25 +11,29 @@
   "license": "MIT",
   "repository": {
     "type": "extension-store",
-    "url": ""
+    "url": "https://github.com/toyeerq-glitch/reelplan-eda"
   },
-  "categories": ["PCB", "Project"],
-  "keywords": [
-    "新手自检",
-    "RP2040",
-    "OLED",
-    "端侧学习",
+  "categories": [
     "PCB",
-    "CLI",
+    "Project"
+  ],
+  "keywords": [
+    "PCB 实训",
     "AI Agent",
-    "换线尺"
+    "Skill",
+    "分层布线",
+    "覆铜",
+    "脚序复核",
+    "嘉立创 EDA"
   ],
   "images": {
     "logo": "./images/logo.png"
   },
-  "homepage": "",
-  "bugs": "",
-  "activationEvents": { "onStartupFinished": true },
+  "homepage": "https://toyeerq-glitch.github.io/reelplan-eda/edgedesk/EdgeDesk.html",
+  "bugs": "https://github.com/toyeerq-glitch/reelplan-eda/issues",
+  "activationEvents": {
+    "onStartupFinished": true
+  },
   "entry": "./dist/index",
   "dependentExtensions": {},
   "headerMenus": {
@@ -39,14 +43,19 @@
         "title": "EdgeDesk",
         "menuItems": [
           {
-            "id": "edStarterpcb",
-            "title": "新手起步 · 双层与六层…",
-            "registerFn": "openStarter"
+            "id": "edPracticepcb",
+            "title": "PCB 实训 · 二层 / 四层 / 六层…",
+            "registerFn": "openWorkshop"
           },
           {
-            "id": "edDeskpcb",
-            "title": "海鸥 · 桌面信息屏…",
-            "registerFn": "openDesk"
+            "id": "edInspectorpcb",
+            "title": "新手自检 · 读取当前 PCB…",
+            "registerFn": "openInspector"
+          },
+          {
+            "id": "edStarterpcb",
+            "title": "参考板 · 布局与六层对照…",
+            "registerFn": "openStarter"
           },
           {
             "id": "edDesignpcb",
@@ -54,9 +63,9 @@
             "registerFn": "openDesigner"
           },
           {
-            "id": "edInspectorpcb",
-            "title": "新手自检 · 读取当前 PCB…",
-            "registerFn": "openInspector"
+            "id": "edDeskpcb",
+            "title": "应用案例 · 海鸥信息屏…",
+            "registerFn": "openDesk"
           },
           {
             "id": "edCheckpcb",
@@ -82,19 +91,24 @@
         "title": "EdgeDesk",
         "menuItems": [
           {
-            "id": "edStarterhome",
-            "title": "新手起步 · 双层与六层…",
-            "registerFn": "openStarter"
+            "id": "edPracticehome",
+            "title": "PCB 实训 · 二层 / 四层 / 六层…",
+            "registerFn": "openWorkshop"
           },
           {
-            "id": "edDeskhome",
-            "title": "海鸥 · 桌面信息屏…",
-            "registerFn": "openDesk"
+            "id": "edStarterhome",
+            "title": "参考板 · 布局与六层对照…",
+            "registerFn": "openStarter"
           },
           {
             "id": "edDesignhome",
             "title": "定制我的 AI 板…",
             "registerFn": "openDesigner"
+          },
+          {
+            "id": "edDeskhome",
+            "title": "应用案例 · 海鸥信息屏…",
+            "registerFn": "openDesk"
           },
           {
             "id": "edAbouthome",
@@ -110,19 +124,24 @@
         "title": "EdgeDesk",
         "menuItems": [
           {
-            "id": "edStartersch",
-            "title": "新手起步 · 双层与六层…",
-            "registerFn": "openStarter"
+            "id": "edPracticesch",
+            "title": "PCB 实训 · 二层 / 四层 / 六层…",
+            "registerFn": "openWorkshop"
           },
           {
-            "id": "edDesksch",
-            "title": "海鸥 · 桌面信息屏…",
-            "registerFn": "openDesk"
+            "id": "edStartersch",
+            "title": "参考板 · 布局与六层对照…",
+            "registerFn": "openStarter"
           },
           {
             "id": "edDesignsch",
             "title": "定制我的 AI 板…",
             "registerFn": "openDesigner"
+          },
+          {
+            "id": "edDesksch",
+            "title": "应用案例 · 海鸥信息屏…",
+            "registerFn": "openDesk"
           },
           {
             "id": "edAboutsch",

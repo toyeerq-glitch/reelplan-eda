@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "sample": "GV",
   "transport": "session rpc",
   "tools": [
@@ -7,8 +7,14 @@
     "check",
     "locate",
     "checkScreen",
+    "exercise",
     "open"
   ],
+  "injectedEntry": true,
+  "installedEntry": false,
+  "namespacePrefix": "preview",
+  "entrySHA256": "20f36d18c65457aa30ae4f3eb7e822d93177932406da0cc14d082a2a4b1c890b",
+  "editor": "4.1.148.7025a4ca",
   "incomplete": {
     "outcome": "HOLD",
     "reason": "NEED_MARKINGS",
@@ -22,7 +28,7 @@
   },
   "mismatch": {
     "outcome": "HOLD",
-    "snapshot": "33625c6f8ba14ec00237fde2ba928d5e8241fdd3cc35960c786dd3fec9ddff7d",
+    "snapshot": "6513ba91013c21a30720d9fada0003afee9e35dbbae49517e5afb6497015a545",
     "board": "EDGE-GV-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -154,268 +160,12 @@
     "selected": true,
     "selectedCount": 1,
     "zoomed": true,
-    "snapshot": "8c097848894d820ac20210ff463fff1f9318b0a8f5ef7263fdfdedd31bf44caf",
+    "snapshot": "2d90b957e03d9ff7dca8f1a38aadd2412c6118519f0ad6bb1583192f4b97ef3c",
     "designWritten": false
   },
   "matching": {
     "outcome": "PCB_CHECKED",
-    "snapshot": "29a7a42d35d7ae877b43394e9b323361d77ecb1325a10371eb349f720a2bd510",
-    "board": "EDGE-GV-01",
-    "padsMatched": 58,
-    "expectedPads": 58,
-    "J1": {
-      "1": "GND",
-      "2": "3V3",
-      "3": "SCL",
-      "4": "SDA"
-    },
-    "j1Pads": [
-      {
-        "pin": 1,
-        "expected": "GND",
-        "actual": "GND",
-        "padNet": "GND",
-        "placementOK": true,
-        "exact": true
-      },
-      {
-        "pin": 2,
-        "expected": "3V3",
-        "actual": "3V3",
-        "padNet": "3V3",
-        "placementOK": true,
-        "exact": true
-      },
-      {
-        "pin": 3,
-        "expected": "SCL",
-        "actual": "SCL",
-        "padNet": "SCL",
-        "placementOK": true,
-        "exact": true
-      },
-      {
-        "pin": 4,
-        "expected": "SDA",
-        "actual": "SDA",
-        "padNet": "SDA",
-        "placementOK": true,
-        "exact": true
-      }
-    ],
-    "order": "GV",
-    "ratlines": 0,
-    "pcbDrcGroups": 0,
-    "ground": true,
-    "stack": {
-      "copperLayers": 2,
-      "physicalLayers": 2,
-      "order": [
-        1,
-        2
-      ],
-      "ground": true,
-      "notes": [],
-      "thicknessMm": [
-        0.035027,
-        1.510005,
-        0.035001
-      ],
-      "lab": false,
-      "impedanceValidated": false
-    },
-    "issues": [],
-    "schematicChecked": false,
-    "hardwareTested": false,
-    "releaseAuthorized": false,
-    "designWritten": false,
-    "links": [
-      {
-        "pin": 1,
-        "expected": "GND",
-        "actual": "GND",
-        "padNet": "GND",
-        "placementOK": true,
-        "exact": true,
-        "mark": "GND"
-      },
-      {
-        "pin": 2,
-        "expected": "3V3",
-        "actual": "3V3",
-        "padNet": "3V3",
-        "placementOK": true,
-        "exact": true,
-        "mark": "VCC"
-      },
-      {
-        "pin": 3,
-        "expected": "SCL",
-        "actual": "SCL",
-        "padNet": "SCL",
-        "placementOK": true,
-        "exact": true,
-        "mark": "SCL"
-      },
-      {
-        "pin": 4,
-        "expected": "SDA",
-        "actual": "SDA",
-        "padNet": "SDA",
-        "placementOK": true,
-        "exact": true,
-        "mark": "SDA"
-      }
-    ],
-    "liveCheck": true,
-    "physicalOrderTested": false,
-    "reason": "PCB_MATCH",
-    "headline": "本次 PCB 核对通过",
-    "next": "再用交付包 verify.py 复核原理图和固件。打样前须核实实物脚序、电压与尺寸。"
-  },
-  "cli-unclear": {
-    "outcome": "HOLD",
-    "reason": "NEED_MARKINGS",
-    "headline": "请先核对屏幕上的标记",
-    "next": "标记重复、缺失或含未支持的缩写。请对照原厂引脚表，不能把 SCK、RST 或不明标记自动当作 SCL。",
-    "liveCheck": false,
-    "designWritten": false,
-    "hardwareTested": false,
-    "releaseAuthorized": false,
-    "physicalOrderTested": false
-  },
-  "cli-swapped": {
-    "outcome": "HOLD",
-    "snapshot": "33625c6f8ba14ec00237fde2ba928d5e8241fdd3cc35960c786dd3fec9ddff7d",
-    "board": "EDGE-GV-01",
-    "padsMatched": 56,
-    "expectedPads": 58,
-    "J1": {
-      "1": "GND",
-      "2": "3V3",
-      "3": "SCL",
-      "4": "SDA"
-    },
-    "j1Pads": [
-      {
-        "pin": 1,
-        "expected": "3V3",
-        "actual": "GND",
-        "padNet": "GND",
-        "placementOK": true,
-        "exact": false
-      },
-      {
-        "pin": 2,
-        "expected": "GND",
-        "actual": "3V3",
-        "padNet": "3V3",
-        "placementOK": true,
-        "exact": false
-      },
-      {
-        "pin": 3,
-        "expected": "SCL",
-        "actual": "SCL",
-        "padNet": "SCL",
-        "placementOK": true,
-        "exact": true
-      },
-      {
-        "pin": 4,
-        "expected": "SDA",
-        "actual": "SDA",
-        "padNet": "SDA",
-        "placementOK": true,
-        "exact": true
-      }
-    ],
-    "order": "VG",
-    "ratlines": 0,
-    "pcbDrcGroups": 0,
-    "ground": true,
-    "stack": {
-      "copperLayers": 2,
-      "physicalLayers": 2,
-      "order": [
-        1,
-        2
-      ],
-      "ground": true,
-      "notes": [],
-      "thicknessMm": [
-        0.035027,
-        1.510005,
-        0.035001
-      ],
-      "lab": false,
-      "impedanceValidated": false
-    },
-    "issues": [
-      {
-        "ref": "J1",
-        "reason": "封装或数值不符，请核对 SSD1306 / VG"
-      },
-      {
-        "ref": "J1",
-        "reason": "第 1 脚应为 3V3，读到 GND"
-      },
-      {
-        "ref": "J1",
-        "reason": "第 2 脚应为 GND，读到 3V3"
-      }
-    ],
-    "schematicChecked": false,
-    "hardwareTested": false,
-    "releaseAuthorized": false,
-    "designWritten": false,
-    "links": [
-      {
-        "pin": 1,
-        "expected": "3V3",
-        "actual": "GND",
-        "padNet": "GND",
-        "placementOK": true,
-        "exact": false,
-        "mark": "VCC"
-      },
-      {
-        "pin": 2,
-        "expected": "GND",
-        "actual": "3V3",
-        "padNet": "3V3",
-        "placementOK": true,
-        "exact": false,
-        "mark": "GND"
-      },
-      {
-        "pin": 3,
-        "expected": "SCL",
-        "actual": "SCL",
-        "padNet": "SCL",
-        "placementOK": true,
-        "exact": true,
-        "mark": "SCL"
-      },
-      {
-        "pin": 4,
-        "expected": "SDA",
-        "actual": "SDA",
-        "padNet": "SDA",
-        "placementOK": true,
-        "exact": true,
-        "mark": "SDA"
-      }
-    ],
-    "liveCheck": true,
-    "physicalOrderTested": false,
-    "reason": "POWER_HOLD",
-    "headline": "J1 与录入的供电脚序相反",
-    "next": "先别通电。定位 J1，对照方形的第 1 脚。若标记无误，按实物选 VG 版重新生成并复查。不要反插。"
-  },
-  "cli-correct": {
-    "outcome": "PCB_CHECKED",
-    "snapshot": "29a7a42d35d7ae877b43394e9b323361d77ecb1325a10371eb349f720a2bd510",
+    "snapshot": "349e9fd3d85241ac069615cfc27d7b21e54282a15a53cc78e0a0610d2236d886",
     "board": "EDGE-GV-01",
     "padsMatched": 58,
     "expectedPads": 58,

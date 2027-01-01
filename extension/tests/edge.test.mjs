@@ -454,7 +454,7 @@ test('CLI tool registration is idempotent and does not promote user input', asyn
     sys_Help: { help: async (_, namespace, key) => map.get(key)?.meta },
   };
   const initial = await registerEdge(fake);
-  assert.deepEqual(initial.added, ['plan', 'check', 'locate', 'checkScreen']);
+  assert.deepEqual(initial.added, ['plan', 'check', 'locate', 'checkScreen','exercise']);
   assert.deepEqual((await registerEdge(fake)).added, []);
   assert.equal((await map.get('check').action({ order: 'auto' })).outcome, 'ERROR');
   assert.equal((await map.get('plan').action({ idea: '桌牌', accept: true })).outcome, 'ERROR');

@@ -1,13 +1,28 @@
 ---
 name: edgedesk
-description: 用嘉立创 EDA 专业版帮助新手定制 Pico H 小屏、生成二层布局、四层与六层教学副本、读回 PCB 焊盘、检查四针电源脚序、比较脚序改版、查看海鸥信息屏和 ED-02 彩屏工程。Use for EdgeDesk, the 嘉立创 EDA CLI, first PCB, .epro2 and .epcb2 checks, screen pin mismatch, work reminders and self-set model budgets.
+description: 嘉立创 EDA 专业版新手 PCB 设计助教。二层布线、四层电源面、六层指定层纠错，在同一份练习上改后复查，并核对四针屏幕的实际标记。Use EdgeDesk for guided PCB exercises, EasyEDA Pro CLI, readback and feedback on ED-01A .epro2 or .epcb2, pin-order checks and optional Gull display previews.
 ---
 
 # EdgeDesk
 
 在安装后的本 Skill 目录运行命令。和用户使用同一种语言，交付可点击的本地文件。Node.js 需 20.17 或更新版本。网页、教学导出和文件检查离线可运行。需要真实 EDA 复验时再使用 Python 3.11+、官方 easyeda-cli Skill 与匹配的嘉立创 EDA 专业版。没有对应环境时如实报告哪一步没做。
 
-## 每轮先决定工具
+## 首选流程：陪学生亲手画一块板
+
+1. 先问清学生想学的操作。仅想做小屏且没有多层需求，建议从二层接线开始。听到真实模组、供电或硬件替换要求时，先收集引脚图、额定电平和接口资料。教学板只针对 ED-01A，不能用默认教学脚序代替实物。
+2. 学生明确要二层、四层或六层动手题时，调用 `--task` 创建新目录。已有练习时优先复查，不重复生成。将 `.epro2` 绝对路径交给学生，指导在专业版导入新工程并切到 PCB 标签。实训题和 `--practice` 的完整参考板用途不同。
+3. 按官方 easyeda-cli Skill 核查版本、doctor 和当前目标会话。只在明确对应的会话调用 `exercise`。不要猜 SID、自动切换到用户的其他板或把模型建议当成读数。通过真实插件读到 `liveCheck=true` 后才引用数字。退出码 3 表示需要继续处理，先看 JSON。只有文件时运行 `--task N --pcb`，明确说明文件自查无法判定 DRC 和是否完成。
+4. 先引用学生当前这块板的一条实测依据，再给一个动作，等他改完再读。每次保留 `document`、`snapshot`、飞线、DRC、目标层和填充。`document` 改变就停止对比。读到 `WRONG_COPY` 提示找回对应的 EDU 丝印。模型如果认为已经完成，而已读到的规则尚不满足，应以测量为准。
+5. 对照本轮与上轮，先查目标网络。二层的 SDA 要从 J1.4 到 R2.1，顶层走线允许不同折点。四层须保留 L2 的 GND 并在 L3 建 3V3 覆铜，确认五个焊盘连通和实际填充。六层的 KEY_A 从 U1.22 连到 SW1.1，指定 L3。飞线和 DRC 为零时仍可能有 `LAYER_HOLD`。解释这是练习约束，不能推出硬件一定失效。
+6. `TASK_CHECKED` 只说明本次练习符合要求。请学生保存并重开，再核对同一工程和快照。未观察到重开复查，不能说已经重开。只读板，绝不代画学生这一步，不自动打样、接电或批准生产。
+
+    node bin/agent.cjs --task 2 --out work2
+    node bin/agent.cjs --task 4 --out work4
+    node bin/agent.cjs --task 6 --out work6
+    python -B -X utf8 scripts/edgedesk.py exercise --layers 6 --session SID
+    node bin/agent.cjs --task 6 --pcb "学生保存的练习.epcb2" --out check6
+
+## 对照板、定制和其他工具
 
 - 若用户要看时钟、预算、提醒或屏幕样式，使用 DESK。若用户要生成练习文件，区分 LAYOUT 双层未布线、LAB4 四层地与电源、LAB6 六层教学、COLOR 独立 ED-02 彩屏教学板。电池、改尺寸、其他显示器、触摸与无线等不支持的工程需求用 SPECS 收集专用资料。
 - 先看完整需求。更换控制器、型号不明、非 3.3 V 逻辑、VBUS 直接供屏等情况优先 SPECS，即使同一句里还提到练习或看预算。用户若还想试时钟，可另开一个目录只运行 --desk，明确区分软件预览与硬件适配。
@@ -18,7 +33,7 @@ description: 用嘉立创 EDA 专业版帮助新手定制 Pico H 小屏、生成
 
 ## 可选的本机模型
 
-宿主已经能选择工具时直接使用上面的流程。希望离线试用本地 GGUF 时，使用本机已有的 llama.cpp 和权重。模型仅接收需求原文。工程文件路径和实物标记只交给本地核对程序。不要替用户下载权重。模型只运行一轮，不接受模型发来的新参数或脚本。模型可能选错，核对 result.json 中的 decision 和 status。
+宿主已经能选择工具时直接使用上面的流程。希望离线试用本地 GGUF 时，使用本机已有的 llama.cpp 和权重。模型仅接收需求原文。工程文件路径和实物标记只交给本地核对程序。不要替用户下载权重。这里的 advise.py 只运行一轮，不接受模型发来的新参数或脚本。模型可能选错，核对 result.json 中的 decision 和 status。
 
     python -B -X utf8 scripts/advise.py --server "llama-server.exe 的完整路径" --model "模型文件.gguf" --idea "帮我做一份六层教学板，名字叫海鸥。" --out lesson-ai
 

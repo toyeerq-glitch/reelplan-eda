@@ -1,5 +1,5 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "sample": "VG",
   "transport": "session rpc",
   "tools": [
@@ -7,8 +7,14 @@
     "check",
     "locate",
     "checkScreen",
+    "exercise",
     "open"
   ],
+  "injectedEntry": true,
+  "installedEntry": false,
+  "namespacePrefix": "preview",
+  "entrySHA256": "20f36d18c65457aa30ae4f3eb7e822d93177932406da0cc14d082a2a4b1c890b",
+  "editor": "4.1.148.7025a4ca",
   "incomplete": {
     "outcome": "HOLD",
     "reason": "NEED_MARKINGS",
@@ -22,7 +28,7 @@
   },
   "mismatch": {
     "outcome": "HOLD",
-    "snapshot": "fcd3ab679b45af5d9e2158153cfa2d48e6c61cd84763f58fcd4b62427cb9b147",
+    "snapshot": "73cae1bfb412acd60cb1bb0f0789977ff4a9c191e6cb675fc072122537574c37",
     "board": "EDGE-VG-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -154,12 +160,12 @@
     "selected": true,
     "selectedCount": 1,
     "zoomed": true,
-    "snapshot": "b3353555969cdcec297ee4430b07971077ed5b04c38d24e5d3828cae1452c1fd",
+    "snapshot": "11fcbc94ee9ec1e2a20b265bb34087b006f54673436c964807f25daa3adf4361",
     "designWritten": false
   },
   "matching": {
     "outcome": "PCB_CHECKED",
-    "snapshot": "a7e6c68f1b57c9226382bb6c9c78b9b40ca428305d77f97b45e224d42fe91dfe",
+    "snapshot": "dc6619a7f9273dda7bd025bc4c25348ac1a05cf081971925a411cf41e6f16535",
     "board": "EDGE-VG-01",
     "padsMatched": 58,
     "expectedPads": 58,

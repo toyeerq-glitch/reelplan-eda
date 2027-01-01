@@ -1,4 +1,5 @@
 import { layersSVG, layerBar, lessonNote, projectRoots, importNew } from './learn.js';
+import { mountWorkshop } from './workshop.js';
 import { portableProject } from './portable.js';
 import { mountDesk } from './desk.js';
 import { beginner } from './beginner.js';
@@ -425,7 +426,7 @@ function guidePanel() {
  <h3>各自在哪里运行</h3><p>板上学节奏，四下产生三段间隔，两种节奏各练两遍。电脑端的一句话整理默认用本地规则，可通过官方 CLI 交给 AI Agent 预填，也可与本机模型联动。AI 不会替你确认电源脚。</p>
  <p>工程基于 ED–01A 两个实测回读的参考版本。定制覆盖电源脚序、板上英文丝印、中文显示内容和个性节奏。其他板型先做资料核对。</p>
  <div class="doclinks">${button('otherProject', '其他板型', 'ghost')}${button('learn-now', '模拟训练', 'ghost')}</div>
- <p class="fine">EdgeDesk 1.4.1　·　#嘉立创EDA AI生态热身赛</p>`
+ <p class="fine">EdgeDesk 1.5.0　·　#嘉立创EDA AI生态热身赛</p>`
   );
   on('otherProject', () => {
     $('dialog').close();
@@ -458,7 +459,7 @@ function goTo(page = 'start', step = 1) {
   resetBeat();
   state.step = step;
   state.page = page;
-  if (page === 'learn') {
+  if (page === 'learn'||page === 'work') {
     state.compatible = false;
     state.order = null;
     resetApproval();
@@ -1172,8 +1173,19 @@ function assembly() {
     });
   });
 }
+let disposeWorkshop;
 function render() {
   all('[data-page]').forEach((el) => el.classList.toggle('sel', el.dataset.page === state.page));
+  $('studio').hidden=state.page==='work';
+  $('workshop').hidden=state.page!=='work';
+  disposeWorkshop?.();
+  disposeWorkshop=null;
+  if(state.page==='work'){
+    const initial=Number(location.hash.match(/^#task([246])$/)?.[1]||2);
+    $('scope').textContent='ED-01A　/　教学副本　/　未上电';
+    disposeWorkshop=mountWorkshop($('workshop'),{assets,native,rpc,popup,download,initial});
+    return;
+  }
   $('steps').hidden = state.page !== 'start' || state.advanced;
   all('[data-step]').forEach((btn) => {
     const n = +btn.dataset.step;
@@ -1256,7 +1268,7 @@ async function boot() {
   );
   document.addEventListener('keydown', (e) => {
     if (
-      e.code === 'Space' &&
+      e.code === 'Space' && state.page!=='work' &&
       state.view !== 'stack' &&
       !e.repeat &&
       !$('dialog').open &&
@@ -1281,11 +1293,11 @@ async function boot() {
   if (start?.idea) applyIdea(start.idea, start.advice);
   else
     goTo(
-      ['learn', 'start', 'check', 'assembly', 'flash'].includes(start?.page)
+      ['work','learn', 'start', 'check', 'assembly', 'flash'].includes(start?.page)
         ? start.page
         : location.hash === '#custom'
           ? 'start'
-          : 'learn'
+          : ['#six','#two','#learn'].includes(location.hash)?'learn':'work'
     );
   if (!native && location.hash === '#six' && $('lesson-save'))
     document.querySelector('[data-course="six"]').click();

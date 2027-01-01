@@ -40,6 +40,7 @@ export async function packageSkill(assets, version) {
       'edge-check',
       'edge-locate',
       'edge-checkScreen',
+      'edge-exercise',
       'edge-open',
     ].map((k) => 'bin/' + k + '.js'),
   ];

@@ -67,6 +67,7 @@ def main():
             "open",
             "check",
             "checkScreen",
+            "exercise",
             "locate",
             "init",
             "help",
@@ -80,11 +81,12 @@ def main():
     )
     ap.add_argument("--order", choices=("GV", "VG"))
     ap.add_argument("--markings", help="屏幕正面的四个标记，空格分隔")
+    ap.add_argument("--layers", choices=("2", "4", "6"), help="仅限教学副本 exercise")
     ap.add_argument("--snapshot")
     ap.add_argument("--ref")
     ap.add_argument(
         "--name",
-        choices=("plan", "check", "checkScreen", "locate", "open"),
+        choices=("plan", "check", "checkScreen", "exercise", "locate", "open"),
         default="plan",
     )
     ap.add_argument("--out", type=Path, help="plan 或 panel 可写入新的 HTML 文件")
@@ -93,6 +95,12 @@ def main():
     payload = {}
     if a.out and cmd not in ("panel", "plan"):
         ap.error("--out 仅供 plan 或 panel 生成新页面")
+    if cmd == "exercise":
+        if not a.layers or any([a.idea, a.candidate, a.markings, a.order, a.snapshot, a.ref]):
+            ap.error("exercise 只接收 --layers 2、4、6 及对应专业版会话。")
+        payload = {"layers": a.layers}
+    elif a.layers:
+        ap.error("--layers 只用于 exercise")
     if cmd in ("plan", "panel", "open"):
         if not a.idea or not 1 <= len(a.idea.strip()) <= 700:
             ap.error("请给出需求原文 --idea")

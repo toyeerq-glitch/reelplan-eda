@@ -184,6 +184,14 @@ export function readSavedBoard(text) {
     refs,
     pads,
     fileNets,
+    lines: by(pcb,'LINE').map(({b})=>[b.layerId,b.netName,b.startX,b.startY,b.endX,b.endY,b.width]),
+    pours: by(pcb,'POUR').map(({id,b})=>({id,net:b.netName,layer:b.layerId})),
+    fills: by(pcb,'POURED').filter(({b})=>Array.isArray(b.pourFill)&&b.pourFill.some(f=>f?.fill===true&&f.path?.length)).map(({id})=>{
+      const key=JSON.parse(id);
+      requireValue(Array.isArray(key)&&key.length===2&&key[0]==='POURED'&&typeof key[1]==='string');
+      return key[1];
+    }),
+    training:by(pcb,'STRING').filter(({b})=>b.layerId===3 && b.x===230 && b.y===60).map(({b})=>b.text),
     traces,
     hasFill: by(pcb, 'POURED').length > 0,
     copperLayers: enabled.length,
