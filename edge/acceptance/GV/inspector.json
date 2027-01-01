@@ -4,8 +4,8 @@
   "transport": "external via CLI",
   "installedEntry": true,
   "injectedEntry": false,
-  "entrySHA256": "5cf00139f539dc73b77052fea2463f80d0ab87e541a81d7bb5816c3bc9de0386",
-  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
+  "entrySHA256": "5062e129dfc6343bf7c1d08f67aeb1f873fb828a9c55add86ccea498f5361c77",
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
   "editor": "4.1.148.7025a4ca",
   "incomplete": {
     "outcome": "HOLD",
@@ -20,7 +20,7 @@
   },
   "mismatch": {
     "outcome": "HOLD",
-    "snapshot": "578930e7d770e2c640ff7a3d9d5a17c4470bd858b3a50933557f4495968b4299",
+    "snapshot": "73968b7428c3a0b9d1d1e4711ef0e9f0cef8fab2958c6b931e3b449b0e0b4b5e",
     "board": "EDGE-GV-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -152,12 +152,12 @@
     "selected": true,
     "selectedCount": 1,
     "zoomed": true,
-    "snapshot": "27d2a4fc66e534cab47b07a8431c46650a4f4d415b8409f50699842ed0d320d7",
+    "snapshot": "e0010225b746ac0875eff6d2b1ab1f7dad9f30b3bd7ce1941844222a44d4deb2",
     "designWritten": false
   },
   "matching": {
     "outcome": "PCB_CHECKED",
-    "snapshot": "9a8c5a6a8a74809bf5633b5b644730644555785dbd82503a1acc7c04468b69af",
+    "snapshot": "4ad56f705a1dc904200668bf3726d1f859302c700bb3a8fb477d95756a32f6a2",
     "board": "EDGE-GV-01",
     "padsMatched": 58,
     "expectedPads": 58,
@@ -284,7 +284,7 @@
   },
   "cli-swapped": {
     "outcome": "HOLD",
-    "snapshot": "578930e7d770e2c640ff7a3d9d5a17c4470bd858b3a50933557f4495968b4299",
+    "snapshot": "73968b7428c3a0b9d1d1e4711ef0e9f0cef8fab2958c6b931e3b449b0e0b4b5e",
     "board": "EDGE-GV-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -413,7 +413,7 @@
   },
   "cli-correct": {
     "outcome": "PCB_CHECKED",
-    "snapshot": "9a8c5a6a8a74809bf5633b5b644730644555785dbd82503a1acc7c04468b69af",
+    "snapshot": "4ad56f705a1dc904200668bf3726d1f859302c700bb3a8fb477d95756a32f6a2",
     "board": "EDGE-GV-01",
     "padsMatched": 58,
     "expectedPads": 58,

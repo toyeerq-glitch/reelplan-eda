@@ -1,16 +1,29 @@
-# 海鸥 1.4.1 安装后复验
+# EdgeDesk 1.5.0 安装后实测
 
-Windows 版嘉立创 EDA 专业版 4.1.148.7025a4ca。扩展管理器里启用本地 1.4.1 版本并打开顶部菜单后，在单独的全离线可见窗口打开六层 GV 教学副本。选择「高级」右侧下拉箭头里的「EdgeDesk → 海鸥 · 桌面信息屏」，首次点击即进入灯塔表盘。菜单使用[扩展私有消息](https://prodocs.lceda.cn/cn/api/reference/pro-api.sys_messagebus.push.html)把目标页传给内嵌窗口。
+Windows 版嘉立创 EDA 专业版 4.1.148.7025a4ca。用专业版 CLI 在离线环境安装并启用本地包，随后另开练习副本，调用已注册的公开接口。未使用预览脚本替代已安装的扩展。分发文件摘要见 [SHA256SUMS](../../docs/edgedesk/SHA256SUMS.txt)。
+
+- `external.edgedesk.exercise` 的[三项作业](hands_on)覆盖领题、改线或铺铜、保存和重开。另有[11 个错误案例和 3 个正常对照](limits/README.md)。这些记录来自脚本操作临时副本。
+- 专业版负责提供飞线、规则检查和几何数据。插件只读 PCB。写板动作在测试目录的 `exercise.js` 和 `challenge.js`，不随 Skill 分发。真实窗口内的菜单点击和新手录屏应单独验收。
+- 需要复跑时，使用新的空目录名，在仓库根目录按顺序运行以下命令。第一条需要已安装 Node.js 依赖。需要本机已启用同版插件，官方 CLI 已就绪。
+
+~~~powershell
+npm --prefix extension run build
+python -B -X utf8 edge/acceptance/workshop.py --installed --out local-proof
+python -B -X utf8 edge/acceptance/challenge.py --installed --out local-limits
+python -B -X utf8 edge/agent/replay_tutor.py --boards-only
+~~~
+
+前两套脚本会在本机重做作业，最后一条只复核仓库中的已保存证据。它不会把刚刚生成的新目录混入归档。
 
 [已安装接口结果](installed.json)来自另一全新离线会话。脚本只核对已安装扩展的 UUID、版本、发布者、入口、文件大小和帮助标题。分发包按 SHA-256 核对，安装后的文件不作同等摘要声明。未向会话注入扩展脚本。直接调用 `external.edgedesk.checkScreen` 和 `external.edgedesk.locate`，GV 正确标记匹配 58/58。只交换前两项标记，结果为 56/58，返回 `POWER_HOLD` 并定位到 J1。两次均零飞线、零组 PCB DRC。输入工程摘要不变。没有接实物或上电。
 
-## 重做 1.4.1 验收
+## 重做 1.5.0 的 J1 复验
 
-先在全离线专业版安装并启用 [1.4.1 插件](../../docs/edgedesk/EdgeDesk-1.4.1.eext)。本命令不会代装插件或改全局运行模式。在仓库根目录运行，命令要求已安装 Node.js、Python 和专业版 CLI。
+先在全离线专业版安装并启用 [1.5.0 插件](../../docs/edgedesk/EdgeDesk-1.5.0.eext)。本命令不会代装插件或改全局运行模式。在仓库根目录运行，命令要求已安装 Node.js、Python 和专业版 CLI。
 
 ~~~powershell
 $run = Join-Path $env:TEMP ("gull-" + [guid]::NewGuid())
-Expand-Archive docs/edgedesk/edgedesk-skill-1.4.1.zip $run
+Expand-Archive docs/edgedesk/edgedesk-skill-1.5.0.zip $run
 Push-Location "$run/edgedesk"
 try {
     node bin/agent.cjs --idea "我叫海鸥，板上印 LAB-06" --practice 6 --order GV --verify --out first
@@ -64,7 +77,7 @@ python -B edge/acceptance/package_rpc.py "$run/edgedesk/first"
 4. 销毁会话后，另一空白离线会话仍列出本次安装。核对 UUID、版本、安装时间、文件大小和未开启在线同步后，仅卸载本次测试扩展。卸载后匹配数为 0，再开空白离线会话仅见内置扩展。未改账号、云工程或全局模式。
 5. [CLI 指南](https://prodocs.lceda.cn/cn/api/guide/cli.html)要求针对会话执行扩展操作。本机实测会话销毁不会自动撤销安装。已从复验脚本移除 --install。下一步应使用可销毁的独立客户端环境，安装后从菜单打开新手自检，核对上述三项结果。
 
-## 补充复核
+## 1.4.0 历史补充复核
 
 使用安装了工程依赖的 Python 环境执行以下命令，实读本次导出的 Gerber 和钻孔数据，得到 58 个金属化孔和 34 个物理连通组。
 

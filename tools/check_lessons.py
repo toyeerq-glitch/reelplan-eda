@@ -1,4 +1,4 @@
-"""Repeat local file checks on the four published lessons and cross-check live records."""
+"""Repeat local file checks on the five published lessons and cross-check live records."""
 
 import hashlib
 import json
@@ -140,6 +140,30 @@ def review(skill, temp, name, stage, marks, count, drc):
     )
     if stage == "six":
         six(base, proof)
+    if stage == "four":
+        data = read(base / "gerber.json")
+        layers = {layer["layer"]: layer["nets"] for layer in data["layers"]}
+        require(
+            not data["hardwareTested"]
+            and data["verifiedPTH"] == 58
+            and data["physicalGroups"] == 34
+            and data["connectedPins"] == 30
+            and len(data["layers"]) == 4
+            and set(layers) == {"GTL", "G1", "G2", "GBL"}
+            and set(layers["GTL"]) == {"KEY_A", "SDA", "SCL"}
+            and set(layers["GBL"]) == {"KEY_B"}
+            and len(layers["G1"]["GND"]) == 13
+            and set(layers["G2"]["3V3"]) == {"C1.1", "R1.1", "R2.2", "U1.36", "J1.2"},
+            "四层制板文件复算与参考板不符",
+        )
+        require(
+            proof["status"] == "FOUR_LAYER_LAB_CHECKED"
+            and proof["schNetEqualsPcbNet"]
+            and proof["traces"] == 19
+            and proof["copperIds"] == [1, 15, 16, 2]
+            and proof["physicalIds"] == [1, 361, 15, 362, 16, 363, 2],
+            "四层参考板的原理图或层序不同",
+        )
     if stage == "color":
         require(
             [pin["net"] for pin in check["check"]["j2"]]
@@ -176,6 +200,7 @@ def main():
         second = review(skill, temp, "second", "six", vg, 0, 0)
         review(skill, temp, "layout", "practice", gv, 24, 1)
         review(skill, temp, "color", "color", "", 0, 0)
+        review(skill, temp, "four", "four", gv, 0, 0)
         ref = LESSONS / "first" / first["filename"]
         inverse = exercise(skill, temp / "swapped", "--pcb", ref, "--markings", vg)
         hold = read(LESSONS / "contrast/result.json")
@@ -275,7 +300,7 @@ def main():
             and len({digests[f"harbor-{k}"] for k in ("low", "empty", "over")}) == 3,
             "灯塔自动时段或预算状态不能区分",
         )
-        print("四份单文件与反例已重读。真实 EDA、制板连接及像素传输使用已有存档。")
+        print("五份单文件与反例已重读。真实 EDA、制板连接及像素传输使用已有存档。")
 
 
 if __name__ == "__main__":
