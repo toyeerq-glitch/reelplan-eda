@@ -7,9 +7,12 @@ import { release } from '../src/intent.js';
 
 export async function packageSkill(assets, version) {
   if (version !== release) throw Error('Skill and manifest versions differ');
-  const { packed, six, layouts, evidence, carrier } = assets;
+  const { packed, four, six, layouts, evidence, carrier } = assets;
   const root = 'out/skill';
-  const content = JSON.stringify({ version, assets: { packed, six, layouts, evidence, carrier } });
+  const content = JSON.stringify({
+    version,
+    assets: { packed, four, six, layouts, evidence, carrier },
+  });
   fs.writeFileSync(root + '/bin/kit.json', content);
   await build({
     entryPoints: ['agent/cli.js'],

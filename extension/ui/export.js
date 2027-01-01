@@ -17,13 +17,13 @@ async function getAssets(assets) {
   return cache;
 }
 function trusted(assets, order, stage) {
-  if (stage === 'six') return assets.six[order].sourceSHA256;
+  if (stage === 'six' || stage === 'four') return assets[stage][order].sourceSHA256;
   if (stage === 'layout') return assets.layouts[order];
   if (stage === 'routed') return assets.evidence[order].sourceSHA256;
   throw Error('未知底板');
 }
 export async function boardSource(assets, order, stage = 'routed') {
-  if (!['GV', 'VG'].includes(order) || !['layout', 'routed', 'six'].includes(stage))
+  if (!['GV', 'VG'].includes(order) || !['layout', 'routed', 'four', 'six'].includes(stage))
     throw Error('未支持的工程样例');
   const archive = await getAssets(assets);
   const file = 'pcb/EDGE-' + order + '-01.epcb2';
@@ -62,7 +62,7 @@ async function designFiles(spec, assets, stage) {
   const entry = 'EdgeDesk' + order + '.eprj3';
   const index = JSON.parse(await file(entry).async('string'));
   const ids = ['boards', 'schematics', 'sheets', 'pcbs'].map(
-    (k) => Object.keys(index.profile[k])[0]
+    (k) => Object.keys(index.profile[k])[0],
   );
   if (new Set(ids).size !== 4 || ids.some((v) => !/^[a-f0-9]{16}$/.test(v)))
     throw Error('工程目录索引异常');
@@ -81,7 +81,7 @@ async function designFiles(spec, assets, stage) {
         '-' +
         profile.tag +
         '-' +
-        { layout: 'L', routed: 'R', six: '6L' }[stage] +
+        { layout: 'L', routed: 'R', four: '4L', six: '6L' }[stage] +
         '-' +
         id.slice(0, 5);
       txt = JSON.stringify(index, null, 2) + '\n';
@@ -103,13 +103,13 @@ async function designFiles(spec, assets, stage) {
 
 // Lessons are independent of the real-screen flow. Never issue confirmation or firmware.
 export async function projectSources(input, assets, stage) {
-  const spec = ['practice', 'six'].includes(stage)
+  const spec = ['practice', 'four', 'six', 'two'].includes(stage)
     ? exercise(input, stage)
     : permit(input, assets, stage);
   const { entries, entry } = await designFiles(
     spec,
     assets,
-    stage === 'practice' ? 'layout' : stage
+    stage === 'practice' ? 'layout' : stage === 'two' ? 'routed' : stage,
   );
   return { entries, entry, spec };
 }
@@ -118,12 +118,16 @@ function exercise(input, stage) {
   const profile = validateProfile(input.profile);
   if (input.advanced || input.order != null || input.accept || input.compatible)
     throw Error('练习工程不继承选屏或实物确认，请返回练习。');
-  if (stage === 'six') {
-    if (!['GV', 'VG'].includes(input.lessonOrder)) throw Error('请选择六层教学屏幕 GV 或 VG。');
+  if (['six', 'four', 'two'].includes(stage)) {
+    if (!['GV', 'VG'].includes(input.lessonOrder)) throw Error('请选择教学屏幕 GV 或 VG。');
     return {
       profile,
       order: input.lessonOrder,
-      id: digest(['ED-6L-v1', profile, input.lessonOrder]).slice(0, 12),
+      id: digest([
+        { six: 'ED-6L-v1', four: 'ED-4L-v1', two: 'ED-2L-v1' }[stage],
+        profile,
+        input.lessonOrder,
+      ]).slice(0, 12),
     };
   }
   return { profile, order: 'GV', id: digest(['lesson-v1', profile]).slice(0, 12) };
@@ -185,15 +189,15 @@ export async function createArchive(input, assets, stage) {
         releaseAuthorized: false,
       },
       null,
-      2
-    ) + '\n'
+      2,
+    ) + '\n',
   );
   add(
     'SHA256SUMS.txt',
     Object.keys(manifest)
       .sort()
       .map((name) => manifest[name] + '  ' + name)
-      .join('\n') + '\n'
+      .join('\n') + '\n',
   );
   const bytes = await out.generateAsync({
     type: 'uint8array',

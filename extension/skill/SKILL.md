@@ -1,6 +1,6 @@
 ---
 name: edgedesk
-description: 用嘉立创 EDA 专业版帮助新手定制 Pico H 小屏、生成双层布局或六层教学副本、读回 PCB 焊盘、检查四针电源脚序、比较脚序改版、查看海鸥信息屏和 ED-02 彩屏工程。Use for EdgeDesk, the 嘉立创 EDA CLI, first PCB, .epro2 and .epcb2 checks, screen pin mismatch, work reminders and self-set model budgets.
+description: 用嘉立创 EDA 专业版帮助新手定制 Pico H 小屏、生成二层布局、四层与六层教学副本、读回 PCB 焊盘、检查四针电源脚序、比较脚序改版、查看海鸥信息屏和 ED-02 彩屏工程。Use for EdgeDesk, the 嘉立创 EDA CLI, first PCB, .epro2 and .epcb2 checks, screen pin mismatch, work reminders and self-set model budgets.
 ---
 
 # EdgeDesk
@@ -9,7 +9,7 @@ description: 用嘉立创 EDA 专业版帮助新手定制 Pico H 小屏、生成
 
 ## 每轮先决定工具
 
-- 若用户要看时钟、预算、提醒或屏幕样式，使用 DESK。若用户要生成练习文件，区分 LAYOUT 双层未布线、LAB6 六层教学、COLOR 独立 ED-02 彩屏教学板。电池、改尺寸、其他显示器、触摸与无线等不支持的工程需求用 SPECS 收集专用资料。
+- 若用户要看时钟、预算、提醒或屏幕样式，使用 DESK。若用户要生成练习文件，区分 LAYOUT 双层未布线、LAB4 四层地与电源、LAB6 六层教学、COLOR 独立 ED-02 彩屏教学板。电池、改尺寸、其他显示器、触摸与无线等不支持的工程需求用 SPECS 收集专用资料。
 - 先看完整需求。更换控制器、型号不明、非 3.3 V 逻辑、VBUS 直接供屏等情况优先 SPECS，即使同一句里还提到练习或看预算。用户若还想试时钟，可另开一个目录只运行 --desk，明确区分软件预览与硬件适配。
 - 普通想法缺实物信息就先 ASK。检查已有 .epro2 或 .epcb2 用 CHECK。不要根据型号臆测脚序。讲清楚电脑上的自设预算与手动累计用量，不能说读到了服务商余额。屏上提醒只按计时器工作。
 - 每次选择一个新输出目录。用 --idea 传用户原话。给出结构化建议时按 `node bin/agent.cjs --schema` 新建本地 UTF-8 JSON，传入 --action。tool 只填上述枚举，quote 复制一段包含相应需求的连续原文。name、tag、a、b 逐字摘自对应字段，最多八字，缺项写空字符串。严禁加入路径、命令、引脚或授权。
@@ -29,6 +29,7 @@ description: 用嘉立创 EDA 专业版帮助新手定制 Pico H 小屏、生成
     node bin/agent.cjs --idea "我想做一个四针小屏桌牌" --out questions
     node bin/agent.cjs --practice 2 --out layout
     node bin/agent.cjs --idea "我叫海鸥，板上印 LAB-06" --practice 6 --order GV --out lesson
+    node bin/agent.cjs --practice 4 --order GV --out four
     node bin/agent.cjs --practice color --out spi
     node bin/agent.cjs --desk --out desk
 

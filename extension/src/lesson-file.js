@@ -52,8 +52,8 @@ export async function fileText(name, bytes) {
     const info = JSON.parse(decoder.decode(await limited(header, 8192)));
     if (
       typeof info.title !== 'string' ||
-      !/^EdgeDesk-(?:(?:Learn|Lab6L|Layout|Board)-[A-Z0-9-]{1,8}-(?:GV|VG)|Gull-ED-02-SPI)-[a-f0-9]{6}$/.test(
-        info.title
+      !/^EdgeDesk-(?:(?:Learn|Lab[46]L|Work[246]L|Layout|Board)-[A-Z0-9-]{1,8}-(?:GV|VG)|Gull-ED-02-SPI)-[a-f0-9]{6}$/.test(
+        info.title,
       )
     )
       throw Error();

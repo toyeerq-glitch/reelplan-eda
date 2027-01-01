@@ -12,6 +12,7 @@ const title = {
   DESK: '海鸥信息屏',
   CHECK: '核对工程',
   LAYOUT: '双层布局练习',
+  LAB4: '四层地与电源练习',
   LAB6: '六层读板练习',
   COLOR: '八针彩屏转接板',
   COMPARE: '改版前后对照',

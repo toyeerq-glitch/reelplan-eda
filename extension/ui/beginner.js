@@ -49,7 +49,7 @@ export function beginner(assets, popup, download, goCheck, initial = 'own') {
   </div>
   <div id="coach-answer" role="status" aria-live="polite"></div>
  </div>`,
-    true
+    true,
   );
   const form = $('legend-input'),
     file = $('coach-file'),
@@ -130,7 +130,7 @@ export function beginner(assets, popup, download, goCheck, initial = 'own') {
       const ref = await boardSource(
         assets,
         marks.order,
-        readSavedBoard(pcb).copperLayers === 6 ? 'six' : 'routed'
+        { 2: 'routed', 4: 'four', 6: 'six' }[readSavedBoard(pcb).copperLayers] || 'unknown',
       );
       if (!live()) return;
       const result = checkSavedBoard(pcb, ref, text);
@@ -148,7 +148,7 @@ export function beginner(assets, popup, download, goCheck, initial = 'own') {
           await download(
             JSON.stringify(record, null, 2) + '\n',
             'EdgeDesk-' + (demo ? '练习' : '文件自检') + '-' + result.source + '.json',
-            'application/json'
+            'application/json',
           );
         } catch (e) {
           if (live()) $('save-coach').textContent = '保存未完成，请重试';

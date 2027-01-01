@@ -9,6 +9,8 @@ export async function collect() {
     tracks = {},
     layouts = {},
     six = {},
+    four = {},
+    atlas = {},
     projection = {},
     evidence = {},
     records = {};
@@ -27,17 +29,37 @@ export async function collect() {
       report.ratlines
     )
       throw Error('Missing validated reference ' + order);
-    for (const stage of ['routed', 'layout', 'six']) {
+    for (const stage of ['routed', 'layout', 'four', 'six']) {
       const base =
-        { routed: 'templates', layout: 'layouts', six: 'six' }[stage] + '/' + order + '/';
+        { routed: 'templates', layout: 'layouts', six: 'six', four: 'four' }[stage] +
+        '/' +
+        order +
+        '/';
       const kit = json(
-        { routed: 'evidence', layout: 'draft-evidence', six: 'six' }[stage] +
+        { routed: 'evidence', layout: 'draft-evidence', six: 'six', four: 'four' }[stage] +
           '/' +
           order +
-          '/report.json'
+          '/report.json',
       );
       const filesIn = kit.sourceSHA256;
       if (stage === 'layout') layouts[order] = filesIn;
+      if (stage === 'four') {
+        if (
+          kit.status !== 'FOUR_LAYER_LAB_CHECKED' ||
+          kit.pads !== 58 ||
+          kit.traces !== 19 ||
+          kit.copperIds.join() !== '1,15,16,2' ||
+          kit.fills.join() !== '15,GND,16,3V3' ||
+          kit.ratlines !== 0 ||
+          kit.pcbDrcGroups !== 0 ||
+          kit.schDrc !== 0 ||
+          kit.schNetEqualsPcbNet !== true ||
+          kit.hardwareTested !== false ||
+          kit.releaseAuthorized !== false
+        )
+          throw Error('Missing verified four-layer reference');
+        four[order] = kit;
+      }
       if (stage === 'six') {
         if (
           kit.status !== 'SIX_LAYER_LAB_CHECKED' ||
@@ -68,11 +90,12 @@ export async function collect() {
           .map((s) => {
             const v = JSON.parse(s.split('||')[1].slice(0, -1));
             const a = [v.layerId, v.startX, v.startY, v.endX, v.endY, v.width];
-            return stage === 'six' ? [...a, v.netName] : a;
+            return [...a, v.netName];
           });
         if (paths.length !== kit.traces) throw Error('Layout differs from report');
         if (stage === 'six') projection[order].paths = paths;
-        else tracks[order] = paths;
+        else if (stage === 'routed') tracks[order] = paths.map((row) => row.slice(0, 6));
+        if (order === 'GV') atlas[stage] = paths;
       }
     }
     for (const name of [
@@ -132,6 +155,8 @@ export async function collect() {
       compressionOptions: { level: 8 },
     }),
     tracks,
+    four,
+    atlas,
     layouts,
     six,
     projection,

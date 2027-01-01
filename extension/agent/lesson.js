@@ -15,9 +15,9 @@ export async function makeLesson(assets, stage, order, profile) {
   const input = stage === 'color' ? {} : { profile: validateProfile(profile), lessonOrder: order };
   requireValue(
     (stage === 'color' && order === 'SPI') ||
-      (stage === 'six' && ['GV', 'VG'].includes(order)) ||
+      (['four', 'six'].includes(stage) && ['GV', 'VG'].includes(order)) ||
       (stage === 'practice' && order === 'GV'),
-    '不支持的练习版本。'
+    '不支持的练习版本。',
   );
   const data =
     stage === 'color'
@@ -28,7 +28,7 @@ export async function makeLesson(assets, stage, order, profile) {
   const check = await inspect(assets, text, stage === 'color' ? undefined : marks(order));
   requireValue(
     check.code === (stage === 'practice' ? 'LAYOUT_ONLY' : 'FILE_MATCH') && check.matched === 58,
-    '导出后重读不一致。'
+    '导出后重读不一致。',
   );
   const sources = Object.fromEntries(Object.entries(data.entries).map(([k, v]) => [k, hash(v)]));
   const meta = {
@@ -51,7 +51,7 @@ export async function inspect(assets, text, markings) {
     requireValue(!markings, '八针 J2 不能套用四针屏标记。请移除四针参数，只比对 ED-02 文件。');
     return compareCarrier(text, (await carrierSources(assets.carrier)).pcb);
   }
-  requireValue([2, 6].includes(board.copperLayers), '仅识别本项目双层或六层的单板。');
+  requireValue([2, 4, 6].includes(board.copperLayers), '仅识别本项目二层、四层或六层的单板。');
   if (!markings)
     return {
       code: 'ASK_MARKINGS',
@@ -62,7 +62,11 @@ export async function inspect(assets, text, markings) {
       releaseAuthorized: false,
     };
   const { order } = readLegends(markings);
-  const ref = await boardSource(assets, order, board.copperLayers === 6 ? 'six' : 'routed');
+  const ref = await boardSource(
+    assets,
+    order,
+    { 2: 'routed', 4: 'four', 6: 'six' }[board.copperLayers],
+  );
   return checkSavedBoard(text, ref, markings);
 }
 export async function propose(assets, source, markings) {
@@ -87,7 +91,7 @@ export async function propose(assets, source, markings) {
   // Only an unchanged six-layer reference twin is eligible. Never patch arbitrary files.
   requireValue(
     source.check.code === 'FILE_MATCH' && source.check.wiring,
-    '来源不是未改动的教学设计。'
+    '来源不是未改动的教学设计。',
   );
   const code = digest([
     'review-only',
@@ -102,7 +106,7 @@ export async function compareAgain(assets, source, markings, approval) {
   const p = await propose(assets, source, markings);
   requireValue(
     p.code && approval === p.code,
-    '确认码无效或复核目标发生变化。请重新核对来源、脚序和方案。'
+    '确认码无效或复核目标发生变化。请重新核对来源、脚序和方案。',
   );
   const after = await makeLesson(assets, 'six', p.target, source.meta.profile);
   const follow = await inspect(assets, after.text, markings);
@@ -123,7 +127,7 @@ export async function compareAgain(assets, source, markings, approval) {
       b.copperLayers === 6 &&
       [...a.pads].every(([k, v]) => v.geometry === b.pads.get(k)?.geometry) &&
       [...a.refs].every(([k, v]) => v.place === b.refs.get(k)?.place),
-    '改版后对照不符，已停止。'
+    '改版后对照不符，已停止。',
   );
   const boardHash = (meta) => meta.sources[sourceOf(meta.sources, '.epcb2')];
   return {

@@ -17,10 +17,11 @@ const help = `EdgeDesk ${release} · 使用单独的新目录，默认只在本�
   node bin/agent.cjs --from lab6 --markings "VCC GND SCL SDA" --out compare
   node bin/agent.cjs --from lab6 --markings "VCC GND SCL SDA" --propose 本人确认的对照码 --out twin
   node bin/agent.cjs --pcb 已保存.epcb2 --markings "GND VCC SCL SDA" --out check
+  node bin/agent.cjs --practice 4 --order GV --out lab4
   node bin/agent.cjs --practice color --out ed02
   node bin/agent.cjs --desk --out desk
 可选参数
-  --practice 2|6|color        显式生成未布线双层、六层或 ED-02 教学副本
+  --practice 2|4|6|color      显式生成未布线双层、四层、六层或 ED-02 教学副本
   --action 建议.json          模型只给工具、引用和文字，与原始 --idea 一同使用
   --schema                    输出模型接口约定
   --verify                    生成后用 Python 和已安装的嘉立创 EDA 专业版复核副本
@@ -54,24 +55,27 @@ function parse() {
   if (o.help || o.schema) return o;
   guard(
     o.out && (o.idea || o.pcb || o.from || o.practice || o.desk),
-    '请指定工作目标与新 --out 目录。'
+    '请指定工作目标与新 --out 目录。',
   );
   guard([o.pcb, o.from, o.practice, o.desk].filter(Boolean).length <= 1, '一次只做一种操作。');
-  guard(!o.practice || ['2', '6', 'color'].includes(o.practice), '练习选项为 2、6 或 color。');
   guard(
-    !o.order || (['GV', 'VG'].includes(o.order) && o.practice === '6'),
-    '--order 仅适用于六层教学版本。'
+    !o.practice || ['2', '4', '6', 'color'].includes(o.practice),
+    '练习选项为 2、4、6 或 color。',
+  );
+  guard(
+    !o.order || (['GV', 'VG'].includes(o.order) && ['4', '6'].includes(o.practice)),
+    '--order 仅适用于四层或六层教学版本。',
   );
   guard(
     !o.propose ||
       (o.from && o.markings && /^[a-f0-9]{12}$/.test(o.propose) && !o.action && !o.idea),
-    '对照码只和 --from、--markings 一起使用。'
+    '对照码只和 --from、--markings 一起使用。',
   );
   guard(!o.action || o.idea, '模型建议必须附原始 --idea。');
   guard(!o.markings || o.pcb || o.from, '实物抄录仅用于 --from 或 --pcb 的核查。');
   guard(
     !o.verify || !(o.pcb || o.desk || (o.from && !o.propose)),
-    '--verify 只复验本次生成的新教学副本。'
+    '--verify 只复验本次生成的新教学副本。',
   );
   return o;
 }
@@ -79,7 +83,7 @@ function plain(file, max) {
   const info = fs.lstatSync(file);
   guard(
     info.isFile() && !info.isSymbolicLink() && info.size <= max,
-    '只接受给定尺寸内的普通文件。'
+    '只接受给定尺寸内的普通文件。',
   );
   return fs.readFileSync(file);
 }
@@ -87,7 +91,7 @@ function readJSON(p, max = 65536) {
   return JSON.parse(
     plain(p, max)
       .toString('utf8')
-      .replace(/^\uFEFF/, '')
+      .replace(/^\uFEFF/, ''),
   );
 }
 function folder(dir) {
@@ -105,7 +109,7 @@ function assertSource(dir, source) {
   const expected = source.meta;
   guard(
     hash(plain(path.join(dir, expected.filename), 480000)) === expected.archive,
-    '原单文件已经变化，不能用于切换版本。'
+    '原单文件已经变化，不能用于切换版本。',
   );
   const base = path.join(dir, 'EDA');
   folder(base);
@@ -117,7 +121,7 @@ function assertSource(dir, source) {
     }
     guard(
       hash(plain(path.join(base, key), 3000000)) === want,
-      '原始工程已变化。保留改动，请用 --pcb 检查另存的 PCB。'
+      '原始工程已变化。保留改动，请用 --pcb 检查另存的 PCB。',
     );
   }
 }
@@ -131,7 +135,7 @@ async function readPrevious(dir, assets) {
       prev.lesson.stage &&
       prev.releaseAuthorized === false &&
       prev.status !== 'VERIFY_FAILED',
-    '仅支持用同一版本完成的教学副本。'
+    '仅支持用同一版本完成的教学副本。',
   );
   const m = prev.lesson;
   const original = await makeLesson(assets, m.stage, m.order, m.profile);
@@ -147,16 +151,18 @@ function live(rootOut, lesson) {
   const [file, ...args] =
     variant === 'color'
       ? ['gull/board/verify_ed02.py', '--project', eda]
-      : variant === 'six'
-        ? ['six/inspect_six.py', '--project', eda, '--order', lesson.order]
-        : [
-            'hardware/verify.py',
-            '--project',
-            path.join(eda, lesson.entry),
-            '--order',
-            lesson.order,
-            '--layout',
-          ];
+      : variant === 'four'
+        ? ['six/inspect_six.py', '--project', eda, '--order', lesson.order, '--layers', '4']
+        : variant === 'six'
+          ? ['six/inspect_six.py', '--project', eda, '--order', lesson.order]
+          : [
+              'hardware/verify.py',
+              '--project',
+              path.join(eda, lesson.entry),
+              '--order',
+              lesson.order,
+              '--layout',
+            ];
   const cmd = spawnSync(
     py,
     ['-B', '-X', 'utf8', path.join(root, 'checks', file), ...args, '--out', out],
@@ -165,7 +171,7 @@ function live(rootOut, lesson) {
       shell: false,
       windowsHide: true,
       maxBuffer: 2000000,
-    }
+    },
   );
   if (cmd.error || cmd.status !== 0) {
     if (cmd.stderr) process.stderr.write(cmd.stderr.slice(-1200));
@@ -177,6 +183,7 @@ function live(rootOut, lesson) {
   const r = readJSON(path.join(out, 'report.json'));
   const expected = {
     practice: 'LAYOUT_ONLY',
+    four: 'FOUR_LAYER_LAB_CHECKED',
     six: 'SIX_LAYER_LAB_CHECKED',
     color: 'CHECKED_IN_EDA',
   }[variant];
@@ -189,7 +196,7 @@ function live(rootOut, lesson) {
       r.schDrc === 0 &&
       (variant === 'practice' ? r.ratlines > 0 : r.ratlines === 0 && r.pcbDrcGroups === 0) &&
       digest(r.sourceSHA256) === digest(lesson.sources),
-    '专业版复验证据与本次交付不匹配。'
+    '专业版复验证据与本次交付不匹配。',
   );
   return {
     ok: true,
@@ -241,7 +248,7 @@ async function main() {
         ? '本地规则'
         : decision.model === 'QUOTED'
           ? '模型建议有原文依据'
-          : '已拦截模型建议')
+          : '已拦截模型建议'),
   );
   let output, previous;
   if (decision.tool === 'CHECK') {
@@ -260,7 +267,7 @@ async function main() {
           assets,
           previous,
           opts.markings,
-          opts.propose
+          opts.propose,
         );
         r.before = before;
         r.diff = diff;
@@ -270,7 +277,7 @@ async function main() {
         note('对照授权', '对照码与本次来源及抄录一致。只在新目录切换已复验的参考版本。');
         note(
           '复核差异',
-          before.matched + ' → ' + follow.matched + ' 个匹配焊盘。网络变化只涉及 J1.1 和 J1.2。'
+          before.matched + ' → ' + follow.matched + ' 个匹配焊盘。网络变化只涉及 J1.1 和 J1.2。',
         );
       } else {
         const p = await propose(assets, previous, opts.markings);
@@ -286,12 +293,12 @@ async function main() {
       r.headline = '缺少工程文件';
       r.next = '请提供 .epro2 或保存后的 .epcb2。';
     }
-  } else if (['LAB6', 'LAYOUT', 'COLOR'].includes(decision.tool)) {
+  } else if (['LAB4', 'LAB6', 'LAYOUT', 'COLOR'].includes(decision.tool)) {
     output = await makeLesson(
       assets,
       decision.stage,
       decision.stage === 'color' ? 'SPI' : decision.order,
-      decision.profile
+      decision.profile,
     );
     r.check = output.check;
     note('生成教学工程', output.meta.filename);
@@ -301,7 +308,8 @@ async function main() {
     r.next = '点下方链接。可先试用时钟、预算和三个提醒，彩屏工程在页面下方。';
   } else {
     r.headline = decision.tool === 'SPECS' ? '还需要硬件资料' : '先补齐关键信息';
-    r.next = decision.reasons[0] || '先看实物标记。还没有屏幕时可以选择双层、六层或彩屏练习。';
+    r.next =
+      decision.reasons[0] || '先看实物标记。还没有屏幕时可以选择双层、四层、六层或彩屏练习。';
   }
   if (r.check) {
     r.status = r.check.code;
@@ -322,7 +330,7 @@ async function main() {
       r.check.code +
         (typeof r.check.matched === 'number'
           ? ' · ' + r.check.matched + '/58 个焊盘匹配，' + r.check.traces + ' 段走线。'
-          : '')
+          : ''),
     );
   }
   fs.mkdirSync(out, { recursive: false });
@@ -348,7 +356,7 @@ async function main() {
       } else {
         note(
           '专业版复验',
-          '重开副本，飞线 ' + r.live.ratlines + '，PCB DRC ' + r.live.pcbDrcGroups + ' 组。'
+          '重开副本，飞线 ' + r.live.ratlines + '，PCB DRC ' + r.live.pcbDrcGroups + ' 组。',
         );
         if (l.stage !== 'practice')
           r.next =
@@ -376,7 +384,7 @@ async function main() {
       live: r.live?.status,
       report: path.join(out, 'report.html'),
       releaseAuthorized: false,
-    })
+    }),
   );
 }
 main().catch((err) => {

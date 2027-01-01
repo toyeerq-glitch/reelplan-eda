@@ -39,7 +39,7 @@ function indexDocs(entries) {
         must(
           ['FOOTPRINT', 'DEVICE', 'SYMBOL'].includes(info.docType) &&
             other.rows.join('\n') === rows.join('\n'),
-          '板和原理图中的器件定义不一致。'
+          '板和原理图中的器件定义不一致。',
         );
         continue;
       }
@@ -60,7 +60,7 @@ function toStream(kind, rows) {
     if (!body || body.yAxisDirection !== 'up' || header.type === 'WIRE') return raw;
     must(
       ['ATTR', 'PIN', 'TEXT', 'CANVAS', 'COMPONENT', 'POLY', 'LINE'].includes(header.type),
-      '原理图包含未知坐标类型，已停止转换。'
+      '原理图包含未知坐标类型，已停止转换。',
     );
     delete body.yAxisDirection;
     for (const k of ['y', 'startY', 'endY']) if (Number.isFinite(body[k])) body[k] = -body[k];
@@ -88,7 +88,7 @@ function records(entries, entry, title, count = 5) {
       attrs(page).schematic === sch.info.uuid &&
       index.profile.pcbs[pcb.info.uuid] &&
       index.profile.sheets[page.info.uuid] &&
-      index.profile.schematics[sch.info.uuid]
+      index.profile.schematics[sch.info.uuid],
   );
   must(!group('BOARD').length && !group('CONFIG').length && group('FOOTPRINT').length === count);
   const updateTime = Math.max(...list.map((d) => d.info.updateTime));
@@ -108,7 +108,7 @@ function records(entries, entry, title, count = 5) {
         group(kind).map(({ head, info, rows }) => {
           const clean = { ...info, user: {}, client };
           return [line(head, clean), ...toStream(kind, rows)].join('\n');
-        })
+        }),
       )
       .join('\n') + '\n'
   );
@@ -138,7 +138,7 @@ export async function carrierProject(carrier) {
     assembled.code === 'FILE_MATCH' &&
       assembled.matched === 58 &&
       assembled.j2.every((x) => x.exact),
-    '彩屏工程打包后复核失败。'
+    '彩屏工程打包后复核失败。',
   );
   return wrap(title, stream, '八针彩屏教学 · 未确认实物，不可直插', 'color', 'SPI', id, assembled);
 }
@@ -147,23 +147,35 @@ export async function portableProject(input, assets, stage) {
   if (stage === 'color') return carrierProject(assets.carrier);
   // practice has no physical confirmations; only an unrouted GV layout is possible.
   const { entries, entry, spec } = await projectSources(input, assets, stage);
-  const role = { practice: 'Learn', six: 'Lab6L', layout: 'Layout', routed: 'Board' }[stage];
+  const role = {
+    practice: 'Learn',
+    four: 'Lab4L',
+    six: 'Lab6L',
+    layout: 'Layout',
+    routed: 'Board',
+  }[stage];
   must(role);
   const { order, profile, id } = spec;
   const title = ['EdgeDesk', role, profile.tag, order, id.slice(0, 6)].join('-');
   const desc =
-    stage === 'six'
-      ? '六层教学 · 布线示例 · 未确认实物'
-      : stage === 'practice'
-        ? '教学布局 · 未布线 · 未确认实物'
-        : stage === 'layout'
-          ? '布局版 · 未布线'
-          : '布线候选版 · 请重新检查工程与实物';
+    stage === 'four'
+      ? '四层教学 · 内层地与电源 · 未确认实物'
+      : stage === 'six'
+        ? '六层教学 · 布线示例 · 未确认实物'
+        : stage === 'practice'
+          ? '教学布局 · 未布线 · 未确认实物'
+          : stage === 'layout'
+            ? '布局版 · 未布线'
+            : '布线候选版 · 请重新检查工程与实物';
   const stream = records(entries, entry, title);
   const pcb = only(Object.keys(entries).filter((x) => x.endsWith('.epcb2')));
-  const reference = await boardSource(assets, order, stage === 'six' ? 'six' : 'routed');
+  const reference = await boardSource(
+    assets,
+    order,
+    ['six', 'four'].includes(stage) ? stage : 'routed',
+  );
   const marks = order === 'GV' ? 'GND VCC SCL SDA' : 'VCC GND SCL SDA';
-  const expected = ['six', 'routed'].includes(stage) ? 'FILE_MATCH' : 'LAYOUT_ONLY';
+  const expected = ['six', 'four', 'routed'].includes(stage) ? 'FILE_MATCH' : 'LAYOUT_ONLY';
   const check = checkSavedBoard(entries[pcb], reference, marks);
   const assembled = checkSavedBoard(stream, reference, marks);
   must(
@@ -172,7 +184,7 @@ export async function portableProject(input, assets, stage) {
       check.matched === 58 &&
       assembled.matched === 58 &&
       assembled.traces === check.traces,
-    '合并后接线不一致，未保存工程。'
+    '合并后接线不一致，未保存工程。',
   );
   return wrap(title, stream, desc, stage, order, id, assembled);
 }
@@ -202,13 +214,13 @@ async function wrap(title, stream, desc, stage, order, id, assembled) {
   must(
     (await copy.file(name).async('string')) === stream &&
       (await copy.file('project2.json').async('string')) === description,
-    '工程写入校验失败。'
+    '工程写入校验失败。',
   );
   return {
     bytes,
     id,
     title,
-    copperLayers: stage === 'six' ? 6 : 2,
+    copperLayers: stage === 'six' ? 6 : stage === 'four' ? 4 : 2,
     filename: title + '.epro2',
     order,
     stage,
