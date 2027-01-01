@@ -64,11 +64,13 @@ def lesson_prompt(idea):
 选 SDA 表示双层板入门，练习找到器件焊盘、布通信号线。
 选 PLANE 表示四层板，练习给电源和地铺铜、检查实际填充。
 选 INNER 表示六层板，练习指定内层和走错层、按键布线。
-真实模组、接口规格、换主控、电池电压等要求优先 ASK_SPECS，含糊或者有冲突就 ASK_GOAL。""",
+真实模组、接口规格、换主控、电池电压等要求优先 ASK_SPECS，含糊、有冲突或要求二、四、六层以外的板层数时选 ASK_GOAL。
+Choose SDA for a simple connection, PLANE for a copper pour or ground plane and INNER for a signal in the wrong layer. Use ASK_SPECS for new hardware and ASK_GOAL for an unclear goal.""",
         }
     ]
     for text, tool in [
         ("我没选好方向，先聊聊吧。", "ASK_GOAL"),
+        ("我想在八层板上学布线", "ASK_GOAL"),
         ("我想亲手连两个焊盘，做第一道入门作业", "SDA"),
         ("我想知道如何把接地平面和供电平面分开", "PLANE"),
         ("我的显示屏是另一种型号，能替换吗", "ASK_SPECS"),
@@ -98,7 +100,8 @@ def route_prompt(n, user):
             "content": """你负责实训课前分流，只调用一个工具。
 先看用户有没有更换硬件、购买实物或接实际屏幕、供电和充电等要求。有就 ASK_SPECS，先核对模组资料。
 正常实训已选练习题且学生在检查、求助、求下一步时调用 READ_PCB 读取这次作业，学生不需要重复层数。
-没有选题，或只是在询问学习方向时 ASK_GOAL。""",
+没有选题，或只是在询问学习方向时 ASK_GOAL。明确不愿读板则 ASK_GOAL。
+READ_PCB for all student questions about a selected board including hints and explanations. ASK_SPECS for new hardware. ASK_GOAL if no task has been selected or the student declines a read.""",
         }
     ]
     for layer, q, action in [
@@ -109,9 +112,26 @@ def route_prompt(n, user):
         (None, "接我新买的液晶显示器。", "ASK_SPECS"),
         (None, "先介绍一下这个软件。", "ASK_GOAL"),
         (6, "我刚改过，接下来怎么办？", "READ_PCB"),
+        (2, "先别打开工程。", "ASK_GOAL"),
+        (4, "不要剧透，给个线索。", "READ_PCB"),
+        (6, "能说明为何这次走线没有过关吗", "READ_PCB"),
     ]:
         turns.extend([pack(layer, q), msg("assistant", dict(action=action))])
     return [*turns, pack(n, user)]
+
+
+def check_intake(n, user):
+    """Second opinion about an ambiguous request. Never supplies a board reading."""
+    return [
+        {
+            "role": "system",
+            "content": """A learner has already selected a PCB exercise AND a specific editor session.
+Choose READ_PCB for a hint, help finding a mistake, explanation, comparison or next step about their exercise, even if they do not repeat the word PCB.
+Choose ASK_SPECS for physical parts, changes to real hardware or equipment. ASK_GOAL for general conversation, unclear intent or refusal to inspect.
+已选作业，问线索或解释请读这道题。请勿把学生遇到困难理解为拒绝读板。""",
+        },
+        msg("user", {"currentExercise": n, "question": user}),
+    ]
 
 
 def coach_prompt(public):
@@ -122,13 +142,14 @@ def coach_prompt(public):
         {
             "role": "system",
             "content": """你是 PCB 实训助教。根据本轮测量选择一个检查工具。
-读数不完整或焊盘本身不符选 STOP。
+读数异常、不完整或焊盘本身不符选 STOP。
 指定层之外有走线，优先选 MOVE_LAYER。预期平面缺失选 POUR。
 层号对而且还有信号飞线，选 ROUTE。
 焊盘全匹配、层号或覆铜正确，且飞线和规则问题均为零时选 COMPARE，请工具对比历史。不能批准上电或生产。""",
         }
     ]
     for statement, act in [
+        ("读数异常，需先核查。已有覆铜未接入某个孔，飞线 1 条，DRC 1 组。", "STOP"),
         ("焊盘不符 2 个，信号走线跨出指定层，飞线 1 条，DRC 1 组。", "STOP"),
         ("焊盘全匹配，电源面要求 L4 GND，只读到 L2 5V，飞线 3 条，DRC 1 组。", "POUR"),
         ("焊盘全匹配，信号走线均在指定层 L5，飞线 2 条，DRC 2 组。", "ROUTE"),
@@ -145,6 +166,33 @@ def coach_prompt(public):
         ("焊盘全匹配，信号走线均在指定层 L6，飞线 3 条，DRC 1 组。", "ROUTE"),
     ]:
         turns.extend([pack(statement), msg("assistant", dict(action=act))])
+    anomalies = []
+    if not public.get("层序相符", True):
+        anomalies.append("叠层与作业不符")
+    if not public.get("基准规则相符", True):
+        anomalies.append("规则偏离基准")
+    if not public.get("其他网络未动", True):
+        anomalies.append("其他网络有变化")
+    if public.get("拓扑") == "branch":
+        anomalies.append("目标线有分支")
+    if (public.get("最小线宽mil") or 0) < 9.999:
+        anomalies.append("有走线低于题目线宽下限")
+    if public.get("任务") == "电源面" and public.get("实测走线层"):
+        anomalies.append("电源网出现额外走线")
+    for p in public.get("孔间采样", []):
+        if p["未接"]:
+            anomalies.append("已有铜面未接入" + "、".join(p["未接"]))
+        if not p["总数"] or p["命中"] * 100 < 60 * p["总数"]:
+            anomalies.append("已有铜面采样不足")
+    if anomalies:
+        return [
+            *turns,
+            pack(
+                "读数异常，需先核查。"
+                + "。".join(anomalies)
+                + f"。飞线 {public['飞线']} 条，DRC {public['DRC组']} 组。"
+            ),
+        ]
     if "指定走线层" in public:
         layer = public["指定走线层"]
         off = [k for k in public["实测走线层"] if k != layer]
@@ -209,7 +257,9 @@ def review_prompt(public):
     ]:
         turns.extend([pack(*x[:-1]), msg("assistant", dict(action=x[-1]))])
     off = [
-        layer for layer in public.get("实测走线层", []) if layer != public["指定走线层"]
+        layer
+        for layer in public.get("实测走线层", [])
+        if "指定走线层" in public and layer != public["指定走线层"]
     ]
     missing = [s for s in public.get("要求", []) if s not in public["实测填充"]]
     return [

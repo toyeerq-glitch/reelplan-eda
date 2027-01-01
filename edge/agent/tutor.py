@@ -32,14 +32,23 @@ from coaching import (
     LESSONS,
     TOOLS,
     coach_prompt,
+    check_intake,
     infer,
     lesson_prompt,
     route_prompt,
     review_prompt,
 )
 from edgedesk import invoke
+from lesson_checks import HEX, ORDER, PADS, PLANES, permitted, signal_issue
+from teaching import (
+    STYLES,
+    dialogue_prompt,
+    present,
+    explicit_preference,
+    narrate_difference,
+)
 
-SCHEMA = "edgedesk.tutor/1"
+SCHEMA = "edgedesk.tutor/2"
 LESSON = {2: "SDA", 4: "PLANE", 6: "INNER"}
 NET = {2: "SDA", 4: "3V3", 6: "KEY_A"}
 GOAL = {2: "L1 · J1.4 → R2.1", 4: "L2 GND + L3 3V3", 6: "L3 · U1.22 → SW1.1"}
@@ -54,20 +63,21 @@ GUIDANCE = {
     "SWITCHED": "工程或题目发生了变化，已停止前后对比。请切回原作业或不带上一轮记录重新开始。",
     "WRONG_COPY": "请切换到本题的 EDU 练习副本。完整参考板不能代替自己的作业。",
     "REOPEN": "这次读数符合题目。请保存并关闭这份练习，在新会话重开同一工程后再查一次。",
-    "REVIEW_OK": "重开的同一份练习仍符合要求。软件练习已复核，实物脚序、电气性能和量产条件未验证。",
-    "CHANGED": "重开后测量快照不同，不能沿用上次结果。请检查变化，重新保存和复查。",
+    "REVIEW_OK": "在另一个会话读到同一份练习，结果仍符合要求。实物脚序、电气性能和量产条件未验证。",
+    "CHANGED": "两次测量的快照不同，不能沿用上次结果。请检查变化，重新保存和复查。",
     "MODEL_HOLD": "这次模型的建议缺少工程依据。先看插件的实测记录，不执行这条建议。",
     "NOT_READ": "本轮没有读取到有效的 PCB，请回到专业版确认当前文件和插件版本。",
 }
 SPECIAL = re.compile(
-    r"真机|实物|实板|自购|买的|换(?:个|成|为|屏|接口|芯片|主控)|实接|直插|充电|电池|无线|蓝牙|排线|触摸|摄像|上电|通电|投产|下单|接电试|额定|电压|伏特|换型|改用|模组资料|真实模组|(?:\d+\s*针|型号).{0,6}屏|(?:5|9|12|24)(?:\.0)?\s*(?:伏|v\b)|FPC|HDMI|ESP32|VBUS|STM32|battery|charge|actual module|manufactur|power on",
+    r"真机|实物|实板|自购|买的|(?:换|替换|改用|改成|加上|更换)(?:个|成|为|个新的|一个)?\s*(?:\w{0,12})?(?:屏幕|屏|接口|芯片|主控|电源|模块|模组|硬件|型号|供电|电压|器件|电容|电阻|稳压器|单片机)|实接|直插|充电|电池|无线|蓝牙|排线|触摸|摄像|上电|通电|投产|下单|接电试|供电规格|额定|过压|伏特|换型|模组资料|真实模组|(?:\d+\s*针|型号).{0,6}屏|(?<![0-9.])\d{1,3}(?:\.\d+)?\s*(?:伏|v\b)|(?:换[成为]|改用|加一[块个])\s*(?:OLED|LCD|TFT|[A-Z]{2,6}[-_]?\d{2,})|FPC|HDMI|ESP32|VBUS|STM32|battery|charge|actual module|manufactur|power on",
     re.I,
 )
 NO_READ = re.compile(
-    r"别读|不要读|不用读|不要检查|不用检查|先不查|不许读|取消|no read|do not read|don.t read",
+    r"(?:别|不要|不准|不想|不用|不必|不许|禁止|勿|无需|不需要|暂时不|暂不|先不|停止|取消|拒绝|不允许|不希望)(?:(?:直接|再|先|自动|去|帮我|给我|继续|你|现在|打开|让你|进行|\s)){0,5}(?:读|看|查|检|复核|复查|访问|调用|连接|连到|打开|动|碰|操作|获取|扫描|分析)|取消|不读|断开|别连|不要连|(?:no|do not|don't|never|without)\s+(?:read|inspect|open|check|connect|access)",
     re.I,
 )
-HEX = re.compile(r"[a-f0-9]{64}\Z")
+LAYER_NUMBER = re.compile(r"([双两一二三四五六七八九十百〇零\d]+)\s*层")
+KNOWN = {"双": 2, "两": 2, "二": 2, "四": 4, "六": 6}
 
 
 def require(value, message):
@@ -91,11 +101,52 @@ def release():
 
 def explicit_layers(text):
     text = unicodedata.normalize("NFKC", text)
-    nums = {"双": 2, "两": 2, "二": 2, "四": 4, "六": 6}
-    return {
-        nums[t] if t in nums else int(t)
-        for t in re.findall(r"([双两二四六]|\d{1,4})\s*层", text)
-    }
+    result = set()
+    for match in LAYER_NUMBER.finditer(text):
+        before = text[: match.start()].rstrip()
+        after = text[match.end() :].lstrip()
+        # An ordinal or a physical route is not a request for another board.
+        board = bool(
+            re.match(r"(?:板|练习|作业|工程|题|设计|PCB|实训|电路|印制)", after, re.I)
+        )
+        place = bool(
+            re.search(
+                r"(?:第|信号层|内层|走在|接在|布在|画在|到|移到|换到|走|从|由|切到|放在|布到|改到|挪到|[Ll])$",
+                before,
+            )
+        )
+        path = bool(
+            re.match(
+                r"(?:接好|已接|接上|接通|连好|连上|走|布|拉线|接线|画|连线|有铜|的铜|补铜|覆铜|铺铜|内层|信号层|的线|接错|错了)",
+                after,
+            )
+        )
+        physical_change = bool(
+            re.search(
+                r"(?:线|按键|走线|信号|引脚|焊盘|KEY_A|SDA).{0,8}(?:换成|改成|改为|移至|换为)$",
+                before,
+                re.I,
+            )
+        )
+        token = match.group(1)
+        if not board and (
+            place
+            or (
+                re.search(r"(?:那|这|任意|哪|每|另|上|下|某|同)$", before)
+                and token in ("一", "1", "两", "二", "2")
+            )
+            or physical_change
+            or path
+            and token in ("1", "一", "3", "三", "5", "五")
+        ):
+            continue
+        # Unrecognised layer counts (incl. 十六层) are never truncated to a valid suffix.
+        result.add(
+            int(token)
+            if token.isdecimal() and len(token) <= 4
+            else KNOWN.get(token, -1)
+        )
+    return result
 
 
 def digest(value):
@@ -164,6 +215,25 @@ def validate_prior(state):
         ),
         "前次读数异常",
     )
+    n = state["layers"]
+    for key in ["measuredLayers", "filledLayers"]:
+        layers = state.get(key)
+        require(
+            type(layers) is list
+            and all(type(i) is int and 1 <= i <= n for i in layers)
+            and len(set(layers)) == len(layers),
+            "历史层号缺失或无效",
+        )
+    require(type(state.get("confirmed")) is bool, "请使用同版双读记录重新开始。")
+    if state["criteriaMet"] or state["confirmed"]:
+        require(
+            state["criteriaMet"]
+            and state["confirmed"]
+            and state["airwires"] == state["drcGroups"] == 0
+            and state["measuredLayers"] == {2: [1], 4: [], 6: [3]}[n]
+            and sorted(state["filledLayers"]) == sorted(i for i, _ in PLANES[n]),
+            "历史证据与复核结论矛盾。",
+        )
     return state
 
 
@@ -177,23 +247,36 @@ def brief(r, n):
         "DRC组": r["pcbDrcGroups"],
         "匹配焊盘": r["padsMatched"],
         "总焊盘": r["expectedPads"],
+        "任务": "电源面" if n == 4 else "信号线",
+        "铜层数": s.get("copperLayers"),
+        "层序相符": s.get("validStack") is True and s.get("order") == ORDER[n],
+        "基准规则相符": s.get("rules", {}).get("matched") is True,
+        "其他网络未动": s.get("otherNetsUnchanged") is True,
+        "最小线宽mil": s.get("minimumWidthMil"),
+        "要求": sorted("L" + str(i) + " " + net for i, net in PLANES[n]),
+        "实测走线层": ["L" + str(i) for i in s["layersUsed"]],
+        "实测填充": sorted(
+            "L" + str(p["layer"]) + " " + p["net"]
+            for p in s["planes"]
+            if p["filled"] and p["net"] in PADS
+        ),
+        "孔间采样": [
+            {
+                "层": p["layer"],
+                "网": p["net"],
+                "命中": p.get("copperHits"),
+                "总数": p.get("samples"),
+                "未接": sorted(PADS[p["net"]] - set(p.get("contacts", []))),
+            }
+            for p in s.get("planeEvidence", [])
+            if p.get("net") in PADS
+        ],
+        "拓扑": s.get("route")
+        if s.get("route") in ("chain", "open", "branch", "thin", "layer", "plane")
+        else "未确认",
     }
-    if n == 4:
-        facts.update(
-            任务="电源面",
-            要求=["L2 GND", "L3 3V3"],
-            实测填充=sorted(
-                "L" + str(p["layer"]) + " " + p["net"]
-                for p in s["planes"]
-                if p["filled"] and p["net"] in ("GND", "3V3")
-            ),
-        )
-    else:
-        facts.update(
-            任务="信号线",
-            指定走线层="L1" if n == 2 else "L3",
-            实测走线层=["L" + str(i) for i in s["layersUsed"]],
-        )
+    if n != 4:
+        facts["指定走线层"] = "L1" if n == 2 else "L3"
     return facts
 
 
@@ -246,55 +329,26 @@ def validate_reading(r, n, version):
         "缺少填充证据",
     )
 
-
-def permitted(r, n):
-    """An independent, fail-closed check on the selected action. It never marks a design releasable."""
-    s = r["stack"]
-    if (
-        s.get("rightCopy") is not True
-        or s.get("copperLayers") != n
-        or s.get("physicalLayers") != n
-        or r["padsMatched"] != 58
-    ):
-        return "STOP"
-    target = 1 if n == 2 else 3
-    layers = set(s["layersUsed"])
-    planes = {(p["layer"], p.get("net")) for p in s["planes"] if p["filled"]}
-    expected = {
-        2: {(2, "GND")},
-        4: {(2, "GND"), (3, "3V3")},
-        6: {(2, "GND"), (4, "3V3"), (5, "GND")},
-    }[n]
-    reason = r.get("reason")
-    if (
-        reason == "LAYER_HOLD"
-        and layers - {target}
-        and n != 4
-        and not r["exercisePassed"]
-    ):
-        return "MOVE_LAYER"
-    if reason == "WORK_PENDING" and r["ratlines"] > 0 and not r["exercisePassed"]:
-        if n == 4 and planes == {(2, "GND")} and not layers:
-            return "POUR"
-        if n != 4 and not layers - {target} and planes == expected:
-            return "ROUTE"
-    if (
-        reason == "TASK_CHECKED"
-        and r["exercisePassed"]
-        and r["outcome"] == "PCB_CHECKED"
-        and r["ratlines"] == r["pcbDrcGroups"] == 0
-        and r.get("issues") == []
-        and s.get("notes") == []
-        and s.get("ground") is True
-        and planes == expected
-        and len(s["planes"]) == len(expected)
-        and (layers == {target} if n != 4 else not layers)
-    ):
-        return "COMPARE"
-    return "STOP"
+    require(
+        type(stack.get("rules", {})) is dict
+        and type(stack.get("unsupported", {})) is dict,
+        "缺少规则快照",
+    )
+    require(
+        type(stack.get("planeEvidence", [])) is list
+        and all(
+            type(p) is dict
+            and type(p.get("layer")) is int
+            and type(p.get("net")) is str
+            and isinstance(p.get("contacts", []), list)
+            and all(type(v) is str for v in p.get("contacts", []))
+            for p in stack.get("planeEvidence", [])
+        ),
+        "覆铜采样格式错误",
+    )
 
 
-def state_for(r, n, sid):
+def state_for(r, n, sid, *, confirmed=False):
     state = dict(
         layers=n,
         document=r["document"],
@@ -302,27 +356,13 @@ def state_for(r, n, sid):
         sessionKey=digest([r["document"], str(sid)]),
         airwires=r["ratlines"],
         drcGroups=r["pcbDrcGroups"],
-        criteriaMet=permitted(r, n) == "COMPARE",
+        criteriaMet=confirmed and permitted(r, n) == "COMPARE",
+        confirmed=confirmed,
         measuredLayers=r["stack"]["layersUsed"],
         filledLayers=[p["layer"] for p in r["stack"]["planes"] if p["filled"]],
     )
     state["recordDigest"] = digest(state)
     return state
-
-
-def tool_message(action, n, facts):
-    if action == "MOVE_LAYER":
-        where = "、".join(facts["实测走线层"])
-        return f"{NET[n]} 实际经过 {where}。本题指定 {facts['指定走线层']}。请只把刚才画错层的那段改回指定层。即使已经连通，也要按本题的分层要求复查。"
-    if action == "POUR":
-        return "L2 地铜已填充。请在 L3 为五个电源孔补一块 3V3 覆铜并重建。只画边框不能连接电源孔。"
-    if action == "ROUTE":
-        return (
-            "在顶层把 J1 的第 4 脚接到 R2 的第 1 脚，两端都要显示 SDA。"
-            if n == 2
-            else "在 L3_KEY_A 把 U1 第 22 脚接到 SW1 第 1 脚，保留按键原有的短线。"
-        )
-    return GUIDANCE.get(action)
 
 
 def teach(
@@ -353,16 +393,35 @@ def teach(
         lesson_prompt(text) if recommend else route_prompt(n, text),
         LESSONS if recommend else INTAKE,
     )
+    if NO_READ.search(text):
+        row["modelBlocked"] = action != "ASK_GOAL"
+        return finish(
+            row,
+            "ASK_GOAL",
+            "本轮没有读取工程。告诉我你想了解哪一步，准备好后再开始读板。",
+        )
     if SPECIAL.search(text):
         row["modelBlocked"] = action != "ASK_SPECS"
         return finish(row, "ASK_SPECS")
-    if (
-        NO_READ.search(text)
-        or len(stated) > 1
-        or (stated and (not stated.issubset(LESSON) or n and n not in stated))
+    if len(stated) > 1 or (
+        stated and (not stated.issubset(LESSON) or n and n not in stated)
     ):
         row["modelBlocked"] = action != "ASK_GOAL"
         return finish(row, "ASK_GOAL")
+    if (
+        action == "ASK_GOAL"
+        and not recommend
+        and n
+        and sid
+        and read
+        and explicit_preference(text)
+    ):
+        # Asking for a hint can sound like declining a direct answer. A real
+        # second model decision is required before any editor call.
+        row["modelBlocked"] = True
+        action = proposal("clarify", check_intake(n, text), INTAKE)
+        if action == "READ_PCB":
+            row["recovered"] = True
     if action in ("ASK_GOAL", "ASK_SPECS"):
         return finish(row, action)
     if recommend:
@@ -417,7 +476,7 @@ def teach(
         # A single independent retry sees measurements in structured form.
         # It does not see our permission result, the earlier answer or a partial score.
         if allowed == "STOP":
-            return finish(row, "MODEL_HOLD")
+            return finish(row, "MODEL_HOLD", GUIDANCE["MODEL_HOLD"] + signal_issue(r))
         proposed = proposal("reconsider", review_prompt(facts), TOOLS)
         row["trace"].append(
             dict(stage="validate_retry", allowed=allowed, accepted=allowed == proposed)
@@ -425,8 +484,20 @@ def teach(
         if proposed != allowed:
             return finish(row, "MODEL_HOLD")
         row["recovered"] = True
+    if proposed == "STOP":
+        return finish(row, "STOP", signal_issue(r))
     if proposed != "COMPARE":
-        return finish(row, proposed, tool_message(proposed, n, facts))
+        style = proposal(
+            "dialogue", dialogue_prompt(text, facts, row.get("difference")), STYLES
+        )
+        choice = explicit_preference(text)
+        if choice and style != choice:
+            row["styleFiltered"] = True
+            style = choice
+        row["style"] = style
+        return finish(
+            row, proposed, present(style, proposed, n, facts, row.get("difference"))
+        )
     # A second real read, not a model assertion, gates the comparison. Even
     # if an editor session changes while inference runs, no pass carries over.
     fresh = read(n)
@@ -446,15 +517,17 @@ def teach(
     ):
         row.pop("state", None)
         return finish(row, "CHANGED")
+    row["state"] = state_for(fresh, n, sid, confirmed=True)
+    summary = narrate_difference(row.get("difference"))
     if (
         not prior
         or not prior["criteriaMet"]
         or not row["difference"]["differentSession"]
     ):
-        return finish(row, "REOPEN")
+        return finish(row, "REOPEN", summary + GUIDANCE["REOPEN"])
     if not row["difference"]["sameSnapshot"]:
         return finish(row, "CHANGED")
-    return finish(row, "REVIEW_OK")
+    return finish(row, "REVIEW_OK", summary + GUIDANCE["REVIEW_OK"])
 
 
 def reader(cli, sid, version):
@@ -466,7 +539,8 @@ def reader(cli, sid, version):
         if not registered:
             result = invoke(cli, sid, "edge-help", {"name": "exercise"})
             require(
-                isinstance(result, dict) and result.get("title", "").startswith(f"EdgeDesk {version} · "),
+                isinstance(result, dict)
+                and result.get("title", "").startswith(f"EdgeDesk {version} · "),
                 "本版实训工具未就绪。请核对插件版本和专业版会话。",
             )
             registered = True

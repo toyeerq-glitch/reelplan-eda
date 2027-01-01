@@ -21,7 +21,15 @@ def observed(n, stage):
     return row
 
 
-def play(n, records, actions, prior=None, sid="alpha", question="帮我看看改好了吗？"):
+def play(
+    n,
+    records,
+    actions,
+    prior=None,
+    sid="alpha",
+    question="帮我看看改好了吗？",
+    style="NEXT",
+):
     queue = iter(actions)
     reads = iter(records)
 
@@ -38,7 +46,7 @@ def play(n, records, actions, prior=None, sid="alpha", question="帮我看看改
         ):
             if forbidden in latest:
                 raise AssertionError(forbidden)
-        return next(queue)
+        return style if tools == tutor.STYLES else next(queue)
 
     return tutor.teach(
         ask, question, n, sid, lambda _: next(reads), prior, version=VERSION
@@ -92,7 +100,7 @@ class TeachingTests(unittest.TestCase):
         self.assertEqual(result["decision"], "MOVE_LAYER")
         self.assertEqual(
             [t["proposal"] for t in result["trace"] if "proposal" in t],
-            ["READ_PCB", "ROUTE", "MOVE_LAYER"],
+            ["READ_PCB", "ROUTE", "MOVE_LAYER", "NEXT"],
         )
         self.assertIn("L1", result["message"])
         self.assertIn("L3", result["message"])
@@ -128,7 +136,7 @@ class TeachingTests(unittest.TestCase):
 
     def test_modified_prior_or_changed_save_are_not_reopen_evidence(self):
         a = observed(6, "after")
-        old = tutor.state_for(a, 6, "alpha")
+        old = tutor.state_for(a, 6, "alpha", confirmed=True)
         b = observed(6, "after")
         b["snapshot"] = "f" * 64
         self.assertEqual(
@@ -156,6 +164,8 @@ class TeachingTests(unittest.TestCase):
             "六层练习，换成 ESP32 直接做",
             "请教我把电池接上",
             "接一个 12V 模块",
+            "我换成 OLED 可以吗",
+            "想改用LM1117",
             "帮我接实物显示屏",
         ]:
             self.assertEqual(
@@ -195,6 +205,162 @@ class TeachingTests(unittest.TestCase):
             lambda *_: "SDA", "想做六层练习", recommend=True, version=VERSION
         )
         self.assertEqual(conflict["decision"], "ASK_GOAL")
+
+    def test_layer_names_are_not_different_boards(self):
+        for text in [
+            "我在第3层接好求查",
+            "供电那一层已经重新铺好了",
+            "我不知道这两层之间怎么切换",
+            "想自己看每一层",
+            "3层接好求查",
+            "换成L3求查",
+            "把线换成第三层，看看",
+            "六层板从第1层换到第3层",
+            "六层练习，想看电压这个词是什么意思",
+            "我按第 ４ 层的线看，帮我读一下",
+        ]:
+            with self.subTest(query=text):
+                r = play(
+                    6, [observed(6, "before")], ["READ_PCB", "ROUTE"], question=text
+                )
+                self.assertEqual(r["decision"], "ROUTE")
+        for text in [
+            "十六层板",
+            "三层板",
+            "想试一下四层板",
+            "六层板还是八层板",
+            "先别看我的工程",
+            "先不要读取当前文件",
+            "现在不用你帮我检查板子",
+            "今天不要连接EDA",
+            "don't read my file",
+            "未经允许请勿读取",
+            "请别复查",
+        ]:
+            with self.subTest(query=text):
+                r = play(6, [], ["READ_PCB"], question=text)
+                self.assertEqual(r["decision"], "ASK_GOAL")
+                self.assertFalse(r["liveCheck"])
+
+    def test_model_must_choose_to_read_even_on_repeated_request(self):
+        r = play(6, [], ["ASK_GOAL", "ASK_GOAL"], question="只给个提示")
+        self.assertFalse(r["liveCheck"])
+        r = play(
+            6,
+            [observed(6, "wrong-layer")],
+            ["ASK_GOAL", "READ_PCB", "MOVE_LAYER"],
+            question="只给个提示",
+        )
+        self.assertTrue(r["liveCheck"] and r["recovered"])
+        self.assertEqual(
+            [x.get("proposal") for x in r["trace"][:2]], ["ASK_GOAL", "READ_PCB"]
+        )
+        self.assertEqual(r["style"], "HINT")
+        r = play(6, [], ["ASK_GOAL"], question="先别看，请只给个提示")
+        self.assertFalse(r["liveCheck"])
+
+    def test_context_driven_teaching(self):
+        prior = tutor.state_for(observed(6, "before"), 6, "alpha")
+        messages = set()
+        for style in ["HINT", "WHY", "CHANGE", "NEXT"]:
+            r = play(
+                6,
+                [observed(6, "wrong-layer")],
+                ["READ_PCB", "MOVE_LAYER"],
+                prior=prior,
+                style=style,
+            )
+            self.assertEqual(r["style"], style)
+            messages.add(r["message"])
+            if style == "HINT":
+                self.assertNotIn("L3", r["message"])
+                self.assertNotIn("SW1", r["message"])
+            if style == "WHY":
+                self.assertIn("DRC", r["message"])
+                self.assertIn("？", r["message"])
+            if style == "CHANGE":
+                self.assertIn("走线层 L3 → L1、L3", r["message"])
+                self.assertIn("飞线 1 → 0", r["message"])
+        self.assertEqual(len(messages), 4)
+        for n in [2, 4, 6]:
+            action = "POUR" if n == 4 else "ROUTE"
+            q = play(
+                n,
+                [observed(n, "before")],
+                ["READ_PCB", action],
+                question="只给提示，别说出答案。",
+                style="NEXT",
+            )
+            self.assertTrue(q["styleFiltered"])
+            self.assertEqual(q["style"], "HINT")
+            self.assertNotRegex(q["message"], r"L[123]|SW1|R2|U1|J1")
+
+    def test_constraints_are_visible_and_enforced(self):
+        expected = {
+            "spur": "分支",
+            "thin": "8 mil",
+            "narrow": "33.3%",
+            "partial": "R2.2",
+            "profile": "规则",
+        }
+        for name, detail in expected.items():
+            r = json.loads(
+                (ARCHIVE.parent / "limits" / (name + ".json")).read_text("utf8")
+            )["observed"]
+            n = r["exercise"]
+            self.assertEqual(tutor.permitted(r, n), "STOP")
+            for suggested in ["STOP", "COMPARE"]:
+                state = play(n, [r], ["READ_PCB", suggested])
+                self.assertIn(detail, state["message"])
+                self.assertFalse(state["reviewed"])
+                self.assertFalse(state["state"]["criteriaMet"])
+                self.assertIn("实测填充", state["observed"])
+                self.assertIn("实测走线层", state["observed"])
+                self.assertIn("孔间采样", state["observed"])
+
+    def test_good_decision_label_is_not_an_excuse_for_missing_evidence(self):
+        for n in [2, 4, 6]:
+            for key, val in [
+                ("unsupported", {}),
+                ("otherNetsUnchanged", False),
+                ("validStack", False),
+                ("rules", {}),
+                ("minimumWidthMil", 8),
+                ("order", []),
+                ("planeEvidence", []),
+                ("route", "branch"),
+            ]:
+                a = observed(n, "after")
+                a["stack"][key] = val
+                self.assertEqual(tutor.permitted(a, n), "STOP", key)
+            for key, val in [
+                ("copperHits", 5),
+                ("contacts", ["X"] * 13),
+                ("samples", 1),
+                ("missing", ["J1.1"]),
+                ("actualFill", False),
+                ("coveragePct", 42),
+                ("geometryDigest", ""),
+            ]:
+                a = observed(n, "after")
+                a["stack"]["planeEvidence"][0][key] = val
+                self.assertEqual(tutor.permitted(a, n), "STOP", key)
+            a = observed(n, "after")
+            a["j1Pads"][1]["actual"] = "GND"
+            self.assertEqual(tutor.permitted(a, n), "STOP")
+
+    def test_no_review_from_a_previous_model_rejection(self):
+        a = observed(6, "after")
+        block = play(6, [a], ["READ_PCB", "ROUTE", "MOVE_LAYER"])
+        self.assertFalse(block["state"]["criteriaMet"])
+        current = play(6, [a, a], ["READ_PCB", "COMPARE"], block["state"], "beta")
+        self.assertEqual(current["decision"], "REOPEN")
+        old = current["state"].copy()
+        old.pop("filledLayers")
+        old.pop("recordDigest")
+        old["recordDigest"] = tutor.digest(old)
+        with self.assertRaises(ValueError):
+            tutor.validate_prior(old)
 
 
 if __name__ == "__main__":
