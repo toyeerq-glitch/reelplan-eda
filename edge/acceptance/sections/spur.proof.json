@@ -1,0 +1,12 @@
+{
+  "net": "KEY_A",
+  "film": "G2",
+  "layer": 3,
+  "holes": 58,
+  "pins": [
+    "SW1.1",
+    "SW1.2",
+    "U1.22"
+  ],
+  "svgSHA256": "7f1fdd54e649fcbcf0277194a0cba2026192dff14cfe18af95e5735d9bccb775"
+}

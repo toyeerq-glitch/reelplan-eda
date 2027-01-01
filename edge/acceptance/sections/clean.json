@@ -1,0 +1,245 @@
+{
+  "case": "clean",
+  "source": "external.edgedesk.exercise",
+  "editor": "4.1.148.7025a4ca",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "sourceUnchanged": true,
+  "liveCheck": true,
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
+  "exerciseSHA256": "b3d82cc6eef32ce700e8ce15c7f560b6f3de02e1870e7e58cc07f5d2d95df5a8",
+  "exportScriptSHA256": "467877c9095ff203a70b8353422095d18dadaf2a6289747bf6ebf34d980e37ad",
+  "actorSHA256": "bdd5461b6b6993802c38d4c433643071bd94f31fde645b8fba59d43b06f2539b",
+  "start": "0af5e396f88cb1917a309e689a56f08fd29c3d02ce86c78928422002665a1e34",
+  "geometryDigest": "e95e48dad62286b917495191886ab2e51d9b14c1e9a836d4e40d748c0541eafe",
+  "observed": {
+    "outcome": "PCB_CHECKED",
+    "snapshot": "2707814839265c346262e2be4194eb63b6fafa435e636279464eb10f05ea9464",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "j1Pads": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true
+      }
+    ],
+    "order": "GV",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "ground": true,
+    "stack": {
+      "copperLayers": 4,
+      "physicalLayers": 4,
+      "order": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "ground": true,
+      "notes": [],
+      "thicknessMm": [
+        0.035001,
+        0.210388,
+        0.015189,
+        1.064997,
+        0.015189,
+        0.210388,
+        0.035001
+      ],
+      "lab": true,
+      "exercise": 4,
+      "rightCopy": true,
+      "hint": "",
+      "traceCount": 19,
+      "route": "plane",
+      "widthMil": null,
+      "minimumWidthMil": 14,
+      "otherNetsUnchanged": true,
+      "otherPlanesUnchanged": true,
+      "validStack": true,
+      "rules": {
+        "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+        "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+        "expected": "Multiple Layers Board",
+        "matched": true
+      },
+      "unsupported": {
+        "Via": 0,
+        "Arc": 0,
+        "Fill": 0,
+        "Region": 0,
+        "Polyline": 0,
+        "Pad": 0
+      },
+      "layersUsed": [],
+      "planes": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "filled": true
+        },
+        {
+          "layer": 3,
+          "net": "3V3",
+          "filled": true
+        }
+      ],
+      "planeEvidence": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "style": "solid",
+          "contacts": [
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "C1.2",
+            "J1.1",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4"
+          ],
+          "missing": [],
+          "count": 13,
+          "samples": 153,
+          "copperHits": 150,
+          "coveragePct": 98,
+          "ok": true,
+          "frameConsistent": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+        },
+        {
+          "layer": 3,
+          "net": "3V3",
+          "style": "solid",
+          "contacts": [
+            "U1.36",
+            "C1.1",
+            "J1.2",
+            "R1.1",
+            "R2.2"
+          ],
+          "missing": [],
+          "count": 5,
+          "samples": 153,
+          "copperHits": 142,
+          "coveragePct": 92.8,
+          "ok": true,
+          "frameConsistent": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "8694321f50aab71348831075f96297ec76c445e227149ac1101c1f5fbda60935"
+        }
+      ],
+      "geometryDigest": "e95e48dad62286b917495191886ab2e51d9b14c1e9a836d4e40d748c0541eafe",
+      "impedanceValidated": false
+    },
+    "issues": [],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false,
+    "links": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true,
+        "mark": "GND"
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true,
+        "mark": "3V3"
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SCL"
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SDA"
+      }
+    ],
+    "liveCheck": true,
+    "physicalOrderTested": false,
+    "reason": "TASK_CHECKED",
+    "headline": "4 层练习符合本题要求",
+    "next": "本次 PCB 实读通过。请保存并重开同一副本再查。尚未核对真实屏幕方向、电平和上电结果。",
+    "version": "1.5.0",
+    "exercise": 4,
+    "exercisePassed": true,
+    "trainingOnly": true,
+    "document": "67128457be69938917cf9d36881581efa8e29a70a0e63351edec31bccf16860e",
+    "target": "3V3",
+    "focus": "J1"
+  },
+  "confirmedSnapshot": "2707814839265c346262e2be4194eb63b6fafa435e636279464eb10f05ea9464",
+  "outcome": "TASK_CHECKED",
+  "layerSHA256": {
+    "G1": "460e7e0817afb065c8ab52ab3e62147fb7260f4e7a54b8cc9641b12eb5e60379",
+    "G2": "ee8adaea12ded4b03c07dc4a846ac1197a476d53870872f0c62f9f0f8ae89313",
+    "DRL": "d129b733b1367f8b2aaa383918d3f288e0fac674c3980a12a32535f2f14952a8"
+  }
+}

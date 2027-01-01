@@ -43,7 +43,13 @@ def arc(a, v):
     ] + [(x2, y2)]
 
 
-def layer(f, silk=False):
+def layer(f, silk=False, *, training_regions=None):
+    """Decode this board family's positive films.
+
+    Normal reference checks require complete, full-size pours. Classroom
+    counterexamples deliberately contain partial pours. A caller collecting
+    the individual regions must check their location and coverage separately.
+    """
     assert "%MOMM*%" in f and "%FSLAX45Y45*%" in f
     apertures = {}
     polygons = []
@@ -76,9 +82,15 @@ def layer(f, silk=False):
             regions = []
             continue
         if t == "G37*":
-            assert regions and len(regions) > 1000
+            assert regions and len(regions) > 3
             shape = poly(regions).buffer(0)
-            assert 3450 < shape.area < 4110, shape.area
+            if training_regions is None:
+                assert len(regions) > 1000
+                assert 3450 < shape.area < 4110, shape.area
+            else:
+                assert not silk and sg.box(0, 0, 76.21, 55.89).covers(shape)
+                assert not shape.is_empty and 0 < shape.area < 4110
+                training_regions.append(shape)
             polygons.append(shape)
             regions = None
             continue

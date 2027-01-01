@@ -17,3 +17,8 @@
 *.eext binary
 *.epro2 binary
 *.blend binary
+
+# Preserve the bytes returned by the Pro exporter for independent verification.
+edge/acceptance/sections/*.G1 -text
+edge/acceptance/sections/*.G2 -text
+edge/acceptance/sections/*.DRL -text

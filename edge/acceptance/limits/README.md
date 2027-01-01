@@ -1,6 +1,6 @@
 # 实训误改和正常重建
 
-[查看画布和读数](../../../docs/edgedesk/Readback.html#fold) · [修改脚本](../challenge.js) · [复验程序与断言](../challenge.py) · [两个曾经放行的反例](../before_guard)
+[查看画布和读数](../../../docs/edgedesk/Readback.html#fold) · [修改脚本](../challenge.js) · [复验程序与断言](../challenge.py) · [七组原始内层文件与复算图](../sections/README.md) · [两个曾经放行的反例](../before_guard)
 
 全部样本以新建练习板为起点。一次只在临时作业上做一项测试，脚本扮演学生。每行 JSON 都保存目标、EDA 返回的观察值、输入及输出摘要。查看同名 PNG 可以检查当时的画布。请优先核对实际图层、接入点、规则与返回理由，顶视图可能看不到内层细节。
 

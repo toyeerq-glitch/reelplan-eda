@@ -1,0 +1,266 @@
+{
+  "case": "partial",
+  "source": "external.edgedesk.exercise",
+  "editor": "4.1.148.7025a4ca",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "sourceUnchanged": true,
+  "liveCheck": true,
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
+  "exerciseSHA256": "e00e7ea7455360508e6d1cd9e255fb5190a3eb6a9c172bf41381828d6b5841dd",
+  "exportScriptSHA256": "467877c9095ff203a70b8353422095d18dadaf2a6289747bf6ebf34d980e37ad",
+  "actorSHA256": "bdd5461b6b6993802c38d4c433643071bd94f31fde645b8fba59d43b06f2539b",
+  "start": "6f01be4d695a8cbfe0aa5751ce4f02c7017200388cc06d8b5577a4bfdc4284b7",
+  "geometryDigest": "c2339b6e0a8b165d7484d470302af9050517da419589d68f2320be33d2d6e8ad",
+  "observed": {
+    "outcome": "HOLD",
+    "snapshot": "f4de58106406ca02a4134aaf29c7279e7a5f5c87013502e6902b6323257573b8",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "j1Pads": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true
+      }
+    ],
+    "order": "GV",
+    "ratlines": 1,
+    "pcbDrcGroups": 1,
+    "ground": false,
+    "stack": {
+      "copperLayers": 4,
+      "physicalLayers": 4,
+      "order": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "ground": false,
+      "notes": [
+        "3V3 还缺少 R2.2 的接入证据。请核对覆铜边界和热焊盘，重建后再查。",
+        "请核查 L2 的 GND 和 L3 的 3V3 是否有正确的覆铜网络和填充。"
+      ],
+      "thicknessMm": [
+        0.035001,
+        0.210388,
+        0.015189,
+        1.064997,
+        0.015189,
+        0.210388,
+        0.035001
+      ],
+      "lab": true,
+      "exercise": 4,
+      "rightCopy": true,
+      "hint": "3V3 还缺少 R2.2 的接入证据。请核对覆铜边界和热焊盘，重建后再查。",
+      "traceCount": 19,
+      "route": "plane",
+      "widthMil": null,
+      "minimumWidthMil": 14,
+      "otherNetsUnchanged": true,
+      "otherPlanesUnchanged": true,
+      "validStack": true,
+      "rules": {
+        "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+        "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+        "expected": "Multiple Layers Board",
+        "matched": true
+      },
+      "unsupported": {
+        "Via": 0,
+        "Arc": 0,
+        "Fill": 0,
+        "Region": 0,
+        "Polyline": 0,
+        "Pad": 0
+      },
+      "layersUsed": [],
+      "planes": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "filled": true
+        },
+        {
+          "layer": 3,
+          "net": "3V3",
+          "filled": true
+        }
+      ],
+      "planeEvidence": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "style": "solid",
+          "contacts": [
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "C1.2",
+            "J1.1",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4"
+          ],
+          "missing": [],
+          "count": 13,
+          "samples": 153,
+          "copperHits": 150,
+          "coveragePct": 98,
+          "ok": true,
+          "frameConsistent": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+        },
+        {
+          "layer": 3,
+          "net": "3V3",
+          "style": "solid",
+          "contacts": [
+            "U1.36",
+            "C1.1",
+            "J1.2",
+            "R1.1"
+          ],
+          "missing": [
+            "R2.2"
+          ],
+          "count": 5,
+          "samples": 153,
+          "copperHits": 100,
+          "coveragePct": 65.4,
+          "ok": false,
+          "frameConsistent": true,
+          "reason": "contacts",
+          "actualFill": true,
+          "geometryDigest": "e1d3d744c7e4506ed694ad1d39c427b6577a252e056511dc49431de03db46c8f"
+        }
+      ],
+      "geometryDigest": "c2339b6e0a8b165d7484d470302af9050517da419589d68f2320be33d2d6e8ad",
+      "impedanceValidated": false
+    },
+    "issues": [
+      {
+        "ref": "",
+        "reason": "PCB DRC 有 1 组待核查项"
+      },
+      {
+        "ref": "",
+        "reason": "仍有 1 条飞线。布局版不能用于生产"
+      },
+      {
+        "ref": "",
+        "reason": "3V3 还缺少 R2.2 的接入证据。请核对覆铜边界和热焊盘，重建后再查。"
+      },
+      {
+        "ref": "",
+        "reason": "请核查 L2 的 GND 和 L3 的 3V3 是否有正确的覆铜网络和填充。"
+      }
+    ],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false,
+    "links": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true,
+        "mark": "GND"
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true,
+        "mark": "3V3"
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SCL"
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SDA"
+      }
+    ],
+    "liveCheck": true,
+    "physicalOrderTested": false,
+    "reason": "POUR_HOLD",
+    "headline": "覆铜还需要复核",
+    "next": "3V3 还缺少 R2.2 的接入证据。请核对覆铜边界和热焊盘，重建后再查。",
+    "version": "1.5.0",
+    "exercise": 4,
+    "exercisePassed": false,
+    "trainingOnly": true,
+    "document": "9b6982b50c386450929d398fecc832cdcc70c5b31411b719b913b853d57d5fb1",
+    "target": "3V3",
+    "focus": "J1"
+  },
+  "confirmedSnapshot": "f4de58106406ca02a4134aaf29c7279e7a5f5c87013502e6902b6323257573b8",
+  "outcome": "POUR_HOLD",
+  "layerSHA256": {
+    "G1": "657476c3af46e637a6965dfc5c5abb4c401f8291436f35c65d1795475117cdc1",
+    "G2": "07a4349a25ab0478de9a6068e85145ce026941b80117632cb443b577e07b3da8",
+    "DRL": "5e71c1415e6a203431fb03687108a81ac1e0db572ac02b3b642607cb1d58658e"
+  }
+}

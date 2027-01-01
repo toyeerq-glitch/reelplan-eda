@@ -1,0 +1,252 @@
+{
+  "case": "crop",
+  "source": "external.edgedesk.exercise",
+  "editor": "4.1.148.7025a4ca",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "sourceUnchanged": true,
+  "liveCheck": true,
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
+  "exerciseSHA256": "e2cb29b7e8aeb8c459de4b6cdcb7e39bc057b5585bff8ecfe49a9ee6f203409b",
+  "exportScriptSHA256": "467877c9095ff203a70b8353422095d18dadaf2a6289747bf6ebf34d980e37ad",
+  "actorSHA256": "bdd5461b6b6993802c38d4c433643071bd94f31fde645b8fba59d43b06f2539b",
+  "start": "a5e73fa96a6f6455b37a9c4111d42790b53b27dd3e11a4ac49a147b3bf8085ef",
+  "geometryDigest": "92fc9d9936cc4a91158bafb9cb9c88e9cbdc7af0061cd7e6df68988dc228c4ab",
+  "observed": {
+    "outcome": "HOLD",
+    "snapshot": "61ca65a0d46a7ef061962cac4ffc81eb6e1b5dd4957c015f43ff4842a277e94b",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "j1Pads": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true
+      }
+    ],
+    "order": "GV",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "ground": true,
+    "stack": {
+      "copperLayers": 4,
+      "physicalLayers": 4,
+      "order": [
+        1,
+        15,
+        16,
+        2
+      ],
+      "ground": true,
+      "notes": [
+        "L2 GND 的原有边界或实铜与练习基准不同。请撤回误改，重建后复查。"
+      ],
+      "thicknessMm": [
+        0.035001,
+        0.210388,
+        0.015189,
+        1.064997,
+        0.015189,
+        0.210388,
+        0.035001
+      ],
+      "lab": true,
+      "exercise": 4,
+      "rightCopy": true,
+      "hint": "L2 GND 的原有边界或实铜与练习基准不同。请撤回误改，重建后复查。",
+      "traceCount": 19,
+      "route": "plane",
+      "widthMil": null,
+      "minimumWidthMil": 14,
+      "otherNetsUnchanged": true,
+      "otherPlanesUnchanged": false,
+      "validStack": true,
+      "rules": {
+        "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+        "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+        "expected": "Multiple Layers Board",
+        "matched": true
+      },
+      "unsupported": {
+        "Via": 0,
+        "Arc": 0,
+        "Fill": 0,
+        "Region": 0,
+        "Polyline": 0,
+        "Pad": 0
+      },
+      "layersUsed": [],
+      "planes": [
+        {
+          "layer": 3,
+          "net": "3V3",
+          "filled": true
+        },
+        {
+          "layer": 2,
+          "net": "GND",
+          "filled": true
+        }
+      ],
+      "planeEvidence": [
+        {
+          "layer": 3,
+          "net": "3V3",
+          "style": "solid",
+          "contacts": [
+            "U1.36",
+            "C1.1",
+            "J1.2",
+            "R1.1",
+            "R2.2"
+          ],
+          "missing": [],
+          "count": 5,
+          "samples": 153,
+          "copperHits": 142,
+          "coveragePct": 92.8,
+          "ok": true,
+          "frameConsistent": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "8694321f50aab71348831075f96297ec76c445e227149ac1101c1f5fbda60935"
+        },
+        {
+          "layer": 2,
+          "net": "GND",
+          "style": "solid",
+          "contacts": [
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "C1.2",
+            "J1.1",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4"
+          ],
+          "missing": [],
+          "count": 13,
+          "samples": 153,
+          "copperHits": 150,
+          "coveragePct": 98,
+          "ok": true,
+          "frameConsistent": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "c747f14706b95fa7b000f0ad167bef33f2d9dfbe1532794da93fd89e78363624"
+        }
+      ],
+      "geometryDigest": "92fc9d9936cc4a91158bafb9cb9c88e9cbdc7af0061cd7e6df68988dc228c4ab",
+      "impedanceValidated": false
+    },
+    "issues": [
+      {
+        "ref": "",
+        "reason": "L2 GND 的原有边界或实铜与练习基准不同。请撤回误改，重建后复查。"
+      }
+    ],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false,
+    "links": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true,
+        "mark": "GND"
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true,
+        "mark": "3V3"
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SCL"
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SDA"
+      }
+    ],
+    "liveCheck": true,
+    "physicalOrderTested": false,
+    "reason": "POUR_HOLD",
+    "headline": "覆铜还需要复核",
+    "next": "L2 GND 的原有边界或实铜与练习基准不同。请撤回误改，重建后复查。",
+    "version": "1.5.0",
+    "exercise": 4,
+    "exercisePassed": false,
+    "trainingOnly": true,
+    "document": "6f5b778ec4897eab48e1196e54c4244cdf9b7867bf1aec3711b41e480928c35b",
+    "target": "3V3",
+    "focus": "J1"
+  },
+  "confirmedSnapshot": "61ca65a0d46a7ef061962cac4ffc81eb6e1b5dd4957c015f43ff4842a277e94b",
+  "outcome": "POUR_HOLD",
+  "layerSHA256": {
+    "G1": "98b8d1a1750416d2427ecb37d030b81aa3ed2f50ae19bd55f271f7d7b56a6efc",
+    "G2": "1766f07a29c5027dfe394a2b8e2a1d8598ef7b037f2f5bebdb089aa076d84285",
+    "DRL": "b79c0ebf7f72f51a2a4d2273581f7557d7e37d479fc45b64fba0160186575038"
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "case": "fold",
+  "source": "external.edgedesk.exercise",
+  "editor": "4.1.148.7025a4ca",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "sourceUnchanged": true,
+  "liveCheck": true,
+  "hardwareTested": false,
+  "releaseAuthorized": false,
+  "packageSHA256": "725748cbf6fe1ffaf141cec320d53a5a111269ce7a31d790451249bb30e151d3",
+  "exerciseSHA256": "e2d2ffd6dec0b20215589f648303604aa810111476ca559e22247aec0872e1ea",
+  "exportScriptSHA256": "467877c9095ff203a70b8353422095d18dadaf2a6289747bf6ebf34d980e37ad",
+  "actorSHA256": "bdd5461b6b6993802c38d4c433643071bd94f31fde645b8fba59d43b06f2539b",
+  "start": "7050ba385c5268a7a5ee1754b5a6ef0aaa0e80bb05ade828fc594f448a24e3ad",
+  "geometryDigest": "1da575d1ada6912206f17056785986c52d462ec949fc6d7c8140996b4707eb31",
+  "observed": {
+    "outcome": "HOLD",
+    "snapshot": "43dab9f8f8070e11e20751ca3d44aa9e346a84cb457fae70d174b8cd502d1cbf",
+    "board": "EDGE-GV-01",
+    "padsMatched": 58,
+    "expectedPads": 58,
+    "J1": {
+      "1": "GND",
+      "2": "3V3",
+      "3": "SCL",
+      "4": "SDA"
+    },
+    "j1Pads": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true
+      }
+    ],
+    "order": "GV",
+    "ratlines": 0,
+    "pcbDrcGroups": 0,
+    "ground": true,
+    "stack": {
+      "copperLayers": 6,
+      "physicalLayers": 6,
+      "order": [
+        1,
+        15,
+        16,
+        17,
+        18,
+        2
+      ],
+      "ground": true,
+      "notes": [
+        "KEY_A 出现额外支线、回环、急折返或线宽范围内的交叠。保留原有连接，检查最近添加的折点和线尾。"
+      ],
+      "thicknessMm": [
+        0.035001,
+        0.076403,
+        0.015189,
+        0.599999,
+        0.015189,
+        0.091796,
+        0.015189,
+        0.599999,
+        0.015189,
+        0.076403,
+        0.035001
+      ],
+      "lab": true,
+      "exercise": 6,
+      "rightCopy": true,
+      "hint": "KEY_A 出现额外支线、回环、急折返或线宽范围内的交叠。保留原有连接，检查最近添加的折点和线尾。",
+      "traceCount": 22,
+      "route": "overlap",
+      "widthMil": 14,
+      "minimumWidthMil": 14,
+      "otherNetsUnchanged": true,
+      "otherPlanesUnchanged": true,
+      "validStack": true,
+      "rules": {
+        "configuration": "5e458e7e71a3f7654b5a8f7ea1444a1a53c4fe2ea99c48c2cc97d1b80f859a01",
+        "assignment": "740949f7accc79c038d1e1d5eb8aee64ce1b496eb2577de3640a54a4b2ccd611",
+        "expected": "Multiple Layers Board",
+        "matched": true
+      },
+      "unsupported": {
+        "Via": 0,
+        "Arc": 0,
+        "Fill": 0,
+        "Region": 0,
+        "Polyline": 0,
+        "Pad": 0
+      },
+      "layersUsed": [
+        3
+      ],
+      "planes": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "filled": true
+        },
+        {
+          "layer": 4,
+          "net": "3V3",
+          "filled": true
+        },
+        {
+          "layer": 5,
+          "net": "GND",
+          "filled": true
+        }
+      ],
+      "planeEvidence": [
+        {
+          "layer": 2,
+          "net": "GND",
+          "style": "solid",
+          "contacts": [
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "C1.2",
+            "J1.1",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4"
+          ],
+          "missing": [],
+          "count": 13,
+          "samples": 153,
+          "copperHits": 150,
+          "coveragePct": 98,
+          "ok": true,
+          "frameConsistent": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+        },
+        {
+          "layer": 4,
+          "net": "3V3",
+          "style": "solid",
+          "contacts": [
+            "U1.36",
+            "C1.1",
+            "J1.2",
+            "R1.1",
+            "R2.2"
+          ],
+          "missing": [],
+          "count": 5,
+          "samples": 153,
+          "copperHits": 142,
+          "coveragePct": 92.8,
+          "ok": true,
+          "frameConsistent": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "cc84a43a85869ad0e0d0e12b4fc34fb1757ae502bbc2b5cb79916e64ae27ac80"
+        },
+        {
+          "layer": 5,
+          "net": "GND",
+          "style": "solid",
+          "contacts": [
+            "U1.3",
+            "U1.8",
+            "U1.13",
+            "U1.18",
+            "U1.23",
+            "U1.28",
+            "U1.38",
+            "C1.2",
+            "J1.1",
+            "SW1.3",
+            "SW1.4",
+            "SW2.3",
+            "SW2.4"
+          ],
+          "missing": [],
+          "count": 13,
+          "samples": 153,
+          "copperHits": 150,
+          "coveragePct": 98,
+          "ok": true,
+          "frameConsistent": true,
+          "reason": "observed",
+          "actualFill": true,
+          "geometryDigest": "589fab45196cd29e9204291252147937942b2f57b38a1581d7ce08c2a4a7652d"
+        }
+      ],
+      "geometryDigest": "1da575d1ada6912206f17056785986c52d462ec949fc6d7c8140996b4707eb31",
+      "impedanceValidated": false
+    },
+    "issues": [
+      {
+        "ref": "",
+        "reason": "KEY_A 出现额外支线、回环、急折返或线宽范围内的交叠。保留原有连接，检查最近添加的折点和线尾。"
+      }
+    ],
+    "schematicChecked": false,
+    "hardwareTested": false,
+    "releaseAuthorized": false,
+    "designWritten": false,
+    "links": [
+      {
+        "pin": 1,
+        "expected": "GND",
+        "actual": "GND",
+        "padNet": "GND",
+        "placementOK": true,
+        "exact": true,
+        "mark": "GND"
+      },
+      {
+        "pin": 2,
+        "expected": "3V3",
+        "actual": "3V3",
+        "padNet": "3V3",
+        "placementOK": true,
+        "exact": true,
+        "mark": "3V3"
+      },
+      {
+        "pin": 3,
+        "expected": "SCL",
+        "actual": "SCL",
+        "padNet": "SCL",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SCL"
+      },
+      {
+        "pin": 4,
+        "expected": "SDA",
+        "actual": "SDA",
+        "padNet": "SDA",
+        "placementOK": true,
+        "exact": true,
+        "mark": "SDA"
+      }
+    ],
+    "liveCheck": true,
+    "physicalOrderTested": false,
+    "reason": "PATH_HOLD",
+    "headline": "检查 KEY_A 的连接路径",
+    "next": "KEY_A 出现额外支线、回环、急折返或线宽范围内的交叠。保留原有连接，检查最近添加的折点和线尾。",
+    "version": "1.5.0",
+    "exercise": 6,
+    "exercisePassed": false,
+    "trainingOnly": true,
+    "document": "ecf4b2ac8e2c6f90914b3db5e838522ca2ea85e2ba985eb28213aaccd32a807d",
+    "target": "KEY_A",
+    "focus": "SW1"
+  },
+  "confirmedSnapshot": "43dab9f8f8070e11e20751ca3d44aa9e346a84cb457fae70d174b8cd502d1cbf",
+  "outcome": "PATH_HOLD",
+  "layerSHA256": {
+    "G1": "dea53528ecdd70b71ba28f65077b2410b95bc1f7a22d0659f808f867e2318143",
+    "G2": "3fa9578c02000807094f48c19ad3c85636eb3c555bf064d9eee2a8e5b19de842",
+    "DRL": "23fcd3ae9950498c20ad68f2bb78e16a6bfd361d9c7527a9a92280789e6b9d60"
+  }
+}
