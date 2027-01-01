@@ -11,6 +11,14 @@ CASES = {
     "thin": (2, "WIDTH_HOLD"),
     "profile": (2, "PROFILE_HOLD"),
     "clean": (4, "TASK_CHECKED"),
+    "fold": (6, "PATH_HOLD"),
+    "crop": (4, "POUR_HOLD"),
+    "removed": (6, "POUR_HOLD"),
+    "removed2": (2, "POUR_HOLD"),
+    "refresh": (4, "TASK_CHECKED"),
+    "refresh6": (6, "TASK_CHECKED"),
+    "stale": (4, "POUR_HOLD"),
+    "expanded": (4, "POUR_HOLD"),
 }
 
 
@@ -37,6 +45,38 @@ def challenge(case, mode, cmd, installed):
             source["status"] == "WORK_PENDING" and v.fingerprints(work) == hashes,
             "Incorrect exercise",
         )
+        if mode in ("removed", "removed2"):
+            # Keep a valid test document. Delete a matching contour + fill on the
+            # disposable copy before opening it. The editor may retain a dangling
+            # POURED reference when only a live POUR is removed through the API.
+            path = next((work / "pcb").glob("*.epcb2"))
+            lines = path.read_text("utf8").splitlines(keepends=True)
+            layer = 15 if n == 6 else 2
+            parents = {}
+            fills = {}
+            for i, row in enumerate(lines):
+                if row.startswith('{"type":"POUR'):
+                    head, data = row.split("||", 1)
+                    key = json.loads(head)
+                    if key["type"] == "POUR":
+                        data = json.loads(data.rstrip("|\r\n"))
+                        if data["netName"] == "GND" and data["layerId"] == layer:
+                            parents[key["id"]] = i
+                    else:
+                        fills[json.loads(key["id"])[1]] = i
+            v.need(
+                len(parents) == 1 and set(parents) <= fills.keys(), "Missing L2 ground"
+            )
+            key = next(iter(parents))
+            path.write_text(
+                "".join(
+                    line
+                    for i, line in enumerate(lines)
+                    if i not in (parents[key], fills[key])
+                ),
+                "utf8",
+                newline="\n",
+            )
         if mode == "profile":
             # Change only the disposable copy's track minimum. Never write editor settings.
             path = next((work / "pcb").glob("*.epcb2"))
@@ -116,7 +156,7 @@ def validate(record):
         mode + " unexpected decision",
     )
     v.need(
-        r["exercisePassed"] == (mode == "clean")
+        r["exercisePassed"] == (want == "TASK_CHECKED")
         and not any(
             r[k] for k in ("designWritten", "releaseAuthorized", "hardwareTested")
         ),
@@ -136,6 +176,41 @@ def validate(record):
             s["route"] == "branch" and s["layersUsed"] == [3],
             "Did not isolate the branch",
         )
+    if mode == "fold":
+        v.need(
+            s["route"] == "overlap"
+            and s["layersUsed"] == [3]
+            and s["widthMil"] == 14
+            and r["ratlines"] == r["pcbDrcGroups"] == 0,
+            "Fold-back must fail even with a clean DRC",
+        )
+    damaged = mode in ("crop", "removed", "removed2")
+    v.need(s["otherPlanesUnchanged"] is not damaged, "Unexpected baseline change")
+    if damaged:
+        v.need(
+            "L2 GND" in s["hint"] and r["ratlines"] == r["pcbDrcGroups"] == 0,
+            "Name the damaged original layer",
+        )
+        g = [p for p in s["planeEvidence"] if p["layer"] == 2 and p["net"] == "GND"]
+        if mode == "crop":
+            v.need(
+                len(g) == 1 and g[0]["ok"] and len(g[0]["contacts"]) == 13,
+                "Isolate change outside the pad sampling window",
+            )
+        else:
+            v.need(not g, "Expected missing L2")
+    if mode in ("stale", "expanded"):
+        change = next(p for p in s["planeEvidence"] if p["net"] == "3V3")
+        v.need(
+            change["reason"] in ("stale", "empty") and "重建" in s["hint"],
+            "Missing rebuild hint",
+        )
+    if want == "TASK_CHECKED":
+        v.need(
+            all(p["ok"] and p["frameConsistent"] for p in s["planeEvidence"])
+            and r["ratlines"] == r["pcbDrcGroups"] == 0,
+            "Normal rebuild rejected",
+        )
     if mode == "thin":
         v.need(s["widthMil"] == 8 and s["rules"]["matched"], "Width check")
     if mode == "profile":
@@ -151,7 +226,7 @@ def validate(record):
             v.need(
                 "R2.2" in p["missing"] and len(p["contacts"]) == 4, "Wrong missing pad"
             )
-        if mode == "clean":
+        if mode in ("clean", "refresh"):
             v.need(
                 p["ok"] and p["count"] == 5 and r["ratlines"] == r["pcbDrcGroups"] == 0,
                 "Good plane rejected",
