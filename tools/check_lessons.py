@@ -73,7 +73,10 @@ def six(base, proof):
     require(
         rpc["version"] == VERSION
         and rpc["sourceUnchanged"]
-        and rpc["transport"] == "session rpc"
+        and rpc["transport"] == "external via CLI"
+        and rpc["installedEntry"] is True
+        and rpc["injectedEntry"] is False
+        and rpc["packageSHA256"] == sha(CHECKS / f"EdgeDesk-{VERSION}.eext")
         and rpc["locate"]["selected"]
         and rpc["locate"]["zoomed"]
         and rpc["locate"]["ref"] == "J1",

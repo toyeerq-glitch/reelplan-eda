@@ -1,6 +1,6 @@
 {
   "schema": "edgedesk.run/1",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "status": "FILE_MATCH",
   "decision": {
     "tool": "LAB6",
@@ -141,7 +141,7 @@
     "pcbDrcGroups": 0,
     "schDrc": 0,
     "pads": 58,
-    "reportSHA256": "25468ba5346d31964cd6fb624a87ef9323cd020d31643b7b3d366809cb427f2b"
+    "reportSHA256": "9f5b004d769790dfacb890cc659459436bbdb4cb26c134cd5e75a2d3ed1e7ad8"
   },
-  "id": "3a5e5799cd6a"
+  "id": "97fdc9de07ac"
 }

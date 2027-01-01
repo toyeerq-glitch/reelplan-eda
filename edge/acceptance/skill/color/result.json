@@ -1,6 +1,6 @@
 {
   "schema": "edgedesk.run/1",
-  "version": "1.4.1",
+  "version": "1.5.0",
   "status": "FILE_MATCH",
   "decision": {
     "tool": "COLOR",
@@ -149,5 +149,5 @@
     "pads": 58,
     "reportSHA256": "644c29a55e24a7a793a5e55d7c994040ecfed86831be228036b58661f094ab95"
   },
-  "id": "6b90e2c94bad"
+  "id": "a87fd6a80220"
 }

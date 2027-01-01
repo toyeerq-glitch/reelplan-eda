@@ -1,14 +1,12 @@
 {
-  "version": "1.4.1",
+  "version": "1.5.0",
   "sample": "VG",
-  "transport": "session rpc",
-  "tools": [
-    "plan",
-    "check",
-    "locate",
-    "checkScreen",
-    "open"
-  ],
+  "transport": "external via CLI",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "entrySHA256": "5cf00139f539dc73b77052fea2463f80d0ab87e541a81d7bb5816c3bc9de0386",
+  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
+  "editor": "4.1.148.7025a4ca",
   "incomplete": {
     "outcome": "HOLD",
     "reason": "NEED_MARKINGS",
@@ -22,7 +20,7 @@
   },
   "mismatch": {
     "outcome": "HOLD",
-    "snapshot": "27d2d03c2ab1bfcdb167499d2337182361ed5038ac1ce6047c3b58547ec34aeb",
+    "snapshot": "5b41e8466cab5bda1a6db7aedbe7ccc60b5a7957d3a55a26892083b3f37e7837",
     "board": "EDGE-VG-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -166,12 +164,12 @@
     "selected": true,
     "selectedCount": 1,
     "zoomed": true,
-    "snapshot": "05006eb2ad7f53ba2ccbe57a6cc152bf9cf8ce8c5fd1af8eaf44d3daf7e0623f",
+    "snapshot": "884e51062a464c1821814e0fc9cd84cc3d147fdc6a22cc53c55c37b466a771e3",
     "designWritten": false
   },
   "matching": {
     "outcome": "PCB_CHECKED",
-    "snapshot": "867302c861efbc67ad85333fd5ceac70a85fe4f52576635717f53bc44e7937fe",
+    "snapshot": "ea025d70c8fe1fdc46061deb61618561501ba47bc762208a36444daf9c66817b",
     "board": "EDGE-VG-01",
     "padsMatched": 58,
     "expectedPads": 58,
@@ -295,7 +293,7 @@
     "physicalOrderTested": false,
     "reason": "PCB_MATCH",
     "headline": "本次 PCB 核对通过",
-    "next": "六层教学板已核对。请继续复查原理图。未验证阻抗及实物，不可直接下单。"
+    "next": "6 层教学板已核对。请继续复查原理图。未验证阻抗及实物，不可直接下单。"
   },
   "sourceUnchanged": true
 }

@@ -1,6 +1,6 @@
 {
-  "version": "1.4.1",
-  "packageSHA256": "d15ac98678c647344f9bb6c5fc10fbf7a9a566747a2a60c5322e10471094e420",
+  "version": "1.5.0",
+  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
   "installedEntry": true,
   "injectedEntry": false,
   "hardwareTested": false,
@@ -34,8 +34,8 @@
   ],
   "editor": "4.1.148.7025a4ca",
   "uuid": "f810fbc2bb054467a6230e4c312d25a6",
-  "title": "EdgeDesk 1.4.1 · 新手自检 · 屏幕标记与当前 PCB",
+  "title": "EdgeDesk 1.5.0 · 新手自检 · 屏幕标记与当前 PCB",
   "topMenuEnabled": true,
-  "fileSize": 3012777,
+  "fileSize": 3137145,
   "sourceUnchanged": true
 }

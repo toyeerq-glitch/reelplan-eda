@@ -1,19 +1,11 @@
 {
   "version": "1.5.0",
   "sample": "layout",
-  "transport": "session rpc",
-  "tools": [
-    "plan",
-    "check",
-    "locate",
-    "checkScreen",
-    "exercise",
-    "open"
-  ],
-  "injectedEntry": true,
-  "installedEntry": false,
-  "namespacePrefix": "preview",
-  "entrySHA256": "20f36d18c65457aa30ae4f3eb7e822d93177932406da0cc14d082a2a4b1c890b",
+  "transport": "external via CLI",
+  "installedEntry": true,
+  "injectedEntry": false,
+  "entrySHA256": "5cf00139f539dc73b77052fea2463f80d0ab87e541a81d7bb5816c3bc9de0386",
+  "packageSHA256": "225a468943a0122233dc53f5abf0262ccda5a2fbfe39409234776651cec34222",
   "editor": "4.1.148.7025a4ca",
   "incomplete": {
     "outcome": "HOLD",
@@ -28,7 +20,7 @@
   },
   "mismatch": {
     "outcome": "HOLD",
-    "snapshot": "0089c283f74ad6c0d8e3820dbff2b285d291b9435c8400da8e3d437a4fa0fca1",
+    "snapshot": "dfe83713fe21f8d1fcb8426bd82b9825c41f54f0fe7dbea9a7d058fa2a9df2f3",
     "board": "EDGE-GV-01",
     "padsMatched": 56,
     "expectedPads": 58,
@@ -172,12 +164,12 @@
     "selected": true,
     "selectedCount": 1,
     "zoomed": true,
-    "snapshot": "52149eb75601b7a42e2b14263dc1b908901a453de01991d17553891555a8b042",
+    "snapshot": "38532357b39e492e60d23106693289dceb803861bef7e171780a30dcdae319b1",
     "designWritten": false
   },
   "matching": {
     "outcome": "HOLD",
-    "snapshot": "5f33cd25ef07cee66ec84a4f548d0d26abfb0e14090785d0fe4688afed36ccd1",
+    "snapshot": "1967f6c93c31a8fc477a5129082a5644a8914500fae2e1423a3e149dc624547f",
     "board": "EDGE-GV-01",
     "padsMatched": 58,
     "expectedPads": 58,
